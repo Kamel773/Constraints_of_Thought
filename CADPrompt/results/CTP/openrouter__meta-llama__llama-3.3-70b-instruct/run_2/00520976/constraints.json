@@ -1,0 +1,23 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid object with a smaller square subtracted from the top-right corner of a larger square",
+  "state_parameters": [
+    "width",
+    "height",
+    "small_square_size",
+    "extrusion_height",
+    "negative_extrusion_depth"
+  ],
+  "hard_constraints": [
+    "width = 0.75",
+    "height = 0.75",
+    "extrusion_height = 0.25",
+    "small_square_size = width / 5",
+    "negative_extrusion_depth = 0.5",
+    "smaller square is centered at the top-right corner of the larger square",
+    "larger square is extruded along the Z-axis",
+    "smaller square is negatively extruded along the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

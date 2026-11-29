@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch equilateral triangle of side length 0.929516, oriented downwards, Cut semicircle of diameter (2/3) * 0.929516 from bottom corner of triangle, Extrude to height 0.3",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polygon(3, 0.929516).extrude(-0.3).faces('>Z').fillet(0.619677/2); result.val().exportStl('CTP.stl')"
+}

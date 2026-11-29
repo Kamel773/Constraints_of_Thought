@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D object with specific dimensions based on a side profile",
+  "state_parameters": [
+    "width",
+    "height",
+    "square_side_length",
+    "smaller_square_side_length",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "width = 0.042",
+    "height = 0.0018",
+    "square_side_length = width / 2",
+    "smaller_square_side_length = 0.95 * square_side_length",
+    "extrude_depth = 20 * width",
+    "rectangle is centered at the origin",
+    "square is positioned on top of the rectangle with its bottom right corner aligning with the top right corner of the rectangle and its bottom left corner aligning with the vertical line through the center of the rectangle",
+    "smaller square is positioned on top of the square with its bottom right corner aligning with the top right corner of the square",
+    "the sketch forms a closed shape"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

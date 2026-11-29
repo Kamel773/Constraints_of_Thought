@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified dimensions to form the main body.",
+      "constraint": "square.width == 1.5 \u2227 square.height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base to achieve the required thickness.",
+      "constraint": "extrusion.height == 0.09375 \u2227 extrude(square, height=extrusion.height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define a right triangle at the bottom-right corner to represent the cutout area.",
+      "constraint": "triangle.vertices == [(1.5-1.125, 0), (1.5, 0), (1.5, 1.5-1.3125)] \u2227 right_angle_at == (1.5, 0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the triangle to match the thickness of the base for a through cut.",
+      "constraint": "triangle_extrusion.height == 0.09375 \u2227 extrude(triangle, height=triangle_extrusion.height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the extruded triangle from the extruded square to form the final part with the corner cutout.",
+      "constraint": "result == difference(square_extrusion, triangle_extrusion)"
+    }
+  ]
+}

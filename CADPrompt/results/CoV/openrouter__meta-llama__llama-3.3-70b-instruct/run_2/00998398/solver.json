@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of an irregular pentagon on the XY plane with the given points, Step 2: Define the points of the pentagon using the provided parameters, Step 3: Close the sketch to form a polygon, Step 4: Extrude the sketch by an amount almost two times the height of the pentagon to form the 3D pentagonal prism, Step 5: Export the resulting solid as an STL file",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").polyline([(0, 0.204477), (-0.234841/2 + 0.004644, 0), (-0.11742/2 + 0.002349, -0.279461), (0.11742/2 + 0.002349, -0.279461), (0.234841/2 + 0.004644, 0)]).close().extrude(0.75); result.val().exportStl(\"CoV.stl\")"
+}

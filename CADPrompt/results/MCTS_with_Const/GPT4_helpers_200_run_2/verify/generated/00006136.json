@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "intent": "create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "the part should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "create a right triangle with base length of 1.04094 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.04094,
+      0.465517
+    ],
+    "measured": [
+      0.4655172,
+      1.0409402
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "extrude this shape by 0.75 units",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": 0.7205026763304946,
+    "suspicious": "",
+    "message": ""
+  }
+]

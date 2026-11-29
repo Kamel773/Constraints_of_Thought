@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base block has specified dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.9375,
+      1.5,
+      0.375
+    ],
+    "measured": [
+      0.9375002000000001,
+      1.5000002,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "L-shaped block has specified dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.9375,
+      0.234375
+    ],
+    "measured": [
+      0.3281252,
+      0.7031252
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Height of L-shaped block above base",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.328125,
+    "measured": 0.375,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Object is centered vertically",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to check vertical centering"
+  }
+]

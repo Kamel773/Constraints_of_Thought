@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a rectangular base block and an L-shaped extrusion on top, with all specified dimensions and alignment.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "l_arm_short_length",
+    "l_arm_height",
+    "l_arm_long_length",
+    "l_extrude_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.9375",
+    "base_width = 1.5",
+    "base_height = 0.375",
+    "base_block = extrude(rectangle(base_length, base_width), base_height)",
+    "l_arm_short_length = 0.234375",
+    "l_arm_height = 0.328125",
+    "l_arm_long_length = base_length",
+    "l_extrude_height = l_arm_height",
+    "l_shape_sketch = L_shape(arm1_length = l_arm_short_length, arm1_width = l_arm_height, arm2_length = l_arm_long_length, arm2_width = l_arm_height)",
+    "l_shape_sketch is positioned on top face of base_block, aligned with one corner",
+    "l_shape_extrude = extrude(l_shape_sketch, l_extrude_height)",
+    "l_shape_extrude is unioned with base_block",
+    "entire structure is translated along Z by base_height / 2 so that the base sits symmetrically about the XY plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

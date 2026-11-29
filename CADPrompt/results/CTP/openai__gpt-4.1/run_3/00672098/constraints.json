@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped solid by starting with a rectangular base, subtracting a centered inner rectangle to leave specified margins, and extruding the resulting U-profile.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "side_margin",
+    "top_margin",
+    "extrude_amount"
+  ],
+  "hard_constraints": [
+    "base_length = 0.337772",
+    "base_width = 0.75",
+    "base_height = 0.021792",
+    "side_margin = 0.01816",
+    "top_margin = 0.01816",
+    "inner_length = base_length - 2 * side_margin",
+    "inner_width = base_width - top_margin",
+    "subtract inner rectangle of dimensions inner_length x inner_width, centered on base, with top edge offset top_margin from top edge of base",
+    "extrude_amount is a small positive value (suggested: extrude_amount = base_height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

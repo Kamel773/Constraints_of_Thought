@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a box with length 0.70588 units (X), width 0.40809 units (Y), and height 0.22059 units (Z) on the XY plane, centered at the origin. Step 2: Apply a fillet of 0.08 units to the four vertical edges (edges parallel to the Z axis) to round them. Step 3: Translate the box so that its base is centered at the origin (i.e., move the box downward by half its height along the Z axis). Step 4: Export the resulting solid as 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.70588, 0.40809, 0.22059).edges('|Z').fillet(0.08).translate((0,0,-0.22059/2)); result.val().exportStl('CoV.stl')"
+}

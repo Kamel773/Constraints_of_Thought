@@ -1,0 +1,115 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The block has dimensions 0.47368 units in length, 0.31579 units in width, and 0.75 units in height.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.47368,
+      0.31579,
+      0.75
+    ],
+    "measured": [
+      0.47370974678944633,
+      0.31581974678944635,
+      0.7500297467894468
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A cylinder with a diameter of 0.196206 units is created.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.196206,
+    "measured": [
+      0.196206,
+      0.196206,
+      0.196206,
+      0.196206
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylinder is positioned above the midpoint of the rectangle.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.196206; found 0"
+  },
+  {
+    "id": 6,
+    "intent": "The top of the cylinder is positioned 0.146132 units below the top surface of the rectangle.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.146132,
+    "measured": 0.375,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The cylinder is negatively extruded through the block to create a circular hole.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "A thin slit with a width of 0.007895 units is created.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the width of the slit directly"
+  },
+  {
+    "id": 9,
+    "intent": "The slit extends from the top of the circular hole to the shorter edge of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the position and extent of the slit directly"
+  },
+  {
+    "id": 10,
+    "intent": "The slit extends through the entire height of the rectangle from the top surface down to a depth of 0.196132 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the height of the slit directly"
+  }
+]

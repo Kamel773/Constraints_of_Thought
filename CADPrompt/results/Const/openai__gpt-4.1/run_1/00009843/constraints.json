@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangular base by sketching a rectangle and extruding it to form the primary solid.",
+      "constraint": "length == 1.40217 \u2227 width == 0.062517 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second rectangle on top of the first with slightly smaller width and length, then extrude it upward.",
+      "constraint": "length == 1.27174 \u2227 width == 0.103421 \u2227 height == 0.75 \u2227 bottom_face(second_rectangle) == top_face(first_rectangle) \u2227 centered(second_rectangle, first_rectangle, x_axis) \u2227 centered(second_rectangle, first_rectangle, y_axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create an isosceles trapezoid profile (base width 1.33696, top width slightly smaller, height 0.75, angle 72\u00b0) and extrude it vertically on top of the second rectangle.",
+      "constraint": "base_width == 1.33696 \u2227 top_width < base_width \u2227 height == 0.75 \u2227 angle == 72 \u2227 bottom_face(trapezoid) == top_face(second_rectangle) \u2227 centered(trapezoid, second_rectangle, x_axis) \u2227 base_width > width(second_rectangle)"
+    }
+  ]
+}

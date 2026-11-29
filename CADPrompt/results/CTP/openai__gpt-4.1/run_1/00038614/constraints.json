@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square frame with outer length 1.5, outer width 1.5, inner square padding 0.17649, and extrusion height 0.00265",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "padding",
+    "height"
+  ],
+  "hard_constraints": [
+    "outer_length = 1.5",
+    "outer_width = 1.5",
+    "padding = 0.17649",
+    "height = 0.00265",
+    "frame_outer_profile is a square centered at the origin with side = outer_length",
+    "frame_inner_profile is a square centered at the origin with side = outer_length - 2 * padding",
+    "frame = frame_outer_profile minus frame_inner_profile",
+    "frame is extruded in the positive Z direction by height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

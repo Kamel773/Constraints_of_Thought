@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid object.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has dimensions approximately 0.75 units in length and 0.605769 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual plate dimensions; overall_dims is only for the entire part."
+    },
+    {
+      "id": 4,
+      "intent": "The isosceles trapezium base is about 0.375 units, roughly 2/3 of the shorter side of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a trapezium base feature."
+    },
+    {
+      "id": 5,
+      "intent": "The angular sides of the trapezium are about 0.028846 units in length, with a base angle of approximately 45 degrees.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures side lengths or angles of non-rectangular features."
+    },
+    {
+      "id": 6,
+      "intent": "The base of the trapezium is attached to the shorter edge of the rectangle, slightly right of center.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for relative positioning of a non-circular, non-hole feature."
+    },
+    {
+      "id": 7,
+      "intent": "The part is extruded by approximately 0.018035 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.605769,
+        0.018035
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "e5ad7b911659c065b5e95f21e397f9f195476bb58f487b9a8ea7c73401e47be4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid object.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has dimensions approximately 0.75 units in length and 0.605769 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual plate dimensions; overall_dims is only for the entire part."
+    },
+    {
+      "id": 4,
+      "intent": "The isosceles trapezium base is about 0.375 units, roughly 2/3 of the shorter side of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a trapezium base feature."
+    },
+    {
+      "id": 5,
+      "intent": "The angular sides of the trapezium are about 0.028846 units in length, with a base angle of approximately 45 degrees.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures side lengths or angles of non-rectangular features."
+    },
+    {
+      "id": 6,
+      "intent": "The base of the trapezium is attached to the shorter edge of the rectangle, slightly right of center.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for relative positioning of a non-circular, non-hole feature."
+    },
+    {
+      "id": 7,
+      "intent": "The part is extruded by approximately 0.018035 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.605769,
+        0.018035
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

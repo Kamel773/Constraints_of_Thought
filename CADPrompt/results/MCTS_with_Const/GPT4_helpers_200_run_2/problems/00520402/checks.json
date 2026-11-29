@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a long, hollow cylinder with outer diameter 0.078575 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.078575
+    },
+    {
+      "id": 2,
+      "intent": "Create a long, hollow cylinder with inner diameter 0.058318 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.058318
+      },
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder height is 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "Cut a semi-circular shape with diameter 0.078654 units from the middle of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for a semi-circular cut of a specific diameter from the side/middle of a cylinder."
+    },
+    {
+      "id": 5,
+      "intent": "Part is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "93e021731c4b70193203e4cb0cbe7f1da7ab084ff6f29ab732f443ff04b4b0fd",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a long, hollow cylinder with outer diameter 0.078575 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.078575
+    },
+    {
+      "id": 2,
+      "intent": "Create a long, hollow cylinder with inner diameter 0.058318 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.058318
+      },
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder height is 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "Cut a semi-circular shape with diameter 0.078654 units from the middle of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for a semi-circular cut of a specific diameter from the side/middle of a cylinder."
+    },
+    {
+      "id": 5,
+      "intent": "Part is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

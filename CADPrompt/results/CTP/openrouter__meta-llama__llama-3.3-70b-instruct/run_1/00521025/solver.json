@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1 and width 0.1, Extrude to height 1.25, Cut centered rectangle of length 0.5, width 0.1, and height 0.075, positioned with bottom padding 0.25, Translate result by (0.5, 0, 0.5)",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1, 0.1).extrude(1.25).faces('.z').rect(0.5, 0.1).extrude(-0.075).translate((0, 0, 0.25)).cut(cq.Workplane('XY').rect(1, 0.1).extrude(1.25)); result = result.translate((0.5, 0, 0.5)); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a circle with the specified diameter for the cylindrical object's base",
+      "constraint": "diameter == 0.955953"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the small isosceles trapezium to be cut out",
+      "constraint": "trapezium_base_length == 0.163062 \u2227 trapezium_top_length == 0.163062 \u2227 trapezium_height == 0.955953 - 0.698688"
+    },
+    {
+      "step_id": 3,
+      "intent": "Cut out the small isosceles trapezium from the top of the circle",
+      "constraint": "circle_sector_removed == true \u2227 trapezium_alignment == top_circle"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the sketch to create the cylindrical object with the specified width",
+      "constraint": "width == 0.295686 \u2227 extrusion_alignment == vertical"
+    },
+    {
+      "step_id": 5,
+      "intent": "Adjust the position of the cylinder to center it appropriately",
+      "constraint": "translation_x == 0 \u2227 translation_y == 0.295686 / 2 \u2227 translation_z == -0.272116"
+    }
+  ]
+}

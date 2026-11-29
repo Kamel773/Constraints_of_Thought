@@ -1,0 +1,1 @@
+import cadquery as cq; import math; base_length = 0.150756; height = 1.5; angle = math.atan(height / (base_length / 2)); point1 = (-base_length / 2, 0); point2 = (base_length / 2, 0); point3 = (0, height); result = cq.Workplane('XY').polyline([point1, point2, point3, point1]).close().extrude(0.188445); result.val().exportStl('CoV.stl')

@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a hollow cylinder with a height of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 2,
+      "intent": "The cylinder has an outer diameter of 0.07812 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.07812
+    },
+    {
+      "id": 3,
+      "intent": "The cylinder has an inner diameter of 0.046741 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.046741
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The inner hole passes through the entire cylinder",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.046741
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder is centered vertically by translating along Z by half its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures translation or Z-centering of the part"
+    },
+    {
+      "id": 6,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "d9395cf6ab7fba584e379699e27c1781bfdc6ca4bea7bad5ef944bcdd747a2a6",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a hollow cylinder with a height of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 2,
+      "intent": "The cylinder has an outer diameter of 0.07812 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.07812
+    },
+    {
+      "id": 3,
+      "intent": "The cylinder has an inner diameter of 0.046741 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.046741
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The inner hole passes through the entire cylinder",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.046741
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder is centered vertically by translating along Z by half its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures translation or Z-centering of the part"
+    },
+    {
+      "id": 6,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

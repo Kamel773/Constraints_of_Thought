@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nlength = 1.09115\nwidth = 1.5\nblock_height = 0.361568\ncyl_diameter = 0.427203\ncyl_height = 0.271176\n\n# 1. Sketch rectangle and extrude block\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(block_height)\n)\n\n# 2. On top face, sketch centered circle and extrude cylinder\nresult = (\n    result\n    .faces(\">Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .circle(cyl_diameter / 2)\n    .extrude(cyl_height)\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

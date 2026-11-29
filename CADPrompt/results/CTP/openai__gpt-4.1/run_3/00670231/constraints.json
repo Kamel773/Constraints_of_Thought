@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a box with length=0.9, width=1.5, height=0.75, then cut a circular through-hole of diameter=0.45 offset by 0.075 units to the left of the box center along the length.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.9",
+    "width = 1.5",
+    "height = 0.75",
+    "hole_diameter = 0.45",
+    "hole_radius = hole_diameter / 2",
+    "hole_offset = 0.075",
+    "rectangular solid base is axis-aligned, centered at (0, 0, 0)",
+    "circular through-hole axis is parallel to box height (Z-axis)",
+    "hole center is at (-(hole_offset), 0, 0) relative to box center"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

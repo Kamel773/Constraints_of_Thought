@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of a circle with an outer diameter of 0.078575 units and an inner diameter of 0.058318 units\nresult = (cq.Workplane(\"XY\")\n           .circle(0.078575 / 2).circle(0.058318 / 2).extrude(0.75)\n           # Cut a semi-circular shape with a diameter of 0.078654 units from the middle of the cylinder\n           .faces(\"<Z\").workplane().center(0, 0).circle(0.078654 / 2).cutThruAll()\n           )\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

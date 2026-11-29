@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with height = 0.75, outer diameter = 0.078575, inner diameter = 0.058318, and remove a semi-cylindrical cut with diameter = 0.078654 from the middle along its length.",
+  "state_parameters": [
+    "height",
+    "outer_diameter",
+    "inner_diameter",
+    "cut_diameter"
+  ],
+  "hard_constraints": [
+    "height = 0.75",
+    "outer_diameter = 0.078575",
+    "inner_diameter = 0.058318",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "cylinder axis is along Z, centered at origin",
+    "hollow cylinder created by subtracting inner cylinder from outer cylinder",
+    "cut_diameter = 0.078654",
+    "semi-circular cut is a cylinder of diameter = cut_diameter, axis parallel to X and centered at Z = 0",
+    "semi-circular cut passes through (0, 0, 0) and removes exactly half the cross-section of the main cylinder",
+    "resulting solid is the hollow cylinder with the semi-cylindrical cut removed"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D right triangle with a base of 0.20312 units and a height of 0.20312 units on the XY plane, starting from the origin. Step 2: Extrude the triangle profile along the Z-axis to a height of 0.75 units to create a 3D solid. Step 3: Rotate the resulting solid by -90 degrees around the Y-axis to achieve the desired orientation. Step 4: Export the final solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(0,0), (0.20312,0), (0,0.20312), (0,0)]).close().extrude(0.75).rotate((0,0,0),(0,1,0),-90); result.val().exportStl('CoV.stl')"
+}

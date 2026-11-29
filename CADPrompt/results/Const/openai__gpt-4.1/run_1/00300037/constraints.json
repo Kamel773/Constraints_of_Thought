@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a large rectangle to represent the outer boundary of the U-shape on the X-Y plane.",
+      "constraint": "sketch1: rectangle(length == 0.75, width == 0.199115) \u2227 plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw a smaller rectangle inside the first to form the inner cutout of the U, leaving the U's arms.",
+      "constraint": "sketch2: rectangle(length_inner < 0.75, width_inner < 0.199115) \u2227 centered_along_length \u2227 open_at_bottom"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the smaller rectangle from the larger to create the U-shaped 2D profile.",
+      "constraint": "profile_U == difference(sketch1, sketch2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the U-shaped sketch along the Z-axis to give it thickness.",
+      "constraint": "extrude(profile_U, height == 0.165929, direction == +Z)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position a square sketch at the bottom left corner of the U, overlapping its corner.",
+      "constraint": "square_left: rectangle(length == 0.126106, width == 0.225664) \u2227 place(bottom_left_corner(U)) \u2227 overlap > 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position a square sketch at the bottom right corner of the U, overlapping its corner.",
+      "constraint": "square_right: rectangle(length == 0.126106, width == 0.225664) \u2227 place(bottom_right_corner(U)) \u2227 overlap > 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude both square sketches along the Z-axis to match the U-shaped object's height.",
+      "constraint": "extrude(square_left, height == 0.165929, direction == +Z) \u2227 extrude(square_right, height == 0.165929, direction == +Z)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Fuse the extruded squares with the U-shaped body to form a single complex object.",
+      "constraint": "final_object == union(extruded_U, extruded_square_left, extruded_square_right)"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long hollow rectangular pipe with external width width = 0.06, external length length = 0.06, extrusion height height = 0.75, and uniform wall thickness wall = 0.0045.",
+  "state_parameters": [
+    "width",
+    "length",
+    "height",
+    "wall"
+  ],
+  "hard_constraints": [
+    "width = 0.06",
+    "length = 0.06",
+    "height = 0.75",
+    "wall = 0.0045",
+    "external profile is a rectangle with sides width and length",
+    "internal profile is a rectangle offset inward by wall on all sides",
+    "internal rectangle size = (width - 2 * wall) x (length - 2 * wall)",
+    "pipe is formed by extruding the region between external and internal rectangles along the Z axis by height",
+    "profiles are centered at the origin in XY plane",
+    "pipe is a single contiguous solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

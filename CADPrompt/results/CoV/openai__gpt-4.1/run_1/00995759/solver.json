@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base rectangular sketch on the XY plane with length 0.75 units and width 0.5 units. Step 2: Extrude the rectangle upward by 0.375 units to form the main solid. Step 3: On one of the longer sides (0.75 units), select the side face and create a sketch for a semi-circle with a diameter of 0.5357 units, positioning the flat edge of the semi-circle flush with the rectangle's surface and centering it vertically on the side face. Step 4: Negatively extrude the semi-circle through the rectangular solid to create the cutout.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.5).extrude(0.375); side_face_center = (0.75/2, 0); semi_dia = 0.5357; semi_rad = semi_dia/2; result = result.faces('>X').workplane(centerOption='CenterOfMass').center(0,0).center(0,0).transformed(offset=(0,0,0)).moveTo(0,0).radiusArc((0,semi_rad),semi_rad).lineTo(0,-semi_rad).close().cutBlind(-0.75); result.val().exportStl('CoV.stl')"
+}

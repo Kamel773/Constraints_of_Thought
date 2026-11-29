@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "First rectangle has specified dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.75
+    ],
+    "measured": [
+      0.7500002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "First rectangle has specified height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.00195,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Second rectangle has specified dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.281257,
+      0.0625
+    ],
+    "measured": [
+      0.7500002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Second rectangle is positioned at the right edge of the first rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to check the relative position of two features."
+  },
+  {
+    "id": 7,
+    "intent": "Second rectangle starts halfway up the height of the first rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to check the vertical position of a feature relative to another feature's height."
+  }
+]

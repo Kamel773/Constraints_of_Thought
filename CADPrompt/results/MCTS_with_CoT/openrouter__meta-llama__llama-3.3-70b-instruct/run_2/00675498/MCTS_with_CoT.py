@@ -1,0 +1,1 @@
+import cadquery as cq; rect = cq.Workplane('XY').rect(0.75, 0.664347).extrude(0.664347); trapezoid = (cq.Workplane('XY').moveTo(0, 0).line(0.562673, 0).line(0, 0.374227).line(-0.281837, 0).close()).extrude(0.664347); combined = rect.union(trapezoid); combined.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall length of the trapezoid must be 0.75 units, the width 0.340821 units, and the extrusion height 0.031444 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.340821,
+        0.031444
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The shape must have a trapezoidal hole offset by 0.047166 units from the edges of the original trapezoid.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper supports measuring the offset and shape of a non-circular trapezoidal hole."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "142b38e49eff739eeead09342a9a10126dcd1d8c140bcc24f598df0cddc607e2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall length of the trapezoid must be 0.75 units, the width 0.340821 units, and the extrusion height 0.031444 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.340821,
+        0.031444
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The shape must have a trapezoidal hole offset by 0.047166 units from the edges of the original trapezoid.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper supports measuring the offset and shape of a non-circular trapezoidal hole."
+    }
+  ],
+  "lint_rejections": []
+}

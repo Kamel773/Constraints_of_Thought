@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square base with the specified dimensions to serve as the bottom layer.",
+      "constraint": "base_square.width == 1.5 \u2227 base_square.length == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base square sketch to the desired thickness.",
+      "constraint": "extrude(base_square, height=0.023438)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a new square that is smaller by a margin of 0.05625 units on each side, to serve as the top layer.",
+      "constraint": "top_square.width == 1.5 - 2*0.05625 \u2227 top_square.length == 1.5 - 2*0.05625"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the smaller top square with respect to the base square so both share the same center.",
+      "constraint": "center(top_square) == center(base_square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the smaller top square by the same height as the base layer to form the upper tier.",
+      "constraint": "extrude(top_square, height=0.023438)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Stack the extruded smaller square directly atop the base layer to form the final stepped object.",
+      "constraint": "bottom_face(top_square.extrusion) == top_face(base_square.extrusion)"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nlength = 1.5\nwidth = 1.2\nheight = 0.15\ncenter_hole_diam = 0.675\nsmall_hole_diam = 0.1968\nedge_offset = 0.033\n\n# Create rectangular prism\nresult = cq.Workplane(\"XY\").box(length, width, height)\n\n# Central hole\nresult = result.faces(\"+Z\").workplane().hole(center_hole_diam)\n\n# Positions for small holes (on left and right side of central hole, spaced from edges)\nhole_y = 0  # Centered in Y\nx_left = -length/2 + edge_offset + small_hole_diam/2\nx_right = length/2 - edge_offset - small_hole_diam/2\n\nresult = result.faces(\"+Z\").workplane()\nresult = result.pushPoints([(x_left, hole_y), (x_right, hole_y)]).hole(small_hole_diam)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

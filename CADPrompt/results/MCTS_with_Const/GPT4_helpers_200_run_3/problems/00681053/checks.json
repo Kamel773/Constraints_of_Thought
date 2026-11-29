@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create two rectangles, each 0.46077 units in length and 0.75 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.46077,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Each rectangle is 0.048077 units in height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.048077
+    },
+    {
+      "id": 3,
+      "intent": "The rectangles connect to form an obtuse angle, simulating an open book",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for measuring the angle between two connected blocks"
+    },
+    {
+      "id": 4,
+      "intent": "There is only one edge where the rectangles connect, simulating the spine of the book",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check that the two rectangles share only one edge"
+    },
+    {
+      "id": 5,
+      "intent": "Result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "46bf306676cda4662df746a402d762e7ea06772a30272f1e52d10bd66d97aac0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create two rectangles, each 0.46077 units in length and 0.75 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.46077,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Each rectangle is 0.048077 units in height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.048077
+    },
+    {
+      "id": 3,
+      "intent": "The rectangles connect to form an obtuse angle, simulating an open book",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for measuring the angle between two connected blocks"
+    },
+    {
+      "id": 4,
+      "intent": "There is only one edge where the rectangles connect, simulating the spine of the book",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check that the two rectangles share only one edge"
+    },
+    {
+      "id": 5,
+      "intent": "Result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

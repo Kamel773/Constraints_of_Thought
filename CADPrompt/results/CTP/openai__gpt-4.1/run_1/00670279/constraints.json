@@ -1,0 +1,20 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylindrical ring with outer diameter 1.5, height 0.26068, and a central hole with diameter (1.5 - 0.013033*2), then extrude the ring along the y-axis.",
+  "state_parameters": [
+    "outer_diameter",
+    "height",
+    "hole_reduction",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 1.5",
+    "height = 0.26068",
+    "hole_reduction = 0.013033",
+    "hole_diameter = outer_diameter - 2*hole_reduction",
+    "cylindrical ring is centered at the origin",
+    "initial extrusion is along the y-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

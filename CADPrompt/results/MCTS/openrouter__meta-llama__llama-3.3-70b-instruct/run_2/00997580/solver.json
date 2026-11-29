@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch the larger rectangle on the XY plane\nresult = (cq.Workplane(\"XY\")\n             .rect(1.125, 1.5)  # Dimensions of the larger rectangle\n             .extrude(0.06)  # Extrude to form the 3D rectangular base object\n             .faces(\">Z\")  # Select the top face of the base object\n             .workplane()  # Create a workplane on the top face\n             .rect(0.3825, 0.7575).cutThruAll()  # Sketch and cut the smaller rectangle\n             )\n\n# Save the result to an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

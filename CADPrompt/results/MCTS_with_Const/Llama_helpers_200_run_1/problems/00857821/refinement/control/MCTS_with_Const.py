@@ -1,0 +1,1 @@
+import cadquery as cq; diameter = 0.374906; height = 0.1875; circle = cq.Workplane("XY").circle(diameter/2).extrude(height); polyline = cq.Workplane("XY").polyline([(0,0), (0,diameter), ((diameter*0.7) + 0.01883 - 0.0001, diameter)]).close().extrude(height); result = circle.union(polyline).translate((0, 0, -height/2)); result.val().exportStl("MCTS_with_Const.stl")

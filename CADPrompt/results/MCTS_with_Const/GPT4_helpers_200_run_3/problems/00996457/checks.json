@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must consist of a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Each of the two larger overlapping circles has a radius of 0.489821 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.979642
+    },
+    {
+      "id": 4,
+      "intent": "There are two through holes on top, each with a diameter of 0.639246 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Each of the two holes passes all the way through the object.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The height of the 3D object is 0.006808 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.006808
+    },
+    {
+      "id": 7,
+      "intent": "The centers of the two main circles are offset by 0.260308 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the center-to-center offset between overlapping features."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf2aa5d187acca62f886e08112738ca5f3e477726181d80982f6f9683114194c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must consist of a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Each of the two larger overlapping circles has a radius of 0.489821 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.979642
+    },
+    {
+      "id": 4,
+      "intent": "There are two through holes on top, each with a diameter of 0.639246 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Each of the two holes passes all the way through the object.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The height of the 3D object is 0.006808 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.006808
+    },
+    {
+      "id": 7,
+      "intent": "The centers of the two main circles are offset by 0.260308 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the center-to-center offset between overlapping features."
+    }
+  ],
+  "lint_rejections": []
+}

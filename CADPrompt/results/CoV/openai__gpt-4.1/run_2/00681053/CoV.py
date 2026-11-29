@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.46077; width=0.75; height=0.048077; angle=40; left_page = cq.Workplane('XY').box(length, width, height).translate((length/2, 0, height/2)); right_page = cq.Workplane('XY').box(length, width, height).translate((-length/2, 0, height/2)).rotate((0,0,0),(0,1,0),-angle); result = left_page.union(right_page); result.val().exportStl('CoV.stl')

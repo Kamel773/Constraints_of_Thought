@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq = cq.CQ('workplane')\n\n# Create a cylinder with specified dimensions\nresult = (cq.Workplane('XY')\n           .circle(0.014425)\n           .extrude(1.5))\n\n# Export the solid object as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; large_d = 0.059646; large_h = 0.750036; small_d = large_d / 2; small_h = large_h * 5; result = cq.Workplane('XY').circle(large_d/2).extrude(large_h).union(cq.Workplane('XY').workplane(offset=-small_h).circle(small_d/2).extrude(small_h)); result.val().exportStl('CoV.stl')

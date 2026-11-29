@@ -1,0 +1,23 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid rectangular prism with length length, width width, and height height, with a concentric through hollow cylinder of diameter hole_diameter and height height subtracted from its center",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "length = 1",
+    "width = 0.75",
+    "height = 0.75",
+    "hole_diameter = 0.5",
+    "rectangular prism base profile: rectangle with length length and width width, centered at (0,0)",
+    "rectangular prism extruded along +Z by height height",
+    "cylindrical hole: diameter = hole_diameter; height = height",
+    "cylindrical hole axis aligned with Z and centered at (0,0)",
+    "cylindrical hole passes entirely through the prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

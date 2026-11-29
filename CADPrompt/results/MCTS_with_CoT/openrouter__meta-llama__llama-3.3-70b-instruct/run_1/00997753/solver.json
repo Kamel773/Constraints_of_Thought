@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a sketch of a square with rounded corners\nresult = (cq.Workplane(\"XY\")\n           .rect(1.5, 1.5)\n           .fillet(0.157235)\n           .extrude(0.655147)\n           .faces(\">Z\")\n           .rect(1.44759, 1.44759)\n           .fillet(0.13103)\n           .cutThruAll()\n           .translate((0, 0, 0.655147/2)))\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular base with specific dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      1.2,
+      0.147638
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.2000002,
+      0.4370102
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Cut out a rectangular hollow in the center of the base",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the hollow's dimensions and position"
+  },
+  {
+    "id": 3,
+    "intent": "Add a second rectangle on top of the base",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.25274,
+      0.982742
+    ],
+    "measured": [
+      0.05905520000000003,
+      0.11811020000000005
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Add a third rectangle on top of the second rectangle",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.059055,
+      0.11811
+    ],
+    "measured": [
+      0.05905520000000003,
+      0.11811020000000005
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Mirror the third rectangle on the opposite side of the second rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the mirroring of the third rectangle"
+  },
+  {
+    "id": 6,
+    "intent": "Translate the entire assembly so that the base is centered vertically at its half height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the vertical translation of the assembly"
+  },
+  {
+    "id": 7,
+    "intent": "Verify that the assembly is a single solid",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Verify that the assembly is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

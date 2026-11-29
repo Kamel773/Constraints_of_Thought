@@ -1,0 +1,1 @@
+import cadquery as cq;base_length=0.75;base_width=0.28043;base_height=0.02045;cut_length=0.318403;cut_width=0.157741;cut_offset_y=0.021963;result=cq.Workplane('XY').box(base_length,base_width,base_height).faces('>Z').workplane().center(0,cut_offset_y).rect(cut_length,cut_width).cutBlind(-base_height);result=result.rotate((0,0,0),(1,0,0),-90);result.val().exportStl('CoV.stl')

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ncylinder_diameter = 1.5\ncylinder_height = 0.113636\nhole_diameter = 0.738636\n\n# Step 1: Draw base circle\ncylinder = (\n    cq.Workplane(\"XY\")\n    .circle(cylinder_diameter / 2)\n    # Step 2: Extrude to cylinder height\n    .extrude(cylinder_height)\n)\n\n# Step 3 & 4: Cut concentric through hole\nresult = (\n    cylinder\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .hole(hole_diameter, depth=cylinder_height)\n)\n\n# Export the result\nresult.val().exportStl(\"Const.stl\")"
+}

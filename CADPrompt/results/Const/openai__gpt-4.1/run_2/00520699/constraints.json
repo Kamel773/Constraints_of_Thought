@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a circle to form the bulb of the thermometer at the base.",
+      "constraint": "diameter == 0.15 \u2227 plane == XY \u2227 center == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to create a thin cylinder, representing the bulb.",
+      "constraint": "extrude_height == 0.0375 \u2227 cylinder_axis == Z \u2227 base_face == circle"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a rectangle to form the thermometer's stem, positioning it at the top edge of the cylinder and aligning it along the Y axis.",
+      "constraint": "rectangle_length == 0.691425 \u2227 rectangle_width == 0.093715 \u2227 plane == XY \u2227 rectangle_center_x == 0 \u2227 rectangle_center_y == (0.15/2 + 0.691425/2) \u2227 rectangle_base_z == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the rectangle slightly less than the bulb for a clear separation between stem and bulb.",
+      "constraint": "extrude_height == 0.02625 \u2227 extrude_axis == Z \u2227 extrude_start_z == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the rectangle so it extends directly from the top edge of the cylinder, sharing a tangent edge.",
+      "constraint": "rectangle_bottom_edge_y == cylinder_top_edge_y == 0.15/2 \u2227 rectangle_center_x == 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the complete assembly for proper thermometer orientation (e.g., to lie along the X axis).",
+      "constraint": "rotate_axis == Y \u2227 rotate_angle == 90deg \u2227 rotation_center == origin"
+    }
+  ]
+}

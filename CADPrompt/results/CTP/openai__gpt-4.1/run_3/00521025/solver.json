@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width=1.0 and height=0.1; Extrude rectangle along Z to height=1.25; Extrude slightly further by extrude_offset=0.02 for visual clarity; Sketch rectangle for hole of width=0.5 and height=0.1, centered in XY; Extrude hole rectangle from Z=0.25 up to height=0.075, making through-hole along width axis; Subtract hole from prism; Translate whole solid by (0.5,0.5,0.5) for better visualization.",
+  "final_answer": "import cadquery as cq;result=cq.Workplane('XY').rect(1.0,0.1).extrude(1.25).faces('>Z').workplane().rect(1.0,0.1).extrude(0.02).faces('>Z').workplane(offset=-1.25+0.25).center(0,0).rect(0.5,0.1).cutBlind(0.075);result=result.translate((0.5,0.5,0.5));result.val().exportStl('CTP.stl')"
+}

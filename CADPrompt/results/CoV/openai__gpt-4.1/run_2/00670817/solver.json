@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch of a circle with diameter 1.5 units on the XY plane, centered at the origin. Step 2: Extrude this circle vertically by 0.113636 units to form a solid cylinder. Step 3: On the top face of the cylinder, create a circular hole with diameter 0.738636 units at the center of the cylinder. Step 4: Cut this hole through the entire height of the cylinder.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.5/2).extrude(0.113636).faces('>Z').workplane().hole(0.738636); result.val().exportStl('CoV.stl')"
+}

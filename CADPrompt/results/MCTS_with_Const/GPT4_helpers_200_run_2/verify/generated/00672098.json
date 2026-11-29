@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle must have dimensions 0.337772 units in length (X), 0.75 units in width (Y), and 0.021792 units in height (Z).",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.337772,
+      0.75,
+      0.021792
+    ],
+    "measured": [
+      0.33777220000000013,
+      0.7500002000000001,
+      0.03679220000000008
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The internal cutout must leave a margin of 0.01816 units on the sides and top to form the U shape.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the margin or cutout offset for a U-shaped internal feature."
+  }
+]

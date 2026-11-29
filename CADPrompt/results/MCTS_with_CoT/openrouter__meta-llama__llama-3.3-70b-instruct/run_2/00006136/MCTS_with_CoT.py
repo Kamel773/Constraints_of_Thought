@@ -1,0 +1,1 @@
+import cadquery as cq; s = cq.Workplane("XY").lineTo(1.04094, 0).lineTo(1.04094, 0.465517).lineTo(0, 0.465517).close().extrude(0.75); result = s.edges().fillet(0.01); result.val().exportStl("MCTS_with_CoT.stl")

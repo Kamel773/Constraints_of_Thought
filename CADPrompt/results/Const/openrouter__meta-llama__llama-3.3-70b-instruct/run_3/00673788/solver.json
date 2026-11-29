@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a square base with specified dimensions\nresult = cq.Workplane(\"XY\").rect(1.5, 1.5)\n\n# Step 2: Extrude the square to the specified height\nresult = result.extrude(0.09375)\n\n# Step 3: Define the triangle's dimensions for cutting\ntriangle_base = 1.125\ntriangle_height = 1.3125\n\n# Step 4: Position the triangle at the bottom-right corner of the square\ntriangle = cq.Workplane(\"XY\").moveTo(1.5 - triangle_base, 0).lineTo(1.5, 0).lineTo(1.5, triangle_height).close().extrude(-0.09375)\n\n# Step 5: Cut out the triangle from the square\nresult = result.cut(triangle)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

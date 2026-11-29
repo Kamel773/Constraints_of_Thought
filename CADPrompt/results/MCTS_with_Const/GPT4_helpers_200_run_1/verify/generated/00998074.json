@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "Sketch a circle with a diameter of 0.358436 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.358436,
+    "measured": [
+      0.358436,
+      0.358436,
+      0.052367,
+      0.052367
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Sketch a long thin rectangle with a length of 0.192347 units and width of 0.592709 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.192347,
+      0.592709
+    ],
+    "measured": [
+      0.35833130287985115,
+      4.485469200000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle height is approximately 7 times its width",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 7,
+    "measured": 0.0827120003412774,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a small circular hole with a diameter of 0.052367 units near the top edge of the rectangle",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Position the hole 0.048552 units from the edge of the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures hole-to-edge offset"
+  },
+  {
+    "id": 6,
+    "intent": "Extrude the sketch to a depth of 0.029536 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.029536,
+    "measured": [
+      0.029647505114780044,
+      0.029552476606164974
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Ensure the bottom of the rectangle overlaps the circle by 0.02193 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures overlap distance between two features"
+  },
+  {
+    "id": 8,
+    "intent": "The sketch forms a closed area and the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The model is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  }
+]

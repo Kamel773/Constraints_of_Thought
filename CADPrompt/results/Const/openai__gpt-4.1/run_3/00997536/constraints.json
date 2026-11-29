@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a circle sketch for the cylinder base with the specified diameter to define the outer profile.",
+      "constraint": "sketch.type == 'circle' \u2227 sketch.diameter == 0.988192 \u2227 sketch.center == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle sketch to create a cylinder with the specified height.",
+      "constraint": "cylinder.base_sketch == sketch \u2227 cylinder.height == 0.75 \u2227 cylinder.direction == 'Z+'"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a regular octagon sketch for the hole with the specified diameter, centered on the cylinder.",
+      "constraint": "hole_sketch.type == 'regular_polygon' \u2227 hole_sketch.sides == 8 \u2227 hole_sketch.diameter == 0.79436 \u2227 hole_sketch.center == (0, 0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the octagon sketch negatively through the entire height of the cylinder to form the hole.",
+      "constraint": "cut.extrude_profile == hole_sketch \u2227 cut.depth == 0.75 \u2227 cut.direction == 'Z-' \u2227 cut.alignment == 'centered'"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the octagonal hole is centered and aligned with the cylinder axis for proper placement.",
+      "constraint": "aligned(hole_sketch.center, cylinder.axis)"
+    }
+  ]
+}

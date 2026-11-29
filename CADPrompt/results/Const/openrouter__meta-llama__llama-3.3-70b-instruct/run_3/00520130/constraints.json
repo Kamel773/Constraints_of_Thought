@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate in the X-Y plane with specified dimensions.",
+      "constraint": "length == 1.05 \u2227 width == 0.375"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular base plate along the Z-axis to a specified height.",
+      "constraint": "height == 0.9"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create sketches of smaller rectangles for the grooves with specified dimensions.",
+      "constraint": "groove_length == 0.6 \u2227 groove_width == 0.15"
+    },
+    {
+      "step_id": 4,
+      "intent": "Attach the smaller rectangle sketches to the left and right sides of the initial rectangle.",
+      "constraint": "aligned(groove_left, base) \u2227 aligned(groove_right, base) \u2227 position(groove_left, x == -0.2625) \u2227 position(groove_right, x == 0.2625)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude both smaller rectangles to the same height but in the opposite direction.",
+      "constraint": "extruded(groove_left, height == 0.9, direction == -z) \u2227 extruded(groove_right, height == 0.9, direction == -z)"
+    }
+  ]
+}

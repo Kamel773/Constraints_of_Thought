@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a square with a length and width of 0.830095 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.830095,
+        0.830095
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the square to a height of 0.1703531 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.830095,
+        0.830095,
+        0.1703531
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Hollow out the inside by cutting a square pocket 0.676879 x 0.676879 units to a depth of 0.105467 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.1703531
+    },
+    {
+      "id": 6,
+      "intent": "Create a circle with diameter 0.327945 units centered at the bottom and extruded to 0.105467 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.327945
+    },
+    {
+      "id": 7,
+      "intent": "Create four circles with diameter 0.25606 units on top of the square near the corners.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.25606
+      },
+      "expected": 4
+    },
+    {
+      "id": 8,
+      "intent": "Each of the four circles is extruded to a height of 0.094448 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.094448
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f625bf5ae32c6e60c872d3c4bafa6632f1807522cad9dc3fadc75f27179c3075",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a square with a length and width of 0.830095 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.830095,
+        0.830095
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the square to a height of 0.1703531 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.830095,
+        0.830095,
+        0.1703531
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Hollow out the inside by cutting a square pocket 0.676879 x 0.676879 units to a depth of 0.105467 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.1703531
+    },
+    {
+      "id": 6,
+      "intent": "Create a circle with diameter 0.327945 units centered at the bottom and extruded to 0.105467 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.327945
+    },
+    {
+      "id": 7,
+      "intent": "Create four circles with diameter 0.25606 units on top of the square near the corners.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.25606
+      },
+      "expected": 4
+    },
+    {
+      "id": 8,
+      "intent": "Each of the four circles is extruded to a height of 0.094448 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.094448
+    }
+  ],
+  "lint_rejections": []
+}

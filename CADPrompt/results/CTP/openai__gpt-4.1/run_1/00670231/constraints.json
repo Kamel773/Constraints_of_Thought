@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 0.9, width 1.5, height 0.75, and a central circular hole of diameter 0.45 offset by 0.075 units to the left of the rectangle's center along the length axis.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.9",
+    "width = 1.5",
+    "height = 0.75",
+    "hole_diameter = 0.45",
+    "hole_radius = hole_diameter / 2",
+    "hole_offset = 0.075",
+    "rectangular base profile in XY plane, centered at origin",
+    "solid extruded along Z axis by height",
+    "hole axis parallel to Z, passes through point (-(hole_offset), 0) in XY plane",
+    "hole passes completely through the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

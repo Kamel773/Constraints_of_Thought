@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main body as a solid cylinder to serve as the base.",
+      "constraint": "cylinder(diameter == 1.5 \u2227 height == 0.375 \u2227 axis == Z)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a central through-hole for the main axis.",
+      "constraint": "hole(center == cylinder.center \u2227 diameter == 0.1875 \u2227 through_all == True \u2227 axis == Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Arrange three smaller holes equidistantly around the center in a triangular pattern.",
+      "constraint": "\u2200i\u2208{0,1,2}: hole(center == polar(cylinder.center, radius == 0.24375, angle == i*120\u00b0) \u2227 diameter == 0.1125 \u2227 through_all == True \u2227 axis == Z)"
+    }
+  ]
+}

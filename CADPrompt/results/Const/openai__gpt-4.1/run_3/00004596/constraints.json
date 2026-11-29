@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an outer cylinder to form the main body with the specified outer diameter and height.",
+      "constraint": "cylinder_outer.diameter == 0.75 \u2227 cylinder_outer.height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create an inner cylinder to serve as the hollow section, matching the height and inner diameter.",
+      "constraint": "cylinder_inner.diameter == 0.3125 \u2227 cylinder_inner.height == 1.5"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the inner and outer cylinders concentrically so the hole is centered.",
+      "constraint": "concentric(cylinder_inner, cylinder_outer)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner cylinder from the outer to create a hollow cylinder.",
+      "constraint": "hollow_cylinder == difference(cylinder_outer, cylinder_inner)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Orient the hollow cylinder horizontally along the X axis as specified.",
+      "constraint": "axis(hollow_cylinder) == X"
+    }
+  ]
+}

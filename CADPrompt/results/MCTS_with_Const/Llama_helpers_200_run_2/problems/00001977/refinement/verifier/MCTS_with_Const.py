@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the FAIL check for extrusion height, the original code correctly extrudes to a height of 0.75 units
+result = (cq.Workplane("XY").moveTo(0, 0).lineTo(0.20312, 0).lineTo(0.20312, 0.20312).close().extrude(0.75)).rotateAboutCenter(cq.Vector(0, 1, 0), -90); result.val().exportStl("MCTS_with_Const.stl")

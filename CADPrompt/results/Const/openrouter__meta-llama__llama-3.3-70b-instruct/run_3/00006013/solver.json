@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions\nlength = 0.42\nwidth = 0.75\nextrusion_height = 0.015\n\n# Create a rectangular base plate\nresult = cq.Workplane(\"XY\").rect(length, width)\n\n# Extrude the rectangular base plate to create a 3D object\nresult = result.extrude(extrusion_height)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

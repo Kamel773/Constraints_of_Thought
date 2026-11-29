@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.10769 \u2227 width == 0.474725 \u2227 height == 0.18989"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the cylindrical shape with a diameter half the length of the base and a height equal to the width of the base.",
+      "constraint": "cylinder_diameter == 1.10769 / 2 \u2227 cylinder_height == 0.474725"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cylinder on top of the base such that it partially protrudes from the base.",
+      "constraint": "aligned(cylinder, base) \u2227 cylinder_center_x == base_length / 2 \u2227 cylinder_center_y == base_width / 2 \u2227 cylinder_center_z == base_height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a connector box with the same diameter and half the height of the cylinder, aligned centrally on top of the cylinder.",
+      "constraint": "connector_diameter == cylinder_diameter \u2227 connector_height == cylinder_height / 2 \u2227 aligned(connector, cylinder) \u2227 connector_center_x == cylinder_center_x \u2227 connector_center_y == cylinder_center_y \u2227 connector_center_z == cylinder_center_z + cylinder_height / 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract an inner cylinder with a diameter of 0.194358 units from the assembly.",
+      "constraint": "inner_cylinder_diameter == 0.194358 \u2227 aligned(inner_cylinder, cylinder) \u2227 inner_cylinder_center_x == cylinder_center_x \u2227 inner_cylinder_center_y == cylinder_center_y \u2227 inner_cylinder_center_z == cylinder_center_z"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract an inner box with dimensions equal to the diameter of the inner cylinder and positioned to cut through the center of the cylinder and connector.",
+      "constraint": "inner_box_length == inner_cylinder_diameter \u2227 inner_box_width == inner_cylinder_diameter \u2227 inner_box_height == connector_height \u2227 aligned(inner_box, inner_cylinder) \u2227 inner_box_center_x == inner_cylinder_center_x \u2227 inner_box_center_y == inner_cylinder_center_y \u2227 inner_box_center_z == inner_cylinder_center_z"
+    },
+    {
+      "step_id": 7,
+      "intent": "Define the arm shape as a polyline with specified points and extrude it along the width of the base.",
+      "constraint": "arm_points == [(0, 0.316484), (-0.056, 0.483119), (1.10769 / 2, 0.613244), (1.10769 / 2, 0.434708)] \u2227 arm_extrusion_length == 0.474725"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate and translate the entire assembly to align and position it as required.",
+      "constraint": "assembly_rotation == required_rotation \u2227 assembly_translation == required_translation"
+    }
+  ]
+}

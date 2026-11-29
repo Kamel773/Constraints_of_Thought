@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base box has dimensions 1.10769 units in length, 0.474725 units in width, and 0.18989 units in height.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.10769,
+      0.474725,
+      0.18989
+    ],
+    "measured": [
+      1.1076902000000057,
+      0.8902499201995393,
+      0.9020609201995422
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylindrical shape has a diameter of approximately half the length of the base.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 1.10769,
+    "measured": [
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylindrical shape has a height equal to the width of the base.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.474725,
+    "measured": [
+      0.7122541403990786
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The connector box has the same diameter as the cylinder and half the height of the cylinder.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the connector box's dimensions"
+  },
+  {
+    "id": 7,
+    "intent": "The inner cylinder has a diameter of 0.194358 units.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.194358,
+    "measured": [
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The inner box has dimensions equal to the diameter of the inner cylinder.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the inner box's dimensions"
+  },
+  {
+    "id": 9,
+    "intent": "The arm is shaped like a polyline defined by the given points.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the arm's shape"
+  },
+  {
+    "id": 10,
+    "intent": "The entire assembly is aligned and positioned as required.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the assembly's orientation and position"
+  }
+]

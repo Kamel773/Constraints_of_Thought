@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a 3D model consisting of two extruded rectangles",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Each rectangle has a length of 0.0625 units and a width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual rectangle dimensions in an assembly of perpendicular blocks."
+    },
+    {
+      "id": 4,
+      "intent": "Each rectangle has a height of 0.0034 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the thickness of each individual rectangle when joined perpendicularly."
+    },
+    {
+      "id": 5,
+      "intent": "Rectangles are connected at their edges, forming a right angle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper verifies geometric relationships such as perpendicularity or edge-to-edge connection."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "71af9c26d35f3c028822d584b25ad78b4dbe54d5c79a30edd6596089e0710b8d",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a 3D model consisting of two extruded rectangles",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Each rectangle has a length of 0.0625 units and a width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual rectangle dimensions in an assembly of perpendicular blocks."
+    },
+    {
+      "id": 4,
+      "intent": "Each rectangle has a height of 0.0034 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the thickness of each individual rectangle when joined perpendicularly."
+    },
+    {
+      "id": 5,
+      "intent": "Rectangles are connected at their edges, forming a right angle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper verifies geometric relationships such as perpendicularity or edge-to-edge connection."
+    }
+  ],
+  "lint_rejections": []
+}

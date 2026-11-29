@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch for the base block to define the main body of the U-shaped object.",
+      "constraint": "length == 0.75 \u2227 width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular sketch to form a solid base block.",
+      "constraint": "extrude_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a second rectangular sketch for the cutout to form the middle gap of the U shape.",
+      "constraint": "length == 0.25 \u2227 height == 0.5"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the smaller rectangle so that it is centered horizontally and aligned with the top face of the base block.",
+      "constraint": "center_x(small_rectangle, base_block) \u2227 align_top(small_rectangle, base_block)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude the smaller rectangle downward through the base block to create the central cutout.",
+      "constraint": "extrude_height == -0.25 \u2227 start_face == top_face(base_block)"
+    }
+  ]
+}

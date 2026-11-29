@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define width_base=0.767871, width_top=1.04978, height=0.576632, length=0.012814; Calculate bottom Y=-height/2, top Y=height/2; Calculate bottom X=\u00b1width_base/2, top X=\u00b1width_top/2; Define 2D polyline points in XY: [(-width_base/2, -height/2), (width_base/2, -height/2), (width_top/2, height/2), (-width_top/2, height/2), close]; Sketch polygon on XY-plane centered at origin; Extrude along Z by length; Translate solid along Z by -length/2 to center; Assign result; Export STL as 'CTP.stl'.",
+  "final_answer": "import cadquery as cq; width_base=0.767871; width_top=1.04978; height=0.576632; length=0.012814; pts=[(-width_base/2,-height/2),(width_base/2,-height/2),(width_top/2,height/2),(-width_top/2,height/2)]; result=cq.Workplane('XY').polyline(pts).close().extrude(length).translate((0,0,-length/2)); result.val().exportStl('CTP.stl')"
+}

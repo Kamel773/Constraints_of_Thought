@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.09115 and width 1.5, Extrude to height 0.361568, Sketch circle of radius 0.427203/2 at the center of the rectangle, Extrude circle to height 0.271176, Combine rectangle and cylinder",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.09115, 1.5).extrude(0.361568).faces('>Z').workplane().circle(0.427203/2).extrude(0.271176); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq.reset_units('mm')\n\n# Create a cylinder with a height of 0.6 units and a diameter of 1.5 units.\nresult = cq.Workplane(\"XY\").circle(0.75).extrude(0.6)\n\n# Shell the top face of the cylinder inward by 0.075 units.\nresult = result.faces(\">Z\").shell(-0.075)\n\n# Translate the shelled cylinder so that its base is centered at the origin.\nresult = result.translate((0, 0, -0.3))\n\n# Verify the cylinder's dimensions and shelled top face are accurately positioned at the origin for final inspection.\nresult = result.val().exportStl(\"MCTS.stl\")"
+}

@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an inverted table shape consisting of a rectangular base and two symmetrically placed rectangular columns at each end, with precise margins and extrusion heights.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_thickness",
+    "column_length",
+    "column_width",
+    "column_height",
+    "column_margin"
+  ],
+  "hard_constraints": [
+    "base_length = 1.5",
+    "base_width = 0.75",
+    "base_thickness = 0.034954",
+    "column_length = 0.35911",
+    "column_width = 0.581568",
+    "column_height = 0.699153",
+    "column_margin = 0.055864",
+    "base_rectangle is centered at the origin in the XY plane, spanning [-base_length/2, base_length/2] in X and [-base_width/2, base_width/2] in Y",
+    "base is extruded by base_thickness along the positive Z axis",
+    "Two columns are created: each is a rectangle of size column_length x column_width",
+    "Each column is positioned such that its longer side (column_length) is parallel to the base_length",
+    "The center of each column is offset from the X axis by (base_length/2 - column_margin - column_length/2) along X; one at positive X, one at negative X",
+    "Both columns are centered along Y (Y = 0)",
+    "Columns are extruded by column_height along the positive Z axis from the top surface of the base",
+    "The entire assembly is translated along Z by -column_height so that the base of the columns aligns with Z = 0 (bottom of the base rectangle)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

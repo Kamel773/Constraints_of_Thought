@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a short hollow cylinder with a centered through-hole and a rectangular channel attached to the outer edge with specified paddings and dimensions.",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_radius",
+    "cyl_height",
+    "hole_diameter",
+    "hole_radius",
+    "channel_length",
+    "channel_width",
+    "channel_depth",
+    "channel_padding"
+  ],
+  "hard_constraints": [
+    "cyl_diameter = 1.498046",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_height = 0.6",
+    "hole_diameter = 0.748126",
+    "hole_radius = hole_diameter / 2",
+    "cylinder axis is along Z and base is at Z=0",
+    "hole is a cylinder concentric with main cylinder, axis along Z, passes through entire height",
+    "channel_length = 0.188827",
+    "channel_width = cyl_diameter / 2",
+    "channel_depth = cyl_height",
+    "channel_padding = 0.142454",
+    "channel axis is parallel to Y, with rectangular cross-section (channel_length x channel_width), depth along Z",
+    "channel is attached tangent to the outer edge of the cylinder at X = cyl_radius + channel_padding + (channel_length / 2), Y = 0, base at Z = 0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

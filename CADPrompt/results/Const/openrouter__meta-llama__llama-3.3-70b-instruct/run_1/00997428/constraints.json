@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the outer cylinder by sketching a circle and extruding it vertically.",
+      "constraint": "diameter_outer == 0.503822 \u2227 height_outer == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the inner cylinder by sketching a smaller circle inside the first one.",
+      "constraint": "diameter_inner == 0.426316 \u2227 aligned(center_inner, center_outer)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the inner cylinder negatively to create a hollow space inside the outer cylinder.",
+      "constraint": "height_hollow == -0.710526 \u2227 contained(hollow, outer_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a horizontal cylindrical rod with specified dimensions.",
+      "constraint": "diameter_rod == 0.05921 \u2227 length_rod == 0.631579"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the rod such that it passes through each side of the cylinder, towards the top.",
+      "constraint": "aligned(rod, outer_cylinder) \u2227 distance(top_rod, top_cylinder) == 0.049342 \u2227 extends(rod, sides_cylinder)"
+    }
+  ]
+}

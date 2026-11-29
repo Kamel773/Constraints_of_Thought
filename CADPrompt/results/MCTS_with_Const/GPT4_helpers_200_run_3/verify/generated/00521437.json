@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The original extruded rectangle must have overall dimensions of approximately 0.03547 units in length, 1.27689 units in width, and 0.14188 units in height.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.03547,
+      1.27689,
+      0.14188
+    ],
+    "measured": [
+      0.035470200000000666,
+      1.2768902000000006,
+      0.14188020000000068
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Two symmetric rectangular holes of 0.03547 x 0.5677508 units must be present on the plate.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 2,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for counting or measuring rectangular holes on a flat face."
+  },
+  {
+    "id": 5,
+    "intent": "The two holes must be separated by a padding of approximately 0.047292 units, not touching each other or the edges.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.047292,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for measuring rectangular hole-to-hole or hole-to-edge spacing."
+  },
+  {
+    "id": 6,
+    "intent": "The part should be translated so that it is centered with an offset of 0.111555 units in the y-direction and centered in z.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.111555,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for verifying net translation or center offset of the solid."
+  }
+]

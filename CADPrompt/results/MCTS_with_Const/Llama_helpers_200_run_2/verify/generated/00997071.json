@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The main rectangle has the specified dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.636792,
+      0.56638
+    ],
+    "measured": [
+      0.5463802000000001,
+      0.8632062000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The smaller rectangles are the specified length and width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the dimensions of the smaller rectangles"
+  },
+  {
+    "id": 5,
+    "intent": "The object has the specified height",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.099057,
+    "measured": [
+      0.010005172311780816,
+      0.010005500530029729,
+      0.010005500530029729,
+      0.09910668160383408,
+      0.010005500530029757,
+      0.01000517231178076,
+      0.010005500530029729
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The object has a circular hole with the specified diameter",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

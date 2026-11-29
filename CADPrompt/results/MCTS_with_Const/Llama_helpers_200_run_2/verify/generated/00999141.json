@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "The part should be a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part should be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The part has a specific height.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.011084,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face should have a specific width and length.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.240157,
+      0.722001
+    ],
+    "measured": [
+      0.6281022000000002,
+      0.7220012000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The bottom face should have a specific width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the bottom face dimensions of a trapezoid."
+  },
+  {
+    "id": 6,
+    "intent": "The top edge should be horizontally centered and shifted slightly to the right.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the offset of the top edge of a trapezoid from its bottom edge."
+  },
+  {
+    "id": 7,
+    "intent": "The part should be translated slightly to the left.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the translation of a part."
+  }
+]

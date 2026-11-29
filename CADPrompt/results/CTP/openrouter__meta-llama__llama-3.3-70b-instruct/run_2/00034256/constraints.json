@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped clamping bracket with a base length of 0.75 units, width of 0.3 units, and height of 0.15 units for the base and 0.45 units for the additional elements",
+  "state_parameters": [
+    "base_length",
+    "width",
+    "base_height",
+    "additional_height",
+    "extension_width"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "width = 0.3",
+    "base_height = 0.15",
+    "additional_height = 0.45",
+    "extension_width = width + 0.45",
+    "U-shape walls are aligned with the base dimensions",
+    "the open part of the U-shape is closed with a rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "U_shaped_clamping_bracket"
+}

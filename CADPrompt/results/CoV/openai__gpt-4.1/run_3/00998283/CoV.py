@@ -1,0 +1,1 @@
+import cadquery as cq; trapezium_points = [(-0.3/2, -0.1875/2), (0.3/2, -0.1875/2), (0.225/2, 0.1875/2), (-0.225/2, 0.1875/2)]; result = cq.Workplane('XY').polyline(trapezium_points).close().extrude(0.75); result.val().exportStl('CoV.stl')

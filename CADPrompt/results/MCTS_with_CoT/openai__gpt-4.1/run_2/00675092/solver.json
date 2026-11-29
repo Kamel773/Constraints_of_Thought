@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Define triangle vertices in ZX plane (Y=0)\nbase = 0.75\nheight = 0.75\nthickness = 0.03\ntriangle_pts = [\n    (0, 0, 0),               # Origin\n    (base, 0, 0),            # Base along X\n    (0, 0, height)           # Height along Z\n]\n# Create the right triangle in ZX, extrude along Y\nresult = (\n    cq.Workplane(origin=(0, 0, 0), plane=\"ZX\")\n    .polyline([(pt[0], pt[2]) for pt in triangle_pts])\n    .close()\n    .extrude(thickness, both=False)\n)\n# Center along Y-axis\nresult = result.translate((0, -thickness/2, 0))\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

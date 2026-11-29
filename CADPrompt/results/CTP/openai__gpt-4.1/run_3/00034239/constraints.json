@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length = 1.5, width = 1.2, height = 0.15, with a central circular hole of diameter = 0.675, and two smaller circular holes of diameter = 0.1968 each, positioned symmetrically left and right of the central hole and each offset 0.033 units from the respective left and right rectangle edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "central_hole_diameter",
+    "small_hole_diameter",
+    "small_hole_edge_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 1.2",
+    "height = 0.15",
+    "central_hole_diameter = 0.675",
+    "central_hole_radius = central_hole_diameter / 2",
+    "small_hole_diameter = 0.1968",
+    "small_hole_radius = small_hole_diameter / 2",
+    "small_hole_edge_offset = 0.033",
+    "rectangular prism base is centered at (0, 0, 0)",
+    "prism extends from z = 0 to z = height",
+    "central hole axis is at (0, 0)",
+    "small left hole center at ( -length/2 + small_hole_edge_offset + small_hole_radius, 0 )",
+    "small right hole center at ( length/2 - small_hole_edge_offset - small_hole_radius, 0 )",
+    "all holes are normal to the top face and through the entire height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

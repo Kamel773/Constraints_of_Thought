@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define large_cyl_diameter = 0.059646; Define large_cyl_height = 0.750036; Compute small_cyl_diameter = large_cyl_diameter / 2; Compute small_cyl_height = large_cyl_height * 5; Create a right circular cylinder with diameter=large_cyl_diameter and height=large_cyl_height oriented along z-axis with base at z=0; On the bottom face (z=0), create a right circular smaller cylinder with diameter=small_cyl_diameter and height=small_cyl_height, coaxial, extending in negative z-direction; Union the two solids to form the final result.",
+  "final_answer": "import cadquery as cq; large_cyl_diameter=0.059646; large_cyl_height=0.750036; small_cyl_diameter=large_cyl_diameter/2; small_cyl_height=large_cyl_height*5; result = cq.Workplane('XY').circle(large_cyl_diameter/2).extrude(large_cyl_height).faces('<=Z').workplane().circle(small_cyl_diameter/2).extrude(-small_cyl_height); result.val().exportStl('CTP.stl')"
+}

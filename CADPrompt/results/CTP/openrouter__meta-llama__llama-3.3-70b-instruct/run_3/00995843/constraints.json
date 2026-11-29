@@ -1,0 +1,20 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered cylindrical 3D object with two concentric cylinders of different diameters and heights",
+  "state_parameters": [
+    "diameter_large",
+    "height_large",
+    "diameter_small",
+    "height_small"
+  ],
+  "hard_constraints": [
+    "diameter_large = 0.567213",
+    "height_large = 0.5625",
+    "diameter_small = diameter_large / 2",
+    "height_small = 0.1875",
+    "circular profiles are centered at the origin",
+    "smaller cylinder sits atop the larger cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "tiered_cylinder"
+}

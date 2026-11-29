@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model contains a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is a valid manifold",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular base block of 0.9375 x 1.5 x 0.375 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the base block's dimensions without overall_dims, which is not allowed since the overall size is not directly stated."
+    },
+    {
+      "id": 4,
+      "intent": "Add an L-shaped sketch with arms of 0.234375 x 0.328125 units and 0.9375 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure the shape or dimensions of a non-rectangular L-shaped feature."
+    },
+    {
+      "id": 5,
+      "intent": "Align the L-shaped block to a corner of the base rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check alignment or positioning of features relative to each other."
+    },
+    {
+      "id": 6,
+      "intent": "Center the structure vertically by translating it by half the base block's height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify vertical translation or centering of the entire structure."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "752ff2a5f7756bd258805c32f3fea9321fa299a7a82548fc7f47142a8cb00bd6",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model contains a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is a valid manifold",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular base block of 0.9375 x 1.5 x 0.375 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the base block's dimensions without overall_dims, which is not allowed since the overall size is not directly stated."
+    },
+    {
+      "id": 4,
+      "intent": "Add an L-shaped sketch with arms of 0.234375 x 0.328125 units and 0.9375 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure the shape or dimensions of a non-rectangular L-shaped feature."
+    },
+    {
+      "id": 5,
+      "intent": "Align the L-shaped block to a corner of the base rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check alignment or positioning of features relative to each other."
+    },
+    {
+      "id": 6,
+      "intent": "Center the structure vertically by translating it by half the base block's height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify vertical translation or centering of the entire structure."
+    }
+  ],
+  "lint_rejections": []
+}

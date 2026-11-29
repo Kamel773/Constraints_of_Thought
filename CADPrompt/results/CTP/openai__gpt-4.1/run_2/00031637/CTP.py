@@ -1,0 +1,1 @@
+import cadquery as cq; L=1.05964; W=0.56859; H=0.26362; L_cut=L/4; H_cut=3*H/4; main=cq.Workplane('XY').box(L,W,H,combine=True); cutout=cq.Workplane('XY').transformed(offset=(L-L_cut,0,0)).box(L_cut,W,H_cut,combine=True); result=main.cut(cutout); result.val().exportStl('CTP.stl')

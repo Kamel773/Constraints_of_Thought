@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a U-shaped sketch\nresult = (cq.Workplane(\"XY\")\n             .rect(0.083333, 0.416667)\n             .extrude(0.025)\n             .edges(\"<Z\")\n             .fillet(0.01)\n             .workplane(offset=0.025, inplace=True)\n             .moveTo(-0.166667, 0)\n             .lineTo(-0.166667, -0.416667)\n             .lineTo(0.166667, -0.416667)\n             .lineTo(0.166667, 0)\n             .close()\n             .extrude(0.45)\n           )\n\n# Create a small circular hole at the center of the horizontal surface\nresult = (result\n           .workplane(offset=0.475, inplace=True)\n           .circle(0.06875).cutThruAll()\n          )\n\n# Export the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

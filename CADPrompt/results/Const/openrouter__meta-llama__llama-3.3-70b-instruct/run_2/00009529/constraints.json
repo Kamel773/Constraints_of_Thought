@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an extruded rectangle as the base object.",
+      "constraint": "length == 1.5 \u2227 width == 0.55102 \u2227 height == 0.08347"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions and extrusion height of the square on the right.",
+      "constraint": "right_square_side == 0.438776 \u2227 right_square_height == 0.280162"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions and extrusion height of the square on the left.",
+      "constraint": "left_square_side == 0.331633 \u2227 left_square_height == 0.127551"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the surface area of the left square is 75% smaller than the right square.",
+      "constraint": "left_square_side^2 == 0.25 * right_square_side^2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Establish the relationship between the extrusion heights of the two squares.",
+      "constraint": "right_square_height == 2 * left_square_height"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the right square on the right edge of the rectangle.",
+      "constraint": "aligned(right_square, rectangle, 'right')"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the left square on the left edge of the rectangle.",
+      "constraint": "aligned(left_square, rectangle, 'left')"
+    },
+    {
+      "step_id": 8,
+      "intent": "Combine the rectangle and squares into a single 3D object.",
+      "constraint": "object == union(rectangle, right_square, left_square)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Define base rectangle of length base_length=0.337772 and width base_width=0.75; 2. Define inner rectangle of length inner_length=base_length-2*side_margin=0.337772-2*0.01816=0.301452 and width inner_width=base_width-top_margin-side_margin=0.75-0.01816-0.01816=0.71368; 3. Sketch both rectangles centered at origin; 4. Subtract inner rectangle from base rectangle to form U-profile, leaving side and top margins; 5. Extrude U-profile by extrude_height=base_height=0.021792 to create solid; 6. Export as STL.",
+  "final_answer": "import cadquery as cq; base_length=0.337772; base_width=0.75; base_height=0.021792; side_margin=0.01816; top_margin=0.01816; extrude_height=0.021792; inner_length=base_length-2*side_margin; inner_width=base_width-top_margin-side_margin; result=cq.Workplane('XY').rect(base_length,base_width).rect(inner_length,inner_width).cutThruAll().extrude(extrude_height); result.val().exportStl('CTP.stl')"
+}

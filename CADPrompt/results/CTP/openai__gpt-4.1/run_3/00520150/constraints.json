@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an L-shaped solid with outer length 0.75, outer width 0.75, and height 0.1875.",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "height",
+    "leg_width"
+  ],
+  "hard_constraints": [
+    "outer_length = 0.75",
+    "outer_width = 0.75",
+    "height = 0.1875",
+    "leg_width = outer_width / 2",
+    "L-shape formed by union of two rectangles: first rectangle of size outer_length x leg_width, second rectangle of size leg_width x outer_width, both rectangles aligned at the origin and sharing a common corner",
+    "profile is drawn on the XY plane with one corner at the origin",
+    "the resulting 2D L profile is extruded along the Z axis by height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with outer diameter outer_diameter, wall thickness wall_thickness, width width, then remove a sector by cutting with a box of height outer_diameter, depth outer_diameter, and width width aligned to intersect the cylinder, leaving an open pipe.",
+  "state_parameters": [
+    "outer_diameter",
+    "wall_thickness",
+    "width"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.702675",
+    "wall_thickness = 0.049281",
+    "width = 0.75",
+    "inner_diameter = outer_diameter - 2 * wall_thickness",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "hollow cylinder created by subtracting a cylinder of radius inner_radius from a cylinder of radius outer_radius, both centered at the origin, with height width",
+    "box_cut_height = outer_diameter",
+    "box_cut_depth = outer_diameter",
+    "box_cut_width = width",
+    "box for cutting is positioned to intersect the cylinder such that its face is tangent to the origin and removes a sector from the cylinder",
+    "final solid is the hollow cylinder with the box-shaped sector removed"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

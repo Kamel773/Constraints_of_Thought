@@ -1,0 +1,1 @@
+import cadquery as cq; outer_length=1.5; padding=0.17649; height=0.00265; result=cq.Workplane('XY').rect(outer_length,outer_length).rect(outer_length-2*padding,outer_length-2*padding).extrude(height); result.val().exportStl('CTP.stl')

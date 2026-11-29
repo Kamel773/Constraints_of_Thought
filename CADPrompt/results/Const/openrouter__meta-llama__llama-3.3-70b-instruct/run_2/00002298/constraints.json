@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.28043 \u2227 height == 0.02045"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the smaller rectangular cut-out.",
+      "constraint": "cut_length == 0.318403 \u2227 cut_width == 0.157741"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cut-out centered along the length and offset above the width midpoint.",
+      "constraint": "cut_center_x == length / 2 \u2227 cut_center_y == width / 2 + 0.021963"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the smaller rectangular cut-out within the larger prism.",
+      "constraint": "cut_out == rect(cut_length, cut_width) \u2227 aligned(cut_out, prism)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Perform a Boolean subtraction to remove the cut-out from the prism.",
+      "constraint": "result == prism - cut_out"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire part by -90 degrees around the x-axis.",
+      "constraint": "rotated_result == result \u2227 rotation_x == -90"
+    },
+    {
+      "step_id": 7,
+      "intent": "Adjust the position of the rotated part for proper alignment and centering.",
+      "constraint": "final_result == rotated_result \u2227 centered \u2227 aligned"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Object must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Outer square has length and width of 1.5 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.655147
+    ],
+    "measured": [
+      1.500094912484605,
+      1.500094912484605,
+      0.6552419124846051
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Top face is a square of 1.44759 units (before fillet)",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.44759,
+      1.44759
+    ],
+    "measured": [
+      1.5000002000000006,
+      1.5000002000000006
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Object is extruded to a height of 0.655147 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.655147,
+    "measured": [
+      0.6552419124846051,
+      0.6552419124846051,
+      0.6552419124846051,
+      0.6552419124846051,
+      0.6452261275724731,
+      0.6452261275724731,
+      0.6452261275724731,
+      0.6452261275724731
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Inner square is centered on the outer square",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.015,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 1.44759; found 0"
+  },
+  {
+    "id": 7,
+    "intent": "Inner hollow is through the full height",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

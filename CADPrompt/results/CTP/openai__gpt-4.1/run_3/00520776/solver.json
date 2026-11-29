@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch circle of radius outer_diameter/2=0.75 at origin in XY plane; Extrude circle in positive Z direction by height=0.381001 to form solid cylinder; Select top face; Sketch circle of radius hole_diameter/2=0.030099 at origin; Cut-extrude circle downward by height=0.381001 to form through hole.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.75).extrude(0.381001).faces('>Z').workplane().circle(0.030099).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

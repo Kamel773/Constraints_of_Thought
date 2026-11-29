@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for each rectangle to represent a book page.",
+      "constraint": "rectangle_length == 0.46077 \u2227 rectangle_width == 0.75 \u2227 rectangle_height == 0.048077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the first rectangular solid (left page) with the specified dimensions.",
+      "constraint": "solid1.shape == box \u2227 solid1.length == rectangle_length \u2227 solid1.width == rectangle_width \u2227 solid1.height == rectangle_height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the second rectangular solid (right page) with the same dimensions to form the other book page.",
+      "constraint": "solid2.shape == box \u2227 solid2.length == rectangle_length \u2227 solid2.width == rectangle_width \u2227 solid2.height == rectangle_height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the two rectangles so they meet at a common edge (the book spine), aligned along the length direction.",
+      "constraint": "aligned(edge(solid1, length, max), edge(solid2, length, min)) \u2227 coincident(edge(solid1, length, max), edge(solid2, length, min))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Rotate the right page (solid2) about the common edge to create an obtuse angle between the two rectangles, simulating an open book.",
+      "constraint": "angle_between(solid1, solid2) == theta \u2227 theta \u2208 (120\u00b0, 170\u00b0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Ensure both rectangles are coplanar along the bottom face (the book sits flat on the table).",
+      "constraint": "plane(solid1, bottom) == plane(solid2, bottom)"
+    }
+  ]
+}

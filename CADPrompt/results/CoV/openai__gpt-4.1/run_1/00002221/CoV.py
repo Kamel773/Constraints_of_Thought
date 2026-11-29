@@ -1,0 +1,1 @@
+import cadquery as cq; floor = cq.Workplane('XY').box(0.75, 0.0625, 0.0034, combine=False); wall = cq.Workplane('XY').box(0.75, 0.0625, 0.0034, combine=False).rotate((0,0,0),(0,1,0),90).translate((0,0.0625/2+0.0034/2,0.75/2-0.0034/2)); result = floor.union(wall); result.val().exportStl('CoV.stl')

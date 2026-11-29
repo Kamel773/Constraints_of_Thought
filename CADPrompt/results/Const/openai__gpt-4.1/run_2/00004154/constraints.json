@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular box with specified dimensions.",
+      "constraint": "length == 0.70588 \u2227 width == 0.40809 \u2227 height == 0.22059"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply a fillet to all vertical edges to round them with a radius of 0.08 units.",
+      "constraint": "\u2200e (vertical_edge(e, box) \u2192 fillet(e, radius=0.08))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Translate the box so that its base is centered at the origin in the XY plane.",
+      "constraint": "center(base(box)) == (0, 0, 0)"
+    }
+  ]
+}

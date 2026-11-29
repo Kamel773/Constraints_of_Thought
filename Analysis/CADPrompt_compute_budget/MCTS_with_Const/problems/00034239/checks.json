@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular prism with holes.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A large circular hole with a diameter of 0.675 units is in the center.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The large hole is centered on the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 6,
+      "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units, on the left and right sides.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": 2
+    },
+    {
+      "id": 7,
+      "intent": "Each smaller hole is spaced 0.033 units from the left and right edges of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the distance from a hole to the rectangle's edge."
+    },
+    {
+      "id": 8,
+      "intent": "All holes go through the entire height (0.15 units) of the prism.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": true
+    },
+    {
+      "id": 9,
+      "intent": "All holes go through the entire height (0.15 units) of the prism.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c67f51c44283636ffcfe4462116a545c64359854e79bdd47191e4a24c9c55bcf",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular prism with holes.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A large circular hole with a diameter of 0.675 units is in the center.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The large hole is centered on the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 6,
+      "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units, on the left and right sides.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": 2
+    },
+    {
+      "id": 7,
+      "intent": "Each smaller hole is spaced 0.033 units from the left and right edges of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the distance from a hole to the rectangle's edge."
+    },
+    {
+      "id": 8,
+      "intent": "All holes go through the entire height (0.15 units) of the prism.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": true
+    },
+    {
+      "id": 9,
+      "intent": "All holes go through the entire height (0.15 units) of the prism.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

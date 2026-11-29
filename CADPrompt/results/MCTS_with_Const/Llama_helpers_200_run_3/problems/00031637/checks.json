@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Original prism has specified dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.05964,
+        0.56859,
+        0.26362
+      ],
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Cut-out prism has specified width",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "cut-out"
+        },
+        "expected": [
+          0.56859,
+          0.206758
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Cut-out prism has specified height",
+        "helper": "step_height",
+        "args": {
+          "feature": "cut-out"
+        },
+        "expected": 0.186082,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "ecf0a188d703e156e2309ba150110cd3062feed31f233614b4a0b4f259d8a15c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Original prism has specified dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.05964,
+        0.56859,
+        0.26362
+      ],
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

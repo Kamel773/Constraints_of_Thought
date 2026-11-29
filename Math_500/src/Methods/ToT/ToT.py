@@ -1,0 +1,309 @@
+"""Run Tree-of-Thought on MATH-500 with LiteLLM and resumable repetitions."""
+
+import json
+import time
+from uuid import uuid4
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+from datasets import load_dataset
+from litellm import completion
+from tqdm import tqdm
+
+
+# Configuration. Set your OpenRouter API key in the OPENROUTER_API_KEY environment variable.
+MATH_500_DIR = Path(__file__).resolve().parents[3]
+RESULTS_DIR = MATH_500_DIR / "results" / "ToT"
+DATASET_NAME = "HuggingFaceH4/MATH-500"
+DATASET_SPLIT = "test"
+MODELS = ["openai/gpt-4.1"]#["openrouter/meta-llama/llama-3.3-70b-instruct"]
+REPEATS = 3
+TEMPERATURE = 0.7
+MAX_DEPTH = 4
+BRANCH_FACTOR = 2
+MAX_WORKERS = 20
+MAX_COMPLETION_TOKENS = 3000
+MAX_RETRY_COMPLETION_TOKENS = 6000
+REQUEST_TIMEOUT = 120
+NUM_RETRIES = 2
+RESPONSE_RETRIES = 2
+RESPONSE_FORMAT = {"type": "json_object"}
+
+
+def tot_prompt(question, partial_reasoning=""):
+    base = f"Q: {question}\nLet's think step by step."
+    if partial_reasoning:
+        base += f"\nSo far my reasoning: {partial_reasoning}\nContinue reasoning."
+    return f"""{base}
+
+Return a JSON object with keys:
+{{
+  "response": "<step-by-step reasoning so far>",
+  "answer": "<final simplified answer (integer, fraction, or symbolic expression if exact)>"
+}}
+
+Rules:
+- No line breaks (\\n) inside JSON values.
+- Prefer plain notation such as 1/2 and sqrt(2); escape any backslashes for JSON.
+- If more reasoning is needed, return an empty answer string and a useful partial response.
+- Only one JSON object, nothing else.
+"""
+
+
+def parse_json_response(content):
+    """Accept JSON objects, singleton lists, and Markdown-wrapped JSON."""
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("Empty model response")
+    text = content.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if len(lines) < 3 or lines[-1].strip() != "```":
+            raise ValueError("Incomplete JSON code fence")
+        text = "\n".join(lines[1:-1]).strip()
+    answer = json.loads(text)
+    if isinstance(answer, list) and len(answer) == 1:
+        answer = answer[0]
+    if not isinstance(answer, dict):
+        raise ValueError("Expected one JSON object")
+    return answer
+
+
+def validate_solution(content):
+    answer = parse_json_response(content)
+    reasoning = answer.get("response", answer.get("Response"))
+    predicted = answer.get("answer", answer.get("Answer"))
+    if not isinstance(reasoning, str):
+        raise ValueError("Expected a response string")
+    if isinstance(predicted, bool) or not isinstance(predicted, (str, int, float)):
+        raise ValueError("Expected a mathematical answer string or number")
+    if not str(predicted).strip():
+        raise ValueError("Empty answer")
+    # Unescaped LaTeX commands such as \frac can decode into control characters.
+    if any(ord(char) < 32 for char in str(predicted)):
+        raise ValueError("Control character in mathematical answer")
+    return str(predicted).strip()
+
+
+def validate_thought(content):
+    thought = parse_json_response(content)
+    reasoning = thought.get("response")
+    answer = thought.get("answer")
+    if not isinstance(reasoning, str) or not reasoning.strip():
+        raise ValueError("Expected nonempty thought reasoning")
+    if answer == "":
+        return thought
+    validate_solution(content)
+    return thought
+
+
+def validate_judgment(content):
+    answer = parse_json_response(content)
+    judgment = answer.get("answer")
+    if not isinstance(judgment, str) or judgment.strip().lower() not in {"yes", "no"}:
+        raise ValueError("Expected a yes/no equivalence judgment")
+    return judgment.strip().lower()
+
+
+class ModelResponseError(ValueError):
+    """A safe stage-specific error without provider details or credentials."""
+
+
+def request_valid_response(prompt, model, temperature, validator):
+    stage, schema = {
+        validate_thought: ("tree search", '{"response":"reasoning", "answer":"result or empty string if unfinished"}'),
+        validate_judgment: ("equivalence checker", '{"answer":"yes or no"}'),
+    }[validator]
+    feedback = ""
+    token_limit = MAX_COMPLETION_TOKENS
+    for attempt in range(RESPONSE_RETRIES + 1):
+        response = completion(
+            model=model,
+            messages=[{"role": "user", "content": prompt + feedback}],
+            temperature=temperature if attempt == 0 else 0.0,
+            max_completion_tokens=token_limit,
+            response_format=RESPONSE_FORMAT,
+            timeout=REQUEST_TIMEOUT,
+            num_retries=NUM_RETRIES,
+        )
+        try:
+            if not response.choices:
+                raise ValueError("Empty model choices")
+            choice = response.choices[0]
+            if getattr(choice, "finish_reason", None) == "length":
+                token_limit = MAX_RETRY_COMPLETION_TOKENS
+                raise ValueError("Model response exceeded token limit")
+            validator(choice.message.content)
+            return response
+        except (ValueError, TypeError) as exc:
+            # Only our validation errors are exposed; provider errors stay private.
+            if isinstance(exc, json.JSONDecodeError):
+                reason = f"Malformed JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}"
+            elif isinstance(exc, TypeError):
+                reason = "Unexpected response value type"
+            else:
+                reason = str(exc)
+            if attempt == RESPONSE_RETRIES:
+                raise ModelResponseError(
+                    f"{stage}: {reason} after {attempt + 1} attempts"
+                ) from exc
+            feedback = (
+                f"\nPrevious attempt failed validation: {reason}. "
+                f"Return exactly this JSON structure: {schema}. "
+                "Keep reasoning concise. Use plain mathematical notation such as "
+                "1/2 and sqrt(2), with no LaTeX commands."
+            )
+
+
+def check_math_equality(expression1, expression2, model):
+    prompt = f"""You are a mathematical equivalence checker.
+Determine if the following expressions represent the same mathematical value.
+
+Expression A: {expression1}
+Expression B: {expression2}
+
+Return exactly one JSON object: {{"answer": "yes"}} or {{"answer": "no"}}.
+"""
+    response = request_valid_response(prompt, model, 0.0, validate_judgment)
+    return validate_judgment(response.choices[0].message.content)
+
+
+def tree_of_thought_dfs(question, model, max_depth=MAX_DEPTH, branch_factor=BRANCH_FACTOR):
+    """Search depth first, stopping at the first nonempty valid answer."""
+    stack = [("", 0)]
+    trace = []
+    usages = []
+    last_error = None
+    while stack:
+        partial, depth = stack.pop()
+        try:
+            response = request_valid_response(
+                tot_prompt(question, partial), model, TEMPERATURE, validate_thought,
+            )
+        except ModelResponseError as exc:
+            last_error = exc
+            continue
+        raw = response.choices[0].message.content
+        thought = validate_thought(raw)
+        usages.append(getattr(response, "usage", None))
+        trace.append({"depth": depth, "model_response": raw})
+        if thought["answer"] != "":
+            return validate_solution(raw), trace, usages
+        if depth < max_depth:
+            for _ in range(branch_factor):
+                stack.append((thought["response"], depth + 1))
+    raise ModelResponseError(
+        "tree search: no final answer within the configured depth and branches"
+    ) from last_error
+
+
+def generate_example(example_id, sample, model):
+    predicted, trace, usages = tree_of_thought_dfs(sample["problem"], model)
+    correct = check_math_equality(sample["answer"], predicted, model)
+    result = {
+        "example_id": example_id,
+        "problem": sample["problem"],
+        "ground_truth": sample["answer"],
+        "predicted_answer": predicted,
+        "model_response": trace[-1]["model_response"],
+        "search_trace": trace,
+        "visited_nodes": len(trace),
+        "Correct": correct,
+    }
+    # Count successful search responses; exclude the evaluation judge as in CoT.
+    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        values = [getattr(usage, key, None) for usage in usages]
+        result[key] = sum(values) if all(value is not None for value in values) else None
+    return result
+
+
+def load_results(output_path):
+    """Recover completed examples from checkpoints left by interrupted saves."""
+    results = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() else []
+    seen = {item["problem"] for item in results}
+    checkpoints = [output_path.with_suffix(".tmp")]
+    checkpoints.extend(sorted(output_path.parent.glob(f"{output_path.stem}.pending.*.json")))
+    recovered = 0
+    for checkpoint in checkpoints:
+        if not checkpoint.exists():
+            continue
+        try:
+            rows = json.loads(checkpoint.read_text(encoding="utf-8"))
+            if not isinstance(rows, list) or any(
+                not isinstance(row, dict) or not isinstance(row.get("problem"), str)
+                for row in rows
+            ):
+                raise ValueError("Invalid checkpoint")
+        except (ValueError, OSError):
+            print(f"Could not recover checkpoint: {checkpoint.name}", flush=True)
+            continue
+        for row in rows:
+            if row["problem"] not in seen:
+                results.append(row)
+                seen.add(row["problem"])
+                recovered += 1
+    if recovered:
+        print(f"Recovered {recovered} completed examples from checkpoints.", flush=True)
+    return results
+
+
+def save_results(output_path, results):
+    """Retry Windows file locks; preserve a unique checkpoint if still locked."""
+    checkpoint = output_path.with_name(f"{output_path.stem}.pending.{uuid4().hex}.json")
+    checkpoint.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    for attempt in range(5):
+        try:
+            checkpoint.replace(output_path)
+            return True
+        except PermissionError:
+            if attempt < 4:
+                time.sleep(0.25 * 2 ** attempt)
+    print(f"Save blocked for {output_path.name}; results preserved in "
+          f"{checkpoint.name}. Close programs using the results file. "
+          "Continuing; checkpoints are recovered on restart.", flush=True)
+    return False
+
+
+def run_experiment(test_data, model, run_id):
+    model_dir = RESULTS_DIR / model.replace("/", "__")
+    model_dir.mkdir(parents=True, exist_ok=True)
+    output_path = model_dir / f"run_{run_id}.json"
+    results = load_results(output_path)
+    if results:
+        save_results(output_path, results)
+    existing_questions = {item["problem"] for item in results}
+    missing_examples = [(i, sample) for i, sample in enumerate(test_data)
+                        if sample["problem"] not in existing_questions]
+    print(f"Running {model}, repetition {run_id}: {output_path}", flush=True)
+    print(f"{len(test_data) - len(missing_examples)}/{len(test_data)} already saved; "
+          f"{len(missing_examples)} remaining.", flush=True)
+    failures = 0
+    # Only the main thread writes results; interrupted runs keep completed examples.
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {executor.submit(generate_example, i, sample, model): i
+                   for i, sample in missing_examples}
+        for future in tqdm(as_completed(futures), total=len(futures)):
+            try:
+                result = future.result()
+            except Exception as exc:
+                # Avoid printing provider exception details that may contain credentials.
+                print(f"{model}, run {run_id}, example {futures[future]}: "
+                      f"{str(exc) if isinstance(exc, ModelResponseError) else type(exc).__name__}", flush=True)
+                failures += 1
+                continue
+            results.append(result)
+            save_results(output_path, results)
+    print(f"Run {run_id}: {len(results)} saved, {failures} failed.", flush=True)
+    return failures
+
+
+def main():
+    test_data = load_dataset(DATASET_NAME, split=DATASET_SPLIT)
+    failures = 0
+    for model in MODELS:
+        for run_id in range(1, REPEATS + 1):
+            failures += run_experiment(test_data, model, run_id)
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

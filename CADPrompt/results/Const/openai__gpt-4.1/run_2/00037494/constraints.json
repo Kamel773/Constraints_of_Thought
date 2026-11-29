@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square profile for the pipe's outer wall in the X-Z plane, centered at the origin, to define the pipe's outer boundary.",
+      "constraint": "plane == XZ \u2227 center == (0,0) \u2227 width == 0.23077 \u2227 height == 0.23077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer square along the Y-axis to form the solid outer shell of the pipe.",
+      "constraint": "extrude_direction == Y \u2227 extrude_distance == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller square (the pipe's inner boundary) with equal padding on all sides, centered at the origin, on the same X-Z plane.",
+      "constraint": "plane == XZ \u2227 center == (0,0) \u2227 width == 0.18462 \u2227 height == 0.18462"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the smaller inner square negatively along the Y-axis to create the interior hole of the pipe.",
+      "constraint": "extrude_direction == -Y \u2227 extrude_distance == 0.75"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner extrusion from the outer solid to create a hollow rectangular pipe.",
+      "constraint": "boolean_operation == difference \u2227 subtract(inner_extrusion, outer_extrusion)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').cylinder(0.1875, 0.691189); cutting_plane = cq.Workplane('XY').moveTo(0, -0.1875).lineTo(0.208765, 0.1875).lineTo(-0.208765, -0.1875).close(); sliced_cylinder = result.faces('>Z').split(cutting_plane); final_object = sliced_cylinder.rotate((0, 0, 0), (0, 0, 1), 0); final_object.val().exportStl("MCTS_with_CoT.stl")

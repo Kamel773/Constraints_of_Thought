@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a cylinder with a width of 0.75 units and a diameter of 0.249945 units on the XY plane, Step 2: Create a second cylinder with the same dimensions but translated by 0.125404 units along the Z-axis, Step 3: Subtract the second cylinder from the first to form a crescent shape, Step 4: Translate the resulting shape by half the width in the negative Y direction to center it",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').cylinder(0.249945/2, 0.75).subtract(cq.Workplane('XY').cylinder(0.249945/2, 0.75).translate((0,0,0.125404))); result = result.translate((0,-0.75/2,0)); result.val().exportStl('CoV.stl')"
+}

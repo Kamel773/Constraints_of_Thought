@@ -1,0 +1,17 @@
+{
+  "prompt_tokens": 13967,
+  "completion_tokens": 2190,
+  "total_tokens": 16157,
+  "api_calls": 32,
+  "wall_clock_time": 112.41709445999993,
+  "rollouts_completed": 7,
+  "rollout_budget": 7,
+  "top_k": 2,
+  "step_max_tokens": 2000,
+  "evaluation_max_tokens": 5000,
+  "code_max_tokens": 3000,
+  "fix_max_tokens": 4000,
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "Traceback (most recent call last):\n  File \"/Users//Desktop/TMLR/CADPrompt/results/MCTS_with_CoT/openrouter__meta-llama__llama-3.3-70b-instruct/run_3/00681547/MCTS_with_CoT.py\", line 1, in <module>\n    import cadquery as cq; rect = cq.Workplane('XY').rect(0.043025, 0.985934); irregular_hexagon = rect.fillet(0.1); edge_length = 0.985934 - 1.19693; width_cut = (0.985934 - 0.563939) / 2; corner1 = irregular_hexagon.vertices('<Z and >X').centerLine(cq.Workplane('XY').workplane(offset=width_cut).rect(edge_length, 2 * width_cut), cq.Workplane('XY').workplane(offset=-width_cut).rect(edge_length, 2 * width_cut)); corner2 = irregular_hexagon.vertices('>Z and >X').centerLine(cq.Workplane('XY').workplane(offset=-width_cut).rect(edge_length, 2 * width_cut), cq.Workplane('XY').workplane(offset=width_cut).rect(edge_length, 2 * width_cut)); irregular_hexagon = irregular_hexagon.cut(corner1).cut(corner2); result = irregular_hexagon.extrude(1.39258); result.val().exportStl(\"MCTS_with_CoT.stl\")\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 1296, in fillet\n    solid = self.findSolid()\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 786, in findSolid\n    raise ValueError(\nValueError: Cannot find a solid on the stack or in the parent chain\n"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width plate_length=1.5 and height plate_width=1.37143 at origin (0,0); Extrude rectangle along Z by plate_height=0.078171 to create plate; On front face (Y=0), sketch rectangle of width groove_length=0.085714 and height groove_height=0.078171 at position X=groove_offset=0.685714, Z=0; Subtractively extrude groove rectangle fully through plate along +Y; Final result is the required solid.",
+  "final_answer": "import cadquery as cq; plate_length=1.5; plate_width=1.37143; plate_height=0.078171; groove_length=0.085714; groove_height=plate_height; groove_offset=0.685714; result=cq.Workplane('XY').rect(plate_length,plate_width).extrude(plate_height).faces('>Y').workplane(centerOption='CenterOfBoundBox').transformed(offset=(groove_offset+groove_length/2-plate_length/2,0,groove_height/2-plate_height/2)).rect(groove_length,groove_height).cutBlind(-plate_width); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a U-shaped sketch, rectangular in form, on the X-Y plane to establish the main profile.",
+      "constraint": "outer_length == 0.75 \u2227 outer_width == 0.199115 \u2227 sketch_plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the U shape by removing a centered rectangle from the bottom of the main rectangle to form the 'U' gap.",
+      "constraint": "cutout_width < outer_length \u2227 cutout_height < outer_width \u2227 cutout_bottom == outer_bottom \u2227 centered_along_X(cutout, outer_rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the U-shaped sketch along the Z-axis to give the object thickness.",
+      "constraint": "extrude_distance == 0.165929 \u2227 extrude_direction == +Z"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position a square sketch at the bottom left corner of the U-shaped object so that it slightly overlaps the U.",
+      "constraint": "square_left_size == (0.126106, 0.225664) \u2227 overlap(square_left, U_bottom_left_corner) \u2227 square_left_bottom_edge == U_bottom_edge"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position a square sketch at the bottom right corner of the U-shaped object so that it slightly overlaps the U.",
+      "constraint": "square_right_size == (0.126106, 0.225664) \u2227 overlap(square_right, U_bottom_right_corner) \u2227 square_right_bottom_edge == U_bottom_edge"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both square sketches along the Z-axis to match the height of the U-shaped object.",
+      "constraint": "extrude(square_left) == 0.165929 \u2227 extrude(square_right) == 0.165929 \u2227 extrude_direction == +Z"
+    }
+  ]
+}

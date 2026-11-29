@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D L-shaped solid with a small horizontal section and a longer, slightly curved vertical section, extruded to a precise depth.",
+  "state_parameters": [
+    "horizontal_length",
+    "vertical_length",
+    "extrude_depth",
+    "vertical_curve_control_offset"
+  ],
+  "hard_constraints": [
+    "horizontal_length = 0.024896",
+    "vertical_length = 0.752339",
+    "extrude_depth = 0.018672",
+    "horizontal section starts at (0, 0)",
+    "horizontal section is a straight line along +X, length = horizontal_length",
+    "vertical section starts at end of horizontal section",
+    "vertical section begins with a spline curve from horizontal endpoint, curving in +Y direction with control point offset by (0.015, 0.25) from horizontal endpoint",
+    "spline curve length from horizontal endpoint to spline end = 0.25 * vertical_length",
+    "vertical section continues from spline end as a straight line in +Y, total vertical_length including curved and straight segments",
+    "sketch is planar in XY before extrusion",
+    "sketch is closed to form a solid profile suitable for extrusion",
+    "sketch is extruded along +Z by extrude_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

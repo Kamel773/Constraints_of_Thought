@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle for the first step of the pedestal in the side profile.",
+      "constraint": "rect1.length == 0.75 \u2227 rect1.height == 0.284211"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position a second, smaller rectangle for the upper step directly above the base rectangle, aligned at the left edge.",
+      "constraint": "rect2.length == 0.347368 \u2227 rect2.height == 0.135789 \u2227 rect2.left == rect1.left \u2227 rect2.bottom == rect1.top"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure both rectangles have the same width in the extrusion direction (depth) for the 3D model.",
+      "constraint": "rect1.width == rect2.width == 0.658737"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the two rectangles into a single connected stepped profile.",
+      "constraint": "connected(rect1, rect2) \u2227 union(profile, rect1, rect2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined stepped profile along the width direction to form the 3D pedestal.",
+      "constraint": "extrude(profile, distance == 0.658737)"
+    }
+  ]
+}

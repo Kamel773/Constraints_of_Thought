@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow extruded square with length and width of square_length, square_width extruded to square_height, with a centered inner square cutout of cutout_length and cutout_width to cutout_depth, a centered bottom cylinder of base_cylinder_diameter and base_cylinder_height, and four top corner cylinders each with corner_cylinder_diameter and corner_cylinder_height.",
+  "state_parameters": [
+    "square_length",
+    "square_width",
+    "square_height",
+    "cutout_length",
+    "cutout_width",
+    "cutout_depth",
+    "base_cylinder_diameter",
+    "base_cylinder_height",
+    "corner_cylinder_diameter",
+    "corner_cylinder_height"
+  ],
+  "hard_constraints": [
+    "square_length = 0.830095",
+    "square_width = 0.830095",
+    "square_height = 0.1703531",
+    "cutout_length = 0.676879",
+    "cutout_width = 0.676879",
+    "cutout_depth = 0.105467",
+    "base_cylinder_diameter = 0.327945",
+    "base_cylinder_height = 0.105467",
+    "corner_cylinder_diameter = 0.25606",
+    "corner_cylinder_height = 0.094448",
+    "outer square base centered at (0, 0)",
+    "inner square cutout centered at (0, 0), starting from top face and cutting downward to depth cutout_depth",
+    "base cylinder centered at (0, 0) on bottom face and extruded upward to base_cylinder_height",
+    "each corner cylinder positioned at (\u00b1offset, \u00b1offset, square_height), where offset = (square_length/2 - corner_cylinder_diameter/2 - minimal_clearance), minimal_clearance \u2265 0 to prevent edge overlap",
+    "corner cylinders extruded upward from top face to corner_cylinder_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

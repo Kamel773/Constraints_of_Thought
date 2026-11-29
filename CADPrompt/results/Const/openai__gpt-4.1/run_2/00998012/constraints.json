@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base block for the structure.",
+      "constraint": "length == 0.9375 \u2227 width == 1.5 \u2227 height == 0.375"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define an L-shaped sketch to be placed on top of the base block.",
+      "constraint": "arm1_length == 0.234375 \u2227 arm1_height == 0.328125 \u2227 arm2_length == 0.9375 \u2227 arm2_height == 0.328125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the L-shaped sketch on the top face, aligning it with one corner of the base rectangle.",
+      "constraint": "align(L_shape.corner, base_block.top_front_left_corner)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the L-shaped sketch upwards to create the L-shaped block.",
+      "constraint": "L_shape_extrude_height == 0.328125"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the entire structure vertically so the assembly is centered about the XY plane.",
+      "constraint": "translate_z == base_block.height / 2"
+    }
+  ]
+}

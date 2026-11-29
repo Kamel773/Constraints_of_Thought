@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Outer square dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Inner square dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a smaller square inside another square"
+    },
+    {
+      "id": 5,
+      "intent": "Total height of the object",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.023438
+    },
+    {
+      "id": 6,
+      "intent": "Check the reduction in dimensions for the inner square",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for the reduction in dimensions of the inner square"
+    },
+    {
+      "id": 7,
+      "intent": "Check the height of the top square above the level below it",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "The request implies two squares of the same height, not a step"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "b2044a4b432e749858c7f75c53bd2dbd74ebc457eda241dce54e26d30bcb59eb",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Outer square dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Inner square dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a smaller square inside another square"
+    },
+    {
+      "id": 5,
+      "intent": "Total height of the object",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.023438
+    },
+    {
+      "id": 6,
+      "intent": "Check the reduction in dimensions for the inner square",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for the reduction in dimensions of the inner square"
+    },
+    {
+      "id": 7,
+      "intent": "Check the height of the top square above the level below it",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "The request implies two squares of the same height, not a step"
+    }
+  ],
+  "lint_rejections": []
+}

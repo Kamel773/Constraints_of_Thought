@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nfrom cadquery import Workplane\nresult = (Workplane('XY')\n    .rect(0.448905, 0.75)\n    .fillet(0.01)\n    .faces('>Z').rect(0.328467, 0.229927).fillet(0.01).cutThruAll()\n    .translate((0.1, 0))\n    .rect(0.328467, 0.229927).fillet(0.01).cutThruAll()\n    .extrude(0.136861)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

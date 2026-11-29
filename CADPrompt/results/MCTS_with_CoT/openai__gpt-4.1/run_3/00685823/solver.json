@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.668421\nwidth = 0.334211\nheight = 0.668421\ndiameter = 0.2625\nrect = cq.Workplane(\"XY\").rect(length, width)\ncircle_center_x = length / 2\ncircle_center_y = width / 2\ncutout = rect.moveTo(circle_center_x, circle_center_y).circle(diameter / 2)\nsketch = rect.cut(cutout)\nresult = sketch.extrude(height)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

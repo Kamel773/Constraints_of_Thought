@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollowed square prism with outer length and width of 0.830095, height 0.1703531, an internal square cutout of 0.676879 x 0.676879 x 0.105467, a centered circular boss at the bottom with diameter 0.327945 and height 0.105467, and four circular bosses on the top near each corner, each with diameter 0.25606 and height 0.094448.",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "outer_height",
+    "inner_length",
+    "inner_width",
+    "inner_cutout_depth",
+    "center_circle_diameter",
+    "center_circle_height",
+    "corner_circle_diameter",
+    "corner_circle_height"
+  ],
+  "hard_constraints": [
+    "outer_length = 0.830095",
+    "outer_width = 0.830095",
+    "outer_height = 0.1703531",
+    "inner_length = 0.676879",
+    "inner_width = 0.676879",
+    "inner_cutout_depth = 0.105467",
+    "center_circle_diameter = 0.327945",
+    "center_circle_radius = center_circle_diameter / 2",
+    "center_circle_height = 0.105467",
+    "corner_circle_diameter = 0.25606",
+    "corner_circle_radius = corner_circle_diameter / 2",
+    "corner_circle_height = 0.094448",
+    "outer square is centered at the origin in XY plane, base at Z=0",
+    "internal square cutout is centered at the origin in XY plane, base at Z=0, depth = inner_cutout_depth",
+    "centered circle is located at the origin in XY plane, base at Z=0, extruded upward by center_circle_height",
+    "four corner circles are centered at (\u00b1(outer_length/2 - corner_circle_radius), \u00b1(outer_width/2 - corner_circle_radius), Z=outer_height), each extruded upward by corner_circle_height",
+    "no faces are removed from the top of the outer square during the cutout operation"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

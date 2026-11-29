@@ -1,0 +1,22 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two extruded rectangles of length L = 0.0625, width W = 0.75, and height H = 0.0034, positioned perpendicular to each other and joined along their length edges to form an L-shaped solid analogous to a wall-floor intersection.",
+  "state_parameters": [
+    "L",
+    "W",
+    "H"
+  ],
+  "hard_constraints": [
+    "L = 0.0625",
+    "W = 0.75",
+    "H = 0.0034",
+    "First rectangle extruded: profile in XY plane with corners at (0, 0), (L, 0), (L, W), (0, W), extruded along Z by H",
+    "Second rectangle extruded: profile in YZ plane with corners at (0, 0), (0, W), (H, W), (H, 0), extruded along X by L",
+    "First rectangle located at (0, 0, 0)",
+    "Second rectangle's length edge coincides with first rectangle's length edge at (0, 0, 0)-(L, 0, 0), oriented so that the plane of the second rectangle is perpendicular to the first",
+    "The two rectangles share the edge from (0, 0, 0) to (L, 0, 0), forming a right angle between their large faces",
+    "Result is a single solid composed of the union of both extruded rectangles"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: top_face_dims, aspect_ratio, and cylinder_height as the original code did not match the request. 
+result = (cq.Workplane("XY").rect(0.0024, 0.345).extrude(0.001) + cq.Workplane("XY").rect(0.00375, 0.0075).extrude(0.0225).translate((0, 0, 0.001))); result.val().exportStl("MCTS_with_Const.stl")

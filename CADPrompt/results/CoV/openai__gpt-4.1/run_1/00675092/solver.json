@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D right triangle sketch on the ZX (XZ) plane with a base of 0.75 units along X and height of 0.75 units along Z, starting at the origin. Step 2: Extrude the triangle along the Y-axis to a thickness of 0.03 units, forming a prism. Step 3: Translate the resulting prism along the Y-axis by -0.015 units to center it along the Y-axis.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XZ').polyline([(0,0),(0.75,0),(0,0.75)]).close().extrude(0.03, both=False).translate((0,-0.015,0)); result.val().exportStl('CoV.stl')"
+}

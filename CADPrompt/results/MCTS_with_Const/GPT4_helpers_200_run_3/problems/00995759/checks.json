@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular 3D object has overall dimensions 0.75 x 0.5 x 0.375 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.375
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The semi-circular cutout has a diameter of 0.5357 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.5357
+    },
+    {
+      "id": 5,
+      "intent": "The semi-circular cutout's flat edge is perfectly aligned with one of the rectangle's long (0.75 unit) sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the alignment of a cutout's flat edge to a specific rectangle face."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "185b4b1ef9362fb29c4ed4fd53fdf8767a1301e70699f85c88e42660978ea7f2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular 3D object has overall dimensions 0.75 x 0.5 x 0.375 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.375
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The semi-circular cutout has a diameter of 0.5357 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.5357
+    },
+    {
+      "id": 5,
+      "intent": "The semi-circular cutout's flat edge is perfectly aligned with one of the rectangle's long (0.75 unit) sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the alignment of a cutout's flat edge to a specific rectangle face."
+    }
+  ],
+  "lint_rejections": []
+}

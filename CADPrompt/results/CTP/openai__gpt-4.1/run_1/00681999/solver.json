@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with width=0.75 and height=0.5 centered at (0,0); Sketch square cutout of size 0.25 centered at x=0, top at y=0.25, bottom at y=0; Subtract square cutout from rectangle; Extrude remaining profile symmetrically to depth=0.25; Export solid as STL.",
+  "final_answer": "import cadquery as cq; rect_width=0.75; rect_height=0.5; rect_depth=0.25; cutout_size=0.25; result = cq.Workplane('XY').rect(rect_width, rect_height, forConstruction=False).extrude(0); cutout_top_y=rect_height/2; cutout_bottom_y=0; cutout_center_y=(cutout_top_y+cutout_bottom_y)/2; result = cq.Workplane('XY').rect(rect_width, rect_height).rect(cutout_size, cutout_size).center(0, cutout_center_y).rect(cutout_size, cutout_size).cutThruAll().extrude(rect_depth); result.val().exportStl('CTP.stl')"
+}

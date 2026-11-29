@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=l=0.058594, width=w=0.75, height=h=0.216797, fillet_radius=fr=h-0.1875; Sketch rectangle centered at (0,0) with dimensions l x w on XY plane; Identify two adjacent corners on one long edge (e.g., lower-left and upper-left at x=-l/2); Apply fillet of radius fr to these two corners; Extrude resulting profile along Z by height h to create solid.",
+  "final_answer": "import cadquery as cq; l=0.058594; w=0.75; h=0.216797; fr=h-0.1875; pts=[(-l/2,-w/2),(l/2,-w/2),(l/2,w/2),(-l/2,w/2)]; result=cq.Workplane('XY').polyline(pts).close().vertices(lambda v: abs(v.X+0.5*l)<1e-6).fillet(fr).extrude(h); result.val().exportStl('CTP.stl')"
+}

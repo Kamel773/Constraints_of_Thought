@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create outer square sketch in XZ plane (YZ in CadQuery is XZ plane)\nouter_size = 0.23077\ninner_padding = 0.023077\ninner_size = outer_size - 2 * inner_padding\nheight = 0.75\n# The 'XZ' plane in CadQuery is called 'YZ'\npipe = (\n    cq.Workplane('YZ')\n    .center(0, 0)\n    .rect(outer_size, outer_size)\n    .extrude(height, dir=(0, 1, 0))\n)\n# Step 3: Create inner square sketch for cutout\npipe = (\n    pipe.faces('>Y')\n    .workplane(origin=(0, 0, 0))\n    .center(0, 0)\n    .rect(inner_size, inner_size)\n    .cutBlind(-height)\n)\npipe.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

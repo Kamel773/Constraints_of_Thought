@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Prism has specified dimensions",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Hole has specified dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for checking the hole's dimensions directly"
+    },
+    {
+      "id": 5,
+      "intent": "Hole is centered horizontally",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Hole is positioned close to the bottom",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for checking the hole's vertical position directly"
+    },
+    {
+      "id": 7,
+      "intent": "Prism is slightly extruded",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for checking the extrusion of the prism"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "af81982f9a9afbec1b4c644022bd437678e4453f01b8ea233ef39fa4bad55f9c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Prism has specified dimensions",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Hole has specified dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for checking the hole's dimensions directly"
+    },
+    {
+      "id": 5,
+      "intent": "Hole is centered horizontally",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Hole is positioned close to the bottom",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for checking the hole's vertical position directly"
+    },
+    {
+      "id": 7,
+      "intent": "Prism is slightly extruded",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for checking the extrusion of the prism"
+    }
+  ],
+  "lint_rejections": []
+}

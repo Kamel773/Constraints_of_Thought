@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.475652 and width 0.049547 centered on XY plane; Extrude sketch in +Z direction by 0.317101 units; Move to top face at z=0.317101; Sketch rectangle of length 0.475652 and width 0.198188 centered on XY plane; Extrude sketch in +Z direction by 0.317101 units; Combine both extrusions into a single solid.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.475652,0.049547).extrude(0.317101).faces('>Z').workplane().rect(0.475652,0.198188).extrude(0.317101); result.val().exportStl('CTP.stl')"
+}

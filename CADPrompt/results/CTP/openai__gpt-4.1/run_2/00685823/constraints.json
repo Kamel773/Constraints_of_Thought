@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length, width width, height height, and a quarter-cylinder cutout of radius radius at the top-right corner on the top face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "radius"
+  ],
+  "hard_constraints": [
+    "length = 0.668421",
+    "width = 0.334211",
+    "height = 0.668421",
+    "diameter = 0.2625",
+    "radius = diameter/2",
+    "rectangular base is aligned with corners at (0,0), (length,0), (length,width), (0,width)",
+    "circular cutout center = (length, width)",
+    "cutout is a circle of radius radius, quarter-segment removed from the rectangle at (length, width)",
+    "cutout is subtracted from the solid prior to extrusion"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

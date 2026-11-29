@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch irregular pentagon with top vertex at (0, top_height), middle left vertex at (-mid_length/2 + mid_shift, 0), bottom left vertex at (-bottom_length/2 + bottom_shift, -bottom_height), bottom right vertex at (bottom_length/2 + bottom_shift, -bottom_height), middle right vertex at (mid_length/2 + mid_shift, 0), Extrude pentagon to height almost two times the height of the pentagon",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(0, 0.204477), (-0.234841/2 + 0.004644, 0), (-0.11742/2 + 0.002349, -0.279461), (0.11742/2 + 0.002349, -0.279461), (0.234841/2 + 0.004644, 0)]).close().extrude(0.75); result.val().exportStl('CTP.stl')"
+}

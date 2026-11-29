@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a large hollow cylinder with height h, outer diameter d_outer, wall thickness t_wall, closed at the bottom, with a central through-hole of diameter d_hole and depth hole_depth.",
+  "state_parameters": [
+    "h",
+    "d_outer",
+    "t_wall",
+    "d_hole",
+    "hole_depth"
+  ],
+  "hard_constraints": [
+    "h = 0.75",
+    "d_outer = 0.533654",
+    "t_wall = 0.017308",
+    "d_hole = 0.090144",
+    "hole_depth = 0.034616",
+    "outer cylinder: height = h, outer radius = d_outer/2, axis = Z, centered at origin",
+    "inner cylinder (to hollow): height = h, inner radius = (d_outer/2) - t_wall, axis = Z, centered at origin",
+    "bottom face: circular face at Z = 0, radius = d_outer/2, centered at origin",
+    "bottom is closed: face at Z = 0 covers entire base of cylinder",
+    "central hole: cylinder with diameter = d_hole, depth = hole_depth, axis = Z, centered at origin, starts at Z = 0 and cuts into the bottom face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

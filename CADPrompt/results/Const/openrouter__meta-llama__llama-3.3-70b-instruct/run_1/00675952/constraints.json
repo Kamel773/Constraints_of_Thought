@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base dimensions of the trapezoid",
+      "constraint": "base_length == 1.49593 \u2227 top_length == 0.910569 \u2227 height == 0.382114"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center and shift the trapezoid along the x-axis",
+      "constraint": "center_x == 0 \u2227 shift_x == 0.026423"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the trapezoidal face with specified dimensions and position",
+      "constraint": "trapezoid(base_length, top_length, height) \u2227 aligned(trapezoid, x_axis) \u2227 positioned(trapezoid, (shift_x, 0, 0))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the trapezoidal face to form the prism",
+      "constraint": "extruded(trapezoid, width == 0.589754) \u2227 aligned(extrusion, z_axis)"
+    }
+  ]
+}

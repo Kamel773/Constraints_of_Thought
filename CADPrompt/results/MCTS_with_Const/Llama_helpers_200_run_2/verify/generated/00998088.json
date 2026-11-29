@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Initial rectangular sketch dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.413793,
+      1.5
+    ],
+    "measured": [
+      0.4137932000000001,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the initial sketch by the specified height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.031034,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Small rectangle dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for calculating rectangle dimensions based on given formulas"
+  },
+  {
+    "id": 6,
+    "intent": "Fillet radius of the small rectangles",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.05,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Negatively extrude the small rectangle sketches",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for negative extrusion process"
+  },
+  {
+    "id": 8,
+    "intent": "Symmetrical placement of the cutouts",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking symmetry of cutout placement"
+  }
+]

@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").circle(0.75).extrude(1); result = result.translate((0, 0, 0)); result.val().exportStl("MCTS_with_CoT.stl")

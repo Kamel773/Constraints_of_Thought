@@ -1,0 +1,1 @@
+import cadquery as cq; import numpy as np; wp = cq.Workplane('XY'); ctrl_pts = [(0.024896, 0), (0.024896, 0.376169), (0, 0.752339)]; spline = wp.spline(ctrl_pts); line = wp.moveTo(0.024896, 0).lineTo(0.024896, 0.376169); L_shape = wp.combine([line, spline]); L_shape = L_shape.close(); result = L_shape.extrude(0.018672); result.val().exportStl("MCTS_with_CoT.stl")

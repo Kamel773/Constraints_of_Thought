@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch circle of radius cylinder_diameter/2, Extrude to height cylinder_width, Sketch rectangle of width block_width and length block_length, Extrude to height block_height, Translate rectangular block to be centered and slightly raised relative to the top surface of the cylinder, Union cylinder and rectangular block",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.651607/2).extrude(0.325804).union(cq.Workplane('XY').rect(0.201998, 0.839006).extrude(0.065161).translate((0, 0, 0.325804 + 0.065161/2))); result.val().exportStl('CTP.stl')"
+}

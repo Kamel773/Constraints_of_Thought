@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XZ').center(0,0).rect(0.307377,0.307377).extrude(0.012295).faces('>Y').workplane(centerOption='CenterOfBoundBox').rect(0.307377,0.184426).extrude(0.737705); result.val().exportStl('CTP.stl')

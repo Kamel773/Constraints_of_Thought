@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a cylindrical ring with an outer diameter of 1.5 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5,
+      1.473934,
+      1.473934
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The ring should have a central hole with a diameter reduced by 0.013033 units from both sides of the outer diameter",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The central hole diameter should be 1.5 - 2*0.013033 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.473934,
+    "measured": [
+      1.5,
+      1.5,
+      1.473934,
+      1.473934
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylindrical ring should have a height of 0.26068 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.26068,
+    "measured": [
+      1.5000002000000003,
+      1.4739342000000009
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the ring along the y-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify the direction of extrusion or orientation of the part"
+  },
+  {
+    "id": 6,
+    "intent": "The part should be a single valid solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The part should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

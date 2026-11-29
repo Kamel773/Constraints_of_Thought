@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a 2D rectangle sketch for the base with the required length and width.",
+      "constraint": "rectangle.length == 0.875 \u2227 rectangle.width == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply a fillet to two corners on the same long edge of the rectangle to round them with the given radius.",
+      "constraint": "fillet.corners == 2 \u2227 fillet.edge == long_edge \u2227 fillet.radius == 0.25"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the rounded rectangle sketch to create a 3D solid of specified height.",
+      "constraint": "extrude.height == 1.5 \u2227 extrude.direction == normal_to_sketch"
+    },
+    {
+      "step_id": 4,
+      "intent": "Determine the positions for two small circular holes near the rounded corners, both on the same face as the fillets.",
+      "constraint": "hole.count == 2 \u2227 hole.face == filleted_edge_face \u2227 hole.near == filleted_corners"
+    },
+    {
+      "step_id": 5,
+      "intent": "Offset the hole positions by a padding value along both the length and height axes during placement.",
+      "constraint": "hole.offset_length == -0.639071 \u2227 hole.offset_height == -0.639071"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create the two holes with the given diameter at the calculated positions.",
+      "constraint": "hole.diameter == 0.3 \u2227 hole.position == (filleted_corner_position + offset)"
+    }
+  ]
+}

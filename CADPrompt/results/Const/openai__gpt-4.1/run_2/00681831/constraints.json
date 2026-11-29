@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a base circle for the cylinder with the specified diameter to define the main shape.",
+      "constraint": "circle.diameter == 0.955953"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the extrude width to set the cylinder's height.",
+      "constraint": "cylinder.height == 0.295686"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create an isosceles trapezium with base and top lengths equal to 0.163062, to be used as a cutout.",
+      "constraint": "trapezium.base_length == 0.163062 \u2227 trapezium.top_length == 0.163062"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the trapezium height as the difference between the cylinder's diameter and the specified offset, to ensure proper cutout size.",
+      "constraint": "trapezium.height == (0.955953 - 0.698688)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the trapezium so its base is tangent to the top of the circle, centered horizontally, and oriented vertically for an even cutout.",
+      "constraint": "trapezium.base.center == circle.top \u2227 trapezium.axis == vertical \u2227 aligned_horizontally(trapezium, circle)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Remove (cut) the area of the trapezium from the circle to create the desired sketch.",
+      "constraint": "sketch == circle - trapezium"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the resulting sketch by the specified cylinder height to form the 3D object.",
+      "constraint": "object == extrude(sketch, height=0.295686)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the entire object by (0, width/2, -0.272116) to center it as required.",
+      "constraint": "translate(object, (0, 0.295686/2, -0.272116))"
+    }
+  ]
+}

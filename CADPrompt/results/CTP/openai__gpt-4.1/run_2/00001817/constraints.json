@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular table with a top and four square legs at each corner, all with specified dimensions and positions.",
+  "state_parameters": [
+    "table_length",
+    "table_width",
+    "table_top_thickness",
+    "leg_width",
+    "leg_length",
+    "leg_height"
+  ],
+  "hard_constraints": [
+    "table_length = 1.20302",
+    "table_width = 0.55872",
+    "table_top_thickness = 0.020134",
+    "leg_width = 0.060403",
+    "leg_length = 0.060403",
+    "leg_height = 0.75",
+    "table_top is a rectangular box with dimensions table_length x table_width x table_top_thickness and bottom face at z = 0",
+    "Each leg is a rectangular prism with cross-section leg_width x leg_length and height leg_height",
+    "Each leg is positioned such that one face is flush with the bottom of the table top (z = 0), and outer faces of legs are flush with corresponding table top sides",
+    "Leg 1 center at (-(table_length/2 - leg_length/2), -(table_width/2 - leg_width/2), -leg_height/2)",
+    "Leg 2 center at ( (table_length/2 - leg_length/2), -(table_width/2 - leg_width/2), -leg_height/2)",
+    "Leg 3 center at (-(table_length/2 - leg_length/2),  (table_width/2 - leg_width/2), -leg_height/2)",
+    "Leg 4 center at ( (table_length/2 - leg_length/2),  (table_width/2 - leg_width/2), -leg_height/2)"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

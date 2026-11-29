@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.28043 \u2227 height == 0.02045"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a smaller rectangular cut-out with specified dimensions.",
+      "constraint": "cutout_length == 0.318403 \u2227 cutout_width == 0.157741"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cut-out centered along the length of the larger rectangle.",
+      "constraint": "cutout_x == 0.75 / 2 - 0.318403 / 2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Offset the cut-out slightly above the midpoint of the width of the larger rectangle.",
+      "constraint": "cutout_y == 0.28043 / 2 + 0.021963"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center the cut-out along the height of the larger rectangle.",
+      "constraint": "cutout_z == 0.02045 / 2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Perform a Boolean subtraction to create the cut-out within the larger prism.",
+      "constraint": "result == prism - cutout"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the entire part by -90 degrees around the x-axis.",
+      "constraint": "rotation_x == -90"
+    },
+    {
+      "step_id": 8,
+      "intent": "Adjust the position of the part to be centered and aligned properly in the 3D space.",
+      "constraint": "final_x == 0 \u2227 final_y == 0 \u2227 final_z == 0"
+    }
+  ]
+}

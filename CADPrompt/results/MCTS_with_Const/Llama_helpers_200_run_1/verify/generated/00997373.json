@@ -1,0 +1,124 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 3,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The object has the specified overall dimensions",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.016304,
+      1.22283
+    ],
+    "measured": [
+      1.500000200000003,
+      0.016333113975477098,
+      1.2228591139754745
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylindrical holes have the specified diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.130435,
+    "measured": [
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylindrical holes have the specified height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.016304,
+    "measured": [
+      1.2228591139754745,
+      1.2228591139754745,
+      1.2228591139754745,
+      1.2228591139754745
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "There are three cylindrical holes",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 3,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The holes are centered through the width of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.130435; found 0"
+  },
+  {
+    "id": 8,
+    "intent": "The first hole is placed at the specified distance from the left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to measure the offset of a hole from an edge"
+  },
+  {
+    "id": 9,
+    "intent": "The holes are spaced at the specified distance",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to measure the spacing between holes"
+  },
+  {
+    "id": 10,
+    "intent": "The holes are aligned along the height of the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to measure the alignment of holes"
+  }
+]

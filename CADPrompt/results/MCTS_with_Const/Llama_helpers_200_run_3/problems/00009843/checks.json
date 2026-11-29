@@ -1,0 +1,194 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Second rectangle's width is smaller than the first rectangle's",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to compare the widths of two rectangles directly"
+    },
+    {
+      "id": 10,
+      "intent": "Trapezoid's angle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to measure the angle of a trapezoid"
+    },
+    {
+      "id": 11,
+      "intent": "Trapezoid's top width is slightly smaller than the base",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to compare the top and base widths of a trapezoid"
+    },
+    {
+      "id": 12,
+      "intent": "Trapezoid's width is slightly longer than the second rectangle's",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to compare the widths of a trapezoid and a rectangle"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "First rectangle's dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "part": "first"
+        },
+        "expected": [
+          0.062517,
+          1.40217
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'part'"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "First rectangle's height",
+        "helper": "cylinder_height",
+        "args": {
+          "part": "first"
+        },
+        "expected": 0.75,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'part'"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Second rectangle's dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "part": "second"
+        },
+        "expected": [
+          0.103421,
+          1.27174
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'part'"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "Second rectangle's height",
+        "helper": "cylinder_height",
+        "args": {
+          "part": "second"
+        },
+        "expected": 0.75,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'part'"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "Trapezoid's base width",
+        "helper": "top_face_dims",
+        "args": {
+          "part": "trapezoid base"
+        },
+        "expected": [
+          1.33696,
+          null
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'part'"
+    },
+    {
+      "check": {
+        "id": 9,
+        "intent": "Trapezoid's height",
+        "helper": "cylinder_height",
+        "args": {
+          "part": "trapezoid"
+        },
+        "expected": 0.75,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'part'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "88f0894f6081a2cba6fcc388d65983e2d36978e206f63ee27fb4e9b40ecf76f4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Second rectangle's width is smaller than the first rectangle's",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to compare the widths of two rectangles directly"
+    },
+    {
+      "id": 10,
+      "intent": "Trapezoid's angle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to measure the angle of a trapezoid"
+    },
+    {
+      "id": 11,
+      "intent": "Trapezoid's top width is slightly smaller than the base",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to compare the top and base widths of a trapezoid"
+    },
+    {
+      "id": 12,
+      "intent": "Trapezoid's width is slightly longer than the second rectangle's",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to compare the widths of a trapezoid and a rectangle"
+    }
+  ],
+  "lint_rejections": []
+}

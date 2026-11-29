@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.5 and width 2/3 * 1.5, Extrude to height 0.078171, Sketch rectangle of length 0.085714 and height 0.078171 on the center of the front profile, Subtractively extrude this smaller rectangle through the centerline of the larger rectangle starting from 0.685714 units from the left edge",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5 * 2/3).extrude(0.078171).faces('.z').workplane().rect(0.085714, 0.078171).center(0.685714, 0).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

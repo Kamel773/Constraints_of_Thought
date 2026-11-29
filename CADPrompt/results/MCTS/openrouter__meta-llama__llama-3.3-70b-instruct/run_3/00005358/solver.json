@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndef create_ring():\n    # Create a sketch of a circle with an outer radius of 0.75 units and an inner radius of 0.72616 units\n    ring = (cq.Workplane(\"XY\")\n              .circle(0.75).extrude(0.01463)\n               - cq.Workplane(\"XY\")\n              .circle(0.72616).extrude(0.01463))\n    # Save the output with.val().exportStl(\"MCTS.stl\")\n    ring.val().exportStl(\"MCTS.stl\")\n\ncreate_ring()"
+}

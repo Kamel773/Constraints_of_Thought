@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The rectangle should have a length of 0.75 units and a width of 0.375 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.375
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "The rectangle should be extruded to a height of 0.015611 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.015611
+    },
+    {
+      "id": 3,
+      "intent": "Add a small circular hole in the top right corner with a diameter of 0.09375 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.09375
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The hole should be positioned with a padding of 0.015625 units from both the right and top edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to measure a hole's offset from the part's edges."
+    },
+    {
+      "id": 5,
+      "intent": "The hole should go through the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.09375
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The part should be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The part should be valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "24da6a3bc4f98feeff26d8f6ffbc090fca1adc8140468809d1efd7c189045fed",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The rectangle should have a length of 0.75 units and a width of 0.375 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.375
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "The rectangle should be extruded to a height of 0.015611 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.015611
+    },
+    {
+      "id": 3,
+      "intent": "Add a small circular hole in the top right corner with a diameter of 0.09375 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.09375
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The hole should be positioned with a padding of 0.015625 units from both the right and top edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to measure a hole's offset from the part's edges."
+    },
+    {
+      "id": 5,
+      "intent": "The hole should go through the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.09375
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The part should be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The part should be valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a grooved rectangle by starting with a main rectangular solid and attaching two smaller extruded rectangles on its left and right sides, extruded outward.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "main_height",
+    "groove_length",
+    "groove_width",
+    "groove_height"
+  ],
+  "hard_constraints": [
+    "main_length = 1.05",
+    "main_width = 0.375",
+    "main_height = 0.9",
+    "groove_length = 0.6",
+    "groove_width = 0.15",
+    "groove_height = 0.9",
+    "main rectangle profile is centered at the origin in the X-Y plane",
+    "main rectangle is extruded along the positive Z-axis by main_height",
+    "each groove rectangle is positioned such that its length (groove_length) is parallel to the X-axis and its width (groove_width) to the Y-axis",
+    "left groove rectangle is attached to the left (minimum X) face of the main rectangle, centered vertically (Y) on that face, and its Z position matches the base of the main rectangle",
+    "right groove rectangle is attached to the right (maximum X) face of the main rectangle, centered vertically (Y) on that face, and its Z position matches the base of the main rectangle",
+    "each groove rectangle is extruded outward from the main rectangle along the negative X-axis (for left) and positive X-axis (for right) by groove_height",
+    "all extrusions (main and grooves) have the same height: groove_height = main_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

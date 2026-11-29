@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangle base to establish the block's footprint.",
+      "constraint": "length == 0.448905 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Relate the width and height so width is approximately twice the height.",
+      "constraint": "width \u2248 2 \u00d7 height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch two identical rectangular holes symmetrically along the vertical centerline.",
+      "constraint": "\u2200hole \u2208 {left, right}: hole.length == 0.328467 \u2227 hole.width == 0.229927 \u2227 symmetric_about_vertical_centerline(hole, base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Set the spacing between the inner edges of the two holes.",
+      "constraint": "distance_between_hole_inner_edges == 0.104015"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the holes have rounded corners for a cinder block-like appearance.",
+      "constraint": "hole.corner_radius > 0 \u2227 fillet(hole.corners)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the 2D sketch to form the 3D block with correct thickness.",
+      "constraint": "extrude_depth == 0.136861"
+    }
+  ]
+}

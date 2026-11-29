@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Sketch base square\nbase = cq.Workplane(\"XY\").rect(0.75, 0.75).extrude(0.25)\n# Step 2 and 3: Position and subtract small square at top-right\nsmall_square_size = 0.15\nbase_size = 0.75\n# Compute bottom-left position of small square so its top-right corner matches base top-right\nsmall_square_origin_x = base_size/2 - small_square_size\nsmall_square_origin_y = base_size/2 - small_square_size\ncut = (\n    cq.Workplane(\"XY\")\n    .center(small_square_origin_x, small_square_origin_y)\n    .rect(small_square_size, small_square_size)\n    .extrude(-0.5)\n)\nresult = base.cut(cut)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; big_square = cq.Workplane("XY").rect(1.5, 1.5).extrude(0.023438); small_square = cq.Workplane("XY").rect(1.5 - 0.05625 * 2, 1.5 - 0.05625 * 2).extrude(0.023438); result = big_square.union(small_square); result.val().exportStl("MCTS_with_Const.stl")

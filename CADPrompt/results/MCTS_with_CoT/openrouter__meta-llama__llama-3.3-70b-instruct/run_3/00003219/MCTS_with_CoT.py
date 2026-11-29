@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').cylinder(0.27226, 1.23718).val(); result.exportStl('MCTS_with_CoT.stl')

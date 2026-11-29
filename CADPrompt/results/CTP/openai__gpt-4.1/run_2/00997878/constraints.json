@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid block with length 0.448905, width 0.75, and height 0.136861, featuring two through rectangular holes with rounded corners of length 0.328467, width 0.229927, fillet radius at corners, positioned symmetrically about the vertical centerline and separated by 0.104015 along the width direction.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "hole_length",
+    "hole_width",
+    "hole_fillet_radius",
+    "hole_separation"
+  ],
+  "hard_constraints": [
+    "block_length = 0.448905",
+    "block_width = 0.75",
+    "block_height = 0.136861",
+    "hole_length = 0.328467",
+    "hole_width = 0.229927",
+    "hole_separation = 0.104015",
+    "hole_fillet_radius > 0",
+    "Block is extruded along the Z axis from z=0 to z=block_height",
+    "Block base is centered at the origin",
+    "Each hole is a rectangle with filleted corners, through all of block_height",
+    "Holes are centered along the block_length axis (X=0), and their centers are symmetrically offset from the block_width axis (Y=0) by hole_center_offset = (hole_width / 2) + (hole_separation / 2)",
+    "The distance between the inner vertical edges of the two holes is hole_separation"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

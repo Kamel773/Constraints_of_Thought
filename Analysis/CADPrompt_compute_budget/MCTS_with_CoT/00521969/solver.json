@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.74999\nwidth = 0.73843\nheight = 0.11078\ncorner_radius = 0.038\nwp = cq.Workplane('XY').rect(length, width, forConstruction=False).vertices().fillet(corner_radius)\nsolid = wp.extrude(height)\nvertical_edges = solid.edges('|Z and >Y').fillet(corner_radius)\nvertical_edges.val().exportStl('MCTS_with_CoT.stl')"
+}

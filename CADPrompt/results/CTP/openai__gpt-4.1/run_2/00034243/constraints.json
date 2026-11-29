@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter main_diameter = 1.5 and height main_height = 0.1, with four through holes of diameter hole_diameter = 0.1124 symmetrically positioned in a square pattern with center offset hole_offset = main_diameter/2 - hole_diameter/2 - padding, where padding = 0.041187, the square pattern rotated 45 degrees about the cylinder's axis, then the entire object rotated 90 degrees about the Y axis and positioned so the center is at the origin.",
+  "state_parameters": [
+    "main_diameter",
+    "main_radius",
+    "main_height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_depth",
+    "padding",
+    "hole_offset",
+    "rotation_square_deg",
+    "rotation_global_deg"
+  ],
+  "hard_constraints": [
+    "main_diameter = 1.5",
+    "main_radius = main_diameter / 2",
+    "main_height = 0.1",
+    "hole_diameter = 0.1124",
+    "hole_radius = hole_diameter / 2",
+    "hole_depth = main_height",
+    "padding = 0.041187",
+    "hole_offset = main_radius - hole_radius - padding",
+    "There are 4 holes, each positioned at (\u00b1hole_offset/\u221a2, \u00b1hole_offset/\u221a2, 0) in a square layout rotated 45 degrees about the cylinder's Z axis.",
+    "Holes are through-holes (hole_depth equals main_height), normal to the top face.",
+    "The entire part (cylinder with holes) is rotated 90 degrees about the Y axis so the cylinder's axis aligns with the X axis.",
+    "The final part is centered at the origin."
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

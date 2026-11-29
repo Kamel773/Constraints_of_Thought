@@ -1,0 +1,22 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two rectangular prisms of length L = 0.0625, width W = 0.75, height H = 0.0034, joined along their length edges at a right angle, forming an L-shape similar to a wall-floor intersection",
+  "state_parameters": [
+    "L",
+    "W",
+    "H"
+  ],
+  "hard_constraints": [
+    "L = 0.0625",
+    "W = 0.75",
+    "H = 0.0034",
+    "First rectangle extruded from a base rectangle of size L x W along height H, base centered at (0, 0, 0)",
+    "Second rectangle extruded from a base rectangle of size L x W along height H, base centered at (0, 0, 0)",
+    "First rectangle oriented so length L is along X-axis, width W along Y-axis, height H along Z-axis",
+    "Second rectangle oriented so length L is along X-axis, width W along Z-axis, height H along Y-axis",
+    "The two rectangles share the length L edge along the X-axis, with their bottom faces coplanar at the origin, and are perpendicular along the shared edge",
+    "Intersection of the two rectangles occurs along the edge defined by X in [-L/2, L/2], Y= -W/2 for the first, Z= -W/2 for the second"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

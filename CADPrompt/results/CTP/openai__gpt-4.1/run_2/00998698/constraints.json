@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create an inverted desk with an octagonal top and two symmetrical hexagonal legs extruded from opposite sides.",
+  "state_parameters": [
+    "rect_width",
+    "rect_height",
+    "oct_cut_triangle_leg",
+    "top_thickness",
+    "hex_diameter",
+    "hex_height"
+  ],
+  "hard_constraints": [
+    "rect_width = 0.5",
+    "rect_height = 0.433013",
+    "oct_cut_triangle_leg = 0.0625",
+    "top profile is a rectangle (rect_width x rect_height) with four right-angled triangles (each with legs oct_cut_triangle_leg) removed from each corner to create a regular octagon",
+    "octagonal top is extruded by top_thickness",
+    "top_thickness = 0.125",
+    "two regular hexagons, each with diameter hex_diameter, are drawn centered at the midpoints of the two shorter edges of the octagon (opposite sides)",
+    "hex_diameter = 0.5",
+    "the centers of the hexagons are offset from the octagonal top by (rect_height/2) along the Y-axis in both positive and negative directions",
+    "hexagons are oriented so that two of their parallel faces are aligned with the Y-axis",
+    "each hexagon is extruded outwards from the octagonal surface by hex_height",
+    "hex_height = 0.75",
+    "all elements are symmetrically aligned along the central axes"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

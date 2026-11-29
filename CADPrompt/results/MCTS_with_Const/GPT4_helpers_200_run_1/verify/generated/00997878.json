@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "The CAD object is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle has an overall length of 0.448905 units and width of 0.75 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.448905,
+      0.75,
+      0.136861
+    ],
+    "measured": [
+      0.7318573274446676,
+      0.7500289579427335,
+      0.1368776118686478
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There are two symmetrical rectangular holes with rounded corners, each approximately 0.328467 units in length and 0.229927 units in width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly verify the count, shape, and dimensions of rounded rectangle (slot) holes."
+  },
+  {
+    "id": 5,
+    "intent": "The two holes are symmetrically positioned about the vertical centerline with a space of 0.104015 units between them.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify symmetry or spacing between two slot features."
+  },
+  {
+    "id": 6,
+    "intent": "The block is extruded to a depth of 0.136861 units.",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.136861,
+    "measured": 0.1870277262189419,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The width is approximately twice the height.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can directly check the ratio between two of the part's dimensions; width and height are part of overall_dims."
+  }
+]

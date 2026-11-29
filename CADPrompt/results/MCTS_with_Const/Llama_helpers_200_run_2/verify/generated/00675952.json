@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base length of the trapezoid is 1.49593 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the base length of a trapezoid"
+  },
+  {
+    "id": 4,
+    "intent": "The top length of the trapezoid is 0.910569 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.910569,
+      0.589754
+    ],
+    "measured": [
+      0.3821142000000001,
+      1.4959302
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The trapezoid is centered and shifted along the x-axis by 0.026423 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the position of a trapezoid"
+  },
+  {
+    "id": 6,
+    "intent": "The trapezoid has a height of 0.382114 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.382114,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The trapezoidal face is extruded to a width of 0.589754 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the width of a trapezoidal prism"
+  }
+]

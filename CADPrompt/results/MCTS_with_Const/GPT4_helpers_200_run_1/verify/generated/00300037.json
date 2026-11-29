@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Draw a U-shaped sketch, rectangular in form, with dimensions 0.75 units in length and 0.199115 units in width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.75,
+      0.199115
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify the specific shape and dimensions of a U-shaped sketch"
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the U-shaped sketch along the Z-axis by 0.165929 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.165929,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "Create two square sketches at the bottom left and right corners, each 0.126106 units by 0.225664 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.126106,
+      0.225664
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure the size and placement of specific non-top features like these squares"
+  },
+  {
+    "id": 6,
+    "intent": "Extrude both squares along the Z-axis to the same extent as the U-shaped object (0.165929 units)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.165929,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure the height of non-cylindrical, non-top extruded features"
+  }
+]

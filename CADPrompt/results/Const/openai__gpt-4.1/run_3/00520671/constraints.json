@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main base cylinder to establish the foundation of the object.",
+      "constraint": "cylinder1.diameter == 1.5 \u2227 cylinder1.height == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second, smaller cylinder centered on the base to form the raised feature.",
+      "constraint": "cylinder2.diameter == 0.75 \u2227 cylinder2.height == 0.375 \u2227 center(cylinder2) == center(cylinder1) \u2227 bottom(cylinder2) == top(cylinder1)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the cutting rectangle to remove a portion from the base cylinder.",
+      "constraint": "rect.length == 0.21 \u2227 rect.width == 0.45 \u2227 rect.height >= cylinder1.height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the rectangle on the right side of the second cylinder, with a padding of 0.12 units from the edge of the main cylinder.",
+      "constraint": "distance(right_edge(rect), right_edge(cylinder1)) == 0.12 \u2227 center_y(rect) == center_y(cylinder1) \u2227 bottom(rect) == bottom(cylinder1)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the positioned rectangle from the main base cylinder to create the cutout.",
+      "constraint": "base_with_cutout == subtract(cylinder1, rect)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Unite the raised cylinder with the modified base to complete the object.",
+      "constraint": "final_object == union(base_with_cutout, cylinder2)"
+    }
+  ]
+}

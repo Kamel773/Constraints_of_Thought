@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular pipe with outer length length, outer width width, extrusion height height, internal padding padding, and rotated 90 degrees around the x-axis.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 0.1875",
+    "width = 0.1875",
+    "height = 0.75",
+    "padding = 0.014063",
+    "outer profile is a rectangle of size length x width centered at the origin in the XY plane",
+    "inner profile is a rectangle of size (length - 2*padding) x (width - 2*padding) centered at the origin in the XY plane",
+    "pipe is created by extruding the difference between the outer and inner profiles along the Z axis by height",
+    "result is rotated 90 degrees about the x-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

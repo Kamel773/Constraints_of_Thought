@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Define triangle dimensions\nbase = 1.04094\nheight = 0.465517\nextrude_depth = 0.75\n\n# Sketch the right triangle on the XY plane with one vertex at the origin\ntriangle = (\n    cq.Workplane(\"XY\")\n    .polyline([\n        (0, 0),             # Vertex at origin\n        (base, 0),          # Base length along X\n        (0, height),        # Height along Y\n        (0, 0)              # Close the triangle\n    ])\n    .close()\n)\n\n# Extrude the triangle to create a 3D solid\nsolid = triangle.extrude(extrude_depth)\n\n# Export the result as STL\nsolid.val().exportStl(\"MCTS.stl\")\n"
+}

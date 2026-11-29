@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch regular hexagon on XY plane centered at origin with side length 0.61859; Extrude hexagon along +Z by 0.214286 to form hex head; On top face, sketch circle centered at origin with diameter 0.321427; Extrude circle along +Z by 0.75025 to form shaft; Both features are coaxial.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polygon(6, 2 * 0.61859 / (3**0.5)).extrude(0.214286).faces('>Z').workplane().circle(0.321427/2).extrude(0.75025); result.val().exportStl('CTP.stl')"
+}

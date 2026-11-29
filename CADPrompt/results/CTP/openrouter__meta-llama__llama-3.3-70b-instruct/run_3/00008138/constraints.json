@@ -1,0 +1,19 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with outer diameter 0.07812 units, inner diameter 0.046741 units, and height 0.75 units",
+  "state_parameters": [
+    "outer_diameter",
+    "inner_diameter",
+    "height"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.07812",
+    "inner_diameter = 0.046741",
+    "height = 0.75",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "cylinder is centered vertically by translating it along the Z-axis by half its height"
+  ],
+  "required_output_form": "shell",
+  "optimization_target": "hollow_cylinder"
+}

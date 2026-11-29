@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large cylinder with specified dimensions",
+      "constraint": "cylinder_height == 0.375 \u2227 cylinder_diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a central hole through the cylinder",
+      "constraint": "hole_diameter == 0.1875 \u2227 aligned(hole, cylinder_center)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the arrangement of smaller holes around the central hole",
+      "constraint": "num_smaller_holes == 3 \u2227 smaller_hole_diameter == 0.1125 \u2227 smaller_hole_offset == 0.24375"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the smaller holes in a triangular formation",
+      "constraint": "smaller_holes_form_triangle \u2227 smaller_hole_distance == smaller_hole_offset"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the cylinder and holes using Boolean operations",
+      "constraint": "result == cylinder - central_hole - smaller_holes"
+    }
+  ]
+}

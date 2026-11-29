@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the bottom base edge of the isosceles trapezoid to set the lower width.",
+      "constraint": "bottom_base_length == 0.767871"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the top base edge of the isosceles trapezoid to set the upper width.",
+      "constraint": "top_base_length == 1.04978"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the vertical height of the trapezoidal profile.",
+      "constraint": "trapezoid_height == 0.576632"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a 2D isosceles trapezoid profile centered at the origin using the specified base widths and height.",
+      "constraint": "centered(trapezoid_profile, origin) \u2227 isosceles(trapezoid_profile)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the trapezoid profile along the length direction to create the 3D object.",
+      "constraint": "extrude(trapezoid_profile, length == 0.012814)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Center the resulting 3D trapezoidal solid in all axes.",
+      "constraint": "centered(trapezoidal_solid, [X, Y, Z])"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the solid if required to match orientation (e.g., ensure the length is along the X, Y, or Z axis as specified).",
+      "constraint": "rotated(trapezoidal_solid, orientation == desired)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Apply additional translation adjustments as required to meet final positioning requirements.",
+      "constraint": "translated(trapezoidal_solid, translation == specified)"
+    }
+  ]
+}

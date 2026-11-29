@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle's length and width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.051136,
+        0.647727
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle's height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.025568,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Small squares' height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.008523,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Small squares' length",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "small_square"
+        },
+        "expected": [
+          0.051136,
+          0.040483
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "a623e22be933091497526b72424d802faacf566f85e376fd95dd8730c32a2b29",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle's length and width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.051136,
+        0.647727
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle's height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.025568,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Small squares' height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.008523,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

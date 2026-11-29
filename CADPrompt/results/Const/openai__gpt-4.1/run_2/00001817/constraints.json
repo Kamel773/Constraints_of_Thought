@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the table top as a rectangular solid with specified dimensions.",
+      "constraint": "length(table_top) == 1.20302 \u2227 width(table_top) == 0.55872 \u2227 height(table_top) == 0.020134"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a square leg as a vertical rectangular prism with specified cross-section and height.",
+      "constraint": "length(leg) == 0.060403 \u2227 width(leg) == 0.060403 \u2227 height(leg) == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first leg at the bottom-left corner of the table top, flush with its bottom surface.",
+      "constraint": "min_x(leg1) == min_x(table_top) \u2227 min_y(leg1) == min_y(table_top) \u2227 top(leg1) == bottom(table_top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second leg at the bottom-right corner of the table top, flush with its bottom surface.",
+      "constraint": "max_x(leg2) == max_x(table_top) \u2227 min_y(leg2) == min_y(table_top) \u2227 top(leg2) == bottom(table_top)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the third leg at the top-left corner of the table top, flush with its bottom surface.",
+      "constraint": "min_x(leg3) == min_x(table_top) \u2227 max_y(leg3) == max_y(table_top) \u2227 top(leg3) == bottom(table_top)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the fourth leg at the top-right corner of the table top, flush with its bottom surface.",
+      "constraint": "max_x(leg4) == max_x(table_top) \u2227 max_y(leg4) == max_y(table_top) \u2227 top(leg4) == bottom(table_top)"
+    }
+  ]
+}

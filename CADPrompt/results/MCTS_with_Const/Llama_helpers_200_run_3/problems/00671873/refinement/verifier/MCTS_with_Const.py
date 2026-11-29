@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED check about the second step height, as the provided code correctly positions it
+result = (cq.Workplane('XY').rect(0.75, 0.658737).extrude(0.284211) + cq.Workplane('XY').rect(0.347368, 0.658737).translate((0.201166, 0, 0.284211)).extrude(0.135789)); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Define the key dimensions for each book 'page' (rectangle): length 0.46077, width 0.75, height 0.048077. Step 2: On the XY plane, create the left page as a box, anchored such that its right edge is at the YZ plane (the 'spine'). Step 3: Create the right page as a box, positioned so that its left edge meets the YZ plane, then rotate it upward around the 'spine' (YZ axis) by an obtuse angle (e.g., 40 degrees from the horizontal) to create the open-book effect. Step 4: Union the two solids to form the open book. Step 5: Export the result as an STL file.",
+  "answer": "import cadquery as cq; length=0.46077; width=0.75; height=0.048077; angle=40; left_page = cq.Workplane('XY').box(length, width, height).translate((length/2, 0, height/2)); right_page = cq.Workplane('XY').box(length, width, height).translate((-length/2, 0, height/2)).rotate((0,0,0),(0,1,0),-angle); result = left_page.union(right_page); result.val().exportStl('CoV.stl')"
+}

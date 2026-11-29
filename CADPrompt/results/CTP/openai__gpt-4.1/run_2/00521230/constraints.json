@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long, thin cylinder of diameter cyl_diameter = 0.02262 units and height cyl_height = 0.75 units, with three through-holes of diameter hole_diameter = 0.015476 units positioned as follows: one hole's center is offset hole_top_offset = 0.004167 units from the top face, a second hole's center is offset hole_bottom_outer_offset = 0.123228 units from the bottom face, and a third hole's center is offset hole_bottom_inner_offset = 0.06399 units from the bottom face; all holes pass through the cylinder and are positioned radially such that they do not intersect each other or the cylinder edges.",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_height",
+    "hole_diameter",
+    "hole_top_offset",
+    "hole_bottom_outer_offset",
+    "hole_bottom_inner_offset"
+  ],
+  "hard_constraints": [
+    "cylinder has diameter = cyl_diameter = 0.02262",
+    "cylinder has height = cyl_height = 0.75",
+    "cylinder axis is aligned with the Z axis and centered at the origin",
+    "all holes are circular and have diameter = hole_diameter = 0.015476",
+    "hole_1 axis is parallel to cylinder axis, center is on the cylinder centerline, and its center is offset hole_top_offset = 0.004167 from the top face (at Z = cyl_height/2 - hole_top_offset)",
+    "hole_2 axis is parallel to cylinder axis, center is on the cylinder centerline, and its center is offset hole_bottom_outer_offset = 0.123228 from the bottom face (at Z = -cyl_height/2 + hole_bottom_outer_offset)",
+    "hole_3 axis is parallel to cylinder axis, center is on the cylinder centerline, and its center is offset hole_bottom_inner_offset = 0.06399 from the bottom face (at Z = -cyl_height/2 + hole_bottom_inner_offset)",
+    "all holes are through-holes (depth = cyl_diameter)",
+    "final solid is rotated and translated for proper orientation as required"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

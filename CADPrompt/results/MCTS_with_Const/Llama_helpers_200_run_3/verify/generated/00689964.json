@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Hexagonal head side length",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.61859,
+      0.61859
+    ],
+    "measured": [
+      0.5357148545270162,
+      0.6185902000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Hexagonal head height",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.214286,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "Bolt diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.321427,
+    "measured": [
+      0.321427,
+      0.321427
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Bolt height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75025,
+    "measured": [
+      0.21438610529702376
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

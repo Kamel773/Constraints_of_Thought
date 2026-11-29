@@ -1,0 +1,10 @@
+import cadquery as cq
+cyl1 = cq.Workplane('XY').circle(0.192096/2).extrude(0.248985)
+cyl2 = cq.Workplane('XY').circle(0.13302/2).extrude(0.220645).translate((0, 0, 0.0))
+cyl2 = cyl2.translate((0, 0, 0.248985))
+cyl3 = cq.Workplane('XY').circle(0.250707/2).extrude(0.070261).translate((0, 0, 0.0))
+cyl3 = cyl3.translate((0, 0, 0.248985 + 0.220645))
+model = cyl1.union(cyl2).union(cyl3)
+hole = cq.Workplane('XY').circle(0.098666/2).extrude(0.248985 + 0.220645 + 0.070261)
+result = model.cut(hole)
+result.val().exportStl("MCTS_with_Const.stl")

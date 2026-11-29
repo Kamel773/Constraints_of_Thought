@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square in the X-Y plane is 0.75 units by 0.75 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base is extruded along Z to a height of 0.25 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.25
+    },
+    {
+      "id": 5,
+      "intent": "A smaller square, 0.15 units by 0.15 units, is cut at the top-right corner so their top-right corners touch.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can verify a negative extrude (cut) at a specific corner with a given size and alignment."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "37219d351dac4d28ca6ad2d858e9989fba2bb3b3e0159c6eeff6754bead00df1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square in the X-Y plane is 0.75 units by 0.75 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base is extruded along Z to a height of 0.25 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.25
+    },
+    {
+      "id": 5,
+      "intent": "A smaller square, 0.15 units by 0.15 units, is cut at the top-right corner so their top-right corners touch.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can verify a negative extrude (cut) at a specific corner with a given size and alignment."
+    }
+  ],
+  "lint_rejections": []
+}

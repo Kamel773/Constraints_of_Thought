@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a vertically centered hollow cylinder with outer diameter 0.07812, inner diameter 0.046741, and height 0.75",
+  "state_parameters": [
+    "outer_diameter",
+    "inner_diameter",
+    "height"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.07812",
+    "inner_diameter = 0.046741",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "height = 0.75",
+    "the cylinder is hollow: material is present between inner_radius and outer_radius",
+    "cylinder axis is aligned with the Z-axis",
+    "cylinder is centered at (0, 0, height/2) such that its base is at z = 0 and its top is at z = height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

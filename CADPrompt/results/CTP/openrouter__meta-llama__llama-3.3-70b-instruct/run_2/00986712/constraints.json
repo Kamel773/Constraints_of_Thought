@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D object with a rectangular base, rounded corners, and circular holes",
+  "state_parameters": [
+    "length",
+    "width",
+    "fillet_radius",
+    "height",
+    "hole_diameter",
+    "hole_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.875",
+    "width = 0.15",
+    "fillet_radius = 0.25",
+    "height = 1.5",
+    "hole_diameter = 0.3",
+    "hole_radius = hole_diameter/2",
+    "hole_padding = -0.639071",
+    "two corners of the rectangle are rounded with fillet_radius",
+    "two circular holes are created on the same side as the rounded corners, spaced evenly along the length",
+    "holes are positioned close to the rounded corners with hole_padding applied to length and height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

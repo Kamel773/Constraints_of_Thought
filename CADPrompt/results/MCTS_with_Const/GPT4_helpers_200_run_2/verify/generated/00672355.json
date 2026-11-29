@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid CAD solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base cylinder must have a diameter of 0.95 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.95,
+    "measured": [
+      0.95,
+      0.95
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The base cylinder must have a height of 0.475 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.475,
+    "measured": [
+      0.4752954770992247
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "On top of the cylinder, center a rectangle with width 0.76 units and length 0.7 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.76,
+      0.7
+    ],
+    "measured": [
+      0.7000002000000002,
+      0.7600002000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The height of the rectangle feature is about 0.0275 units.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.0275,
+    "measured": 0.4749999999999999,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The rectangle on top is extruded to a height of approximately 0.2375 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.2375,
+    "measured": [
+      0.4752954770992247
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

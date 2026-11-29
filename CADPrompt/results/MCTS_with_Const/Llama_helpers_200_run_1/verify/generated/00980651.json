@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a hexagon with 6 sides",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to check the number of sides of a polygon"
+  },
+  {
+    "id": 4,
+    "intent": "Hexagon side length is 1.47802 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to check the side length of a polygon"
+  },
+  {
+    "id": 6,
+    "intent": "Create a cylinder with a diameter of 1.2 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 1.2,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Place the cylinder on top of the hexagon",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to check the position of a feature"
+  },
+  {
+    "id": 9,
+    "intent": "Cylinder is extruded to half the height of the hexagon",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.25,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

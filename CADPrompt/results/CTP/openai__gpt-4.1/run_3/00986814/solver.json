@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define length=l=0.25, width=w=0.75, height=h=0.02, cylinder diameter=d=0.07, cylinder radius=r=d/2=0.035, cylinder height=ch=0.04, cylinder center distance=ccd=d=0.07; Sketch rectangle centered at (0,0) of size l x w on XY plane; Extrude rectangle to height h; On top face (z=h), place two circles of radius r at (x=-l/2+r, y=-ccd/2, z=h) and (x=-l/2+r, y=ccd/2, z=h); Extrude both circles upwards by ch to form cylinders; Combine all geometry to produce the solid.",
+  "final_answer": "import cadquery as cq; l=0.25; w=0.75; h=0.02; d=0.07; r=d/2; ch=0.04; ccd=d; base=cq.Workplane('XY').rect(l,w).extrude(h); cyl1=base.faces('>Z').workplane().center(-l/2+r,-ccd/2).circle(r).extrude(ch); cyl2=cyl1.faces('>Z').workplane().center(0,ccd).circle(r).extrude(ch); result=cyl2; result.val().exportStl('CTP.stl')"
+}

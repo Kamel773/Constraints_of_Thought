@@ -1,0 +1,36 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length len_base = 1.48234, width wid_base = 0.413495, height h_base = 0.039009, with two rectangular cutouts on left and right edges, then translate by x_off = 0.008832 in X and by h_base/2 in Z.",
+  "state_parameters": [
+    "len_base",
+    "wid_base",
+    "h_base",
+    "len_cutout_right",
+    "wid_cutout_right",
+    "offset_cutout_right",
+    "len_cutout_left",
+    "wid_cutout_left",
+    "offset_cutout_left",
+    "x_off"
+  ],
+  "hard_constraints": [
+    "len_base = 1.48234",
+    "wid_base = 0.413495",
+    "h_base = 0.039009",
+    "len_cutout_right = 0.147465",
+    "wid_cutout_right = 0.183609",
+    "offset_cutout_right = 0.115044",
+    "len_cutout_left = 3 * len_cutout_right",
+    "len_cutout_left = 0.320737",
+    "wid_cutout_left = 0.187173",
+    "offset_cutout_left = 0.101171",
+    "x_off = 0.008832",
+    "Base rectangle is centered at origin before translation",
+    "Right cutout rectangle of size len_cutout_right x wid_cutout_right cut through entire thickness on right edge, inner edge positioned offset_cutout_right from right base edge, cutout centered vertically",
+    "Left cutout rectangle of size len_cutout_left x wid_cutout_left cut through entire thickness on left edge, inner edge positioned offset_cutout_left from left base edge, cutout centered vertically",
+    "Both cutouts are through-cuts along Z direction",
+    "After modeling, translate the result by x_off in X and by h_base/2 in Z"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

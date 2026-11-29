@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular pipe with outer width and length 0.1875, wall thickness 0.014063, extrusion height 0.75, and rotate it 90 degrees around the x-axis.",
+  "state_parameters": [
+    "outer_width",
+    "outer_length",
+    "wall_thickness",
+    "height"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.1875",
+    "outer_length = 0.1875",
+    "wall_thickness = 0.014063",
+    "height = 0.75",
+    "inner_width = outer_width - 2 * wall_thickness",
+    "inner_length = outer_length - 2 * wall_thickness",
+    "rectangular profile is centered at the origin in the XY plane",
+    "extrude the profile along the Z axis by height",
+    "remove a concentric inner rectangular prism of dimensions inner_width x inner_length x height",
+    "rotate the resulting solid 90 degrees about the X axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

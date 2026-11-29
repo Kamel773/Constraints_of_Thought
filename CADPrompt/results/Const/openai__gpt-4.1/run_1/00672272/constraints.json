@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a long rectangle to serve as the main body.",
+      "constraint": "length == 0.647727 \u2227 width == 0.051136"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a 3D base plate.",
+      "constraint": "extrude_height == 0.025568"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a small square for the first tab, matching the base's width and 1/16th of its length.",
+      "constraint": "square1.length == 0.040483 \u2227 square1.width == 0.051136"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the first square to 1/3 of the rectangle's height.",
+      "constraint": "square1.extrude_height == 0.008523"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the first square at the center of one short edge of the rectangle.",
+      "constraint": "center(square1.width_axis, base.width_axis) \u2227 align(square1.face, base.short_edge1)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Sketch and extrude a second identical square for symmetry.",
+      "constraint": "square2.length == 0.040483 \u2227 square2.width == 0.051136 \u2227 square2.extrude_height == 0.008523"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the second square at the center of the opposite short edge of the rectangle, mirroring the first.",
+      "constraint": "center(square2.width_axis, base.width_axis) \u2227 align(square2.face, base.short_edge2)"
+    }
+  ]
+}

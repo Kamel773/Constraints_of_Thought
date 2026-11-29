@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Check the overall dimensions of the part",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.5,
+      0.75
+    ],
+    "measured": [
+      0.7500002,
+      0.5000002,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Check the cutout dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.25,
+      0.5
+    ],
+    "measured": [
+      0.5000002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Check the depth of the cutout",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.25,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

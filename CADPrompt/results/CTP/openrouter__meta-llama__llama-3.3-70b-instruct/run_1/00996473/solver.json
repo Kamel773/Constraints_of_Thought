@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.40625 and length 1.5, Extrude to height 0.023438, Cut centered cylinder of radius 0.046875/2 at position (0.242188, 0.203125), Cut centered cylinder of radius 0.046875/2 at position (0.257812, 0.078125), Cut centered cylinder of radius 0.046875/2 at position (0.257812, 0.328125), Translate entire part up by 0.023438/2",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 0.40625).extrude(0.023438).faces('>Z').hole(0.046875/2, 0.023438).workplane(offset=0.023438/2).moveTo(0.242188, 0.203125).hole(0.046875/2, 0.023438).workplane(offset=0.023438/2).moveTo(0.257812, 0.078125).hole(0.046875/2, 0.023438).workplane(offset=0.023438/2).moveTo(0.257812, 0.328125).hole(0.046875/2, 0.023438); result = result.translate((0, 0, 0.023438/2)); result.val().exportStl('CTP.stl')"
+}

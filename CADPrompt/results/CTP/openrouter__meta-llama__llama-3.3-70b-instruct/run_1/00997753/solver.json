@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 1.5 and length 1.5, Fillet corners with radius 0.157235, Extrude to height 0.655147, Sketch inner rectangle of width 1.44759 and length 1.44759 on top surface, Fillet inner corners with radius 0.13103, Negatively extrude inner rectangle by 0.655147, Translate final object vertically by 0.655147/2",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).fillet(0.157235).extrude(0.655147).faces('>Z').rect(1.44759, 1.44759).fillet(0.13103).cutThruAll(); result = result.translate((0, 0, 0.655147/2)); result.val().exportStl('CTP.stl')"
+}

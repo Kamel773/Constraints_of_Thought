@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the object is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Check that the base of the triangle is approximately 0.150756 units long",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.150756,
+      "reason": "No helper directly measures the length of a non-rectangular triangle's base"
+    },
+    {
+      "id": 4,
+      "intent": "Check that the triangle's height is about 1.5 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.5,
+      "reason": "No helper directly measures the height of a triangular face"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Verify the extrusion height is 0.188445 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.188445
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.188445]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "ad4bd5f581fffbf3d24625843aba582c82e10a2fc82420477e70cf67e63c0cd5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the object is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Check that the base of the triangle is approximately 0.150756 units long",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.150756,
+      "reason": "No helper directly measures the length of a non-rectangular triangle's base"
+    },
+    {
+      "id": 4,
+      "intent": "Check that the triangle's height is about 1.5 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.5,
+      "reason": "No helper directly measures the height of a triangular face"
+    }
+  ],
+  "lint_rejections": []
+}

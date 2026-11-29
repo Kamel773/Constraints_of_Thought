@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch with rounded corners as the base of the baking mold.",
+      "constraint": "length == 1.5 \u2227 width == 1.5 \u2227 fillet_radius == 0.157235"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square sketch to create the main body of the mold.",
+      "constraint": "height == 0.655147"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of an inner square with rounded corners on the top surface of the extruded object.",
+      "constraint": "inner_length == 1.44759 \u2227 inner_width == 1.44759 \u2227 inner_fillet_radius == 0.13103 \u2227 centered_at_original_square"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the inner square to create a hollow space within the mold.",
+      "constraint": "negative_extrusion_height == 0.655147"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the object vertically to ensure proper centering.",
+      "constraint": "translation_vector == (0, 0, 0.655147/2)"
+    }
+  ]
+}

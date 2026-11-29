@@ -1,0 +1,19 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid cylinder with height height=0.381001 and outer diameter outer_diameter=1.5, containing a concentric through hole of diameter hole_diameter=0.060198.",
+  "state_parameters": [
+    "outer_diameter",
+    "height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "outer_radius = outer_diameter / 2",
+    "hole_radius = hole_diameter / 2",
+    "cylinder is created by extruding a circle of radius outer_radius by height height in the positive Z direction",
+    "cylinder base is centered at the origin in the XY plane",
+    "hole is a cylinder of radius hole_radius, concentric with the outer cylinder, and is cut through the entire height height",
+    "hole axis coincides with cylinder axis (Z axis)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

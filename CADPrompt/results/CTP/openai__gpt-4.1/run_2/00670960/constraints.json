@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a thin rectangular plate with a width of 0.605769 units and a length of 0.75 units, extruded by 0.018035 units, and attach a slim isosceles trapezium (base length 0.375 units, side length 0.028846 units, base angle 45 degrees) to the center-right of the shorter edge, then extrude the combined sketch by 0.018035 units.",
+  "state_parameters": [
+    "plate_length",
+    "plate_width",
+    "plate_thickness",
+    "trapezium_base_length",
+    "trapezium_side_length",
+    "trapezium_base_angle",
+    "trapezium_offset"
+  ],
+  "hard_constraints": [
+    "plate_length = 0.75",
+    "plate_width = 0.605769",
+    "plate_thickness = 0.018035",
+    "trapezium_base_length = 0.375",
+    "trapezium_side_length = 0.028846",
+    "trapezium_base_angle = 45",
+    "trapezium attached with its base colinear to one shorter edge (width) of the plate",
+    "center of trapezium base offset trapezium_offset > 0 units to the right of the midpoint of the plate's shorter edge",
+    "trapezium is isosceles"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

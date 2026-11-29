@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The trapezium base must have a width of 0.495408 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the bottom face width of a trapezoidal prism"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the trapezium (vertical distance between top and base faces) must be 0.233091 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the vertical height between top and base faces of a trapezoidal prism"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The top face of the trapezoid prism must have a width of 0.148743 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.148743
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.148743]"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "The prism must be extruded to a width of 0.744939 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          0.744939,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, 0.744939, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "c373db91f380752decf311a4e0b7b8987c5871020dde1d680ab2f7c4f0c552b1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The trapezium base must have a width of 0.495408 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the bottom face width of a trapezoidal prism"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the trapezium (vertical distance between top and base faces) must be 0.233091 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the vertical height between top and base faces of a trapezoidal prism"
+    }
+  ],
+  "lint_rejections": []
+}

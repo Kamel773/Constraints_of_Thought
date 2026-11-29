@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer diameter and height of the large hollow cylinder",
+      "constraint": "outer_diameter == 0.533654 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the outer radius of the large hollow cylinder",
+      "constraint": "outer_radius == outer_diameter / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the wall thickness of the large hollow cylinder",
+      "constraint": "wall_thickness == 0.017308"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the inner radius of the large hollow cylinder",
+      "constraint": "inner_radius == outer_radius - wall_thickness"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the large hollow cylinder along the Z-axis",
+      "constraint": "cylinder_extruded == extrude(cylinder, height, z_axis)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a circle at the bottom of the cylinder to close it off",
+      "constraint": "bottom_circle == circle(outer_radius, xy_plane)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Define the diameter and depth of the tiny hollow circle",
+      "constraint": "tiny_diameter == 0.090144 \u2227 tiny_depth == 0.034616"
+    },
+    {
+      "step_id": 8,
+      "intent": "Calculate the radius of the tiny hollow circle",
+      "constraint": "tiny_radius == tiny_diameter / 2"
+    },
+    {
+      "step_id": 9,
+      "intent": "Create the tiny hollow circle in the middle of the bottom circle",
+      "constraint": "tiny_circle == circle(tiny_radius, xy_plane) \u2227 aligned(tiny_circle, bottom_circle)"
+    },
+    {
+      "step_id": 10,
+      "intent": "Subtract the tiny hollow circle from the bottom circle",
+      "constraint": "result == subtract(bottom_circle, tiny_circle) \u2227 subtract(cylinder_extruded, tiny_circle_extruded)"
+    }
+  ]
+}

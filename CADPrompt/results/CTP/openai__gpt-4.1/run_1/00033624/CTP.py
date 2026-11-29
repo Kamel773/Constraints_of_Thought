@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.21429; width=0.75; height=0.21429; hole_diameter=0.05371; hole_radius=hole_diameter/2; hole_edge_padding=0.048699; result=cq.Workplane('XY').box(length, width, height).faces('>Z').workplane().pushPoints([(-(length/2)+hole_edge_padding,0),((length/2)-hole_edge_padding,0)]).hole(hole_diameter); result.val().exportStl('CTP.stl')

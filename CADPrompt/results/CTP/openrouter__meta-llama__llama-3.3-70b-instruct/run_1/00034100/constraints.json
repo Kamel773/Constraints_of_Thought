@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular block with a circular hole and a thin slit",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "hole_depth",
+    "slit_width",
+    "slit_depth"
+  ],
+  "hard_constraints": [
+    "length = 0.47368",
+    "width = 0.31579",
+    "height = 0.75",
+    "diameter = 0.196206",
+    "radius = diameter/2",
+    "hole_depth = height - 0.146132",
+    "slit_width = 0.007895",
+    "slit_depth = 0.196132",
+    "circular hole is centered at the midpoint of the rectangle",
+    "circular hole extends from the top surface down to the hole_depth",
+    "slit extends from the top of the circular hole to the shorter edge of the rectangle",
+    "slit extends through the entire height of the rectangle from the top surface down to the slit_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

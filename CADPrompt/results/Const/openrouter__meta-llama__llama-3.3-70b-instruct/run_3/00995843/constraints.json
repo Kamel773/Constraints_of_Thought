@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a circle with a specified diameter",
+      "constraint": "diameter == 0.567213"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to form a cylinder with a specified height",
+      "constraint": "height == 0.5625 \u2227 aligned(cylinder, sketch)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a smaller circle on the top face of the cylinder with half the diameter of the original circle",
+      "constraint": "diameter_small == 0.266022 \u2227 centered(small_circle, original_circle) \u2227 on_face(small_circle, top_face)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the smaller circle outward to form a smaller cylinder",
+      "constraint": "height_small == 0.1875 \u2227 aligned(small_cylinder, small_circle) \u2227 on_face(small_cylinder, top_face)"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The trapezoid base length is 1.49593 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 1.49593,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the length of the base edge of a trapezoid."
+  },
+  {
+    "id": 4,
+    "intent": "The trapezoid top length is 0.910569 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.910569,
+      0.589754
+    ],
+    "measured": [
+      0.3821142000000001,
+      1.4959302
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The trapezoid height is 0.382114 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.382114,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure the height between the base and top of a trapezoidal face."
+  },
+  {
+    "id": 6,
+    "intent": "The trapezoidal face is shifted along the x-axis by 0.026423 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.026423,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure the offset of the center of a face relative to the part's origin or axis."
+  },
+  {
+    "id": 7,
+    "intent": "The prism is extruded to a width of 0.589754 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.589754,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the extrusion width (thickness) of a prism that is not a rectangle."
+  }
+]

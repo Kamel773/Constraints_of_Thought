@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n# Octagon parameters\nside_length = 1.00328\nnum_sides = 8\n# Compute the radius of the circumscribed circle\nradius = side_length / (2 * math.sin(math.pi / num_sides))\n# Create octagon in the XY plane\noctagon = cq.Workplane(\"XY\").polygon(sides=num_sides, radius=radius)\n# Extrude to specified height\nsolid = octagon.extrude(0.271665)\n# Rotate 22.4 deg about Z, then -90 deg about X\nsolid = solid.rotate((0, 0, 0), (0, 0, 1), 22.4)\nsolid = solid.rotate((0, 0, 0), (1, 0, 0), -90)\n# Translate to specified position\nsolid = solid.translate((-0.176576, 0, 0.286546))\n# Export to STL\nsolid.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

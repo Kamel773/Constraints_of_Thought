@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Pipe length",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.1875,
+      0.1875
+    ],
+    "measured": [
+      0.1875002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Pipe height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Internal padding",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to directly measure the internal padding of the pipe"
+  },
+  {
+    "id": 6,
+    "intent": "Rotation around x-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to measure the rotation of the part around the x-axis"
+  }
+]

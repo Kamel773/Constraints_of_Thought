@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length len = 0.00875, width wid = 0.74801, and height h = 0.03125, with a rectangular cutout of width cutout_w = 0.1625 and height cutout_h = 0.0125 positioned cutout_x = 0.01875 from the left edge along the bottom right side.",
+  "state_parameters": [
+    "len",
+    "wid",
+    "h",
+    "cutout_w",
+    "cutout_h",
+    "cutout_x"
+  ],
+  "hard_constraints": [
+    "Base solid is a rectangle of length len = 0.00875, width wid = 0.74801, height h = 0.03125",
+    "Base rectangle is aligned with its lower left corner at the origin (0, 0, 0)",
+    "Rectangular cutout has width cutout_w = 0.1625, height cutout_h = 0.0125",
+    "Cutout is positioned such that its lower left corner is at (cutout_x = 0.01875, y = 0, z = 0)",
+    "Cutout fully penetrates the solid in the height direction (z = h)",
+    "Cutout width is approximately 1/4th the base length (cutout_w \u2248 len/4)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

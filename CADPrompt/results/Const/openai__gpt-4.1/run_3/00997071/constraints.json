@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the main rectangle to serve as the body of the puzzle piece.",
+      "constraint": "rect1.length == 0.636792 \u2227 rect1.width == 0.56638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the tabs (side rectangles) that will extend from the main rectangle.",
+      "constraint": "rect2.length == (0.636792 + 2*0.113207) \u2227 rect2.width == 0.141509"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first tab rectangle centered along one long edge (top) of the main rectangle, so it is aligned horizontally and centered.",
+      "constraint": "center(rect2, rect1.length) \u2227 align(rect2.bottom, rect1.top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second tab rectangle centered along the opposite long edge (bottom) of the main rectangle, mirrored to the first tab.",
+      "constraint": "center(rect3, rect1.length) \u2227 align(rect3.top, rect1.bottom)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the main rectangle and both tab rectangles into a single 2D profile.",
+      "constraint": "profile == union(rect1, rect2, rect3)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the combined profile to give the object thickness, forming a 3D body.",
+      "constraint": "extrude(profile, height == 0.099057)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create a circular hole at the center of the extruded object to complete the puzzle piece appearance.",
+      "constraint": "circle.diameter == 0.318396 \u2227 center(circle) == center(profile) \u2227 cut_through(circle, extruded_body)"
+    }
+  ]
+}

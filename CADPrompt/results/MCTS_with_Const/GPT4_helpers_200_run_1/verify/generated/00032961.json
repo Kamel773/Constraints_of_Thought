@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "intent": "The object must be a single solid part.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The plate must be extruded by 0.05357 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.05357,
+    "measured": [
+      0.053570209532203726,
+      0.053618295888004104,
+      0.053594877681167614,
+      0.05360737262461527,
+      0.05360650525967695,
+      0.05359160107000575
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There must be two holes with a diameter of 0.080357 units on top.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each hole must be near the center of a semi-circular end (not exactly centered on the part).",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to measure the offset of each hole from the center of its respective semi-circular end."
+  }
+]

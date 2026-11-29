@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define symbolic parameters: length=0.725228, height=0.103604, offset=length/4+0.0155=0.196807. Define 2D profile vertices: v0=(0,0), v1=(length,0), v2=(0.932436,offset), v3=(1.05676,length/2), v4=(0.932436,length-offset), v5=(length,length), v6=(0,length). Create a 2D workplane. Draw a Polyline through v0, v1, v2, v3, v4, v5, v6, and close the loop. Extrude the closed 2D profile by height perpendicular to the plane. Assign the solid to variable result. Export result as STL to 'CTP.stl'.",
+  "final_answer": "import cadquery as cq; length=0.725228; height=0.103604; offset=length/4+0.0155; v0=(0,0); v1=(length,0); v2=(0.932436,offset); v3=(1.05676,length/2); v4=(0.932436,length-offset); v5=(length,length); v6=(0,length); pts=[v0,v1,v2,v3,v4,v5,v6]; result=cq.Workplane('XY').polyline(pts).close().extrude(height); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle representing the base profile with the specified length and width.",
+      "constraint": "length == 0.74999 \u2227 width == 0.73843"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply corner rounding to the rectangle to make it a rounded square.",
+      "constraint": "corner_radius > 0 \u2227 all_corners_rounded(rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the rounded rectangle to the desired height.",
+      "constraint": "extrude_height == 0.11078"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply a fillet to all side edges of the extruded solid for smoothness.",
+      "constraint": "fillet_radius == 0.038 \u2227 fillet_edges == side_edges"
+    }
+  ]
+}

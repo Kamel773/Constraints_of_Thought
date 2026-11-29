@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a closed 2D profile consisting of a central rectangle (representing a square with length and width), with two identical small rectangles attached and centered on the left and right edges, then extrude to specified depth.",
+  "state_parameters": [
+    "square_length",
+    "square_width",
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "square_length = 1.1056",
+    "square_width = 1.22951",
+    "rect_length = 1.76342",
+    "rect_width = 0.368852",
+    "rect_height = 2 * rect_width",
+    "center of main square at (0, 0)",
+    "left rectangle center at (-(square_length/2 + rect_length/2), 0)",
+    "right rectangle center at ((square_length/2 + rect_length/2), 0)",
+    "rectangles aligned such that their length is parallel to x-axis, width is parallel to y-axis",
+    "all rectangles (main and sides) are coplanar in the XY plane and joined into a single closed sketch",
+    "profile is a single closed loop suitable for extrusion",
+    "extrude_depth = 0.122951",
+    "extrusion is normal to sketch plane (along +Z direction)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

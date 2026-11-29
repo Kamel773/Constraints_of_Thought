@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base plate with the specified base width and length for the trapezoid.",
+      "constraint": "width == 0.767871 \u2227 length == 0.012814"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a top plate with the specified top width and length for the trapezoid.",
+      "constraint": "width == 1.04978 \u2227 length == 0.012814"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the base and top plates to the specified height, creating the trapezoidal shape.",
+      "constraint": "height == 0.576632 \u2227 aligned(base, top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the trapezoid for proper orientation.",
+      "constraint": "centered(trapezoid) \u2227 orientation == standard"
+    },
+    {
+      "step_id": 5,
+      "intent": "Apply any necessary translation adjustments to the trapezoid.",
+      "constraint": "translation_x == 0 \u2227 translation_y == 0 \u2227 translation_z == 0"
+    }
+  ]
+}

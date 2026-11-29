@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 0.75, width 0.5, height 0.375, and a semi-circular cutout with diameter 0.5357 extruded from one of the long sides, the flat edge of the semi-circle aligned with the side face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_diameter",
+    "cutout_radius",
+    "cutout_depth"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.5",
+    "height = 0.375",
+    "cutout_diameter = 0.5357",
+    "cutout_radius = cutout_diameter / 2",
+    "rectangle is extruded along the Z axis",
+    "semi-circular profile has radius = cutout_radius",
+    "semi-circular cutout is sketched on one of the rectangle's long (length) side faces",
+    "semi-circular flat edge is coincident with the rectangle's side face",
+    "semi-circular profile is centered along the thickness of the rectangle (centered on Y axis of the side face)",
+    "cutout_depth = height",
+    "semi-circular cutout is extruded negatively through the entire thickness of the rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

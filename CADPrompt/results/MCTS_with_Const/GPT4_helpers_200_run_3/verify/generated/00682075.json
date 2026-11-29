@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid for the three-step pedestal",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the model is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base level rectangle has dimensions 0.75 units length and 0.5 units width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the dimensions of the base feature of a stepped pedestal"
+  },
+  {
+    "id": 4,
+    "intent": "Second step rectangle has dimensions 0.5 units length (0.75-0.25) and 0.5 units width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the dimensions of the middle step feature"
+  },
+  {
+    "id": 5,
+    "intent": "Third step rectangle has dimensions 0.25 units length (0.75-0.25*2) and 0.5 units width",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.25,
+      0.5
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Extrude the profile by 0.25 units",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.25,
+    "measured": 0.6666667555555319,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Translate the object to (0.375, -0.25, -0.020659)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure absolute translation or position of the part"
+  }
+]

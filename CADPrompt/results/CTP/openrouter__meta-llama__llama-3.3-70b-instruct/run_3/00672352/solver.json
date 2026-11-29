@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.75 and width 0.375, Extrude to height 0.015611, Cut centered cylinder of radius 0.09375/2 at position (0.75 - 0.015625 - 0.09375/2, 0.375 - 0.015625 - 0.09375/2) on the top face",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.375).extrude(0.015611).faces('>Z').hole(0.09375/2, 0.75 - 0.015625 - 0.09375/2, 0.375 - 0.015625 - 0.09375/2); result.val().exportStl('CTP.stl')"
+}

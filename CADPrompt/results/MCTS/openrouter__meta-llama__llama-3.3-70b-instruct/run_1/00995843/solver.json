@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of a circle with a diameter of 0.567213 units\nresult = (cq.Workplane(\"XY\").circle(0.283607 / 2).extrude(0.5625))\n\n# Draw another circle centered at the same point with a diameter of 0.283044 units, which is half the diameter of the original circle, on the top face of the cylinder\nresult = result.faces(\"<Z\").workplane().circle(0.283607 / 4).extrude(0.1875)\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

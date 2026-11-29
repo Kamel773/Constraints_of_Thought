@@ -1,0 +1,4 @@
+{
+  "reasoning": "Start with a new workplane on the XY plane at Z=0; sketch a rectangle centered at the origin with width=0.01705 and length=0.19091; extrude symmetrically in the Z direction by height=0.75/2 up and 0.75/2 down to center the prism at the origin.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.19091, 0.01705, 0.75, centered=(True, True, True)); result.val().exportStl('CTP.stl')"
+}

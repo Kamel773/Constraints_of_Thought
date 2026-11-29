@@ -1,0 +1,16 @@
+from cadquery import cq
+
+# Define the rectangle
+rect = cq.Workplane("XY").rect(1.5, 17559).extrude(0.546823)
+
+# Define the circular hole
+hole = cq.Workplane("XY").circle(0.31003 / 2).extrude(0.546823)
+
+# Cut out the holes
+result = rect - hole.translate((0.446488,0.050167, 0)) - hole.translate((0.446488 + 0.301003 + 0.050167,0.050167, 0)) - hole.translate((0.446488 +2 * (0.301003 + 0.050167), 0.050167, 0))
+
+# Rotate the final part
+final_part = result.rotate((0, 0, 0), (0,0, 1), 180)
+
+# Save the output
+final_part.val().exportStl("CoT.stl")

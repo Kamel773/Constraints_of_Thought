@@ -1,0 +1,33 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two perpendicular rectangular solids representing a door and its hinge, connected at one edge with specified dimensions and orientation.",
+  "state_parameters": [
+    "door_length",
+    "door_width",
+    "door_height",
+    "hinge_length",
+    "hinge_width",
+    "hinge_height",
+    "hinge_padding"
+  ],
+  "hard_constraints": [
+    "door_length = 0.416808",
+    "door_width = 0.033235",
+    "door_height = 0.75",
+    "hinge_length = 0.211685",
+    "hinge_width = 0.065736",
+    "hinge_height = 0.411987",
+    "hinge_padding = 0.0065309",
+    "door rectangle is extruded along Z axis from base Z=0 to Z=door_height",
+    "door rectangle profile is centered at the origin in the X-Y plane",
+    "hinge rectangle is extruded along X axis from base X=0 to X=hinge_height",
+    "hinge rectangle profile is centered at the same Y,Z as the door, but lies in the Y-Z plane",
+    "hinge rectangle is rotated 90 degrees about the Z axis relative to the door",
+    "hinge rectangle is translated such that its minimum Z coordinate is hinge_padding above the base of the door rectangle (Z=0)",
+    "hinge rectangle is positioned so that its edge coincides and connects fully with one width edge of the door rectangle",
+    "hinge_length \u2248 door_length / 2",
+    "hinge_width \u2248 door_width * 2"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Produce a valid CAD model",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Set the overall dimensions of the pipe to 0.1875 x 0.1875 x 0.75 units after rotation",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.1875,
+      0.75,
+      0.1875
+    ],
+    "measured": [
+      0.18750020000000006,
+      0.7500002,
+      0.18750020000000014
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Ensure the pipe has an internal padding of 0.014063 units on all sides",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to check internal wall thickness or internal offset"
+  }
+]

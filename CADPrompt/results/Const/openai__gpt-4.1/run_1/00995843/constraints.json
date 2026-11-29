@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base circle sketch for the main cylinder to define its footprint.",
+      "constraint": "circle.diameter == 0.567213 \u2227 circle.center == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base circle to form the main cylinder body.",
+      "constraint": "extrude(circle, height == 0.5625, direction == +Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the main cylinder, sketch a secondary centered circle for the upper tier.",
+      "constraint": "circle2.diameter == 0.266022 \u2227 circle2.center == (0, 0) \u2227 circle2.plane == top_face(main_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the second circle upward to form the smaller top cylinder.",
+      "constraint": "extrude(circle2, height == 0.1875, direction == +Z)"
+    }
+  ]
+}

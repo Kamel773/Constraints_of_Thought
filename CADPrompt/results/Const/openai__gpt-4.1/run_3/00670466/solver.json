@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define base length and height\ntriangle_base = 0.150756\ntriangle_height = 1.5\nextrude_height = 0.188445\n\n# Step 2: Define triangle vertices\nhalf_base = triangle_base / 2\nvertex1 = (-half_base, 0)\nvertex2 = (half_base, 0)\nvertex3 = (0, triangle_height)\n\n# Step 3: Sketch the triangle in the XY plane\ntriangle_wire = cq.Workplane(\"XY\").polyline([vertex1, vertex2, vertex3, vertex1]).close()\n\n# Step 4: Extrude the triangle\nresult = triangle_wire.extrude(extrude_height)\n\n# Export as STL\nresult.val().exportStl(\"Const.stl\")"
+}

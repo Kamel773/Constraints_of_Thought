@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.1875, 0.1875, 0.75).cut(cq.Workplane('XY').box(0.159374, 0.159374, 0.75)); result = result.rotate((0,0,0), (1,0,0), 90); result.val().exportStl('CoV.stl')

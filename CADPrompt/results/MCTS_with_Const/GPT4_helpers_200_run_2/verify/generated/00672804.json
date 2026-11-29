@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part must be valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Square with length and width of 1.5 units each",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude to a height of 0.1125 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.1125,
+    "measured": [
+      0.1125468226998776
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Create a very small hole in the center with a diameter of 0.15 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The 0.15 unit diameter hole must be centered on top face",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.015,
+    "measured": 3.585124328786625e-16,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The 0.15 unit diameter hole must go through the part",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

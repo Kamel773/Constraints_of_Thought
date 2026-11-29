@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with corners (0,0), (0.75,0), (0.75,0.75), (0,0.75) in X-Y plane at Z=0; Extrude rectangle along Z-axis by 0.25 units; On top face at Z=0.25, sketch rectangle with corners (0.6,0.6), (0.75,0.6), (0.75,0.75), (0.6,0.75); Cut this rectangle by extruding negatively along Z-axis by 0.5 units.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75,0.75).extrude(0.25).faces('>Z').workplane().rect(0.15,0.15,center=False).transformed(offset=(0.6,0.6,0)).cutBlind(-0.5); result.val().exportStl('CTP.stl')"
+}

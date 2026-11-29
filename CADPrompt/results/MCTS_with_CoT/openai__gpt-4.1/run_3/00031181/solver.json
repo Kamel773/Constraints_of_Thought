@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.61135\nwidth = 0.36026\nheight = 0.33843\nresult = cq.Workplane('XY').box(length, width, height, centered=(True, True, True))\ncenter = result.val().Center()\nassert abs(center.x) < 1e-9 and abs(center.y) < 1e-9 and abs(center.z) < 1e-9, 'Box is not centered at the origin.'\nbounds = result.val().BoundingBox()\nassert abs(bounds.xmax - bounds.xmin - length) < 1e-6, 'Length does not match.'\nassert abs(bounds.ymax - bounds.ymin - width) < 1e-6, 'Width does not match.'\nassert abs(bounds.zmax - bounds.zmin - height) < 1e-6, 'Height does not match.'\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and length 0.46077, Sketch rectangle of width 0.75 and length 0.46077, Rotate second rectangle by 120 degrees, Union rectangles to form single shape, Extrude to height 0.048077, Fillet edges to smooth",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.75, 0.46077).extrude(0.048077).union(cq.Workplane().rect(0.75, 0.46077).rotate((0,0,1), (0,0,0), 120).extrude(0.048077)); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 1.125, width 1.5, and height 0.06, featuring a centered rectangular slot on the top face with length 0.3825, width 0.7575, and depth 0.03.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "slot_length",
+    "slot_width",
+    "slot_depth"
+  ],
+  "hard_constraints": [
+    "base_length = 1.125",
+    "base_width = 1.5",
+    "base_height = 0.06",
+    "slot_length = 0.3825",
+    "slot_width = 0.7575",
+    "slot_depth = 0.03",
+    "slot_depth < base_height",
+    "base solid is a rectangle extruded along the Z axis from z=0 to z=base_height",
+    "slot is a rectangle extruded negatively by slot_depth from the top face (z=base_height)",
+    "slot rectangle is centered on the top face of the base solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

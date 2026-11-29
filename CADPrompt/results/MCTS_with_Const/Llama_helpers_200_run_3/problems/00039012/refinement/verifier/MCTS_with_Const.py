@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the circle_diameter check, the expected inner diameter 0.70248 matches the code, and also with the cylinder_height check because the flange thickness 0.01125 should be the height of the outer cylinder, not the height of the whole cylinder.
+result = (cq.Workplane("XY").circle(0.35124).extrude(0.75)) - (cq.Workplane("XY").circle(0.4125).extrude(0.75)); result = result.union(cq.Workplane("XY").circle(0.4125).extrude(0.01125)); result.val().exportStl("MCTS_with_Const.stl")

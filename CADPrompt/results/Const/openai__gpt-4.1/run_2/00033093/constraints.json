@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular plate as the base solid with specified dimensions.",
+      "constraint": "length == 1.16102 \u2227 width == 0.0729 \u2227 height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the position of the left hole to be 0.252909 units from the left edge and 0.595655 units from the top surface, centered along the width.",
+      "constraint": "center_x_left_hole == -0.5 * length + 0.252909 \u2227 center_y_left_hole == 0 \u2227 center_z_left_hole == 0.5 * height - 0.595655"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the position of the right hole to be 0.127776 units from the right edge and 0.595655 units from the top surface, centered along the width.",
+      "constraint": "center_x_right_hole == 0.5 * length - 0.127776 \u2227 center_y_right_hole == 0 \u2227 center_z_right_hole == 0.5 * height - 0.595655"
+    },
+    {
+      "step_id": 4,
+      "intent": "Both holes must be cylindrical and have a diameter of 0.072899 units, with axes parallel to the width (y-axis).",
+      "constraint": "diameter_left_hole == 0.072899 \u2227 diameter_right_hole == 0.072899 \u2227 axis_left_hole == axis_right_hole == y_axis"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the two holes through the plate at their defined positions and orientations.",
+      "constraint": "cut(cylinder(center_x_left_hole, center_y_left_hole, center_z_left_hole, diameter_left_hole, width)) \u2227 cut(cylinder(center_x_right_hole, center_y_right_hole, center_z_right_hole, diameter_right_hole, width))"
+    }
+  ]
+}

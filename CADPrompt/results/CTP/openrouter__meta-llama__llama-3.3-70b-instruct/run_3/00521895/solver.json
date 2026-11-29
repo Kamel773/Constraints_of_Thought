@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1and width 0.75, Extrude to height 0.75, Cut centered cylinder of radius 0.25 and height 0.75",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(1, 0.75).extrude(0.75).cut(cq.Workplane(\"XY\").circle(0.25).extrude(0.75)); result.val().exportStl(\"CTP.stl\")"
+}

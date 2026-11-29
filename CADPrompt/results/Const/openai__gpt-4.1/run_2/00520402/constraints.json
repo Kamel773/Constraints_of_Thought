@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the outer cylinder to define the external shape.",
+      "constraint": "cylinder.height == 0.75 \u2227 cylinder.diameter == 0.078575"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the cylinder by subtracting an inner coaxial cylinder.",
+      "constraint": "inner_cylinder.height == 0.75 \u2227 inner_cylinder.diameter == 0.058318 \u2227 concentric(inner_cylinder, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a semi-circular cutting tool with a diameter slightly larger than the outer cylinder to ensure a clean cut.",
+      "constraint": "cut_shape.type == semicircle \u2227 cut_shape.diameter == 0.078654 \u2227 thickness \u2265 0.078575"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the semi-circular cut so its flat face is aligned with the cylinder\u2019s axis and centered at the cylinder\u2019s mid-height.",
+      "constraint": "center(cut_shape) == center(cylinder) \u2227 align_flat_face(cut_shape, axis_of(cylinder)) \u2227 midplane(cut_shape) == midplane(cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the positioned semi-circular cut from the hollow cylinder to achieve the final geometry.",
+      "constraint": "final_shape == subtract(cylinder, cut_shape)"
+    }
+  ]
+}

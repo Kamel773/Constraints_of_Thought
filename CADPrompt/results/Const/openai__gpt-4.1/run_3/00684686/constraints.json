@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular plate as the main body with specified length, width, and height.",
+      "constraint": "length == 0.231564 \u2227 width == 0.028954 \u2227 height == 0.926255"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a smaller rectangle to define the hole, making it 1/4th the length and height of the main rectangle.",
+      "constraint": "hole_length == 0.12897 \u2227 hole_height == 0.479215"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the smaller rectangle at the bottom face of the plate, leaving a gap of 0.005463 units from the bottom edge.",
+      "constraint": "distance(bottom_edge(plate), bottom_edge(hole)) == 0.005463 \u2227 aligned_left(hole, plate) \u2227 aligned_right(hole, plate)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular hole by extruding the smaller rectangle negatively through the plate.",
+      "constraint": "cut(hole, plate) \u2227 extrusion_depth(hole) >= plate_height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the entire part for final placement.",
+      "constraint": "translate(part, x == -0.050509 \u2227 y == -0.014477 \u2227 z == 0.286873)"
+    }
+  ]
+}

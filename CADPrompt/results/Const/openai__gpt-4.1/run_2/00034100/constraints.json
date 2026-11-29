@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the base with specified dimensions.",
+      "constraint": "length == 0.47368 \u2227 width == 0.31579 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position a cylinder above the center of the rectangle to represent the hole.",
+      "constraint": "cylinder.diameter == 0.196206 \u2227 aligned(cylinder.center, block.center.xy) \u2227 cylinder.top.z == block.top.z - 0.146132"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the cylinder downward to cut a circular hole through the block.",
+      "constraint": "extrude(cylinder, direction == -z, depth >= block.height) \u2227 subtract(cylinder, block)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a thin slit starting from the top of the circular hole extending to the nearest short edge.",
+      "constraint": "slit.width == 0.007895 \u2227 slit.length == distance(hole.edge, block.shortEdge) \u2227 aligned(slit.centerline, block.center.x) \u2227 slit.start == hole.perimeter.top \u2227 slit.end == block.shortEdge.top"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the slit downward from the top surface to a specified depth.",
+      "constraint": "extrude(slit, direction == -z, depth == 0.196132) \u2227 slit.top.z == block.top.z \u2227 subtract(slit, block)"
+    }
+  ]
+}

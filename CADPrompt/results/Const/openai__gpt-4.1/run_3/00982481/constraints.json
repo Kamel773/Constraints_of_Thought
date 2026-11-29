@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base cylinder with specified height and diameter to define the main body.",
+      "constraint": "cylinder.height == 0.681818 \u2227 cylinder.diameter == 0.681818"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the cylinder to ensure the body is a solid 3D object with the given dimensions.",
+      "constraint": "extrusion(cylinder) \u2227 solid(cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a larger circle to serve as the profile for a second cylindrical segment near the top.",
+      "constraint": "circle.diameter == 1.5 \u2227 center(circle) == center(cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the larger circle at the top face of the first cylinder to prepare for the next extrusion.",
+      "constraint": "z(circle) == top_face(cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the larger circle to form a secondary cylinder segment with specified height.",
+      "constraint": "extrude(circle, height=0.252273) \u2227 aligned(axis(circle), axis(cylinder))"
+    }
+  ]
+}

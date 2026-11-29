@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular part of the pentagon has a height of 0.2727275 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.2727275,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The rectangular part of the pentagon has a length of 0.477273 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the rectangular part of the pentagon"
+    },
+    {
+      "id": 6,
+      "intent": "The pentagonal prism has a width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the width of the pentagonal prism"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The triangular part of the pentagon has a base length of 0.204545 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.204545,
+          null
+        ],
+        "reason": ""
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.204545, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "7a01b4958bf1edb17237e8de3573a0756a5ac3454bc4e094d27d7977fd2c43af",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular part of the pentagon has a height of 0.2727275 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.2727275,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The rectangular part of the pentagon has a length of 0.477273 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the rectangular part of the pentagon"
+    },
+    {
+      "id": 6,
+      "intent": "The pentagonal prism has a width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the width of the pentagonal prism"
+    }
+  ],
+  "lint_rejections": []
+}

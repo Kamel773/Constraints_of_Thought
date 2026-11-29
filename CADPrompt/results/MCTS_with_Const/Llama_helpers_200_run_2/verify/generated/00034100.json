@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular block",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.47368,
+      0.31579,
+      0.75
+    ],
+    "measured": [
+      0.47368020000000055,
+      0.3158200909885578,
+      0.7500300909885578
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a cylinder with a specific diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.196206,
+    "measured": [
+      0.196206,
+      0.196206
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Position the cylinder above the midpoint of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.196206; found 0"
+  },
+  {
+    "id": 4,
+    "intent": "Position the top of the cylinder below the top surface of the rectangle",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.146132,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "Create a circular hole through the block",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Create a thin slit with a specific width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for measuring a thin slit"
+  },
+  {
+    "id": 7,
+    "intent": "Ensure the part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

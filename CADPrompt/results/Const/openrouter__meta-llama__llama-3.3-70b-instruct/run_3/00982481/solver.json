@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import Assembly, cq\n\ncq = cq()\n\n# Step 1: Create a cylinder with specified dimensions\nresult = cq.Workplane('XY').circle(0.340909).extrude(0.681818)\n\n# Step 2: Extrude the cylinder to form a 3D shape (already done in step 1)\n\n# Step 3: Create a circle with a larger diameter near the top of the cylinder\ncircle = cq.Workplane('XY').circle(0.75).center(0, 0, 0.681818 - 0.1)\n\n# Step 4: Extrude the circle to form another cylindrical segment\ncylinder2 = circle.extrude(0.252273)\n\n# Combine the two cylinders\nresult = result.union(cylinder2)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

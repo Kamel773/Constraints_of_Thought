@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "Create a cylinder with a height of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "Create three circular holes with a diameter of 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "One solid part in the final assembly",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Position one hole near the top of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the distance of a hole from the top face"
+    },
+    {
+      "id": 7,
+      "intent": "Position two holes near the bottom, at 0.004167 units and 0.123228 units from the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the distance of individual holes from the bottom edge"
+    },
+    {
+      "id": 8,
+      "intent": "Position the top hole at 0.06399 units from the top edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the offset of a hole from the top edge"
+    },
+    {
+      "id": 9,
+      "intent": "Rotate and translate the final assembly for proper orientation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the orientation or translation of the part"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2b21ec9ff4223fd8bd958d4d0daa45ab2cde41de1783fc53034290802772e64e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "Create a cylinder with a height of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "Create three circular holes with a diameter of 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "One solid part in the final assembly",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Position one hole near the top of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the distance of a hole from the top face"
+    },
+    {
+      "id": 7,
+      "intent": "Position two holes near the bottom, at 0.004167 units and 0.123228 units from the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the distance of individual holes from the bottom edge"
+    },
+    {
+      "id": 8,
+      "intent": "Position the top hole at 0.06399 units from the top edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the offset of a hole from the top edge"
+    },
+    {
+      "id": 9,
+      "intent": "Rotate and translate the final assembly for proper orientation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the orientation or translation of the part"
+    }
+  ],
+  "lint_rejections": []
+}

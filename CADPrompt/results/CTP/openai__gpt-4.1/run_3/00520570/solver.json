@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: base_width=0.767871, top_width=1.04978, trapezoid_height=0.576632, prism_length=0.012814; Compute base_y=-trapezoid_height/2, top_y=trapezoid_height/2; Define four 2D points in XY plane for isosceles trapezoid: (-base_width/2,base_y), (base_width/2,base_y), (top_width/2,top_y), (-top_width/2,top_y); Create a closed 2D wire from these points; Extrude the wire symmetrically along the Z axis by prism_length (extrude with both=True); Assign to result; Export as STL.",
+  "final_answer": "import cadquery as cq;base_width=0.767871;top_width=1.04978;trapezoid_height=0.576632;prism_length=0.012814;base_y=-trapezoid_height/2;top_y=trapezoid_height/2;pts=[(-base_width/2,base_y),(base_width/2,base_y),(top_width/2,top_y),(-top_width/2,top_y)];result=cq.Workplane('XY').polyline(pts).close().extrude(prism_length, both=True);result.val().exportStl('CTP.stl')"
+}

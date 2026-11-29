@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create the first rectangular base plate with specified dimensions.\nfirst_rect = (cq.Workplane(\"XY\")\n                 .rect(0.75, 0.75)\n                 .extrude(0.00195))\n\n# Create the second smaller rectangle with specified dimensions.\nsecond_rect = (cq.Workplane(\"XY\")\n                 .rect(0.281257, 0.0625)\n                 .extrude(0.00195))\n\n# Position the second rectangle to connect to the right edge of the first rectangle,\n# starting halfway up its height.\nresult = (first_rect\n          .union(second_rect.translate((0.75, (0.00195 / 2) - (0.00195 / 2), 0))))\n\n# Save the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

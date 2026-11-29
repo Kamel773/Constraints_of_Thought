@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle with the specified length, width, and height to serve as the main body.",
+      "constraint": "length == 0.333015 \u2227 width == 0.908225 \u2227 height == 0.006055"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a square cutout for one corner with the specified size matching the plate height.",
+      "constraint": "cutout_side == 0.090822 \u2227 cutout_height == 0.006055"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first cutout at the bottom-left corner, aligned with the main rectangle's minimum X and minimum Y faces.",
+      "constraint": "align(min_x(cutout), min_x(rectangle)) \u2227 align(min_y(cutout), min_y(rectangle))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second cutout at the bottom-right corner, aligned with the main rectangle's maximum X and minimum Y faces.",
+      "constraint": "align(max_x(cutout), max_x(rectangle)) \u2227 align(min_y(cutout), min_y(rectangle))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the third cutout at the top-left corner, aligned with the main rectangle's minimum X and maximum Y faces.",
+      "constraint": "align(min_x(cutout), min_x(rectangle)) \u2227 align(max_y(cutout), max_y(rectangle))"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the fourth cutout at the top-right corner, aligned with the main rectangle's maximum X and maximum Y faces.",
+      "constraint": "align(max_x(cutout), max_x(rectangle)) \u2227 align(max_y(cutout), max_y(rectangle))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract all four corner cutouts from the main rectangle to create the final object.",
+      "constraint": "final_object == rectangle \u2212 (cutout_1 \u222a cutout_2 \u222a cutout_3 \u222a cutout_4)"
+    }
+  ]
+}

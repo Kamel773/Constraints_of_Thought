@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first cylinder with specified height and diameter",
+      "constraint": "height_1 == 0.248985 \u2227 diameter_1 == 0.192096"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second cylinder with the same height but smaller diameter, connected to the center of the first cylinder's base",
+      "constraint": "height_2 == 0.220645 \u2227 diameter_2 == 0.13302 \u2227 aligned(center_2, center_1_base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the third cylinder with a shorter height and larger diameter, connected to the center of the second cylinder's other base",
+      "constraint": "height_3 == 0.070261 \u2227 diameter_3 == 0.250707 \u2227 aligned(center_3, center_2_other_base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small circular cut-out with specified height and diameter, centered through the entire assembly",
+      "constraint": "height_cut == 0.539891 \u2227 diameter_cut == 0.098666 \u2227 centered(cut, assembly)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine all cylinders and subtract the cut-out to form the final object",
+      "constraint": "object == (cylinder_1 \u222a cylinder_2 \u222a cylinder_3) - cut_out"
+    }
+  ]
+}

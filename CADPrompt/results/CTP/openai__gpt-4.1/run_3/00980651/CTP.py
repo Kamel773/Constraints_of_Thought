@@ -1,0 +1,1 @@
+import cadquery as cq; import math; hex_side_length=1.47802; hex_sides=6; hex_height=0.5; cyl_diameter=1.2; cyl_radius=cyl_diameter/2; cyl_height=hex_height/2; result=cq.Workplane('XY').polygon(hex_sides,2*hex_side_length/math.sqrt(3)).extrude(hex_height).faces('>Z').workplane().circle(cyl_radius).extrude(cyl_height); result.val().exportStl('CTP.stl')

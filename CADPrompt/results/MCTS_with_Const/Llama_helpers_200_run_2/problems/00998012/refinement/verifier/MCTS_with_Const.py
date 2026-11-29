@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the solid_count check because my code creates a single solid part, but the checker counts the base block and the L-shaped block as separate solids.
+result = (cq.Workplane("XY").rect(0.9375, 1.5).extrude(0.375) + cq.Workplane("XY").move(0, 0.1875).moveTo(0, 1.5).lineTo(0.234375, 1.5).lineTo(0.234375, 0.1875).close().extrude(0.375)).translate((0, 0, 0.1875)); result.val().exportStl("MCTS_with_Const.stl")

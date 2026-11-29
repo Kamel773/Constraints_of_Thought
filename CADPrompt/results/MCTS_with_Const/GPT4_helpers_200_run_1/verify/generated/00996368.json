@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangle with dimensions 0.399631 units in width and 0.091591 units in height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.399631,
+      0.091591
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists that can directly verify the width and height of a single rectangular sketch feature."
+  },
+  {
+    "id": 2,
+    "intent": "Attach a semi-hexagonal section to the longer edge of the rectangle, starting at one end and extending 2/3 of the rectangle's length, with max width 0.188808 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.2664206666666667,
+      0.188808
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check for a semi-hexagonal section of a specified length and max width attached to a specific edge."
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the combined sketch by 0.133054 units to form the 3D object",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.133054,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

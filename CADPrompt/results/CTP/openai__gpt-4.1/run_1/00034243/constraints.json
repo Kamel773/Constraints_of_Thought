@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter main_diameter and height main_height, with four through holes of diameter hole_diameter arranged in a square layout, each offset by hole_offset from the center, the square rotated 45 degrees about the cylinder axis, then rotate the part 90 degrees about the Y-axis and center it in 3D space.",
+  "state_parameters": [
+    "main_diameter",
+    "main_height",
+    "hole_diameter",
+    "padding",
+    "hole_offset"
+  ],
+  "hard_constraints": [
+    "main_diameter = 1.5",
+    "main_height = 0.1",
+    "hole_diameter = 0.1124",
+    "padding = 0.041187",
+    "main_radius = main_diameter/2",
+    "hole_radius = hole_diameter/2",
+    "hole_offset = main_radius - hole_radius - padding",
+    "Create a right circular cylinder with radius = main_radius and height = main_height, axis along Z, base centered at (0, 0, 0)",
+    "Create four through holes, each hole is a cylinder with radius = hole_radius and height >= main_height, axis parallel to Z",
+    "Locate hole centers at (\u00b1hole_offset, \u00b1hole_offset, 0) before rotation",
+    "Rotate the four-hole square pattern 45 degrees about the Z-axis",
+    "Subtract the four holes from the main cylinder",
+    "Rotate the entire result 90 degrees about the Y-axis, moving the cylinder axis from Z to X",
+    "Translate the result to center it at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

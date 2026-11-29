@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large cylinder with specified dimensions",
+      "constraint": "diameter_large_cylinder == 0.059646 \u2227 height_large_cylinder == 0.750036"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the large cylinder to create a 3D object",
+      "constraint": "extruded_large_cylinder == extrude(cylinder(diameter_large_cylinder, height_large_cylinder))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the diameter of the smaller cylinder",
+      "constraint": "diameter_small_cylinder == diameter_large_cylinder / 2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the length of the smaller cylinder",
+      "constraint": "length_small_cylinder == 5 * height_large_cylinder"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the smaller cylinder with calculated dimensions",
+      "constraint": "small_cylinder == cylinder(diameter_small_cylinder, length_small_cylinder)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the smaller cylinder at the bottom of the large cylinder",
+      "constraint": "aligned(small_cylinder, extruded_large_cylinder) \u2227 touching(bottom(small_cylinder), bottom(extruded_large_cylinder))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Combine the large and small cylinders into a single object",
+      "constraint": "final_object == union(extruded_large_cylinder, small_cylinder)"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single solid part after all operations.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base box has a length of 1.10769 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 1.10769,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures individual block length after further features are added."
+  },
+  {
+    "id": 4,
+    "intent": "The base box has a width of 0.474725 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.474725,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures individual block width after further features are added."
+  },
+  {
+    "id": 5,
+    "intent": "The base box has a height of 0.18989 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.18989,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures individual block height after further features are added."
+  },
+  {
+    "id": 6,
+    "intent": "The cylinder on top has a diameter of approximately half the base length.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 1.10769,
+    "measured": [
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The cylinder on top has a height equal to the base width.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.474725,
+    "measured": [
+      0.4748920077592008
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The connector box on top of the cylinder has the same diameter as the cylinder and half the height of the cylinder.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.553845,
+      0.553845
+    ],
+    "measured": [
+      0.5538452000000001,
+      0.5538452000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The connector box is centrally aligned on top of the cylinder.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for alignment between two features."
+  },
+  {
+    "id": 10,
+    "intent": "The inner cylinder subtracted has a diameter of 0.194358 units.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.194358,
+    "measured": [
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 11,
+    "intent": "The inner box subtracted has dimensions equal to the inner cylinder diameter and cuts through the center of the cylinder and connector.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.194358,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying subtractive feature shape or position beyond holes."
+  },
+  {
+    "id": 12,
+    "intent": "The arm is shaped as a polyline defined by given points and extruded along the width of the base.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for complex extruded polyline or for checking path-based features."
+  },
+  {
+    "id": 13,
+    "intent": "The whole assembly is rotated and translated to align and position it as required.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for overall part orientation or specific positioning."
+  }
+]

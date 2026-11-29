@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.375 \u2227 height == 0.015611"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position a circular hole in the top right corner with specified diameter and padding.",
+      "constraint": "hole_diameter == 0.09375\u2227 hole_padding_right == 0.015625 \u2227 hole_padding_top == 0.015625"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the hole with the top and right edges of the rectangle, considering the padding.",
+      "constraint": "aligned(hole, rectangle_top) \u2227 aligned(hole, rectangle_right) \u2227 hole_center_x == rectangle_width - hole_radius - hole_padding_right \u2227 hole_center_y == rectangle_height - hole_radius - hole_padding_top"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform a Boolean subtraction to create the hole in the rectangle.",
+      "constraint": "result == rectangle - hole"
+    }
+  ]
+}

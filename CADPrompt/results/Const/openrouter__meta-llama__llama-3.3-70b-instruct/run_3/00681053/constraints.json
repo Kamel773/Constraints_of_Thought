@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangle for the book cover.",
+      "constraint": "length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second rectangle for the other book cover.",
+      "constraint": "length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the second rectangle to form an obtuse angle with the first rectangle.",
+      "constraint": "aligned(rect1, rect2) \u2227 angle(rect1, rect2) > 90"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the sketch of the connected rectangles to create the book shape.",
+      "constraint": "extruded(rect1 \u222a rect2) \u2227 shared_edge(rect1, rect2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Apply transformations to position and orient the book correctly.",
+      "constraint": "translated(extruded_shape, (0, 0, 0)) \u2227 rotated(extruded_shape, (0, 0, 0))"
+    }
+  ]
+}

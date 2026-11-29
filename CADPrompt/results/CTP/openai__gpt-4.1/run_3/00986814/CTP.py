@@ -1,0 +1,1 @@
+import cadquery as cq; l=0.25; w=0.75; h=0.02; d=0.07; r=d/2; ch=0.04; ccd=d; base=cq.Workplane('XY').rect(l,w).extrude(h); cyl1=base.faces('>Z').workplane().center(-l/2+r,-ccd/2).circle(r).extrude(ch); cyl2=cyl1.faces('>Z').workplane().center(0,ccd).circle(r).extrude(ch); result=cyl2; result.val().exportStl('CTP.stl')

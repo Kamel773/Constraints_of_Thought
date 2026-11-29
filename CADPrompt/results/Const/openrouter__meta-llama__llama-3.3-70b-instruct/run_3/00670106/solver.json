@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import Assembly, Color\n\n# Create a new CADQuery assembly to define the short cylinder.\nassembly = Assembly()\n\n# Define the cylinder's dimensions: diameter and height.\ndiameter = 1.5\nheight = 0.440903\n\n# Create the cylinder with the specified dimensions, oriented along the X-axis.\ncylinder = assembly.cylinder(diameter/2, height, axis='x')\n\n# Combine the cylinder into the assembly, ensuring it's the sole component.\nassembly = Assembly()\nassembly.add(cylinder)\n\n# Finalize the CAD object by resolving the assembly.\ncad_object = assembly\n\ncad_object.val().exportStl(\"Const.stl\")"
+}

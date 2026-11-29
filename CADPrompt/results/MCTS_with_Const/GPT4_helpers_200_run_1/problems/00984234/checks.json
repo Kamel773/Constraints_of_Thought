@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid shape",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face after cuts must have a width of 0.093103 units and a length of 0.124138 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.093103,
+        0.124138
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a step down from the top face to the lower base of 0.444828 units in length",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.444828,
+      "reason": "The step height is the length of the cutout rectangles"
+    },
+    {
+      "id": 5,
+      "intent": "The overall height (Z) of the part is 0.827586 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.982759,
+        0.124138,
+        0.827586
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The object is translated to be centered in width and adjusted in height by 0.077586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check translation/positioning relative to the origin"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "804b03f22cc78c3fa96069d7df41df3bbb008fd5d8ecc168f896614c504b3b15",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid shape",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face after cuts must have a width of 0.093103 units and a length of 0.124138 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.093103,
+        0.124138
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a step down from the top face to the lower base of 0.444828 units in length",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.444828,
+      "reason": "The step height is the length of the cutout rectangles"
+    },
+    {
+      "id": 5,
+      "intent": "The overall height (Z) of the part is 0.827586 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.982759,
+        0.124138,
+        0.827586
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The object is translated to be centered in width and adjusted in height by 0.077586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check translation/positioning relative to the origin"
+    }
+  ],
+  "lint_rejections": []
+}

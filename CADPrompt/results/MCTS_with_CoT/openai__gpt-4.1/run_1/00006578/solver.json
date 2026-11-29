@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.5\nwidth = 1.02857\nheight = 0.17143\nhole_dia = 0.095635\ninset_x = 0.263507\ninset_y = 0.219429\n# Create the base rectangular prism\nresult = cq.Workplane(\"XY\").box(length, width, height)\n# Calculate hole centers (relative to box center)\nhole_centers = [\n    (-(length/2 - inset_x), -(width/2 - inset_y)),  # Bottom-left\n    (length/2 - inset_x, -(width/2 - inset_y)),     # Bottom-right\n    (length/2 - inset_x, width/2 - inset_y),        # Top-right\n    (-(length/2 - inset_x), width/2 - inset_y)      # Top-left\n]\n# Drill the holes from the top face\nresult = result.faces(\">Z\").workplane().pushPoints(hole_centers).hole(hole_dia)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

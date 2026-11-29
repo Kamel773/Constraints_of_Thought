@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch for the base with specified length and width.",
+      "constraint": "length == 1.125 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular base to the specified height.",
+      "constraint": "extrude_height == 0.039474"
+    },
+    {
+      "step_id": 3,
+      "intent": "Determine the positions for the two holes on the left side, inset from the edges by specified distances.",
+      "constraint": "forall hole in {top, bottom}: hole.center.x == 0.108553 \u2227 (hole.center.y == 0.098684 \u2228 hole.center.y == (1.5 - 0.098684))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create two holes at the calculated top and bottom positions with the specified diameter.",
+      "constraint": "forall hole in {top, bottom}: hole.diameter == 0.059211 \u2227 hole.axis == base.axis"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the two holes through the base plate to complete the page with binder holes.",
+      "constraint": "forall hole in {top, bottom}: through_all(hole, base)"
+    }
+  ]
+}

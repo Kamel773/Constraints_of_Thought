@@ -1,0 +1,33 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "Bracket is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Sketch a 2D L-shaped profile on the XY plane that combines the main body and the top extension according to the specified dimensions.",
+      "Reason": "Creating a single L-shaped sketch ensures that the bracket is modeled as one continuous solid part, meeting the intent that the bracket is a single solid."
+    },
+    {
+      "id": 2,
+      "intent": "Bracket is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Extrude the 2D L-shaped profile along the bracket's width (0.015 units) to create a single continuous 3D solid.",
+      "Reason": "Extruding the L-shaped sketch forms a valid solid bracket, ensuring the shape is a single, unified part that satisfies the requirement for a valid solid."
+    },
+    {
+      "id": 3,
+      "intent": "Main body has a length of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper for measuring a specific segment of an L shape; overall_dims would include the top extension",
+      "Step": "Ensure that the main horizontal segment of the L-shaped bracket sketch is drawn with a length of 0.75 units before extrusion.",
+      "Reason": "Setting the main segment's length to 0.75 units directly satisfies the intent and constraint that the bracket's main body must have this precise length, ensuring geometric accuracy in subsequent steps."
+    }
+  ],
+  "checks_sha256": "4fdba010b2693349e1420a225fef400aa188f16ef56f3999efcb8d34a1f07c4c"
+}

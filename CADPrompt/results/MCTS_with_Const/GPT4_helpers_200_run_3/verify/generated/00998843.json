@@ -1,0 +1,96 @@
+[
+  {
+    "id": 1,
+    "intent": "The model is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle is 0.5 units in length and 0.75 units in width",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      0.5,
+      0.75,
+      0.3
+    ],
+    "measured": [
+      0.500000200000005,
+      0.7500311245359048,
+      0.300062049071801
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The upper rectangle on top is 0.5 units in length and 0.35 units in width",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.5,
+      0.35
+    ],
+    "measured": [
+      0.35000020000000454,
+      0.5000002000000006
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The height of the step (upper block) above the lower block is 0.15 units",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.15,
+    "measured": 0.15000000000000002,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "There is a circular hole with a diameter of 0.2 units through the center of the upper block",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The circular hole is centered on the upper block",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.2; found 0"
+  },
+  {
+    "id": 8,
+    "intent": "The 0.2 unit diameter hole passes through both the upper and lower blocks",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

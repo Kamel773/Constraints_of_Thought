@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").rect(0.06, 0.06).extrude(0.75) - cq.Workplane("XY").rect(0.06 - 2 * 0.0045, 0.06 - 2 * 0.0045).extrude(0.75); result.val().exportStl("CTP.stl")

@@ -1,0 +1,43 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a compound solid featuring a rectangular base with a central rectangular pocket, a centered raised rectangle, and two mirrored small rectangular features on top, all at specified dimensions and offsets.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "pocket_length",
+    "pocket_width",
+    "pocket_depth",
+    "second_rect_length",
+    "second_rect_width",
+    "second_rect_height",
+    "third_rect_length",
+    "third_rect_width",
+    "third_rect_height",
+    "third_rect_x_offset",
+    "third_rect_y_offset"
+  ],
+  "hard_constraints": [
+    "base_length = 1.5",
+    "base_width = 1.2",
+    "base_height = 0.147638",
+    "pocket_length = 0.975",
+    "pocket_width = 0.675",
+    "pocket_depth = 0.11811",
+    "pocket is centered on base in XY and cut downward by pocket_depth",
+    "second_rect_length = 1.25274",
+    "second_rect_width = 0.982742",
+    "second_rect_height = 0.041339",
+    "second rectangle is centered on top face of base",
+    "third_rect_length = 0.059055",
+    "third_rect_width = 0.11811",
+    "third_rect_height = 0.088583",
+    "third rectangle is placed on top face of second rectangle, at (x = -0.5*second_rect_length + third_rect_x_offset + 0.5*third_rect_length, y = -0.5*second_rect_width + third_rect_y_offset + 0.5*third_rect_width) relative to second rectangle center",
+    "third_rect_x_offset = 0.390573",
+    "third_rect_y_offset = 0.314204",
+    "a mirrored copy of the third rectangle is placed symmetrically on the opposite side along the X axis, maintaining same y offset and distance from edge",
+    "entire assembly is translated so that the base is centered at Z = base_height/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

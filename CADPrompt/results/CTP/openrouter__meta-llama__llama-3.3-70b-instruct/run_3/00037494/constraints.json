@@ -1,0 +1,26 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular pipe with an inner hole",
+  "state_parameters": [
+    "outer_width",
+    "outer_length",
+    "height",
+    "inside_padding",
+    "hole_depth"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.23077",
+    "outer_length = 0.23077",
+    "height = 0.75",
+    "inside_padding = 0.023077",
+    "inner_width = outer_width - 2 * inside_padding",
+    "inner_length = outer_length - 2 * inside_padding",
+    "hole_depth = height",
+    "outer_square is centered at the origin in the X-Z plane",
+    "inner_square is centered at the origin in the X-Z plane",
+    "outer_square is extruded positively along the Y-axis by height",
+    "inner_square is extruded negatively along the Y-axis by hole_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

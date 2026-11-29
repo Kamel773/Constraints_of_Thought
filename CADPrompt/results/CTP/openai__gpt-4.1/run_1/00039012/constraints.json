@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylindrical pipe with a thin flange at one end, using two concentric circular extrusions.",
+  "state_parameters": [
+    "inner_diameter",
+    "outer_diameter",
+    "pipe_height",
+    "flange_height"
+  ],
+  "hard_constraints": [
+    "inner_diameter = 0.70248",
+    "outer_diameter = 0.825",
+    "pipe_height = 0.75",
+    "flange_height = 0.01125",
+    "pipe_radius = inner_diameter / 2",
+    "flange_radius = outer_diameter / 2",
+    "pipe is hollow: create solid cylinder of radius pipe_radius and height pipe_height",
+    "flange is a thin circular disk of outer radius flange_radius, inner radius pipe_radius, height flange_height",
+    "flange base coincides with base of pipe (z=0)",
+    "axes of pipe and flange are colinear and centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "intent": "Create an extruded rectangle with a length of 1.5 units and width of 0.55102 units, extrusion height 0.08347 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.55102
+    ],
+    "measured": [
+      0.4387762,
+      0.43877620000000017
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude the rectangle to a height of 0.08347 units",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.08347,
+    "measured": 0.15261100000000002,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Place an extruded square on the right with size 0.438776 units by 0.438776 units and extrusion height 0.280162 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring a specific square feature's footprint or height when not a cylinder and not the top face."
+  },
+  {
+    "id": 4,
+    "intent": "Place an extruded square on the left with size 0.331633 units by 0.331633 units and extrusion height 0.127551 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring a specific square feature's footprint or height when not a cylinder and not the top face."
+  },
+  {
+    "id": 5,
+    "intent": "Ensure that the surface area of the square on the left is 75% smaller than the square on the right",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for comparing two planar areas of different features."
+  },
+  {
+    "id": 6,
+    "intent": "The larger square on the right is extruded by twice the amount of the smaller square on the left",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for comparing heights of two non-cylindrical features."
+  },
+  {
+    "id": 7,
+    "intent": "Make sure the two squares are connected to the left and right edges of the rectangle, respectively",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for checking feature adjacency or connection."
+  },
+  {
+    "id": 8,
+    "intent": "The part must be a single valid solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

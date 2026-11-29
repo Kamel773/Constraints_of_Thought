@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.02262,
+    "measured": [
+      0.02262,
+      0.02262,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a cylinder with a height of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.02262020000000009,
+      0.009968504590611478,
+      0.009968504590611708,
+      0.015067708951384335
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create three circular holes with a diameter of 0.015476 units",
+    "helper": "holes_on_top",
+    "status": "UNVERIFIED",
+    "expected": 3,
+    "measured": null,
+    "suspicious": "",
+    "message": "No planar +Z face; top-face convention is not applicable"
+  },
+  {
+    "id": 4,
+    "intent": "One solid part in the final assembly",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Position one hole near the top of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the distance of a hole from the top face"
+  },
+  {
+    "id": 7,
+    "intent": "Position two holes near the bottom, at 0.004167 units and 0.123228 units from the bottom edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the distance of individual holes from the bottom edge"
+  },
+  {
+    "id": 8,
+    "intent": "Position the top hole at 0.06399 units from the top edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the offset of a hole from the top edge"
+  },
+  {
+    "id": 9,
+    "intent": "Rotate and translate the final assembly for proper orientation",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the orientation or translation of the part"
+  }
+]

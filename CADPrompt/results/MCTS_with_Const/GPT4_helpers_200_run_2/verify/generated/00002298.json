@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular prism with dimensions of length 0.75 units, width 0.28043 units, and height 0.02045 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.28043,
+      0.02045
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.020450200000000113,
+      0.2804302000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a smaller rectangular cut-out within this prism with dimensions of length 0.318403 units and width 0.157741 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.318403,
+      0.157741
+    ],
+    "measured": [
+      0.0204502,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Position this cut-out such that it is centered along the length of the larger rectangle and offset slightly above the midpoint of its width by 0.021963 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for checking precise offset of a rectangular cut-out from center along width."
+  },
+  {
+    "id": 4,
+    "intent": "Rotate the entire part by -90 degrees around the x-axis and adjust its position so that it is centered and aligned properly in the 3D space.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying rotation or global alignment in 3D space."
+  },
+  {
+    "id": 5,
+    "intent": "The part should be a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The part should be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

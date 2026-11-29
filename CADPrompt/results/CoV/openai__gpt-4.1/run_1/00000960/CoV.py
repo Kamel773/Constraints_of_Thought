@@ -1,0 +1,1 @@
+import cadquery as cq;base = cq.Workplane('XY').box(0.75,0.75,0.00195);small_center_x = 0.75/2 + 0.281257/2;small_center_y = 0.75/2 + 0.0625/2;small = cq.Workplane('XY').transformed(offset=(small_center_x,small_center_y,0)).box(0.281257,0.0625,0.00195);result = base.union(small);result.val().exportStl('CoV.stl')

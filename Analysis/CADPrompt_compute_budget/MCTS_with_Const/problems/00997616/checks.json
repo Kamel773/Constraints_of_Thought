@@ -1,0 +1,158 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D plate object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D plate is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle sketch has width approximately 1.30586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.30586,
+      "reason": "No helper measures the width of a rectangular sketch within a composite solid."
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle sketch has height approximately 0.616516 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.616516,
+      "reason": "No helper measures the height of a rectangular sketch within a composite solid."
+    },
+    {
+      "id": 5,
+      "intent": "Total height of plate is approximately 1.25576 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.30586,
+        1.25576,
+        0.023051
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Each bottom corner triangle cutout has base about 0.019678 units and height about 0.101205 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.019678,
+        0.101205
+      ],
+      "reason": "No helper measures the dimensions of cutout triangles at corners."
+    },
+    {
+      "id": 7,
+      "intent": "Extrude the plate upwards by 0.023051 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.023051
+    },
+    {
+      "id": 8,
+      "intent": "Rotate the plate by -90 degrees around Z and position its center at (0.605354, -0.75, 0)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.605354,
+        -0.75,
+        0
+      ],
+      "reason": "No helper checks part orientation or center position in space."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "1800c654e05e8ed8070b3996fcbc3dd3169e66780031beb68616b57fba4135a1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D plate object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D plate is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle sketch has width approximately 1.30586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.30586,
+      "reason": "No helper measures the width of a rectangular sketch within a composite solid."
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle sketch has height approximately 0.616516 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.616516,
+      "reason": "No helper measures the height of a rectangular sketch within a composite solid."
+    },
+    {
+      "id": 5,
+      "intent": "Total height of plate is approximately 1.25576 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.30586,
+        1.25576,
+        0.023051
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Each bottom corner triangle cutout has base about 0.019678 units and height about 0.101205 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.019678,
+        0.101205
+      ],
+      "reason": "No helper measures the dimensions of cutout triangles at corners."
+    },
+    {
+      "id": 7,
+      "intent": "Extrude the plate upwards by 0.023051 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.023051
+    },
+    {
+      "id": 8,
+      "intent": "Rotate the plate by -90 degrees around Z and position its center at (0.605354, -0.75, 0)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.605354,
+        -0.75,
+        0
+      ],
+      "reason": "No helper checks part orientation or center position in space."
+    }
+  ],
+  "lint_rejections": []
+}

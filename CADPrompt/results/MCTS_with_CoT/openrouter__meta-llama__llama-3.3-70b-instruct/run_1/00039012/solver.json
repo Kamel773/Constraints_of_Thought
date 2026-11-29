@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a sketch for the inner and outer circles of the pipe on the XZ plane.\npipe = (cq.Workplane(\"XZ\")\n   .circle(0.35124).extrude(0.75)  # Inner circle extrusion\n    - cq.Workplane(\"XZ\")\n   .circle(0.4125).extrude(0.01125)  # Outer circle extrusion\n)\n# Combine the inner and outer extrusions using a subtraction operation to create the hollow pipe with a thin flange.\npipe = pipe.keys()[0] - pipe.keys()[1]\n# Position the pipe so that the flange is at the base and the hollow portion is oriented vertically.\nresult = cq.Workplane(\"XY\").add(pipe)\n# Export the final solid using.val().exportStl(\"MCTS_with_CoT.stl\").\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

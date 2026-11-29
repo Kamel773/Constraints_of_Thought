@@ -1,0 +1,1 @@
+import cadquery as cq; sketch = (cq.Sketch().rect(0.083333, 0.475).vertices().fillet(0.01).wires()); sketch2 = (cq.Sketch().rect(0.416667, 0.475).wires()); result = (cq.Workplane('XY').placeSketch(sketch).add(sketch2).extrude(0.475)); result = (result.faces('>Z').hole(0.06875)); result.val().exportStl("MCTS_with_CoT.stl")

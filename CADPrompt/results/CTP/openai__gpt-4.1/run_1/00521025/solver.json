@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 1 and height 0.1 on XY plane; Extrude rectangle by 1.25 units along Z to form prism; Sketch rectangle of width 0.5 and height 0.1 on XY plane; Position hole rectangle centered on X and Y, and at Z = 0.25 above prism base; Extrude hole rectangle by 0.075 units along Z to cut hole; Subtract hole from prism; Translate entire solid by vector (0.2, 0, 0.1); Export as STL.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1,0.1).extrude(1.25).cut(cq.Workplane('XY').rect(0.5,0.1).extrude(0.075).translate((0,0,0.25))); result = result.translate((0.2,0,0.1)); result.val().exportStl('CTP.stl')"
+}

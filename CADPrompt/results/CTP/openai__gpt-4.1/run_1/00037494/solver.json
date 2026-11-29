@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: outer_size = 0.23077, padding = 0.023077, inner_size = outer_size - 2 * padding = 0.184616, pipe_length = 0.75; Sketch outer square of size outer_size x outer_size centered at origin in X-Z plane; Extrude outer square along +Y by pipe_length; Sketch inner square of size inner_size x inner_size centered at origin in X-Z plane on the same starting face; Extrude inner square along -Y by pipe_length to create a through hole; Resulting solid is a rectangular pipe.",
+  "final_answer": "import cadquery as cq; outer_size=0.23077; padding=0.023077; inner_size=outer_size-2*padding; pipe_length=0.75; result = cq.Workplane('XZ').rect(outer_size, outer_size).extrude(pipe_length).faces('>Y').workplane().rect(inner_size, inner_size).cutBlind(-pipe_length); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a right triangle with a base of 0.20312 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.20312,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly verify a triangle's base length"
+  },
+  {
+    "id": 2,
+    "intent": "Create a right triangle with a height of 0.20312 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.20312,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly verify a triangle's height"
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the triangle to a height of 0.75 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      0.20312,
+      0.20312,
+      0.75
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.20312020000000006,
+      0.20312020000000014
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Rotate the 3D object by -90 degrees around the Y-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can verify rotation or orientation of a non-symmetric shape"
+  },
+  {
+    "id": 5,
+    "intent": "Result is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Resulting part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base cylinder as the main support of the object.",
+      "constraint": "cylinder1.diameter == 1.5 \u2227 cylinder1.height == 0.114796"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the smaller top cylinder to be positioned concentrically above the base.",
+      "constraint": "cylinder2.diameter == 1.17857 \u2227 cylinder2.height == 0.306123"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the centers of both cylinders to ensure concentricity.",
+      "constraint": "center(cylinder2) == center(cylinder1)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Translate the smaller cylinder vertically so it sits on top of the base cylinder.",
+      "constraint": "cylinder2.base_z == cylinder1.top_z"
+    },
+    {
+      "step_id": 5,
+      "intent": "Fuse the two concentric cylinders into a single solid object.",
+      "constraint": "final_object == union(cylinder1, cylinder2)"
+    }
+  ]
+}

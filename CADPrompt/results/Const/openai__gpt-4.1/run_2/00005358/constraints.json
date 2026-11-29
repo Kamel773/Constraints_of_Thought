@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a short solid cylinder to represent the outer boundary of the ring.",
+      "constraint": "cylinder(diameter == 1.5 \u2227 height == 0.01463)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a concentric inner cylinder to serve as the hole of the ring.",
+      "constraint": "cylinder(diameter == 1.45232 \u2227 height == 0.01463 \u2227 aligned(axis, outer_cylinder))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to form the ring shape.",
+      "constraint": "result == difference(outer_cylinder, inner_cylinder)"
+    }
+  ]
+}

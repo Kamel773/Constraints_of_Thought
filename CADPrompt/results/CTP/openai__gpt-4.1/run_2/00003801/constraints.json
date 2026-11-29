@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid cylinder with height h and outer diameter d_outer, and a concentric through-hole with diameter d_hole and depth equal to h",
+  "state_parameters": [
+    "h",
+    "d_outer",
+    "d_hole"
+  ],
+  "hard_constraints": [
+    "h = 0.09494",
+    "d_outer = 1.5",
+    "d_hole = 0.93038",
+    "outer_cylinder: height = h",
+    "outer_cylinder: radius = d_outer / 2",
+    "outer_cylinder: axis aligned with Z",
+    "outer_cylinder: base centered at (0, 0, 0)",
+    "hole: diameter = d_hole",
+    "hole: depth = h",
+    "hole: axis aligned with Z",
+    "hole: center at (0, 0, 0)",
+    "hole: passes completely through the cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

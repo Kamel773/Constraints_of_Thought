@@ -1,0 +1,138 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The main rectangle is 0.636792 units in length and 0.56638 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.636792,
+        0.56638
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two smaller rectangles, each 0.636792 + 0.113207*2 units in length and 0.141509 units in width, are symmetrically added to the long sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for measuring secondary rectangle features or their symmetry/attachment."
+    },
+    {
+      "id": 5,
+      "intent": "The combined shape is extruded to a height of 0.099057 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.099057
+    },
+    {
+      "id": 6,
+      "intent": "A circular hole with a diameter of 0.318396 units is cut through the center.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.318396
+    },
+    {
+      "id": 7,
+      "intent": "The circular hole passes completely through the object.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The circular hole is centered in the part.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": 0.01
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "d17e14f058ce20118961f3e6feec2c22984ba6f8cd8d4b68faa0e9f30d59d63e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The main rectangle is 0.636792 units in length and 0.56638 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.636792,
+        0.56638
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two smaller rectangles, each 0.636792 + 0.113207*2 units in length and 0.141509 units in width, are symmetrically added to the long sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for measuring secondary rectangle features or their symmetry/attachment."
+    },
+    {
+      "id": 5,
+      "intent": "The combined shape is extruded to a height of 0.099057 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.099057
+    },
+    {
+      "id": 6,
+      "intent": "A circular hole with a diameter of 0.318396 units is cut through the center.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.318396
+    },
+    {
+      "id": 7,
+      "intent": "The circular hole passes completely through the object.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The circular hole is centered in the part.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": 0.01
+    }
+  ],
+  "lint_rejections": []
+}

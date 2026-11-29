@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a square base by sketching a 1.5 x 1.5 unit rectangle on the XY plane with its lower-left corner at (0,0). Step 2: Extrude the square upwards by 0.09375 units to create a solid. Step 3: Sketch a right triangle on the bottom face with its right angle at the bottom-right corner of the square (1.5, 0), one leg 1.125 units along the bottom edge towards the left, and the other leg 1.3125 units up the right edge. Step 4: Cut (extrude cut) this triangle through the entire thickness of the solid to remove it.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5,1.5).extrude(0.09375).faces('>Z').workplane(invert=True).polyline([(1.5,0),(1.5-1.125,0),(1.5,1.3125)]).close().cutThruAll(); result.val().exportStl('CoV.stl')"
+}

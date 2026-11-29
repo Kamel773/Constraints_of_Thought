@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main prism to serve as the base solid.",
+      "constraint": "length == 1.0 \u2227 width == 0.1 \u2227 height == 1.25"
+    },
+    {
+      "step_id": 2,
+      "intent": "Slightly extrude the rectangular prism for added thickness and visual emphasis.",
+      "constraint": "extrude_distance == 0.05 \u2227 extrude_direction == 'height'"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular cutout (hole) to be placed inside the main prism.",
+      "constraint": "hole_length == 0.5 \u2227 hole_width == 0.1 \u2227 hole_height == 0.075"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the hole horizontally (along length and width) within the prism.",
+      "constraint": "center(hole.x, prism.x) \u2227 center(hole.y, prism.y)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the hole vertically so its bottom face is 0.25 units above the base of the prism.",
+      "constraint": "distance(hole.bottom, prism.bottom) == 0.25"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the hole from the prism to form a through-cut.",
+      "constraint": "boolean_subtract(prism, hole)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire object slightly for improved visualization.",
+      "constraint": "translate(x == 0.1 \u2227 y == 0.1 \u2227 z == 0.1)"
+    }
+  ]
+}

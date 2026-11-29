@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single complex 3D object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD object",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the parallelogram sketch to a height of 0.425326 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.425326,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 4,
+    "intent": "Create a square-shaped hole through the parallelogram, 0.306589 x 0.25874 units, centrally aligned",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.306589,
+      0.25874
+    ],
+    "measured": [
+      0.3544382000000004,
+      1.5007952000000007
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The square hole must span the entire height of the parallelogram",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

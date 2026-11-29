@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with: FAIL: Rectangle's initial height, the original code correctly sets the height to 0.5 units
+result = (cq.Workplane('XY').rect(0.75, 0.5).center(0, 0).extrude(0.25) - cq.Workplane('XY').rect(0.25, 0.25).center(0, -0.125).extrude(0.25)); result.val().exportStl("MCTS_with_Const.stl")

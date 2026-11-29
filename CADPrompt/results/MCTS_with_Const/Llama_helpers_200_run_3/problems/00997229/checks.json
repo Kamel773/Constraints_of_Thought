@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The sketch has a long rectangle with a length of 0.848067 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a sketch dimension"
+    },
+    {
+      "id": 4,
+      "intent": "The sketch has a long rectangle with a width of 0.197368 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a sketch dimension"
+    },
+    {
+      "id": 5,
+      "intent": "One end of the rectangle is replaced with a circle of diameter 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The other end of the rectangle is replaced with a circle of diameter 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The smaller circle has a hole of diameter 0.094737 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The larger circle has a hole of diameter 0.094737 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf7b57b10f6a85744b6aaa2d9778febf08a43ded46603c17889f1291ccf6b433",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The sketch has a long rectangle with a length of 0.848067 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a sketch dimension"
+    },
+    {
+      "id": 4,
+      "intent": "The sketch has a long rectangle with a width of 0.197368 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a sketch dimension"
+    },
+    {
+      "id": 5,
+      "intent": "One end of the rectangle is replaced with a circle of diameter 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The other end of the rectangle is replaced with a circle of diameter 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The smaller circle has a hole of diameter 0.094737 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 8,
+        "intent": "The larger circle has a hole of diameter 0.094737 units",
+        "helper": "through_hole",
+        "args": {
+          "diameter": 0.094737
+        },
+        "expected": true,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch rectangle with width=0.74801 and length=0.00875 at origin (lower left corner at (0,0)); 2. Extrude rectangle upward to height=0.03125; 3. On bottom face (z=0), sketch a rectangle for cutout at (x=0.01875, y=0) with width=0.1625 and length=0.00875; 4. Cut this rectangle through all (height=0.03125) to remove the material.",
+  "final_answer": "import cadquery as cq; len=0.00875; wid=0.74801; h=0.03125; cutout_w=0.1625; cutout_h=0.0125; cutout_x=0.01875; result = cq.Workplane('XY').rect(wid, len, forConstruction=False).extrude(h).faces('>Z').workplane(origin=(0,0,0)).transformed(offset=(cutout_x + cutout_w/2, cutout_h/2, 0)).rect(cutout_w, cutout_h).cutBlind(-h); result.val().exportStl('CTP.stl')"
+}

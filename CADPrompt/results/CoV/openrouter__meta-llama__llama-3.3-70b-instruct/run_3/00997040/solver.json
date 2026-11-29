@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch of a thin rectangle with a length of 0.75 units and a minimal height of 0.0018 units on the XY plane, Step 2: Sketch a square with a side length of about half the width of the rectangle (0.021 units) on top of the thin rectangle, Step 3: Draw another square that is slightly smaller (side length of 0.0192 units) above the first square, Step 4: Ensure the sketch forms a closed shape, Step 5: Extrude this front profile to a depth of about 20 times the width of the rectangle (0.84 units) to complete the 3D object",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.75, 0.0018).union(cq.Workplane(\"XY\").rect(0.021, 0.021, (0.75-0.021)/2, 0.0018).union(cq.Workplane(\"XY\").rect(0.0192, 0.0192, (0.75-0.021)/2, 0.021+0.0018))); result = result.extrude(0.84); result.val().exportStl(\"CoV.stl\")"
+}

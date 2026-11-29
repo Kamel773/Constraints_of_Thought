@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle's dimensions as specified.",
+      "constraint": "length == 1.48234 \u2227 width == 0.413495 \u2227 height == 0.039009"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the base rectangle such that its lower face is at Z == 0.",
+      "constraint": "base_face(z=0) \u2227 base_extrusion(height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the right rectangular cutout with specified dimensions.",
+      "constraint": "cutout_right.length == 0.147465 \u2227 cutout_right.width == 0.183609"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the right cutout 0.115044 units from the right edge, centered vertically.",
+      "constraint": "distance(cutout_right.right, base.right) == 0.115044 \u2227 center_y(cutout_right, base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the left rectangular cutout with length three times that of the right cutout, and specified width.",
+      "constraint": "cutout_left.length == 3 * cutout_right.length \u2227 cutout_left.width == 0.187173"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the left cutout 0.101171 units from the left edge, centered vertically.",
+      "constraint": "distance(cutout_left.left, base.left) == 0.101171 \u2227 center_y(cutout_left, base)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract both rectangular cutouts from the base rectangle.",
+      "constraint": "base_final == base - (cutout_left \u222a cutout_right)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the entire object by 0.008832 units along the X-axis.",
+      "constraint": "translate_x(base_final, 0.008832)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Center the object vertically by raising it half its height along the Z-axis.",
+      "constraint": "translate_z(base_final, height / 2)"
+    }
+  ]
+}

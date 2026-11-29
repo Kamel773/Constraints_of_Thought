@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of 0.21429 units and a width of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle has a height of 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "There are two cylindrical holes with a diameter of 0.05371 units on top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole is positioned 0.048699 units from the nearest rectangle end to its center",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 0.048699
+    },
+    {
+      "id": 7,
+      "intent": "Both holes are through holes",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca40b51059e63ac5b2378738b2e55bc67b3ca6475a259023a46f62ca7d3cf048",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of 0.21429 units and a width of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle has a height of 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "There are two cylindrical holes with a diameter of 0.05371 units on top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole is positioned 0.048699 units from the nearest rectangle end to its center",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 0.048699
+    },
+    {
+      "id": 7,
+      "intent": "Both holes are through holes",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

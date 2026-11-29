@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid L-shaped bracket by sketching an 'L' profile with width = 0.333333, height = 0.083333, and length = 0.666667, then extruding the sketch.",
+  "state_parameters": [
+    "width",
+    "height",
+    "length",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "width = 0.333333",
+    "height = 0.083333",
+    "length = 0.666667",
+    "thickness > 0",
+    "L-shaped 2D profile consists of two rectangles: vertical leg of size height x thickness at origin, horizontal leg of size thickness x length at (0,0)",
+    "thickness is less than or equal to min(width, height)",
+    "extrusion is along Z axis by width",
+    "resulting solid is a single connected L-shaped bracket"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

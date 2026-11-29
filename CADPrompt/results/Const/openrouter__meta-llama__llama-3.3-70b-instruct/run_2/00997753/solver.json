@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a sketch of a square with rounded corners\nresult = cq.Workplane(\"XY\").rect(1.5, 1.5).fillet(0.157235)\n\n# Step 2: Extrude the sketch to a specified height\nresult = result.extrude(0.655147)\n\n# Step 3: Create a sketch of an inner square with rounded corners on the top surface\ninner_square = cq.Workplane(\"XY\").rect(1.44759, 1.44759).fillet(0.13103)\n\n# Step 4: Negatively extrude the inner square to create a hollow space\nresult = result.faces(\">Z\").workplane().place(inner_square).cutBlind(-0.655147)\n\n# Step 5: Translate the object vertically to center it properly\nresult = result.translate((0, 0, 0.655147 / 2))\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

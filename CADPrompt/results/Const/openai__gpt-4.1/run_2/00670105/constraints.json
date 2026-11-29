@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall width (extrusion direction) of the prism.",
+      "constraint": "extrude_width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the base rectangle for the lower part of the pentagon to define its width and height.",
+      "constraint": "rect_base_width == 0.477273 \u2227 rect_base_height == 0.2727275"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangle such that its bottom edge lies on the y=0 axis for easy stacking of the triangle.",
+      "constraint": "rect_base_bottom_y == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a triangle for the upper part of the pentagon with its base aligned to the top of the rectangle and centered horizontally.",
+      "constraint": "tri_base_length == 0.204545 \u2227 tri_base_y == rect_base_height \u2227 center(tri_base, rect_base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the triangle's apex is vertically above the center of its base to form an isosceles triangle.",
+      "constraint": "apex_x == center_x(tri_base) \u2227 apex_y > tri_base_y"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the rectangle and triangle to form a closed pentagonal profile.",
+      "constraint": "pentagon_profile == union(rectangle, triangle) \u2227 closed(pentagon_profile)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the pentagonal profile along the width direction to form the prism.",
+      "constraint": "extrude(pentagon_profile, distance=extrude_width)"
+    }
+  ]
+}

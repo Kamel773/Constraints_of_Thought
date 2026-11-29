@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create the lower rectangular part of the pentagon\nrectangle = cq.Workplane(\"XY\").rect(0.477273, 0.2727275)\n\n# Step 2: Create the upper triangular part of the pentagon\ntriangle = cq.Workplane(\"XY\").moveTo(0.136364, 0).lineTo(0.340909, 0).lineTo(0.238636, 0.2727275).close()\n\n# Step 3: Combine the rectangular and triangular parts to form the pentagonal shape\npentagon = rectangle.union(triangle)\n\n# Step 4: Extrude the pentagonal shape to create a pentagonal prism\nprism = pentagon.extrude(0.75)\n\n# Step 5: Finalize the pentagonal prism with specified dimensions\nresult = prism\nresult.val().exportStl(\"Const.stl\")"
+}

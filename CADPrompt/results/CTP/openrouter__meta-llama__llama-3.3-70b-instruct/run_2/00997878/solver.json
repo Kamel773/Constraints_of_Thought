@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.448905 and width 0.75, Create two symmetrical rectangular holes with rounded corners of dimensions 0.328467 by 0.229927, Position holes about vertical centerline with space 0.104015, Extrude sketch to depth 0.136861",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.448905, 0.75).rect(0.328467, 0.229927).translate((0.1, 0.25)).rect(0.328467, 0.229927).translate((-0.2, 0)).cut().extrude(0.136861); result.val().exportStl('CTP.stl')"
+}

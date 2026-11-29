@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a screw-like object with a regular hexagonal head and a coaxial cylindrical shaft extruded from the center of the hexagon.",
+  "state_parameters": [
+    "hex_side_length",
+    "hex_height",
+    "shaft_diameter",
+    "shaft_height"
+  ],
+  "hard_constraints": [
+    "hex_side_length = 0.61859",
+    "hex_height = 0.214286",
+    "shaft_diameter = 0.321427",
+    "shaft_radius = shaft_diameter / 2",
+    "shaft_height = 0.75025",
+    "regular hexagon profile is centered at the origin in the XY plane",
+    "hexagon is extruded along the positive Z axis by hex_height",
+    "circle profile for shaft is centered at the origin in the XY plane",
+    "circle is inscribed within the hexagon",
+    "circle is extruded along the positive Z axis by shaft_height, starting from the top face of the hexagonal prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

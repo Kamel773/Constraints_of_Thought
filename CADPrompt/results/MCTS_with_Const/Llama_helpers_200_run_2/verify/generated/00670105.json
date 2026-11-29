@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a valid part",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular part has a height of 0.2727275 units and a length of 0.477273 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the dimensions of the rectangular part of the pentagon"
+  },
+  {
+    "id": 4,
+    "intent": "The triangular part has a base length of 0.204545 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the dimensions of the triangular part of the pentagon"
+  },
+  {
+    "id": 5,
+    "intent": "The pentagonal prism has a width of 0.75 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "FAIL",
+    "expected": [
+      0.477273,
+      0.75,
+      0.2727275
+    ],
+    "measured": [
+      0.4772732000000001,
+      0.3750002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

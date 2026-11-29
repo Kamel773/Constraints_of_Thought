@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the outer cylinder to define the external surface.",
+      "constraint": "cylinder1: height == 0.75 \u2227 diameter == 0.078575"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the inner cylinder to hollow out the main cylinder.",
+      "constraint": "cylinder2: height == 0.75 \u2227 diameter == 0.058318 \u2227 concentric(cylinder2, cylinder1)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to form a hollow cylinder.",
+      "constraint": "hollow_cylinder == difference(cylinder1, cylinder2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a semi-circular cutting tool to remove a semi-circular section from the cylinder.",
+      "constraint": "cutting_cylinder: height == 0.75 \u2227 diameter == 0.078654"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the cutting cylinder so that its diameter is aligned with the center of the hollow cylinder and it cuts through the middle.",
+      "constraint": "center_xy(cutting_cylinder, hollow_cylinder) \u2227 overlap_z(cutting_cylinder, hollow_cylinder)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the cutting cylinder by 90 degrees around the X axis so the semi-circular profile faces the side.",
+      "constraint": "rotate(cutting_cylinder, axis == X, angle == 90\u00b0)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the cutting cylinder along the Y axis so only a semi-circular region intersects the hollow cylinder.",
+      "constraint": "translate(cutting_cylinder, y == 0.078654 / 2)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Subtract the semi-circular cutting tool from the hollow cylinder to achieve the final shape.",
+      "constraint": "final_object == difference(hollow_cylinder, cutting_cylinder)"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part must be valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangular prism has length 1 unit, width 0.75 units, and height 0.75 units",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1,
+      0.75,
+      0.75
+    ],
+    "measured": [
+      1.0000002000000003,
+      0.7500002000000003,
+      1.500077904499796
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Hollow cylinder with a diameter of 0.5 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Cylinder is positioned in the center of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.0075,
+    "measured": 1.1801220661588443e-15,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Cylinder height equals the height of the rectangle (0.75 units)",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.75,
+    "measured": [
+      0.750155608999592,
+      0.7501245271996737
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Cylinder is a through hole",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

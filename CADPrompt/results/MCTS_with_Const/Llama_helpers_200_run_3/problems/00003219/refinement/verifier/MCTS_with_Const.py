@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: cylinder_height and circle_diameter, the original code seems correct given the request
+result = cq.Workplane("XY").cylinder(0.27226, 1.23718); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,1 @@
+import cadquery as cq; diameter_cyl=0.681818; height_cyl=0.681818; diameter_top=1.5; height_top=0.252273; result=cq.Workplane('XY').circle(diameter_cyl/2).extrude(height_cyl).faces('>Z').workplane().circle(diameter_top/2).extrude(height_top); result.val().exportStl('CTP.stl')

@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D rectangular object with specific dimensions and a smaller centered rectangular slot on the top face",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "slot_length",
+    "slot_width",
+    "slot_depth"
+  ],
+  "hard_constraints": [
+    "length = 1.125",
+    "width = 1.5",
+    "height = 0.06",
+    "slot_length = 0.3825",
+    "slot_width = 0.7575",
+    "slot_depth = 0.03",
+    "slot_depth < height",
+    "slot is centered on the top face of the rectangular object"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

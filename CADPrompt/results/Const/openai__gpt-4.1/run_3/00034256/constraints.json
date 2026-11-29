@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a U-shape on the XY plane with a base length of 0.75 units and a total width of 0.3 units, representing the bracket profile.",
+      "constraint": "u_base.length == 0.75 \u2227 u_base.outer_width == 0.3 \u2227 plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Fill in the entire interior area of the U-shape to create a solid cross-section.",
+      "constraint": "filled_region == interior(u_shape) \u2227 boundaries == u_shape.edges"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a rectangular cap to close the open ends of the U-shape, making the cap wider than the U's width by 0.45 units.",
+      "constraint": "cap.width == (u_base.outer_width + 0.45) \u2227 cap.length == cap_thickness \u2227 aligned(cap.center, u_shape.open_end_midpoint)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the filled U-shape and cap into a single planar profile.",
+      "constraint": "union(profile, cap, filled_region)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the base portion of the bracket up to a height of 0.15 units.",
+      "constraint": "extrusion.height == 0.15 \u2227 extrusion.region == base_area(u_shape)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the side walls and cap up to a total height of 0.45 units, forming the clamping bracket arms.",
+      "constraint": "wall_extrusion.height == 0.45 \u2227 wall_extrusion.region == (u_shape.walls \u222a cap)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters width=w=0.333333, height=h=0.083333, length=l=0.666667; Sketch rectangle R1 from (0,0) to (w,h) for horizontal leg; Sketch rectangle R2 from (0,0) to (h,l) for vertical leg; Union both rectangles to form L-profile as a closed wire in XY plane with inside corner at origin; Extrude L-profile in Z direction by width=w to form 3D solid.",
+  "final_answer": "import cadquery as cq; w=0.333333; h=0.083333; l=0.666667; result = cq.Workplane('XY').polyline([(0,0),(w,0),(w,h),(h,h),(h,l),(0,l)]).close().extrude(w); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long, thin solid cylinder with diameter cyl_d = 0.02262 and height cyl_h = 0.75, featuring three through-holes each with diameter hole_d = 0.015476, positioned as follows: one hole near the top face, offset by t_top = 0.004167 from the top edge; two holes near the bottom face, one offset by t_bot1 = 0.123228 from the bottom edge and the other by t_bot2 = 0.06399 from the bottom edge, with the bottom holes closer to the central axis than the top hole.",
+  "state_parameters": [
+    "cyl_d",
+    "cyl_h",
+    "hole_d",
+    "t_top",
+    "t_bot1",
+    "t_bot2"
+  ],
+  "hard_constraints": [
+    "cylinder: diameter = cyl_d",
+    "cylinder: height = cyl_h",
+    "cylinder: axis aligned along Z, base centered at origin",
+    "hole: count = 3",
+    "each hole: diameter = hole_d",
+    "hole_1: axis parallel to cylinder axis, center at (r1, 0, cyl_h - t_top), where r1 = (cyl_d/2) - (hole_d/2)",
+    "hole_2: axis parallel to cylinder axis, center at (r2*cos(theta1), r2*sin(theta1), t_bot1), where r2 = ((cyl_d/2) - (hole_d/2))*0.95, theta1 = 120 deg",
+    "hole_3: axis parallel to cylinder axis, center at (r3*cos(theta2), r3*sin(theta2), t_bot2), where r3 = ((cyl_d/2) - (hole_d/2))*0.9, theta2 = 240 deg",
+    "all holes are through-holes (depth = cyl_h)",
+    "final object rotated and/or translated as needed for proper orientation"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

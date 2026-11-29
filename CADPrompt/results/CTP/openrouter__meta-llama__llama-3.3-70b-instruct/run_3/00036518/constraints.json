@@ -1,0 +1,22 @@
+{
+  "task_type": "modify_shape",
+  "intent": "Create a sliced cylinder with specific dimensions",
+  "state_parameters": [
+    "diameter",
+    "height",
+    "slice_angle",
+    "slice_length"
+  ],
+  "hard_constraints": [
+    "diameter = 0.375",
+    "height = 0.691189",
+    "radius = diameter/2",
+    "slice_length = 0.208765",
+    "slice_angle = atan(slice_length / height)",
+    "cylinder is centered at the origin",
+    "cutting plane starts at the base and extends up to the top with a length of slice_length",
+    "cutting plane angles down to the opposite side at the base"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

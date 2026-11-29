@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.2 \u2227 height == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the center of the large circular hole at the center of the rectangle.",
+      "constraint": "aligned(hole_center, rectangle_center) \u2227 hole_diameter == 0.675"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the large circular hole through the rectangle.",
+      "constraint": "hole_extrusion == rectangle_height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the smaller circular holes on the left and right sides of the large hole.",
+      "constraint": "small_hole1_center_x == large_hole_center_x - 0.5 * (rectangle_width - 2 * 0.033 - hole_diameter) \u2227 small_hole2_center_x == large_hole_center_x + 0.5 * (rectangle_width - 2 * 0.033 - hole_diameter) \u2227 small_hole_diameter == 0.1968"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the smaller circular holes through the rectangle.",
+      "constraint": "small_hole_extrusion == rectangle_height"
+    }
+  ]
+}

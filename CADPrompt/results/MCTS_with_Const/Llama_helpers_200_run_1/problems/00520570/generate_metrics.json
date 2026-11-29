@@ -1,0 +1,15 @@
+{
+  "prompt_tokens": 3060,
+  "completion_tokens": 1090,
+  "total_tokens": 4150,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "stage": "generate",
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+  "max_workers": 20,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError:   File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00520570\\baseline\\MCTS_with_Const.py\", line 1\n    import cadquery as cq; import numpy as np; base_width = 0.767871; top_width = 1.04978; height = 0.576632; length = 0.012814; p1 = (0, 0); p2 = (base_width / 2, 0); p3 = (base_width / 2, length / 2); p4 = (0, length / 2); wires = [cq.Workplane('XY').moveTo(p1).lineTo(p2).lineTo(p3).lineTo(p4).close().extrude(height)]; result = cq.Assembly(); result = result.add(wires[0]); base_wire = wires[0].faces('>Z').wires()[0]; top_wire = cq.Workplane('XY').moveTo(p1).lineTo(p2).lineTo(p3).lineTo(p4).close(); top_wire = top_wire.scale((top_width / base_width), (top_width / base_width), 1); top_wire = top_wire.extrude(-height); wires = [base_wire, top_wire]; result = cq.Assembly(); for wire in wires: result = result.add(wire); result = result.loft(combine=True); result = result.rotate((0, 0, 0), (0, 0, 1), 0).translate((0, 0, 0)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^^^\nSyntaxError: invalid syntax\n",
+  "wall_clock_time": 93.99991949999821
+}

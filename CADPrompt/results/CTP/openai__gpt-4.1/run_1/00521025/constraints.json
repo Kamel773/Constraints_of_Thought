@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length = 1, width = 0.1, height = 1.25, containing a centered rectangular hole with length = 0.5, width = 0.1, height = 0.075, positioned with its bottom face 0.25 units above the prism base. Slightly translate the entire structure for visualization.",
+  "state_parameters": [
+    "prism_length",
+    "prism_width",
+    "prism_height",
+    "hole_length",
+    "hole_width",
+    "hole_height",
+    "bottom_padding",
+    "translate_vector"
+  ],
+  "hard_constraints": [
+    "prism_length = 1",
+    "prism_width = 0.1",
+    "prism_height = 1.25",
+    "hole_length = 0.5",
+    "hole_width = 0.1",
+    "hole_height = 0.075",
+    "bottom_padding = 0.25",
+    "hole center x = prism center x",
+    "hole center y = prism center y",
+    "hole bottom face z = prism base z + bottom_padding",
+    "translate_vector = (0.2, 0, 0.1)",
+    "entire structure is translated by translate_vector"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

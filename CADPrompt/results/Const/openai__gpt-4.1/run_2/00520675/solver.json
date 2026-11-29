@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create the main cylinder body\nheight = 0.6\nouter_diameter = 1.5\nouter_radius = outer_diameter / 2\nshell_thickness = 0.075\n\n# Create cylinder centered at (0,0,0) on the base\ncylinder = cq.Workplane(\"XY\").circle(outer_radius).extrude(height)\n\n# Step 2: Shell the top face inward by 0.075 units\n# Identify the top face: normal in +Z, at z = height\n# CadQuery's shell() expects faces to be selected\ncylinder = cylinder.faces(\">Z\").shell(-shell_thickness)\n\n# Step 3: Translate so base is centered at (0, 0, 0)\n# Our cylinder is already built from z=0, so the base is at the origin\nresult = cylinder\n\n# Export to STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

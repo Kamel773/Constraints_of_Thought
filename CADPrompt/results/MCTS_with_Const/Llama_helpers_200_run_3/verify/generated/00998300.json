@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Vertical rectangle height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.9,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Vertical rectangle width and length",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.0135,
+      0.036
+    ],
+    "measured": [
+      0.020250200000000083,
+      0.24000020000000005
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Horizontal rectangle offset from top",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.15,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

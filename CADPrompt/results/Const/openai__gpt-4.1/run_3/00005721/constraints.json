@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the side lengths and angles of an obtuse scalene triangle to match given length and width.",
+      "constraint": "longest_side == 1.5 \u2227 base_width == 0.73113 \u2227 triangle_type == obtuse \u2227 triangle_type == scalene"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate precise triangle vertex coordinates so the triangle is centered at the origin, with the obtuse angle facing upwards.",
+      "constraint": "centroid == (0,0) \u2227 obtuse_angle_vertex.y > other_vertices.y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D sketch of the triangle using the calculated vertex coordinates.",
+      "constraint": "sketch.vertices == triangle_vertices"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the 2D triangle sketch symmetrically to the specified depth.",
+      "constraint": "extrusion_depth == 0.00472 \u2227 extrusion_axis == Z \u2227 extrude_symmetric == True"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the final solid is centered at the origin and oriented so that the obtuse angle points along the positive Y axis (upwards).",
+      "constraint": "center_of_mass == (0,0,0) \u2227 obtuse_angle_vertex.y > 0"
+    }
+  ]
+}

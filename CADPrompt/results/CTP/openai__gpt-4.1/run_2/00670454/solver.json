@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=l=1.125, width=w=1.5, height=h=0.039474, hole_diameter=hd=0.059211, hole_radius=hr=hd/2, hole_inset_length=hil=0.108553, hole_inset_width=hiw=0.098684; Create a workplane at origin; Sketch centered rectangle of size l by w; Extrude rectangle by h in +z to create solid; Calculate hole centers: first hole at (-(l/2)+hil, (w/2)-hiw), second hole at (-(l/2)+hil, -(w/2)+hiw); On top face, cut two through holes of diameter hd at these centers perpendicular to face; Export solid as STL.",
+  "final_answer": "import cadquery as cq; l=1.125; w=1.5; h=0.039474; hd=0.059211; hr=hd/2; hil=0.108553; hiw=0.098684; holes=[ (-(l/2)+hil, (w/2)-hiw), (-(l/2)+hil, -(w/2)+hiw) ]; result = cq.Workplane('XY').rect(l,w).extrude(h).faces('>Z').workplane().pushPoints(holes).hole(hd, h); result.val().exportStl('CTP.stl')"
+}

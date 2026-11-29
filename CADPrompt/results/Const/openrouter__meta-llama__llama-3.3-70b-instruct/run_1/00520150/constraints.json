@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate for the L shape.",
+      "constraint": "width == 0.75 \u2227 height == 0.1875 \u2227 length == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the L shape by creating two rectangles and applying a Boolean union.",
+      "constraint": "rect1_width == 0.75 \u2227 rect1_height == 0.1875 \u2227 rect1_length == 0.375 \u2227 rect2_width == 0.375 \u2227 rect2_height == 0.1875 \u2227 rect2_length == 0.75 \u2227 aligned(rect1, rect2)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the L shape to create the 3D object.",
+      "constraint": "extrude_height == 0.1875 \u2227 extrude_shape == L_shape"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nhex_side = 1.50001\nhex_height = 0.409382\nsquare_side = 0.867904\nsquare_height = 0.272921\nhex_sketch = cq.Workplane('XY').polygon(6, 2 * hex_side * (3 ** 0.5) / 3)\nhex_solid = hex_sketch.extrude(hex_height)\nsquare_sketch = (\n    cq.Workplane('XY')\n    .rect(square_side, square_side)\n    .rotate((0, 0, 0), (0, 0, 1), 45)\n)\nsquare_solid = square_sketch.workplane(offset=hex_height).extrude(square_height)\nresult = hex_solid.union(square_solid)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

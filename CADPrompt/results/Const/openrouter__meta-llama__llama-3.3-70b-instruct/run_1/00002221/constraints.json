@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first extruded rectangle with specified dimensions.",
+      "constraint": "length == 0.0625 \u2227 width == 0.75 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second extruded rectangle with the same dimensions as the first.",
+      "constraint": "length == 0.0625 \u2227 width == 0.75 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the second rectangle perpendicular to the first rectangle.",
+      "constraint": "perpendicular(rectangle1, rectangle2) \u2227 connected(edge1, edge2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the elongated edges of the two rectangles to form a right angle.",
+      "constraint": "aligned(edge1, edge2) \u2227 angle == 90"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the two rectangles into a single 3D model using Boolean union.",
+      "constraint": "union(rectangle1, rectangle2)"
+    }
+  ]
+}

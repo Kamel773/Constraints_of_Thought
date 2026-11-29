@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid rectangular plate with holes.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate has overall dimensions 1.16102 x 0.0729 x 1.5 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.16102,
+      0.0729,
+      1.5
+    ],
+    "measured": [
+      1.1610202,
+      0.07290020000000007,
+      1.5000002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There are two holes with diameter 0.072899 units cut from the plate.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each hole has a diameter of 0.072899 units.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.072899,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Both holes are through holes.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

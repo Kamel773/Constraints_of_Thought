@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid object",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Sketch two circles with specific diameters",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.485133,
+    "measured": [
+      0.485133,
+      0.485133
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Sketch two circles with specific diameters",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.157385,
+    "measured": [
+      0.485133,
+      0.485133
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Position the circles with a specific separation",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "The request implies a specific separation between the circles, but there is no helper to directly measure this feature. The separation is calculated as the difference between the total length and the sum of the radii of the two circles."
+  },
+  {
+    "id": 6,
+    "intent": "Connect the circles with tangent lines",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to directly measure the tangency of lines to circles."
+  },
+  {
+    "id": 7,
+    "intent": "Extrude the shape by a specific width",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.243343,
+    "measured": [
+      0.10015098806839809
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

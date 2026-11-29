@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle has specific overall dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.375,
+      0.75,
+      0.015611
+    ],
+    "measured": [
+      0.7500002,
+      0.3750002,
+      0.015611199999999999
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The hole has a specific diameter",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.09375,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The hole has a specific offset from the top right corner",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.015625,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.09375; found 0"
+  }
+]

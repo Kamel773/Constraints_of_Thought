@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions and orientation for an isosceles trapezium sketch as the plate's profile.",
+      "constraint": "bottom_length == 0.628103 \u2227 top_length == 0.240157 \u2227 height == 0.722001 \u2227 base_angle \u2248 70\u00b0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Horizontally center the top edge of the trapezium over the bottom edge, then shift it right by 0.009237 units to match the offset.",
+      "constraint": "center(top_edge) == center(bottom_edge) + 0.009237\u00b7x"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a closed 2D wire of the isosceles trapezium using the given dimensions and offset.",
+      "constraint": "sketch_is_closed(trapezium) \u2227 all_edges_connected(trapezium_profile)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the trapezium profile to a thickness of 0.011084 units to form the 3D plate.",
+      "constraint": "extrude(trapezium_profile, distance=0.011084)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the entire extruded plate leftward by 0.018474 units to center the object properly.",
+      "constraint": "translate(plate, vector=(-0.018474, 0, 0))"
+    }
+  ]
+}

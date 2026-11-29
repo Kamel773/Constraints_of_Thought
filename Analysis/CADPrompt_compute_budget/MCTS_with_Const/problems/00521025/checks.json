@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular prism with dimensions 1 x 0.1 x 1.25 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create a rectangular hole with dimensions 0.5 x 0.1 x 0.075 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.5,
+        0.1,
+        0.075
+      ],
+      "reason": "No helper exists for measuring the dimensions of a rectangular hole."
+    },
+    {
+      "id": 5,
+      "intent": "Position the hole centered horizontally and with bottom padding of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check both the centering and vertical offset of a rectangular hole."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "af81982f9a9afbec1b4c644022bd437678e4453f01b8ea233ef39fa4bad55f9c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular prism with dimensions 1 x 0.1 x 1.25 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create a rectangular hole with dimensions 0.5 x 0.1 x 0.075 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.5,
+        0.1,
+        0.075
+      ],
+      "reason": "No helper exists for measuring the dimensions of a rectangular hole."
+    },
+    {
+      "id": 5,
+      "intent": "Position the hole centered horizontally and with bottom padding of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check both the centering and vertical offset of a rectangular hole."
+    }
+  ],
+  "lint_rejections": []
+}

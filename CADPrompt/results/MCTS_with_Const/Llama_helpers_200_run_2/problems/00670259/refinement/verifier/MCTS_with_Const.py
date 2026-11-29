@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: cylinder_height as it seems to be measuring the fillet radius instead of the height of the pipe
+result = cq.Workplane('XY').box(0.06, 0.06, 0.75).faces('+Z').fillet(0.0045).cut(cq.Workplane('XY').box(0.052, 0.052, 0.75).fillet(0.0045).translate((0, 0, 0))); result.val().exportStl("MCTS_with_Const.stl")

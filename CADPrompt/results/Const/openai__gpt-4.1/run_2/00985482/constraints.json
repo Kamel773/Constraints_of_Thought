@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base trapezoidal sketch with the specified overall dimensions and margins to form the outer shape.",
+      "constraint": "length == 0.75 \u2227 width == 0.340821 \u2227 left_margin == 0.117823 \u2227 right_margin == 0.16366"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the trapezoidal sketch to the specified height to create a solid trapezoidal prism.",
+      "constraint": "extrusion_height == 0.031444 \u2227 extrusion_direction == normal_to_sketch"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch an inner trapezoid with the same orientation, offset inward from each edge by the hole offset, to define the hole profile.",
+      "constraint": "inner_left_margin == left_margin + 0.047166 \u2227 inner_right_margin == right_margin + 0.047166 \u2227 inner_length == length - 2 * 0.047166 \u2227 inner_width == width - 2 * 0.047166"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the inner trapezoidal hole concentrically within the outer trapezoid to ensure uniform offset.",
+      "constraint": "center(inner_trapezoid) == center(outer_trapezoid)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the inner trapezoidal sketch through the full height of the solid to create a through-hole.",
+      "constraint": "cut_extrusion_height == extrusion_height \u2227 direction == normal_to_base \u2227 cut(inner_trapezoid, outer_trapezoid)"
+    }
+  ]
+}

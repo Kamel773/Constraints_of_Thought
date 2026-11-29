@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D right-angled triangle sketch on the XY plane with the base length of 0.037173 units along the X axis and height of 0.759401 units along the Y axis, right angle at the origin. Step 2: Offset the triangle inward to create a hollow profile, making the frame. Step 3: Extrude the hollow triangle sketch along the Z axis to a thickness of 0.015931 units to form the 3D rack.",
+  "answer": "import cadquery as cq; base=0.037173; height=0.759401; thickness=0.015931; frame=0.01; pts=[(0,0),(base,0),(0,height),(0,0)]; result=cq.Workplane('XY').polyline(pts).close().offset2D(-frame).wires().toPending().extrude(thickness); result.val().exportStl('CoV.stl')"
+}

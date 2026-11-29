@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the outer profile of the first (lower) half of the pipe as a circle to represent the pipe wall.",
+      "constraint": "center(outer_circle_1) == origin \u2227 diameter(outer_circle_1) == D_outer"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the inner profile (hole) of the first half as a concentric circle with a smaller diameter.",
+      "constraint": "center(inner_circle_1) == origin \u2227 diameter(inner_circle_1) == 0.332143 \u2227 concentric(inner_circle_1, outer_circle_1)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the cross-sectional ring for the first half by subtracting the inner circle from the outer circle.",
+      "constraint": "cross_section_1 == difference(outer_circle_1, inner_circle_1)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the first half's cross-section to form a short pipe segment.",
+      "constraint": "extrude(cross_section_1, height=0.242143)"
+    },
+    {
+      "step_id": 5,
+      "intent": "At the top face of the first segment, sketch the outer profile of the second (upper) half as a circle aligned with the previous outer diameter.",
+      "constraint": "center(outer_circle_2) == center(outer_circle_1) \u2227 diameter(outer_circle_2) == D_outer"
+    },
+    {
+      "step_id": 6,
+      "intent": "Sketch the new (larger) inner hole for the second half as a concentric circle at the same center.",
+      "constraint": "center(inner_circle_2) == center(outer_circle_2) \u2227 diameter(inner_circle_2) == 0.728571 \u2227 concentric(inner_circle_2, outer_circle_2)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create the cross-sectional ring for the second half by subtracting the larger inner circle from the outer circle.",
+      "constraint": "cross_section_2 == difference(outer_circle_2, inner_circle_2)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the second half's cross-section from the end of the first segment to complete the pipe.",
+      "constraint": "extrude_from_face(cross_section_2, face=top_face_of_first_segment, height=0.321568)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Ensure the total height of the pipe matches the specified value.",
+      "constraint": "total_height == 0.242143 + 0.321568 == 0.563711"
+    }
+  ]
+}

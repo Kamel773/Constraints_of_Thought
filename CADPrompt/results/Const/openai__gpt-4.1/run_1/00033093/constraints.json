@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.16102 \u2227 width == 0.0729 \u2227 height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the location for the left hole: 0.252909 units from the left edge and 0.595655 units from the top surface.",
+      "constraint": "center_x_left_hole == -0.5 * length + 0.252909 \u2227 center_y == 0 \u2227 center_z == 0.5 * height - 0.595655"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the location for the right hole: 0.127776 units from the right edge and 0.595655 units from the top surface.",
+      "constraint": "center_x_right_hole == 0.5 * length - 0.127776 \u2227 center_y == 0 \u2227 center_z == 0.5 * height - 0.595655"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create two cylindrical holes of diameter 0.072899 units at the defined positions, oriented normal to the plate's width and passing through it.",
+      "constraint": "diameter_holes == 0.072899 \u2227 axis_holes == width_direction \u2227 holes_parallel \u2227 holes_symmetric_about_centerline"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract (cut) the two holes from the rectangular plate to complete the object.",
+      "constraint": "final_geometry == base_plate MINUS (left_hole UNION right_hole)"
+    }
+  ]
+}

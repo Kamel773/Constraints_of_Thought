@@ -1,0 +1,3 @@
+{
+  "code": "\nfrom cadquery import cq\n\n# Create a right triangle base with specified dimensions\nbase_width = 0.20312\nbase_height = 0.20312\ntriangle = cq.Workplane('XY').lineTo(base_width, 0).lineTo(0, base_height).close()\n\n# Extrude the triangle base to a specified height\nextrusion_height = 0.75\nresult = triangle.extrude(extrusion_height)\n\n# Rotate the resulting 3D object around the Y-axis by -90 degrees\nrotated_result = result.rotate(cq.Vector(0,0,0), cq.Vector(0,1,0), -90)\n\n# Save the output as an STL file\nrotated_result.val().exportStl('Const.stl')\n"
+}

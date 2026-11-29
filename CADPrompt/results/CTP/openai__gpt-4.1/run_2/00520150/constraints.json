@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an 'L' shaped solid with total length 0.75 units, width 0.75 units, and height 0.1875 units, and extrude it to full height.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.75",
+    "height = 0.1875",
+    "thickness = 0.1875",
+    "The 'L' shape is formed by the union of two rectangles: one of size length x thickness and one of size thickness x width, joined at a common corner.",
+    "Both rectangles are coplanar in the XY plane and share a lower-left origin at (0, 0)",
+    "The shape is extruded along the Z axis by height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

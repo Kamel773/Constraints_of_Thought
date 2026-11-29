@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single grooved rectangle as one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle in X-Y plane is 1.05 units in length and 0.375 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05,
+        0.375
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle is extruded along Z to a height of 0.9 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.8571428571428571
+    },
+    {
+      "id": 5,
+      "intent": "Two smaller rectangles each have dimensions 0.6 units in length and 0.15 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the dimensions of secondary (side) features; top_face_dims only applies to the main/top face."
+    },
+    {
+      "id": 6,
+      "intent": "Both smaller rectangles are extruded to 0.9 units, protruding outwards from main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the height or offset of sub-features/bosses extruded from sides."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "08eee617da0ad0544c3f94e5be6fcf2b29e7f5651a36e63c981ca91256fadc14",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single grooved rectangle as one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle in X-Y plane is 1.05 units in length and 0.375 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05,
+        0.375
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle is extruded along Z to a height of 0.9 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.8571428571428571
+    },
+    {
+      "id": 5,
+      "intent": "Two smaller rectangles each have dimensions 0.6 units in length and 0.15 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the dimensions of secondary (side) features; top_face_dims only applies to the main/top face."
+    },
+    {
+      "id": 6,
+      "intent": "Both smaller rectangles are extruded to 0.9 units, protruding outwards from main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the height or offset of sub-features/bosses extruded from sides."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall bounding rectangle for the 'L' shape to set outer dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the thickness of the 'L' shape as its height for extrusion.",
+      "constraint": "height == 0.1875"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular profile matching the outer dimensions.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Remove a square from one corner to form the 'L' profile.",
+      "constraint": "cut(square.side == 0.375 \u2227 square.corner == (0.375, 0.375))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting 'L' profile to the specified height.",
+      "constraint": "extrude.height == 0.1875"
+    }
+  ]
+}

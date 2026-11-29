@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "The object must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD object.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Start with a rectangular base of 0.337772 x 0.75 x 0.021792 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.337772,
+      0.75,
+      0.021792
+    ],
+    "measured": [
+      0.33777220000000013,
+      0.7590802000000001,
+      0.03179220000000011
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Subtract a centered rectangle to leave a margin of 0.01816 units on the sides and top to form the U shape.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the margin or cutout location/size for the U shape."
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the U-shaped sketch by a small amount to create the 3D object.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure the specific extrusion applied to the U-shaped sketch after subtraction."
+  }
+]

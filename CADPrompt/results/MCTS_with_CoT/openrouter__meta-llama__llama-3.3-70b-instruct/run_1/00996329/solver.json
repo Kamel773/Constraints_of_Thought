@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; width = 0.333333; height = 0.083333; length = 0.75 - height; result = (cq.Workplane('XY').rect(width, height).union(cq.Workplane('XY').rect(width, width).translate((0, height, 0)))).extrude(length); result = result.fillet(0.01); result.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ntile = (cq.Workplane(\"XY\")\n           # Sketch a rectangle with dimensions 0.043025 units in length and 0.985934 units in width.\n           .rect(0.043025, 0.985934)\n           # Cut off the top two corners of the rectangle to form an irregular hexagon.\n           .vertices()\n           .fillet(0.5 * (0.985934 - 0.563939))\n           # Ensure the remaining top edge lengths are equal to the height of the box minus 1.19693 units.\n           .wires()\n           .toPending()\n           .offset(-0.5 * (0.043025 - (0.043025 - 1.19693)))\n           # Extrude the irregular hexagonal sketch by 1.39258 units to form the 3D tile.\n           .extrude(1.39258)\n           )\n\ntile.val().exportStl(\"MCTS.stl\")"
+}

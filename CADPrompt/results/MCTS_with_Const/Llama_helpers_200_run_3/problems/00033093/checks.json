@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has the specified overall dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Cut out two small symmetric holes with a specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The holes are positioned at a specified offset from the left and right edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the offset of holes from the edges"
+    },
+    {
+      "id": 6,
+      "intent": "The holes are positioned at a specified distance from the top of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 0.595655,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7e61b46506664cc585629ad304dc7b5652f79f6873a819e24f10ebb2bcba4ca",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has the specified overall dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Cut out two small symmetric holes with a specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The holes are positioned at a specified offset from the left and right edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the offset of holes from the edges"
+    },
+    {
+      "id": 6,
+      "intent": "The holes are positioned at a specified distance from the top of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 0.595655,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

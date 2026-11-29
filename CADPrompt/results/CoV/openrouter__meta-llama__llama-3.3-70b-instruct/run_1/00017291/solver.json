@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane, Step 2: Create a large cube with dimensions 0.747683 units for length, width, and height using the box method, Step 3: Create a right triangular prism which is 1/4th the size of the cube with a base length and height of 0.498375 units, Step 4: Extrude the triangular prism to the length of the cube, Step 5: Position the triangular prism so that two of its edges align with the edges of the cube, Step 6: Combine the cube and the triangular prism into a single solid",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.747683, 0.747683, 0.747683); result2 = cq.Workplane('XY').polygon([(0,0), (0.498375,0), (0,0.498375)]).extrude(0.747683); result = result.union(result2.translate((0.124846, 0.124846, 0))); result.val().exportStl('CoV.stl')"
+}

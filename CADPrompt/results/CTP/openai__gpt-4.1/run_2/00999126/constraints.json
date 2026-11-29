@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with specified dimensions and two rectangular cutouts on the left and right edges, with explicit positions and sizes, then translate the solid along the X-axis and vertically by half its height.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "right_cutout_length",
+    "right_cutout_width",
+    "right_cutout_offset",
+    "left_cutout_length",
+    "left_cutout_width",
+    "left_cutout_offset",
+    "x_translation",
+    "z_translation"
+  ],
+  "hard_constraints": [
+    "base_length = 1.48234",
+    "base_width = 0.413495",
+    "base_height = 0.039009",
+    "right_cutout_length = 0.147465",
+    "right_cutout_width = 0.183609",
+    "right_cutout_offset = 0.115044",
+    "left_cutout_length = 0.320737",
+    "left_cutout_width = 0.187173",
+    "left_cutout_offset = 0.101171",
+    "x_translation = 0.008832",
+    "z_translation = base_height / 2",
+    "Base rectangle is centered at (0, 0) in the XY plane",
+    "Right cutout rectangle is on the right edge, with its left edge at (base_length/2 - right_cutout_offset - right_cutout_length), centered vertically, and extends through the full height",
+    "Left cutout rectangle is on the left edge, with its left edge at (-base_length/2 + left_cutout_offset), centered vertically, and extends through the full height",
+    "Both cutouts are fully subtracted from the base solid",
+    "After all features, the object is translated by x_translation along X and by z_translation along Z"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

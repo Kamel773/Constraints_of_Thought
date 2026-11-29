@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').rect(1.3125, 1.3125).extrude(0.0625).faces('>Z').hole(0.025).vertices().hole(0.025); result = result.faces('>Z').workplane().circle(0.5).extrude(0.6875) - result.faces('>Z').workplane().circle(0.46875).extrude(0.6875); result = result.translate((0, 0, 0.03125)); result.val().exportStl('CTP.stl')

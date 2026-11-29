@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Define the 2D sketch of the pentagon-like shape on the XY plane by specifying the given vertices in order. Step 2: Close the polygon to form a face. Step 3: Extrude the face along the Z-axis to the specified height of 0.103604 units. Step 4: Apply any necessary translation or rotation for proper orientation as required.",
+  "answer": "import cadquery as cq; length=0.725228; height=0.103604; offset=length/4+0.0155; pts=[(0,0),(length,0),(0.932436,offset),(1.05676,length/2),(0.932436,length-offset),(length,length),(0,length)]; result=cq.Workplane('XY').polyline(pts).close().extrude(height); result.val().exportStl('CoV.stl')"
+}

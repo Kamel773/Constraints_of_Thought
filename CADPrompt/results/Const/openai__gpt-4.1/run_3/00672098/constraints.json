@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the rectangular base with specified overall dimensions.",
+      "constraint": "length == 0.337772 \u2227 width == 0.75 \u2227 height == 0.021792"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define an inner rectangle to subtract, leaving margins on both sides and the top.",
+      "constraint": "inner_length == length - 2 * 0.01816 \u2227 inner_width == width - 0.01816 \u2227 inner_height == height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Center the inner rectangle within the base with equal side and top margins.",
+      "constraint": "centered(inner_rectangle, base) \u2227 side_margin == 0.01816 \u2227 top_margin == 0.01816"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner rectangle from the base to form the U-shape.",
+      "constraint": "u_shape == base - inner_rectangle"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the U-shaped profile by a small amount to produce the 3D object.",
+      "constraint": "extrusion_height > 0 \u2227 extruded_object == extrude(u_shape, extrusion_height)"
+    }
+  ]
+}

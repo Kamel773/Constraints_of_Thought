@@ -1,0 +1,1 @@
+import cadquery as cq; table = cq.Workplane('XY').rect(1.5, 0.32143).extrude(0.064286); leg1 = cq.Workplane('XY').rect(0.064286, 0.32143).extrude(0.064286); leg2 = leg1; table = table.union(leg1.translate((1.5/3 - 0.064286/2, 0.32143/2, 0.064286))).union(leg2.translate((1.5 - 1.5/3 - 0.064286/2, 0.32143/2, 0.064286))); result = table; result.val().exportStl("MCTS_with_Const.stl")

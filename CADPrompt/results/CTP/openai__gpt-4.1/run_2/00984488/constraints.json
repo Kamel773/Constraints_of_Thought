@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a 2D sketch consisting of a square of side length square_side with a semicircle of diameter semicircle_diameter attached to its top edge, where both square_side and semicircle_diameter are 0.86802 units, to a height of extrusion_height = 0.152284 units.",
+  "state_parameters": [
+    "square_side",
+    "semicircle_diameter",
+    "extrusion_height"
+  ],
+  "hard_constraints": [
+    "square_side = 0.86802",
+    "semicircle_diameter = 0.86802",
+    "semicircle_radius = semicircle_diameter / 2",
+    "sketch origin at (0, 0)",
+    "square lower left corner at (-(square_side/2), 0)",
+    "square top edge from (-(square_side/2), square_side) to (square_side/2, square_side)",
+    "semicircle center at (0, square_side)",
+    "semicircle flat edge coincident and colinear with square top edge",
+    "extrusion_height = 0.152284"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

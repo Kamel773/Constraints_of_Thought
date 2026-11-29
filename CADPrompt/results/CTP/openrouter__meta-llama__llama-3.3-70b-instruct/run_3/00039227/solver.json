@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder of radius diameter/2, Sketch rectangle of width w and length l, Cut centered rectangle from cylinder",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.27949/2).extrude(1).faces('>Z').rect(0.787604, 0.506095, forConstruction=True).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

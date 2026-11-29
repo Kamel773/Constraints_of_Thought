@@ -1,0 +1,1 @@
+import cadquery as cq; outer_diameter = 1.5; hole_diameter = outer_diameter - 2 * 0.203459; result = cq.Workplane('XY').circle(outer_diameter / 2).circle(hole_diameter / 2).extrude(0.00656); result = result.translate((0, 0, -0.00656 / 2)); result.val().exportStl('CoV.stl');

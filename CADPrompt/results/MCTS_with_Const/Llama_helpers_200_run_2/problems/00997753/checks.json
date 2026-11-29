@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The outer square has a length and width of 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The outer square has filleted corners with a radius of 0.157235 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.31447
+    },
+    {
+      "id": 5,
+      "intent": "The object has a height of 0.655147 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.655147
+    },
+    {
+      "id": 8,
+      "intent": "The hollow space is centered within the object",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 1.44759
+      },
+      "expected": 0.0262055
+    },
+    {
+      "id": 9,
+      "intent": "The hollow space has a depth of 0.655147 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.655147
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The inner square has a length and width of 1.44759 units",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": "inner"
+        },
+        "expected": [
+          1.44759,
+          1.44759
+        ]
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    },
+    {
+      "check": {
+        "id": 7,
+        "intent": "The inner square has filleted corners with a radius of 0.13103 units",
+        "helper": "circle_diameter",
+        "args": {
+          "offset": "inner"
+        },
+        "expected": 0.26206
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "7aadf7a9d62313b8f718b345fa0ddf494d12e4c1c3707792221ea8bcde10b3fc",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The outer square has a length and width of 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The outer square has filleted corners with a radius of 0.157235 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.31447
+    },
+    {
+      "id": 5,
+      "intent": "The object has a height of 0.655147 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.655147
+    },
+    {
+      "id": 8,
+      "intent": "The hollow space is centered within the object",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 1.44759
+      },
+      "expected": 0.0262055
+    },
+    {
+      "id": 9,
+      "intent": "The hollow space has a depth of 0.655147 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.655147
+    }
+  ],
+  "lint_rejections": []
+}

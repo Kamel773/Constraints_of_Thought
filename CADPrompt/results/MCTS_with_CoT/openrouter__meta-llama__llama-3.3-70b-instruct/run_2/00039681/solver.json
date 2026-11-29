@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Sketch a cross-section representing the pipe with the smaller hole diameter.\nresult = (cq.Workplane(\"XY\")\n           .circle(0.1660715).extrude(0.242143)\n           .faces(\"<Z\").workplane()\n           .circle(0.3642855).extrude(0.321568))\n# Sketch the cross-section for the second half of the pipe with the larger hole diameter at the end of the first half of the pipe.\n# Extrude the sketched cross-section of the larger hole diameter to a height of 0.321568 units\nresult = result.val()\nresult.exportStl(\"MCTS_with_CoT.stl\")"
+}

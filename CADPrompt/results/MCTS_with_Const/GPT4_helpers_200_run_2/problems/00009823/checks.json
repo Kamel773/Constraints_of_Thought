@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid hexagonal prism",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD body",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The prism must have 6 sides on its top face",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 6,
+      "reason": "No helper to directly count the number of sides of a polygonal face"
+    },
+    {
+      "id": 4,
+      "intent": "Each side of the hexagon must measure 1.5 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.5,
+      "reason": "No helper to measure the length of a polygon's side"
+    },
+    {
+      "id": 5,
+      "intent": "The extrusion height must be 0.016238 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.016238
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8a94a5ad403ce56795e9aed1e827a08c9b7127be231f6faf31640e905a74bacd",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid hexagonal prism",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD body",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The prism must have 6 sides on its top face",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 6,
+      "reason": "No helper to directly count the number of sides of a polygonal face"
+    },
+    {
+      "id": 4,
+      "intent": "Each side of the hexagon must measure 1.5 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.5,
+      "reason": "No helper to measure the length of a polygon's side"
+    },
+    {
+      "id": 5,
+      "intent": "The extrusion height must be 0.016238 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.016238
+    }
+  ],
+  "lint_rejections": []
+}

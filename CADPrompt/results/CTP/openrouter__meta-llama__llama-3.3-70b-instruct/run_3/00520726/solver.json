@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.5, Sketch rectangle of length 0.5, Extrude to height 0.633333, Cut centered cylinder of radius 0.158333 and height 0.116667, Sketch rectangle of width 0.411666, Sketch rectangle of length 0.411666, Extrude to height 0.533333, Cut centered cavity of depth 0.533333 recessed by 0.05, Combine shapes",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.5, 0.5).extrude(0.633333).faces('>Z').circle(0.158333).extrude(0.116667).faces('<Z').rect(0.411666, 0.411666).extrude(-0.533333 + 0.05).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

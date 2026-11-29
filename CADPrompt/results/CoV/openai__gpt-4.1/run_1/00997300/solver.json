@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base cylinder on the XY plane with a diameter of 1.5 units and a height of 0.375 units. Step 2: Cut a central hole through the cylinder with a diameter of 0.1875 units along the Z axis. Step 3: Cut three equally spaced smaller holes, each with a diameter of 0.1125 units, arranged in a triangular pattern at a radius of 0.24375 units from the center on the top face, through the full height of the cylinder.",
+  "answer": "import cadquery as cq; import math; result = cq.Workplane('XY').cylinder(0.375, 1.5/2).faces('>Z').workplane().hole(0.1875).faces('>Z').workplane(); for i in range(3): angle = i * 120; x = 0.24375 * math.cos(math.radians(angle)); y = 0.24375 * math.sin(math.radians(angle)); result = result.pushPoints([(x, y)]).hole(0.1125); result = result.val(); result.exportStl('CoV.stl')"
+}

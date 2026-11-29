@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 0.75  # X direction\nwidth = 0.4    # Y direction\nheight = 0.2375  # Z direction\nhole_diameter = 0.11875\nhole_depth = height  # Through all\n\n# Step 1 & 2: Create base rectangle and extrude\nsolid = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n)\n\n# Step 3 & 4: Locate center of top face and add circular hole\nsolid = (\n    solid\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .hole(hole_diameter, depth=hole_depth)\n)\n\n# Export as STL\nsolid.val().exportStl(\"Const.stl\")\n"
+}

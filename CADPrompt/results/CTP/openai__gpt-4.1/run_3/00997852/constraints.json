@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered rectangular solid: a base box of length 1.5, width 0.153061, height 0.918367, and a second box on top, centered, with length 1.43878, width 0.153061, height 0.229592, starting at the top face of the base.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "tier_length",
+    "tier_width",
+    "tier_height"
+  ],
+  "hard_constraints": [
+    "base_length = 1.5",
+    "base_width = 0.153061",
+    "base_height = 0.918367",
+    "tier_length = 1.43878",
+    "tier_width = 0.153061",
+    "tier_height = 0.229592",
+    "base box is axis-aligned and centered at the origin",
+    "tier box is axis-aligned and centered at the same XY center as the base",
+    "tier box's bottom face coincides with the top face of the base box"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

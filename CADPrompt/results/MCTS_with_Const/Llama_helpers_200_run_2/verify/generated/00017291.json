@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Cube dimensions",
+    "helper": "overall_dims_any_orientation",
+    "status": "FAIL",
+    "expected": [
+      0.747683,
+      0.747683,
+      0.747683
+    ],
+    "measured": [
+      1.1215582000000004,
+      1.1215582000000004,
+      1.1215247000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Triangular prism base dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.498375,
+      0.498375
+    ],
+    "measured": [
+      0.49837520000000013,
+      0.49837520000000013
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Triangular prism extrusion length",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.747683,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Alignment of triangular prism edges with cube edges",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to check alignment of edges between two shapes"
+  }
+]

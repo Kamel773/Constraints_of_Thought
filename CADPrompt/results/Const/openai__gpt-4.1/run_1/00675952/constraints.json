@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the bottom and top base lengths, height, and center point for the trapezoid to match specified dimensions.",
+      "constraint": "base_length == 1.49593 \u2227 top_length == 0.910569 \u2227 trapezoid_height == 0.382114 \u2227 center == (0.026423, 0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Construct a 2D trapezoidal face centered at the shifted x location.",
+      "constraint": "trapezoid(center=(0.026423,0), base=1.49593, top=0.910569, height=0.382114, orientation='horizontal')"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the trapezoidal face symmetrically to create the 3D prism with the required width.",
+      "constraint": "prism_width == 0.589754 \u2227 extrusion_direction == 'Z' \u2227 symmetric_extrusion == True"
+    }
+  ]
+}

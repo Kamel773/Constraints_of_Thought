@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow right-angled triangular rack with base 0.037173, height 0.759401, and wall thickness to form a hollow profile, extruded to thickness 0.015931",
+  "state_parameters": [
+    "base_length",
+    "height",
+    "wall_thickness",
+    "extrude_thickness"
+  ],
+  "hard_constraints": [
+    "base_length = 0.037173",
+    "height = 0.759401",
+    "extrude_thickness = 0.015931",
+    "triangle is a right triangle with base and height perpendicular",
+    "outer profile is a right triangle with specified base_length and height",
+    "inner profile is a right triangle, similar and concentric with the outer, offset inward by wall_thickness on all sides",
+    "wall_thickness > 0 and chosen such that inner triangle exists and hollow region is created",
+    "hollow region is the area between outer and inner triangle",
+    "triangle base lies along the X axis, left vertex at the origin (0, 0)",
+    "extrusion is along the positive Z axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a pillar consisting of a square base and a rectangular main body extruded from the base, both centered at the origin on the X-Z plane.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "pillar_length",
+    "pillar_width",
+    "pillar_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.307377",
+    "base_width = 0.307377",
+    "base_height = 0.012295",
+    "pillar_length = 0.307377",
+    "pillar_width = 0.184426",
+    "pillar_height = 0.737705",
+    "base profile is a rectangle centered at (0,0) on the X-Z plane",
+    "pillar profile is a rectangle centered at (0, base_height, 0) on the X-Z plane",
+    "pillar profile shares the same center as the base profile",
+    "base is extruded along positive Y-axis by base_height",
+    "pillar is extruded along positive Y-axis by pillar_height from the top face of the base"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

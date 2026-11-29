@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid plate by extruding a rectangle of length plate_length, width plate_width, and height plate_height, then cut two symmetric rectangular holes (each of length hole_length, width hole_width, and height hole_depth) through the plate, with holes spaced apart by hole_padding such that they are fully contained and symmetric along the length axis. Translate the final part to be centered in x, offset by center_offset_y in y, and centered in z based on plate_height.",
+  "state_parameters": [
+    "plate_length",
+    "plate_width",
+    "plate_height",
+    "hole_length",
+    "hole_width",
+    "hole_depth",
+    "hole_padding",
+    "center_offset_y"
+  ],
+  "hard_constraints": [
+    "plate_length = 0.03547",
+    "plate_width = 1.27689",
+    "plate_height = 0.14188",
+    "hole_length = 0.03547",
+    "hole_width = 0.5677508",
+    "hole_depth = 0.094585",
+    "hole_padding = 0.047292",
+    "center_offset_y = 0.111555",
+    "plate is extruded along z by plate_height",
+    "plate center is at (0, 0, 0) before translation",
+    "holes are symmetric about x=0 (length axis), located at y = -(hole_width/2 + hole_padding/2) and y = +(hole_width/2 + hole_padding/2)",
+    "both holes are centered along x axis",
+    "holes are extruded negatively (downward) from top face by hole_depth",
+    "holes do not touch or intersect each other or any plate edge: hole_padding > 0, hole_width < (plate_width - hole_padding)/2",
+    "final part is translated by (0, center_offset_y, -plate_height/2)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base level rectangle dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Extrusion height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "First step height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Second step rectangle dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": 0.25
+        },
+        "expected": [
+          0.5,
+          0.5
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Third step rectangle dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": 0.25
+        },
+        "expected": [
+          0.5,
+          0.25
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "Second step height",
+        "helper": "step_height",
+        "args": {
+          "offset": 0.25
+        },
+        "expected": 0.25,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "1d0196d186b773d31a4a8626f698814b7f013f3d4528b02559820c4da26fee05",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base level rectangle dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Extrusion height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "First step height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

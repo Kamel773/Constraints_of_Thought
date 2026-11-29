@@ -1,0 +1,22 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two cylinders: the first with diameter 0.38527 and height 0.256849; the second with diameter 0.256849 and height 0.493151, attached concentrically to the center of the first cylinder's base.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "top_diameter",
+    "top_height"
+  ],
+  "hard_constraints": [
+    "base_diameter = 0.38527",
+    "base_height = 0.256849",
+    "top_diameter = 0.256849",
+    "top_height = 0.493151",
+    "base_cylinder: circular profile centered at origin, axis along +Z",
+    "top_cylinder: circular profile centered at origin, axis along +Z",
+    "top_cylinder is attached to the center of the base_cylinder's bottom face (z=0)",
+    "both cylinders are solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a minor sector of a circle (radius 0.18) on the XZ plane as the profile for the main body.",
+      "constraint": "plane == XZ \u2227 center == (0,0,0) \u2227 sector_angle < 90\u00b0 \u2227 radius == 0.18"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a rectangular path (0.0075 by 0.750037), centered at (-0.00375, 0) on the XY plane, to serve as the extrusion path.",
+      "constraint": "path.type == rectangle \u2227 path.width == 0.0075 \u2227 path.height == 0.750037 \u2227 path.plane == XY \u2227 path.center == (-0.00375, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the sector profile along the rectangle path to form the curved 3D object.",
+      "constraint": "extrude(profile, path) \u2227 profile == sector \u2227 path == rectangle"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a second sector sketch with a marginally smaller radius, centered at the same point, to define the hollow part.",
+      "constraint": "plane == XZ \u2227 center == (0,0,0) \u2227 sector_angle < 90\u00b0 \u2227 radius == 0.18 - \u03b5 \u2227 \u03b5 \u2248 0.001"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the smaller sector along the same path and use it to cut a hollow through the solid, leaving a thin-walled sector.",
+      "constraint": "extrude(smaller_sector, path) \u2227 boolean == subtract \u2227 target == previous_object"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the resulting hollow sector object to (0.180047, -0.375015, 0) in world coordinates.",
+      "constraint": "translate(object, vector=(0.180047, -0.375015, 0))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the entire object 180 degrees around the Z-axis to achieve final orientation.",
+      "constraint": "rotate(object, axis=Z, angle=180\u00b0)"
+    }
+  ]
+}

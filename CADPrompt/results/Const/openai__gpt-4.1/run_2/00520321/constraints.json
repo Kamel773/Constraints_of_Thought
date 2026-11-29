@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main body by creating a rectangular prism as the base of the lego block.",
+      "constraint": "length == 1.23418 \u2227 width == 0.617188 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Specify the cylinder dimensions for the two bottom tubes.",
+      "constraint": "cylinder_height == 0.140625 \u2227 cylinder_diameter == 0.380469"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure the two cylinders are parallel and aligned along the width of the rectangular prism.",
+      "constraint": "cylinders_parallel_to == width_axis \u2227 cylinders_axis == width_axis"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the cylinders symmetrically along the length of the prism, centered along the width and at the bottom face.",
+      "constraint": "forall i\u2208{1,2}: cylinder_center_z == -0.75/2 \u2227 cylinder_center_y == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Set the spacing between the cylinders so that the distance from the center of each cylinder to the nearest end of the prism along the length is 0.118359 units.",
+      "constraint": "forall i\u2208{1,2}: abs(cylinder_center_x) == (length/2 - 0.118359 - cylinder_diameter/2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Boolean-union the cylinders to the base to form the final lego block geometry.",
+      "constraint": "union(rectangular_prism, cylinder_1, cylinder_2)"
+    }
+  ]
+}

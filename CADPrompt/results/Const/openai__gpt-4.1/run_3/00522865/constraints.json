@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular base as the foundation of the model.",
+      "constraint": "length(base) == 1.5 \u2227 width(base) == 1.2 \u2227 height(base) == 0.147638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut a centered rectangular hollow from the base to form an internal cavity.",
+      "constraint": "length(hollow) == 0.975 \u2227 width(hollow) == 0.675 \u2227 depth(hollow) == 0.11811 \u2227 centered(hollow, base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a second rectangle on top of the base, centered, to form a raised platform.",
+      "constraint": "length(platform) == 1.25274 \u2227 width(platform) == 0.982742 \u2227 height(platform) == 0.041339 \u2227 centered(platform, base.top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place a third, much smaller rectangle on top of the second rectangle, offset from one end and one side.",
+      "constraint": "length(rect3) == 0.059055 \u2227 width(rect3) == 0.11811 \u2227 height(rect3) == 0.088583 \u2227 offset(rect3.center, platform.corner1, dx == 0.390573, dy == 0.314204)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Mirror the third rectangle to the opposite side of the second rectangle, maintaining specified offsets.",
+      "constraint": "mirrored(rect3, platform.center, axis='X', offset_x == 0.390573, offset_y == 0.314204)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire assembly so the base is centered vertically at half its height (Z = height(base)/2).",
+      "constraint": "move(assembly, dz == height(base)/2)"
+    }
+  ]
+}

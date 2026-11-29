@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D rhombus sketch on the XY plane by defining four points with a length of 0.375 units (horizontal diagonal) and a width of 0.11438 units (vertical diagonal), centered at the origin. Step 2: Close the rhombus shape by connecting the points in sequence. Step 3: Extrude the rhombus profile to a height of 0.75 units along the Z-axis to create a solid.",
+  "answer": "import cadquery as cq; rhombus_pts = [(0.375/2, 0), (0, 0.11438/2), (-0.375/2, 0), (0, -0.11438/2)]; result = cq.Workplane('XY').polyline(rhombus_pts).close().extrude(0.75); result.val().exportStl('CoV.stl')"
+}

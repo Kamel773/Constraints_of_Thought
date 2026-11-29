@@ -1,0 +1,1 @@
+import cadquery as cq; base_length = 0.495408; top_length = 0.148743; height = 0.233091; width = 0.744939; y0 = -height/2; y1 = height/2; x0 = -base_length/2; x1 = base_length/2; x2 = -top_length/2; x3 = top_length/2; points = [(x0, y0), (x1, y0), (x3, y1), (x2, y1)]; result = cq.Workplane('XY').polyline(points).close().extrude(width, both=True); result.val().exportStl('CoV.stl')

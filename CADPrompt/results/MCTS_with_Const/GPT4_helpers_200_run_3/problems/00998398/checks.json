@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid pentagonal prism",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base is an irregular pentagon defined by the five given vertex coordinates",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures arbitrary polygon vertex locations or edge lengths"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The prism is extruded by a length of 0.75",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.75
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.75]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "408ac3d251a4eeafc2a0105ad9c9b3474c577387fb92a1928b02b697d1aeec70",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid pentagonal prism",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base is an irregular pentagon defined by the five given vertex coordinates",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures arbitrary polygon vertex locations or edge lengths"
+    }
+  ],
+  "lint_rejections": []
+}

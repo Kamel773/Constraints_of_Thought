@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a thin horizontal rectangle as the base profile for the object.",
+      "constraint": "rect.length == 0.75 \u2227 rect.height == 0.0018"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the width of the rectangle, which is needed for further calculations.",
+      "constraint": "rect.width == 0.042"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a square above the base rectangle, with side equal to half the rectangle's width.",
+      "constraint": "square1.side == 0.021 \u2227 square1.bottom_right == rect.top_right \u2227 square1.bottom_left.x == rect.center_x \u2227 square1.bottom_left.y == rect.top_y"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place a second square, slightly smaller, directly above the first square, aligning their top and right edges.",
+      "constraint": "square2.side == 0.0192 \u2227 square2.bottom_right == square1.top_right"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the profile forms a single, closed, continuous path (no gaps between shapes).",
+      "constraint": "closed_path(profile)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the closed profile to a depth equal to 20 times the rectangle width for the 3D object.",
+      "constraint": "extrude.depth == 0.84"
+    }
+  ]
+}

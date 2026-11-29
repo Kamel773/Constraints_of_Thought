@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the larger rectangle representing the door in the X-Y plane with specified dimensions and extrude it.",
+      "constraint": "door.length == 0.416808 \u2227 door.width == 0.033235 \u2227 door.height == 0.75 \u2227 plane(door) == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center the larger rectangle at the origin to facilitate symmetric construction.",
+      "constraint": "center(door) == (0, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the smaller rectangle (hinge) with specified dimensions before transformation.",
+      "constraint": "hinge.length == 0.211685 \u2227 hinge.width == 0.065736 \u2227 hinge.height == 0.411987"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the hinge rectangle in the Y-Z plane by rotating it 90 degrees around the Z-axis.",
+      "constraint": "plane(hinge) == YZ \u2227 rotation_z(hinge) == 90\u00b0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center the hinge at the same point as the larger rectangle for consistent reference.",
+      "constraint": "center(hinge) == center(door)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the hinge so that one of its long edges (lengthwise) is connected to the edge of the door, with a vertical padding from the base of the door.",
+      "constraint": "min_x(hinge) == min_x(door) \u2227 min_z(hinge) == min_z(door) + 0.0065309"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure the hinge's length and width are approximately half of the door's corresponding dimensions.",
+      "constraint": "abs(hinge.length - 0.5 * door.length) < 0.01 \u2227 abs(hinge.width - 0.5 * door.width) < 0.05"
+    }
+  ]
+}

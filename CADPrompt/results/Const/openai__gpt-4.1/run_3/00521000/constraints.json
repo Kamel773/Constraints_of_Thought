@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer cylinder for the ring to set the maximum boundary.",
+      "constraint": "cylinder(diameter == 1.5 \u2227 height == 0.010714)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the cylinder to create a ring by subtracting an inner cylinder.",
+      "constraint": "subtract(cylinder(diameter == 1.157142 \u2227 height == 0.010714), aligned(coaxial, outer_cylinder))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the placement radius for the holes, ensuring they are centered between the inner and outer edges of the ring.",
+      "constraint": "hole_radius == 1.5/2 - (1.5 - 1.157142)/4"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create three equal holes, positioned 120 degrees apart, each at the calculated radius.",
+      "constraint": "\u2200i\u2208{0,1,2}: hole_i.center == polar(hole_radius, \u03b8 == i*120\u00b0) \u2227 hole_i.diameter == 0.105429 \u2227 hole_i.axis == ring_axis"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the three holes through the full thickness of the ring.",
+      "constraint": "\u2200i\u2208{0,1,2}: subtract(cylinder(diameter == 0.105429 \u2227 height == 0.010714), aligned(center == hole_i.center, axis == ring_axis))"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire object by -90 degrees around the Z-axis for final alignment.",
+      "constraint": "rotate(object, axis == Z, angle == -90\u00b0)"
+    }
+  ]
+}

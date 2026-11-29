@@ -1,0 +1,186 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Base box must have dimensions 1.10769 x 0.474725 x 0.18989 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        1.10769,
+        0.474725,
+        0.18989
+      ],
+      "reason": "No helper exists for verifying the specific dimensions of a lower-level box feature; overall_dims would include all features, not just the base."
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder on top must have diameter approximately half the length of the base.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.553845
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder on top must have height equal to the width of the base.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.474725
+    },
+    {
+      "id": 6,
+      "intent": "Connector box on top of cylinder must have same diameter as cylinder and height half that of the cylinder.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.553845,
+        0.553845
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "Connector box on top of cylinder must have height half that of the cylinder.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.2373625
+    },
+    {
+      "id": 8,
+      "intent": "Subtract an inner cylinder with diameter 0.194358 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.194358
+    },
+    {
+      "id": 9,
+      "intent": "Subtract an inner box with dimensions equal to the diameter of the inner cylinder, cutting through the center of the cylinder and connector.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.194358,
+      "reason": "No helper to check a rectangular cut with a specific size at a specific location through multiple features."
+    },
+    {
+      "id": 10,
+      "intent": "Add an arm shaped like the specified polyline and extruded along the width of the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying a custom extruded polyline arm geometry or its position."
+    },
+    {
+      "id": 11,
+      "intent": "Rotate and translate the assembly as required for alignment and positioning.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check arbitrary rotation/translation/alignment of the assembly."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0093f6f398a9c211ce7ecde1bc0d98fbb81f4f01211a6faa24ebe3e411f54fc7",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Base box must have dimensions 1.10769 x 0.474725 x 0.18989 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        1.10769,
+        0.474725,
+        0.18989
+      ],
+      "reason": "No helper exists for verifying the specific dimensions of a lower-level box feature; overall_dims would include all features, not just the base."
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder on top must have diameter approximately half the length of the base.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.553845
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder on top must have height equal to the width of the base.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.474725
+    },
+    {
+      "id": 6,
+      "intent": "Connector box on top of cylinder must have same diameter as cylinder and height half that of the cylinder.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.553845,
+        0.553845
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "Connector box on top of cylinder must have height half that of the cylinder.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.2373625
+    },
+    {
+      "id": 8,
+      "intent": "Subtract an inner cylinder with diameter 0.194358 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.194358
+    },
+    {
+      "id": 9,
+      "intent": "Subtract an inner box with dimensions equal to the diameter of the inner cylinder, cutting through the center of the cylinder and connector.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.194358,
+      "reason": "No helper to check a rectangular cut with a specific size at a specific location through multiple features."
+    },
+    {
+      "id": 10,
+      "intent": "Add an arm shaped like the specified polyline and extruded along the width of the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying a custom extruded polyline arm geometry or its position."
+    },
+    {
+      "id": 11,
+      "intent": "Rotate and translate the assembly as required for alignment and positioning.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check arbitrary rotation/translation/alignment of the assembly."
+    }
+  ],
+  "lint_rejections": []
+}

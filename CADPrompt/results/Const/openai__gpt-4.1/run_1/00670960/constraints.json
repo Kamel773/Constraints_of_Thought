@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a thin rectangular plate as the base of the object, per specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.605769 \u2227 thickness == 0.018035"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch an isosceles trapezium with the longer base matching 0.375 units, and two equal angled sides each 0.028846 units long, base angles \u224845\u00b0.",
+      "constraint": "trapezium.base_long == 0.375 \u2227 trapezium.side_left == trapezium.side_right == 0.028846 \u2227 base_angle \u2248 45\u00b0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the trapezium so its longer base is attached to and flush with one of the shorter (width) edges of the rectangle.",
+      "constraint": "attach(trapezium.base_long, rectangle.edge_width) \u2227 coplanar(trapezium, rectangle.top_face)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Offset the trapezium center slightly to the right of the rectangle's widthwise center for asymmetric placement.",
+      "constraint": "center(trapezium).x == center(rectangle.edge_width).x + \u03b4 \u2227 \u03b4 > 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the rectangle and the attached trapezium sketch into a single 2D profile.",
+      "constraint": "union(rectangle_profile, trapezium_profile)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the combined 2D profile by 0.018035 units to form the final 3D object.",
+      "constraint": "extrude(profile, height == 0.018035)"
+    }
+  ]
+}

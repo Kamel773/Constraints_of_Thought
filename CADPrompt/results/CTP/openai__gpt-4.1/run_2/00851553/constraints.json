@@ -1,0 +1,41 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow rectangular workbench top with legs and a connecting rod, using specified dimensions and placements.",
+  "state_parameters": [
+    "top_length",
+    "top_width",
+    "top_thickness",
+    "inner_length",
+    "inner_width",
+    "inner_depth",
+    "leg_length",
+    "leg_width",
+    "leg_height",
+    "rod_diameter",
+    "rod_length",
+    "rod_offset_from_bottom"
+  ],
+  "hard_constraints": [
+    "top_length = 1.05974",
+    "top_width = 0.362338",
+    "top_thickness = 0.362338",
+    "The upper part is a rectangular solid of size top_length x top_width x top_thickness, bottom face at z = 0",
+    "inner_length = 0.954546",
+    "inner_width = 0.261039",
+    "inner_depth = 0.314632",
+    "A rectangular cutout is made from the center of the top face, cutout size inner_length x inner_width x inner_depth, centered in x and y, cut starting at z = 0",
+    "leg_length = 0.041039",
+    "leg_width = 0.136796",
+    "leg_height = 0.314632",
+    "Two legs are rectangular solids of size leg_length x leg_width x leg_height",
+    "Each leg is attached perpendicular to and centered along the width at x = -(top_length/2 - leg_length/2) (left) and x = +(top_length/2 - leg_length/2) (right), y = 0, z = -leg_height",
+    "Legs are flush with the bottom of the top (z = 0)",
+    "rod_diameter = 0.108522",
+    "rod_length = top_length - 2 * leg_length",
+    "rod_offset_from_bottom = 0.05 * leg_height",
+    "A cylinder of diameter rod_diameter and length rod_length connects the two legs, with its axis along the x-axis, centered at y = 0, z = -leg_height + rod_offset_from_bottom, and endpoints aligned with the inner faces of the legs",
+    "All shapes are unioned to form a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

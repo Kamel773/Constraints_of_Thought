@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.25 \u2227 width == 0.75 \u2227 height == 0.02"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to the specified height.",
+      "constraint": "extrude_height == 0.02 \u2227 base_shape == rectangle"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw two small circles on one end of the rectangle.",
+      "constraint": "circle_diameter == 0.07 \u2227 circle_count == 2 \u2227 alignment == side_by_side"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the circles upwards to form two small cylinders.",
+      "constraint": "extrude_height == 0.04 \u2227 shape == circle"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the cylinders are placed on the rectangle and next to each other.",
+      "constraint": "cylinder_placement == on_rectangle \u2227 cylinder_alignment == adjacent"
+    }
+  ]
+}

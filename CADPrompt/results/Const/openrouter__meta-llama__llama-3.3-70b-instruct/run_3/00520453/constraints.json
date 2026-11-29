@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base length and height of the isosceles triangle",
+      "constraint": "base_length == 0.95149 \u2227 height == 0.15482"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create an isosceles triangle with the given base and height",
+      "constraint": "triangle(base_length, height) \u2227 is_isosceles(triangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the triangle to form a 3D object",
+      "constraint": "extrude(triangle, 0.11183) \u2227 is_prism(extruded_shape)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the resulting 3D object has the correct dimensions",
+      "constraint": "length == 0.95149 \u2227 width == 0.15482 \u2227 height == 0.11183"
+    }
+  ]
+}

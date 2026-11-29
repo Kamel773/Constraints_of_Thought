@@ -1,0 +1,1 @@
+import cadquery as cq; profile = (cq.Workplane('XY').moveTo(0,0).lineTo(0.75,0).lineTo(0.75,0.284211).lineTo(0.347368,0.284211).lineTo(0.347368,0.420000).lineTo(0,0.420000).close()); result = profile.extrude(0.658737); result.val().exportStl('CoV.stl')

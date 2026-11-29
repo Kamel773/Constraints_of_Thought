@@ -1,0 +1,21 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a hexagon with 6 sides and a side length of 1.47802 units, extrude it to a height of 0.5 units, and then create a cylinder with a diameter of 1.2 units and a height of 0.25 units, placing the cylinder on top of the hexagon",
+  "state_parameters": [
+    "side_length",
+    "hex_height",
+    "cylinder_diameter",
+    "cylinder_height"
+  ],
+  "hard_constraints": [
+    "side_length = 1.47802",
+    "hex_height = 0.5",
+    "cylinder_diameter = 1.2",
+    "cylinder_height = 0.25",
+    "cylinder_height = hex_height / 2",
+    "hexagon has 6 sides",
+    "cylinder is centered on top of the hexagon"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

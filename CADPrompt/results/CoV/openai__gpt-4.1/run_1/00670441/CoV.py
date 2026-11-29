@@ -1,0 +1,1 @@
+import cadquery as cq; import math; s=1.00328; n=8; r=s/(2*math.sin(math.pi/n)); oct_pts=[(r*math.cos(2*math.pi*i/n), r*math.sin(2*math.pi*i/n)) for i in range(n)]; result = cq.Workplane('XY').polyline(oct_pts+[oct_pts[0]]).close().extrude(0.271665).rotate((0,0,0),(0,0,1),22.4).rotate((0,0,0),(1,0,0),-90).translate((-0.176576,0,0.286546)); result.val().exportStl('CoV.stl')

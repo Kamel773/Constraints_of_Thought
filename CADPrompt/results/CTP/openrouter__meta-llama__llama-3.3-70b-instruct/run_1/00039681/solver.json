@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch circle of radius radius_1 = hole_diameter_1/2, Extrude to height height_1, Sketch circle of radius radius_2 = hole_diameter_2/2, Extrude to height height_2, Union the two extruded solids",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().circle(0.332143/2).extrude(0.242143).union(cq.Workplane().circle(0.728571/2).extrude(0.321568)); result.val().exportStl('CTP.stl')"
+}

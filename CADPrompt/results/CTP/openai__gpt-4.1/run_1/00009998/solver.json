@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with length=0.333333 and width=0.066667 centered at (0,0); Extrude rectangle along Z by rect_height=0.083333; Select top face; At position (x=0.333333/2, y=0.066667/2-0.022222, z=0.083333), create cylinder of radius=0.022222 and height=0.666667 along Z; Combine both solids.",
+  "final_answer": "import cadquery as cq;length=0.333333;width=0.066667;rect_height=0.083333;cyl_radius=0.022222;cyl_height=0.666667;result=cq.Workplane('XY').center(0,0).rect(length,width).extrude(rect_height).union(cq.Workplane('XY').center(length/2,width/2-cyl_radius).workplane(offset=rect_height).circle(cyl_radius).extrude(cyl_height));result.val().exportStl('CTP.stl')"
+}

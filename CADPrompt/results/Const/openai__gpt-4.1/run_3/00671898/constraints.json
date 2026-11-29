@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the total base length and base y-position for the mountain profile to establish a reference frame.",
+      "constraint": "base_length == 0.676776 \u2227 base_y == 0.0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the profile width (extrusion direction) as specified.",
+      "constraint": "profile_width == 0.20312"
+    },
+    {
+      "step_id": 3,
+      "intent": "Specify the x-positions along the base for key points: left base (start), first peak, first trough, center peak, second trough, third peak, right base (end).",
+      "constraint": "x0 == 0.0 \u2227 x1 == x0 + s1 \u2227 x2 == x1 + s2 \u2227 x3 == x2 + s3 \u2227 x4 == x3 + s4 \u2227 x5 == x4 + s5 \u2227 x5 == base_length"
+    },
+    {
+      "step_id": 4,
+      "intent": "Assign y-positions (heights) for each profile point: base is y=0, peaks and troughs as specified.",
+      "constraint": "y0 == 0.0 \u2227 y1 == 0.102138 \u2227 y2 == 0.059507 \u2227 y3 == 0.135891 \u2227 y4 == 0.05773 \u2227 y5 == 0.089704 \u2227 y6 == 0.0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the 2D polyline profile by connecting the points in order: base left, first peak, first trough, center peak, second trough, third peak, base right, and close back to base left.",
+      "constraint": "polyline == [(x0, y0), (x1, y1), (x2, y2), (x3, y3), (x4, y4), (x5, y5), (x5, y6), (x0, y0)]"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the completed 2D mountain profile along the y-axis (width direction) to create the 3D solid.",
+      "constraint": "extrude_direction == y \u2227 extrude_distance == profile_width"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the 3D object along the x-axis by the specified offset to adjust its position.",
+      "constraint": "translate_x == -0.349931"
+    },
+    {
+      "step_id": 8,
+      "intent": "Ensure the 3D solid accurately follows the profile defined by the specified peak and trough heights and base length.",
+      "constraint": "forall p in profile_points, p.y in {0.0, 0.102138, 0.059507, 0.135891, 0.05773, 0.089704} \u2227 profile_length == base_length"
+    }
+  ]
+}

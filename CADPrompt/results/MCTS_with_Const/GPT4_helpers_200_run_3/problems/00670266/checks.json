@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base is 1.08869 units in length and 0.870954 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.08869,
+        0.870954
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is extruded to a height of 0.108869 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.108869
+    },
+    {
+      "id": 5,
+      "intent": "A circular cutout has a diameter of 0.195965 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.195965
+    },
+    {
+      "id": 6,
+      "intent": "There is one hole of diameter 0.195965 units on the top face.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.195965
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The circular cutout is offset 0.228625 units from the left edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the offset of a hole from a specific edge."
+    },
+    {
+      "id": 8,
+      "intent": "The top two edges are filleted with radius 0.217746 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures fillet radius on an edge."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "7d7de31eb7cdf3e24e3bc901351d430ba9232eddfcb58123a205af33b2d826d1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base is 1.08869 units in length and 0.870954 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.08869,
+        0.870954
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is extruded to a height of 0.108869 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.108869
+    },
+    {
+      "id": 5,
+      "intent": "A circular cutout has a diameter of 0.195965 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.195965
+    },
+    {
+      "id": 6,
+      "intent": "There is one hole of diameter 0.195965 units on the top face.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.195965
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The circular cutout is offset 0.228625 units from the left edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the offset of a hole from a specific edge."
+    },
+    {
+      "id": 8,
+      "intent": "The top two edges are filleted with radius 0.217746 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures fillet radius on an edge."
+    }
+  ],
+  "lint_rejections": []
+}

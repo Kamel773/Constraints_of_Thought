@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define triangle vertices at (0,0), (0.20312,0), (0,0.20312) in the XY plane; create a polyline through the three vertices and close the profile; extrude the closed triangle along the Z-axis by 0.75 units; rotate the resulting solid -90 degrees about the Y-axis passing through the origin.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(0,0),(0.20312,0),(0,0.20312)]).close().extrude(0.75).rotate((0,0,0),(0,1,0),-90); result.val().exportStl('CTP.stl')"
+}

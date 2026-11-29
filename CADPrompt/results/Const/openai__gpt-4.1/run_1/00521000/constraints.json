@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer diameter and height of the ring to establish the main cylindrical boundary.",
+      "constraint": "outer_diameter == 1.5 \u2227 height == 0.010714"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner diameter by subtracting twice the ring thickness (0.171429*2) from the outer diameter to set the ring's wall thickness.",
+      "constraint": "inner_diameter == outer_diameter - 0.342858"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a ring-shaped solid by subtracting the inner cylinder from the outer cylinder, both centered on the same axis.",
+      "constraint": "ring == difference(cylinder(diameter=outer_diameter, height=height), cylinder(diameter=inner_diameter, height=height)) \u2227 aligned_z_axis"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the diameter of each of the three holes to be created in the ring.",
+      "constraint": "hole_diameter == 0.105429"
+    },
+    {
+      "step_id": 5,
+      "intent": "Compute the radial distance from the ring center to the holes' centers using the formula: radius_holes == (outer_diameter/2) - ((outer_diameter - inner_diameter)/4).",
+      "constraint": "radius_holes == (outer_diameter / 2) - ((outer_diameter - inner_diameter) / 4)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position three holes at 120-degree intervals around the ring, all at radius_holes from the center in the XY plane.",
+      "constraint": "\u2200i\u2208{0,1,2}: angle_i == i*120\u00b0 \u2227 center_i == polar(radius_holes, angle_i, z=height/2)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut the three holes (through all) from the ring, centered at their calculated positions and parallel to the Z-axis.",
+      "constraint": "\u2200i\u2208{0,1,2}: ring == ring - cylinder(diameter=hole_diameter, height=height, center=center_i, axis=z)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate the entire object -90 degrees around the Z-axis to achieve the specified alignment.",
+      "constraint": "rotated_object == rotate(ring, axis=z, angle=-90\u00b0)"
+    }
+  ]
+}

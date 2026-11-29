@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Start with a rectangular base of 0.337772 x 0.75 x 0.021792 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.337772,
+        0.75,
+        0.021792
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Subtract a centered rectangle to leave a margin of 0.01816 units on the sides and top to form the U shape.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the margin or cutout location/size for the U shape."
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the U-shaped sketch by a small amount to create the 3D object.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure the specific extrusion applied to the U-shaped sketch after subtraction."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ebab732d00ace821ed115e0c9b048f0581c57bfb5edaa37dcd95dc36092ffbfc",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Start with a rectangular base of 0.337772 x 0.75 x 0.021792 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.337772,
+        0.75,
+        0.021792
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Subtract a centered rectangle to leave a margin of 0.01816 units on the sides and top to form the U shape.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the margin or cutout location/size for the U shape."
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the U-shaped sketch by a small amount to create the 3D object.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure the specific extrusion applied to the U-shaped sketch after subtraction."
+    }
+  ],
+  "lint_rejections": []
+}

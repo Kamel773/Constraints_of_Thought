@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane with a rectangle of size 0.767871 meters by 0.012814 meters, Step 2: Create another sketch on the XY plane with a rectangle of size 14978 meters by 0.012814 meters, Step 3: Loft the two sketches to create the trapezoid, Step 4: Extrude the resulting shape by 0.576632 meters to create the 3D isosceles trapezoid, Step 5: Center and rotate the trapezoid for proper orientation and apply translation adjustments as specified",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.767871, 012814).extrude(0.576632); result = result.loft([[(0, 0), (0.767871, 0), (0.767871, 0.012814), (0, 0.012814)], [(0, 0), (1.04978, 0), (14978, 0.012814), (0, 0.012814)]], True); result = result.translate((0, 0, 0)); result.val().exportStl(\"CoV.stl\")"
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to represent the base of the open box, ensuring width is approximately twice its height.",
+      "constraint": "base.width == 0.440093 \u2227 base.length == 0.143395 \u2227 abs(base.width / base.length - 2) < 0.2"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form the base solid.",
+      "constraint": "extrude(base, distance=0.143395) \u2227 base_solid.height == 0.143395"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the base, sketch two concentric rectangles to define the wall outlines: the outer rectangle matches the base; the inner rectangle is inset.",
+      "constraint": "outer_rect.width == base.width \u2227 outer_rect.length == base.length \u2227 inner_rect.width == 0.382387 \u2227 inner_rect.length == 0.721321 \u2227 outer_rect.center == inner_rect.center"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply a fillet or chamfer to the inside corners of the inner rectangle to round them slightly.",
+      "constraint": "radius(inside_corners(inner_rect)) == 0.017381"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the area between the two rectangles upwards to form the box walls.",
+      "constraint": "extrude(walls_area, distance=0.131228) \u2227 walls.height == 0.131228"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire box to the specified center position as a final adjustment.",
+      "constraint": "translate(box, x=(base.length/2 - 0.030417), y=(base.width/2 - 0.030417 + 0.001564), z=(total_height/2))"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Draw a rectangular sketch with dimensions 0.5 units by 0.433013 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can verify the initial sketch dimensions specifically; top_face_dims cannot be used since the rectangle is modified before extrusion."
+    },
+    {
+      "id": 4,
+      "intent": "Cut out four small right-angle triangles from the rectangle's corners to create an octagonal surface",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for checking removal of right-angle triangles or counting polygonal faces."
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the octagonal sketch upwards by 0.125 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.125
+    },
+    {
+      "id": 6,
+      "intent": "Draw two large, regular hexagons, each with a diameter of 0.5 units, placed symmetrically on opposite ends of the octagonal surface",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.5
+    },
+    {
+      "id": 7,
+      "intent": "Extrude these hexagons outwards by 0.75 units to form two hexagonal columns",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "16ce749047b7879ec99685c9672fced61021c9233ae116f93374409cc733f948",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Draw a rectangular sketch with dimensions 0.5 units by 0.433013 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can verify the initial sketch dimensions specifically; top_face_dims cannot be used since the rectangle is modified before extrusion."
+    },
+    {
+      "id": 4,
+      "intent": "Cut out four small right-angle triangles from the rectangle's corners to create an octagonal surface",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for checking removal of right-angle triangles or counting polygonal faces."
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the octagonal sketch upwards by 0.125 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.125
+    },
+    {
+      "id": 6,
+      "intent": "Draw two large, regular hexagons, each with a diameter of 0.5 units, placed symmetrically on opposite ends of the octagonal surface",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.5
+    },
+    {
+      "id": 7,
+      "intent": "Extrude these hexagons outwards by 0.75 units to form two hexagonal columns",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    }
+  ],
+  "lint_rejections": []
+}

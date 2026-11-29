@@ -1,0 +1,1 @@
+import cadquery as cq; length=1.1056; width=1.22951; rec_len=1.76342; rec_wid=0.368852; extrude_depth=0.122951; s=cq.Workplane('XY').rect(length, width).rect(rec_len, rec_wid).center(length/2 + rec_len/2,0).rect(rec_len, rec_wid).center(-(length/2 + rec_len),0).rect(rec_len, rec_wid); result=s.extrude(extrude_depth); result.val().exportStl('CoV.stl')

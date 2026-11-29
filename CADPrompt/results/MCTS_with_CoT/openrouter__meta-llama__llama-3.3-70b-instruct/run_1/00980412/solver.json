@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a new workplane\nworkplane = cq.Workplane('XY')\n\n# Create a hollow right-angled triangle sketch with a base length of 0.037173 units and a height of 0.759401 units\ntriangle = workplane.moveTo(0, 0).lineTo(0.037173, 0).lineTo(0, 0.759401).close()\n\n# Extrude the hollow right-angled triangle sketch to a thickness of 0.015931 units to form the 3D triangular rack object\nrack = triangle.extrude(0.015931)\n\n# Add a fillet to the edges of the 3D triangular rack object to smooth out the corners\nrack = rack.fillet(0.001)\n\n# Export the final solid using .val().exportStl(\"MCTS_with_CoT.stl\")\nrack.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

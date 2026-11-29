@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The heart-shaped object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD body",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The heart shape must include a circle with diameter 0.374906 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.374906
+    },
+    {
+      "id": 4,
+      "intent": "The final solid must have a height of 0.1875 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.1875
+    },
+    {
+      "id": 5,
+      "intent": "The combined 2D heart shape must include a polygon defined by points (0,0), (0,diameter), and ((diameter*.7)+0.01883-0.0001, diameter)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks inclusion or position of arbitrary custom polygons in a profile"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "dd755014f2d4d75f087272dbbbd5a752bba95836d4e271352877bc27debaa974",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The heart-shaped object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD body",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The heart shape must include a circle with diameter 0.374906 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.374906
+    },
+    {
+      "id": 4,
+      "intent": "The final solid must have a height of 0.1875 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.1875
+    },
+    {
+      "id": 5,
+      "intent": "The combined 2D heart shape must include a polygon defined by points (0,0), (0,diameter), and ((diameter*.7)+0.01883-0.0001, diameter)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks inclusion or position of arbitrary custom polygons in a profile"
+    }
+  ],
+  "lint_rejections": []
+}

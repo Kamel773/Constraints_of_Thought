@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base of the triangle by fixing the length of the base segment.",
+      "constraint": "length(base_segment) == 0.150756"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the height of the triangle from the base to the apex.",
+      "constraint": "height(triangle) == 1.5"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure the triangle is isosceles with the two base angles nearly 90 degrees.",
+      "constraint": "isosceles(triangle) \u2227 angle(base_left) \u2248 90\u00b0 \u2227 angle(base_right) \u2248 90\u00b0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the triangle so that its base lies on the XY-plane and is centered at the origin.",
+      "constraint": "base_segment \u2208 XY-plane \u2227 center(base_segment) == (0,0,0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the triangle sketch along the Z-axis to create a 3D object.",
+      "constraint": "extrude(triangle, direction=Z, distance=0.188445)"
+    }
+  ]
+}

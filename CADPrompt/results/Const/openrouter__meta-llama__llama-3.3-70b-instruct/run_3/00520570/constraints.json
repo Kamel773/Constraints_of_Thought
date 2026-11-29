@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base plate with the specified base width",
+      "constraint": "width == 0.767871"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a top plate with the specified top width",
+      "constraint": "width == 1.04978"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the base and top plates to the specified height",
+      "constraint": "height == 0.576632"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create an isosceles trapezoid by lofting the base and top plates",
+      "constraint": "loft(base, top) \u2227 aligned(base, top)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center the trapezoid",
+      "constraint": "centered(trapezoid) \u2227 x == 0 \u2227 y == 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the trapezoid for proper orientation",
+      "constraint": "rotated(trapezoid, 0, 0, 0) \u2227 axis == z"
+    },
+    {
+      "step_id": 7,
+      "intent": "Apply translation adjustments to the trapezoid",
+      "constraint": "translated(trapezoid, 0, 0, 0.012814 / 2) \u2227 axis == x"
+    }
+  ]
+}

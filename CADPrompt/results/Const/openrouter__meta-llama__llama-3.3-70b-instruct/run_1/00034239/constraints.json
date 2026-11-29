@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.2 \u2227 height == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the center of the rectangular prism for hole alignment.",
+      "constraint": "center_x == length / 2 \u2227 center_y == width / 2 \u2227 center_z == height / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude a large circular hole at the center of the prism.",
+      "constraint": "large_hole_diameter == 0.675 \u2227 large_hole_center == (center_x, center_y, center_z) \u2227 large_hole_axis == z_axis"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate positions for the smaller holes on the left and right sides.",
+      "constraint": "small_hole_distance_from_edge == 0.033 \u2227 left_small_hole_x == center_x - (width / 2) + small_hole_distance_from_edge \u2227 right_small_hole_x == center_x + (width / 2) - small_hole_distance_from_edge"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude smaller circular holes at the calculated positions.",
+      "constraint": "small_hole_diameter == 0.1968 \u2227 left_small_hole_center == (left_small_hole_x, center_y, center_z) \u2227 right_small_hole_center == (right_small_hole_x, center_y, center_z) \u2227 small_hole_axis == z_axis"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine all geometric elements using Boolean operations to form the final object.",
+      "constraint": "final_object == rectangular_prism - large_hole - left_small_hole - right_small_hole"
+    }
+  ]
+}

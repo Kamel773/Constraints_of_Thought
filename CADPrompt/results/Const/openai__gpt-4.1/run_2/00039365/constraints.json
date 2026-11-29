@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D profile of the base by sketching a parallelogram from four given points.",
+      "constraint": "vertices(parallelogram) == [(0.6147, 0), (1.500795, 0), (0.886095, 0.354438), (0, 0.354438)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the parallelogram sketch to create a 3D solid base of specified height.",
+      "constraint": "extrude(parallelogram, height=0.425326)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a square with given dimensions to be used as a hole.",
+      "constraint": "square.width == 0.306589 \u2227 square.height == 0.25874"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the square centrally within the top face of the extruded parallelogram.",
+      "constraint": "center(square) == center(parallelogram.top_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the square shape through the entire height of the parallelogram to form a square hole.",
+      "constraint": "extrude_cut(square, depth=0.425326, direction='-Z', through_all=True)"
+    }
+  ]
+}

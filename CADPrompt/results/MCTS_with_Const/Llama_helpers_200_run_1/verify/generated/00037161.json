@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a square with dimensions 1.5 units in length and width",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a square with height 0.0255 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.0255,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a smaller empty rectangle in the center of the square",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check for a smaller empty rectangle in the center of the square"
+  },
+  {
+    "id": 4,
+    "intent": "Dimensions of the smaller rectangle are 0.12 units in length and 0.24 units in width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check for the dimensions of the smaller rectangle"
+  },
+  {
+    "id": 5,
+    "intent": "The smaller rectangle has the same height as the square",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check for the height of the smaller rectangle"
+  },
+  {
+    "id": 6,
+    "intent": "There is one solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

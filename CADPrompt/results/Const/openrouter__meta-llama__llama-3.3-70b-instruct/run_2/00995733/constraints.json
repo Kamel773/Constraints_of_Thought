@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch for the horizontal section of the L shape with the specified length.",
+      "constraint": "length(horizontal_section) == 0.024896"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw a spline curve for the vertical section of the L shape starting from the end of the horizontal section with a specified length.",
+      "constraint": "length(vertical_section) == 0.752339 \u2227 curvature(vertical_section) > 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extend the vertical section with a straight line to complete the L shape sketch.",
+      "constraint": "straight_line_extension(vertical_section) \u2227 connected(horizontal_section, vertical_section)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the L shape sketch to a specified depth to create the 3D object.",
+      "constraint": "depth(extrusion) == 0.018672 \u2227 shape(extrusion) == L_shape_sketch"
+    }
+  ]
+}

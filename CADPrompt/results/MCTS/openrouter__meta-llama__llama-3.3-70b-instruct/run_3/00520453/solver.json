@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch an isosceles triangle with a base length of 0.95149 units and a height of 0.15482 units.\ntriangle = cq.Workplane('XY').polygon(3, 0.475745, forConstruction=True).vertices().circle(0.07791, forConstruction=True).pushPoints([(0, 0.15482)])\n\n# Step 2: Extrude the sketched isosceles triangle by 0.11183 units to form a 3D object.\nresult = cq.Workplane('XY').add(triangle).extrude(0.11183)\n\n# Step 3: Position the 3D object in the desired orientation and location within the CAD environment.\n# Since no specific orientation or location is given, we will leave it at the default position.\n\n# Save the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

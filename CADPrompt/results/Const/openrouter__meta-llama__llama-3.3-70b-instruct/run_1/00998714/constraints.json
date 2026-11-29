@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an equilateral triangle sketch with specific dimensions",
+      "constraint": "side_length == 0.929516 \u2227 angle == 60"
+    },
+    {
+      "step_id": 2,
+      "intent": "Specify the orientation of the triangle",
+      "constraint": "orientation == downwards"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the diameter of the semicircular cutout",
+      "constraint": "diameter == (2/3) * side_length \u2227 diameter \u2248 0.619677"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut out a semicircle from the bottom corner of the triangle",
+      "constraint": "semicircle_diameter == diameter \u2227 position == bottom_corner"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the sketch to a specific height",
+      "constraint": "height == 0.3 \u2227 operation == extrude"
+    }
+  ]
+}

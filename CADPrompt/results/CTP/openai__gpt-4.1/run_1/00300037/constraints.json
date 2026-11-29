@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped solid with length u_length = 0.75, width u_width = 0.199115, extruded by u_height = 0.165929, and two rectangular prisms (squares) with size sq_x = 0.126106, sq_y = 0.225664, placed at the bottom left and right corners of the U-shape, each extruded by sq_height = 0.165929, with each square slightly overlapping the respective bottom corners of the U.",
+  "state_parameters": [
+    "u_length",
+    "u_width",
+    "u_height",
+    "sq_x",
+    "sq_y",
+    "sq_height",
+    "overlap"
+  ],
+  "hard_constraints": [
+    "U-shaped profile is rectangular, open at the top, with outer length = u_length and outer width = u_width",
+    "U-shaped sketch is drawn on the X-Y plane, centered at (0, 0)",
+    "U-shaped sketch is extruded along the Z-axis by u_height",
+    "Each square has dimensions sq_x by sq_y",
+    "Left square is positioned such that it overlaps the U's bottom left corner by overlap > 0, with one corner coincident with the U's bottom left outer vertex",
+    "Right square is positioned such that it overlaps the U's bottom right corner by overlap > 0, with one corner coincident with the U's bottom right outer vertex",
+    "Both squares are extruded along the Z-axis by sq_height = u_height",
+    "All extrusions are in the positive Z direction"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

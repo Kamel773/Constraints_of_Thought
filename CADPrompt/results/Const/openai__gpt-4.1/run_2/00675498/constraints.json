@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to serve as the main base, ensuring the shorter sides are about half the longer sides.",
+      "constraint": "rectangle.width == 0.75 \u2227 rectangle.height == 0.664347 \u2227 rectangle.height \u2248 0.5 * rectangle.width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right trapezoid with specified dimensions to prepare for tiered attachment.",
+      "constraint": "trapezoid.height == 0.374227 \u2227 trapezoid.base1 == 0.280836 \u2227 trapezoid.base2 == 0.562673 \u2227 is_right_trapezoid(trapezoid)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align and attach the longer base (0.562673 units) of the trapezoid to one short (0.664347 unit) edge of the rectangle for a seamless tier transition.",
+      "constraint": "aligned(trapezoid.base2, rectangle.short_edge) \u2227 coincident(trapezoid.base2, rectangle.short_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined sketch (rectangle plus attached trapezoid) to create a 3D tiered solid.",
+      "constraint": "extrusion.depth == 0.664347 \u2227 extrude(sketch, direction=Z, depth=0.664347)"
+    }
+  ]
+}

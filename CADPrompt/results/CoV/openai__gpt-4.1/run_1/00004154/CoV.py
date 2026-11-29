@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.70588, 0.40809, 0.22059, centered=(True, True, False)).edges('|Z').fillet(0.08); result.val().exportStl('CoV.stl')

@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane('XY').moveTo(0, 0.382114/2).lineTo(1.49593, 0.382114/2).lineTo(1.49593 + (1.49593-0.910569)/2, -0.382114/2).lineTo((1.49593-0.910569)/2, -0.382114/2).close().translate((0.026423, 0))).extrude(0.589754); result.val().exportStl('CoV.stl')

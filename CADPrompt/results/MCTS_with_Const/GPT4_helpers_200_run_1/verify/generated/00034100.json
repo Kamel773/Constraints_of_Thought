@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid block with features.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall dimensions are 0.47368 x 0.31579 x 0.75 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.47368,
+      0.31579,
+      0.75
+    ],
+    "measured": [
+      0.47368020000000016,
+      0.3157902000000002,
+      0.7500688029581438
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The block contains a circular hole of diameter 0.196206 units through it.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The circular hole is centered on the block's top face.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.196206; found 0"
+  },
+  {
+    "id": 6,
+    "intent": "The top of the circular hole begins 0.146132 units below the block's top surface.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.146132,
+    "measured": 0.19613199999999986,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "A thin slit of width 0.007895 units extends from the top of the circular hole to the short edge of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a slit or slot extending from a hole to an edge."
+  },
+  {
+    "id": 8,
+    "intent": "The slit passes through the entire height of the block from the top surface down to a depth of 0.196132 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a slit with a specific depth or its correspondence to a surface."
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid rectangular part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle has length 1.125 and width 1.5 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.125,
+      1.5
+    ],
+    "measured": [
+      1.1250002000000003,
+      1.5000002000000003
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Rectangular base is extruded to a height of 0.039474 units",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.039474,
+    "measured": 0.03510453050990557,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are two holes with diameter 0.059211 units on the part",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 2,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each hole is through the part (not a blind hole)",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Each hole is inset from the left edge by 0.108553 units in length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures distance from edge to hole center"
+  },
+  {
+    "id": 8,
+    "intent": "Each hole is inset from the top/bottom edge by 0.098684 units in width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures distance from edge to hole center"
+  }
+]

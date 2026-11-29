@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 0.955953 and width 0.295686, with a small isosceles trapezium of base and top length 0.163062 and height (0.955953 - 0.698688) cut out from the top of the circular face, then translate the result by (0, width/2, -0.272116).",
+  "state_parameters": [
+    "diameter",
+    "width",
+    "trapezium_base_length",
+    "trapezium_top_length",
+    "trapezium_height",
+    "trapezium_offset",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "diameter = 0.955953",
+    "radius = diameter / 2",
+    "width = 0.295686",
+    "circular profile is centered at the origin (0, 0)",
+    "trapezium_base_length = 0.163062",
+    "trapezium_top_length = trapezium_base_length",
+    "trapezium_height = diameter - 0.698688",
+    "isosceles trapezium is located at the top of the circle, base aligned horizontally and centered on the Y axis at y = (diameter/2) - (trapezium_height/2)",
+    "trapezium is cut from the circle (trapezoidal sector is removed from the top edge of the circle)",
+    "sketch is extruded along the Z axis to a distance of width",
+    "resulting solid is translated by (0, width/2, -0.272116)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

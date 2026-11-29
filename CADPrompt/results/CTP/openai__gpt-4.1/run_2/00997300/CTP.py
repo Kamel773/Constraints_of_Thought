@@ -1,0 +1,1 @@
+import cadquery as cq; import math; result = cq.Workplane('XY').circle(1.5/2).extrude(0.375).faces('>Z').workplane().hole(0.1875).pushPoints([(0.24375,0),(0.24375*math.cos(2*math.pi/3),0.24375*math.sin(2*math.pi/3)),(0.24375*math.cos(4*math.pi/3),0.24375*math.sin(4*math.pi/3))]).hole(0.1125); result.val().exportStl('CTP.stl')

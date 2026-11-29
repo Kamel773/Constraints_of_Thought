@@ -1,0 +1,34 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid 3D part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Sketch two overlapping circles, each with a radius of 0.489821 units, with their centers offset by 0.260308 units along the x-axis, and then add two smaller circles of radius 0.319623 units at the same center points to define cutouts.",
+      "Reason": "Creating these overlapping circles establishes the 2D profile required for the final solid, enabling both the overall shape and the cutout holes to be formed in a single part."
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Extrude the resulting 2D shape, including the cutouts, to a height of 0.006808 units to create a single solid 3D object.",
+      "Reason": "Extruding the combined 2D profile with its cutouts forms a unified solid, fulfilling the requirement for a valid single-part 3D CAD model."
+    },
+    {
+      "id": 3,
+      "intent": "There must be two holes on top with diameter 0.639246 units (twice the small circle radius).",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": 2,
+      "Step": "Ensure that the two smaller circles, each with a radius of 0.319623 units, are used as through-holes when extruding, so the resulting 3D object has two holes each with a diameter of 0.639246 units at the specified center points.",
+      "Reason": "This action ensures that the extrusion incorporates the two smaller circles as holes, directly satisfying the requirement for two holes of the correct diameter on the top of the 3D object."
+    }
+  ],
+  "checks_sha256": "b5b180647dcfe93dd64966623ebb6fca1cec9a8f8286e8d713f187d03b1cd5d2"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a cylinder with a height of 0.6 units and a diameter of approximately 1.498046 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.6,
+    "measured": [
+      0.6004658196604055,
+      0.6002327310264574
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a cylinder with a height of 0.6 units and a diameter of approximately 1.498046 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.498046,
+    "measured": [
+      1.498046,
+      1.498046,
+      0.748126,
+      0.748126
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a circular hole through the center of the cylinder with a diameter of approximately 0.748126 units",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a circular hole through the center of the cylinder with a diameter of approximately 0.748126 units",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.01,
+    "measured": 1.763282600673871e-15,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Attach a small rectangular channel to the outer edge of the cylinder with a length of 0.188827 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available for measuring the length of a rectangular channel"
+  },
+  {
+    "id": 6,
+    "intent": "Attach a small rectangular channel to the outer edge of the cylinder with a width approximately equal to half the diameter of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available for measuring the width of a rectangular channel as a fraction of another feature's diameter"
+  },
+  {
+    "id": 7,
+    "intent": "Attach a small rectangular channel to the outer edge of the cylinder with a depth equal to the height of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available for measuring the depth of a rectangular channel as a fraction of another feature's height"
+  },
+  {
+    "id": 8,
+    "intent": "Position the channel with a small padding of approximately 0.142454 units from the edge of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available for measuring the padding between two features"
+  },
+  {
+    "id": 9,
+    "intent": "The part should be a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 10,
+    "intent": "The part should be valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

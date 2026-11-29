@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define constants L=1.05964, W=0.56859, H=0.26362; Compute cut-out dimensions: l_cut=L/4=0.26491, w_cut=W=0.56859, h_cut=3*H/4=0.197715; Create base rectangular prism by making a rectangle of width W and length L on the XY plane at origin, extrude by height H along +Z; Create cut-out rectangular prism by making a rectangle of width w_cut and length l_cut on the XY plane at (L-l_cut,0,0), extrude by h_cut along +Z; Subtract (cut) the cut-out prism from the base prism to achieve final shape.",
+  "final_answer": "import cadquery as cq; L=1.05964; W=0.56859; H=0.26362; l_cut=L/4; w_cut=W; h_cut=3*H/4; base=cq.Workplane('XY').box(L,W,H,centered=(False,False,False)); cutout=cq.Workplane('XY').transformed(offset=(L-l_cut,0,0)).box(l_cut,w_cut,h_cut,centered=(False,False,False)); result=base.cut(cutout); result.val().exportStl('CTP.stl')"
+}

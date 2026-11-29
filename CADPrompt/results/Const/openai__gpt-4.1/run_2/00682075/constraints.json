@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle (first step) for the side profile with given dimensions.",
+      "constraint": "rect1.length == 0.75 \u2227 rect1.width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the second (middle) step rectangle above the base, smaller in length.",
+      "constraint": "rect2.length == 0.5 \u2227 rect2.width == 0.5 \u2227 aligned_top(rect2, rect1) \u2227 left_aligned(rect2, rect1)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the third (top) step rectangle above the second, even smaller in length.",
+      "constraint": "rect3.length == 0.25 \u2227 rect3.width == 0.5 \u2227 aligned_top(rect3, rect2) \u2227 left_aligned(rect3, rect2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Connect the three rectangles into a single, continuous, closed profile.",
+      "constraint": "closed_profile == union(rect1, rect2, rect3) \u2227 continuous_edges"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed 2D profile to create a 3D solid with specified thickness.",
+      "constraint": "extrude(profile=closed_profile, amount=0.25)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the resulting 3D model to the specified position.",
+      "constraint": "translate(object, vector=(0.375, -0.25, -0.020659))"
+    }
+  ]
+}

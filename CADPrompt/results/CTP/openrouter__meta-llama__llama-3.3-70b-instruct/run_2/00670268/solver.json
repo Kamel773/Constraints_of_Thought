@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create large cylinder of height 0.75 and diameter 0.470339, Sketch small cylinder of height 0.082627 and diameter 0.152542, Position small cylinder at (-0.2351695 + 0.247881, -0.375 + 0.0413135, 0), Create third cylinder of height 0.165254 and diameter 0.075981, Position third cylinder at small cylinder position, Combine large cylinder, small cylinder, and third cylinder, Rotate assembly by -90 degrees around Y-axis",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.2351695).extrude(0.75).faces('>Z').circle(0.076271).extrude(-0.082627).faces('<Z').circle(0.0379855).extrude(-0.190678); result = result.rotate(cq.Vector(0,1,0), -90); result.val().exportStl('CTP.stl')"
+}

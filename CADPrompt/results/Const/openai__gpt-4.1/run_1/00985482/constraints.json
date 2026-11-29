@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base trapezoidal sketch on the XY plane using the given overall length, width, and left/right margins.",
+      "constraint": "sketch.vertices == [(x0, y0), (x1, y0), (x2, y1), (x3, y1)] \u2227 x0 == 0 \u2227 y0 == 0 \u2227 x1 == 0.75 \u2227 y1 == 0.340821 \u2227 x2 == 0.75 - 0.16366 \u2227 x3 == 0.117823"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the trapezoidal sketch to the specified height to create the solid base.",
+      "constraint": "extrude(sketch, height=0.031444)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Offset the original trapezoidal profile inward by 0.047166 units to define the hole's profile, ensuring all edges are parallel and offset.",
+      "constraint": "hole_profile.offset == 0.047166 \u2227 parallel_edges(hole_profile, base_trapezoid)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude (cut) the inner, offset trapezoidal profile completely through the base to create the hole.",
+      "constraint": "cut(hole_profile, through_all=True)"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the first trapezoidal prism's dimensions",
+      "constraint": "base_length_1 == 1.11043 \u2227 top_length_1 == 0.55953 \u2227 height_1 == 0.625913 \u2227 width_1 == 1.0011"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the second trapezoidal prism's dimensions",
+      "constraint": "base_length_2 == 1.27908 \u2227 top_length_2 == 0.619642 \u2227 height_2 == 0.75 \u2227 width_2 == 0.201835"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the first trapezoidal prism",
+      "constraint": "trapezoid_1 == extrude(trapezoid(base_length_1, top_length_1, height_1), width_1)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the second trapezoidal prism",
+      "constraint": "trapezoid_2 == extrude(trapezoid(base_length_2, top_length_2, height_2), width_2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the second trapezoid to align with the first trapezoid",
+      "constraint": "translation_x == 0.5 * (base_length_1 - base_length_2) \u2227 translation_y == 0 \u2227 translation_z == 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the second trapezoid to align properly with the first trapezoid",
+      "constraint": "rotation_x == 0 \u2227 rotation_y == 0 \u2227 rotation_z == 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Attach the second trapezoid to one side of the first trapezoid",
+      "constraint": "attached_trapezoids == union(trapezoid_1, translate(trapezoid_2, (translation_x, translation_y, translation_z)))"
+    }
+  ]
+}

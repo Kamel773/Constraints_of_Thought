@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 1.5, height 0.6, shelled inward at the top face by 0.075, and base centered at the origin",
+  "state_parameters": [
+    "diameter",
+    "radius",
+    "height",
+    "shell_thickness"
+  ],
+  "hard_constraints": [
+    "diameter = 1.5",
+    "radius = diameter / 2",
+    "height = 0.6",
+    "shell_thickness = 0.075",
+    "cylinder axis is aligned with the Z axis",
+    "base face of cylinder is centered at (0, 0, 0)",
+    "shell operation applied to top face, offset inward by shell_thickness"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

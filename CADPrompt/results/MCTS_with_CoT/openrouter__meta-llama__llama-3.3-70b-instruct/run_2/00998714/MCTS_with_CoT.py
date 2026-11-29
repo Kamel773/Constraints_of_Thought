@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').moveTo(0, 0).lineTo(0.929516, 0).lineTo(0.464758, -0.808014).close().extrude(-0.3); result = result.faces().filter(lambda f: f.Center().z < -0.29).wires().cut(result); result = result.cut(cq.Workplane('XY').moveTo(0, 0).circle(0.619677 / 2).extrude(-0.3)); result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width W=0.28043 and length L=0.75 centered at (0,0); Extrude to height H=0.02045 symmetric about z=0; Sketch rectangle of width w_cut=0.157741 and length l_cut=0.318403 centered at (0,d_offset=0.021963); Extrude cut-out prism to height H+\u03b5=0.03045 symmetric about z=0; Subtract cut-out from outer prism; Rotate result -90 degrees about x-axis around origin; Translate to center at (0,0,0);",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.75,0.28043,0.02045,center=True).cut(cq.Workplane('XY').center(0,0.021963).box(0.318403,0.157741,0.03045,center=True)).rotate((0,0,0),(1,0,0),-90); result.val().exportStl('CTP.stl')"
+}

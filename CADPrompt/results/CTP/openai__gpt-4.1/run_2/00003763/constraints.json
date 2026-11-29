@@ -1,0 +1,31 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a compound solid consisting of three coaxial cylinders and a through-hole: Cylinder1 with height h1=0.248985 and diameter d1=0.192096; Cylinder2 with height h2=0.220645 and diameter d2=0.13302, attached concentrically to base of Cylinder1; Cylinder3 with height h3=0.070261 and diameter d3=0.250707, attached concentrically to base of Cylinder2. Add a concentric cylindrical cut-out with diameter d_hole=0.098666 through the full height h_total=h1+h2+h3=0.539891.",
+  "state_parameters": [
+    "h1",
+    "d1",
+    "h2",
+    "d2",
+    "h3",
+    "d3",
+    "d_hole",
+    "h_total"
+  ],
+  "hard_constraints": [
+    "h1 = 0.248985",
+    "d1 = 0.192096",
+    "h2 = 0.220645",
+    "d2 = 0.13302",
+    "h3 = 0.070261",
+    "d3 = 0.250707",
+    "d_hole = 0.098666",
+    "h_total = h1 + h2 + h3 = 0.539891",
+    "Cylinder1: center at (0,0,0), axis along +Z, height = h1, diameter = d1",
+    "Cylinder2: center at (0,0,-h2), axis along +Z, height = h2, diameter = d2, base coincident and concentric with Cylinder1's bottom face",
+    "Cylinder3: center at (0,0,-(h2+h3)), axis along +Z, height = h3, diameter = d3, base coincident and concentric with Cylinder2's bottom face",
+    "All cylinders are coaxial and share the same central axis (Z-axis)",
+    "Through-hole: cylinder, diameter = d_hole, height = h_total, concentric with all cylinders, passes through entire stack from top of Cylinder1 to base of Cylinder3"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

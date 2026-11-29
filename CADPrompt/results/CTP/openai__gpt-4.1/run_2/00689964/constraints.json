@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid screw-like object with a regular hexagonal head and a cylindrical shaft.",
+  "state_parameters": [
+    "hex_side_length",
+    "head_height",
+    "shaft_diameter",
+    "shaft_radius",
+    "shaft_length"
+  ],
+  "hard_constraints": [
+    "hex_side_length = 0.61859",
+    "head_height = 0.214286",
+    "shaft_diameter = 0.321427",
+    "shaft_radius = shaft_diameter / 2",
+    "shaft_length = 0.75025",
+    "regular hexagon profile is centered at the origin on the XY plane",
+    "hexagon is extruded along the positive Z axis by head_height",
+    "circle profile for shaft is centered at the origin on the XY plane",
+    "circle has diameter = shaft_diameter",
+    "circle is extruded from top face of hexagonal head along positive Z by shaft_length",
+    "shaft and hex head are perfectly coaxial"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

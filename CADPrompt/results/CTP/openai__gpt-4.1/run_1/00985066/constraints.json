@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped solid resembling an upside-down table, with two upright columns and a horizontal section joining them, each having specified lengths, widths, and heights.",
+  "state_parameters": [
+    "column_length",
+    "column_width",
+    "column_height",
+    "horizontal_length",
+    "horizontal_width",
+    "horizontal_height",
+    "column_spacing"
+  ],
+  "hard_constraints": [
+    "column_length = 0.05",
+    "column_width = 0.35",
+    "column_height = 0.725",
+    "horizontal_length = 1.175",
+    "horizontal_width = 0.35",
+    "horizontal_height = 0.025",
+    "columns are positioned upright and parallel, with inner faces separated by (horizontal_length - 2 * column_length)",
+    "horizontal section is centered and connects the two columns along their upper faces",
+    "horizontal section's bottom face is coplanar with the top faces of the columns",
+    "columns and horizontal section have the same width (0.35)",
+    "the entire U-shape is symmetric about the Y axis",
+    "all parts are fused into a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

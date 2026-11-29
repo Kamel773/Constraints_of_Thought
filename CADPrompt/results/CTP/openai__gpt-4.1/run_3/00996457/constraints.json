@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid formed by two overlapping circles (radius = large_radius) with centers offset by center_offset along the x-axis, with two concentric smaller circles (radius = hole_radius) at the same centers as through holes, and extrude the resulting profile to height = thickness.",
+  "state_parameters": [
+    "large_radius",
+    "hole_radius",
+    "center_offset",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "large_radius = 0.489821",
+    "hole_radius = 0.319623",
+    "center_offset = 0.260308",
+    "thickness = 0.006808",
+    "first large circle center = (0, 0)",
+    "second large circle center = (center_offset, 0)",
+    "first hole center = (0, 0)",
+    "second hole center = (center_offset, 0)",
+    "the 2D profile is the union of the two large circles minus the union of the two hole circles",
+    "profile is extruded perpendicular to the sketch plane by thickness"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

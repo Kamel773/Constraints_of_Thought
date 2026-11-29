@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.70588\nwidth = 0.40809\nheight = 0.22059\nfillet_radius = 0.08\n# Step 1: Create the box\nbox = cq.Workplane('XY').box(length, width, height)\n# Step 2: Fillet the four vertical edges\n# Select vertical edges: those parallel to Z axis\nvertical_edges = box.edges('|Z')\nbox = vertical_edges.fillet(fillet_radius)\n# Step 3: Translate so that the base is centered at the origin\n# Move by -height/2 in Z so that the bottom face lies on Z=0\nbox = box.translate((0, 0, -height / 2))\nbox.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

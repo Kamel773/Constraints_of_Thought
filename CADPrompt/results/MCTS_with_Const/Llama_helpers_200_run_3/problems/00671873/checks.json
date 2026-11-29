@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The second step is at a specific height above the base",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.284211,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The base level has a specific width",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "base"
+        },
+        "expected": [
+          0.658737,
+          0.75
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "The second step has a specific width and length",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "second step"
+        },
+        "expected": [
+          0.658737,
+          0.347368
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "The base level has a specific height",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "base"
+        },
+        "expected": 0.284211,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "The second step has a specific height",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "second step"
+        },
+        "expected": 0.135789,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "c770c4181b7074959ccbc428c39374d62b2fdab3bb62c7f0066e9acf42988157",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The second step is at a specific height above the base",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.284211,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; L=0.0625; W=0.75; H=0.0034; S1 = cq.Workplane('XY').rect(L, W).extrude(H); S2 = cq.Workplane('YZ').rect(H, W).extrude(L).translate((0,0,0)); result = S1.union(S2); result.val().exportStl('CTP.stl')

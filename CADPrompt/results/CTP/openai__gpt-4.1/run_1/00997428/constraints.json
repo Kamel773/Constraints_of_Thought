@@ -1,0 +1,36 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylindrical bucket with a through-rod near the top, using specified diameters, heights, and margins.",
+  "state_parameters": [
+    "outer_diameter",
+    "outer_radius",
+    "cylinder_height",
+    "inner_diameter",
+    "inner_radius",
+    "hollow_depth",
+    "rod_diameter",
+    "rod_radius",
+    "rod_length",
+    "rod_margin_from_top"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.503822",
+    "outer_radius = outer_diameter / 2",
+    "cylinder_height = 0.75",
+    "inner_diameter = 0.426316",
+    "inner_radius = inner_diameter / 2",
+    "hollow_depth = 0.710526",
+    "rod_diameter = 0.05921",
+    "rod_radius = rod_diameter / 2",
+    "rod_length = 0.631579",
+    "rod_margin_from_top = 0.049342",
+    "outer cylinder: circular profile centered at (0, 0), Z = 0, extruded along +Z by cylinder_height",
+    "inner hollow: circular profile centered at (0, 0), Z = 0, extruded along -Z by hollow_depth (inside outer cylinder), inner_radius < outer_radius",
+    "hollow does not extend through the entire cylinder: hollow_depth < cylinder_height",
+    "rod: cylindrical solid with rod_radius and rod_length, axis along X, center at (0, 0, rod_z), where rod_z = cylinder_height - rod_margin_from_top - (rod_diameter / 2)",
+    "rod passes through the full width of the cylinder and extends beyond both sides: rod_length > outer_diameter",
+    "rod is positioned horizontally (along X axis), centered at (0, 0, rod_z)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

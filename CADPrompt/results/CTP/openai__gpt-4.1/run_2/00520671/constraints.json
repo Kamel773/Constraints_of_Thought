@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a stepped cylinder with a subtracted rectangular cutout on the base cylinder.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "middle_diameter",
+    "middle_height",
+    "cutout_length",
+    "cutout_width",
+    "cutout_padding"
+  ],
+  "hard_constraints": [
+    "base_diameter = 1.5",
+    "base_height = 0.06",
+    "middle_diameter = 0.75",
+    "middle_height = 0.375",
+    "cutout_length = 0.21",
+    "cutout_width = 0.45",
+    "cutout_padding = 0.12",
+    "base_cylinder: circular profile centered at (0, 0), extruded along +Z to base_height",
+    "middle_cylinder: circular profile centered at (0, 0), diameter = middle_diameter, extruded along +Z to middle_height, placed atop base_cylinder",
+    "cutout_rectangle: rectangle with length = cutout_length (X direction), width = cutout_width (Y direction), extruded through entire base_cylinder",
+    "cutout_rectangle position: X_min = (middle_diameter/2) + cutout_padding, Y_centered at 0, Z from 0 to base_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

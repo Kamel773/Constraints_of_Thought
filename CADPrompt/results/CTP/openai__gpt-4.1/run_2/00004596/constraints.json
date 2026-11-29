@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a horizontally oriented hollow cylinder with outer diameter 0.75, inner hole diameter 0.3125, and length 1.5",
+  "state_parameters": [
+    "outer_diameter",
+    "inner_diameter",
+    "length"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.75",
+    "inner_diameter = 0.3125",
+    "length = 1.5",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "cylinder axis is aligned with the X axis",
+    "cylinder center is at the origin",
+    "cylinder is a solid with a circular through hole of radius inner_radius along its axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

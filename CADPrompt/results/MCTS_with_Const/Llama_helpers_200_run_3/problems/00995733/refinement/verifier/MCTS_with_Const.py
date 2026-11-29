@@ -1,0 +1,2 @@
+import cadquery as cq; import numpy as np; # I disagree with the is_valid check, the original code seems to be correct
+result = (cq.Workplane("XY").moveTo(0, 0).line(0.024896, 0).spline([(0.024896,0), (0.024896+ 0.075, 0.2), (0.024896 + 0.15, 0.4), (0.024896+ 0.225, 0.6), (0.024896 +0.3, 0.752339)]).close().extrude(0.018672)); result.val().exportStl("MCTS_with_Const.stl")

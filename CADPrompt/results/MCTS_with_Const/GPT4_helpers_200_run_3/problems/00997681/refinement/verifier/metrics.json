@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 3362,
+  "completion_tokens": 902,
+  "total_tokens": 4264,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "verifier",
+  "baseline_sha256": "5943f6bd6a8a54a1dac1c71e207ea74258794e45a332bad03728d08ad64053f6",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "c09ce4a0139bbb5f3a86814079bac317cd99798880ffe70eae17c762751f57bc",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "5943f6bd6a8a54a1dac1c71e207ea74258794e45a332bad03728d08ad64053f6"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997681\\refinement\\verifier\\MCTS_with_Const.py\", line 17, in <module>\n    sketch = sketch.vertices(\"<Y==-{:.6f}>\".format(-half_w)).fillet(fillet_radius)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 824, in vertices\n    return self._selectObjects(\"Vertices\", selector, tag)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 776, in _selectObjects\n    return self.newObject(self._filter(toReturn, selector))\n                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 783, in _filter\n    selectorObj = StringSyntaxSelector(selector)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\selectors.py\", line 881, in __init__\n    parse_result = _expression_grammar.parse_string(selectorString, parse_all=True)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\pyparsing\\core.py\", line 1318, in parse_string\n    raise exc.with_traceback(None)\npyparsing.exceptions.ParseException: Expected end of text, found '='  (at char 2), (line:1, col:3)\n"
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the outline of a U-shape representing the base and arms of the bracket.",
+      "constraint": "base_length == 0.75 \u2227 u_width == 0.3 \u2227 arm_thickness == t \u2227 arms parallel \u2227 arms aligned with base ends"
+    },
+    {
+      "step_id": 2,
+      "intent": "Fill in the interior of the U-shape to form a solid cross-section.",
+      "constraint": "solid_u_shape == True \u2227 wall_thickness == arm_thickness \u2227 inner_gap == (u_width - 2*arm_thickness)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a rectangle to close the open part of the U, making it wider by 0.45 units than the U's width.",
+      "constraint": "closing_rect_width == u_width + 0.45 \u2227 closing_rect_height == arm_thickness \u2227 closing_rect aligned with open end of U"
+    },
+    {
+      "step_id": 4,
+      "intent": "Unify the filled U-shape and the closing rectangle into a single 2D sketch.",
+      "constraint": "union(filled_u_shape, closing_rectangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the base portion of the bracket to a height of 0.15 units.",
+      "constraint": "extrude(base_profile, height=0.15)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the arms and the closing rectangle upward from the base to reach a total height of 0.45 units.",
+      "constraint": "extrude(arms_and_closing_rect, height=0.45 - 0.15 \u2227 start_from=top_of_base)"
+    }
+  ]
+}

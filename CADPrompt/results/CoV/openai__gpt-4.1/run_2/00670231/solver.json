@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangle sketch on the XY plane with a length of 0.9 units (X direction) and width of 1.5 units (Y direction). Step 2: Extrude the rectangle sketch upwards by 0.75 units to form a box. Step 3: On the top face (XY plane at the top of the box), locate the center point and offset it by 0.075 units in the negative X direction (towards the left). Step 4: At this offset point, create a circular hole with a diameter of 0.45 units, cutting through the entire height of the box.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.9, 1.5).extrude(0.75).faces('+Z').workplane().center(-0.075, 0).hole(0.45); result.val().exportStl('CoV.stl')"
+}

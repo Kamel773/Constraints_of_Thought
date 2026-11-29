@@ -1,0 +1,1 @@
+import cadquery as cq; base_cyl = cq.Workplane('XY').circle(1.5/2).extrude(0.114796); top_cyl = cq.Workplane('XY').circle(1.17857/2).extrude(0.306123).translate((0,0,0.114796)); result = base_cyl.union(top_cyl); result.val().exportStl('CoV.stl')

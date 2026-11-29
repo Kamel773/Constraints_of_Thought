@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch the pentagonal shape\npentagon = (cq.Sketch()\n              .rect(0.477273, 0.2727275)\n              .add(cq.Sketch()\n                   .triangle(0.204545, 0.204545)\n                   .translate((0.136364, 0.2727275)))\n              )\n\n# Step 2: Extrude the pentagonal shape to form a pentagonal prism\nprism = (cq.Workplane(\"XY\")\n           .placeSketch(pentagon)\n           .extrude(0.75)\n           )\n\n# Step 3: Align the center of the rectangular base with the center of the triangular top\n# This step is not necessary as the sketch is already centered\n\n# Save the output as an STL file\nresult = prism.val()\nresult.exportStl(\"MCTS.stl\")"
+}

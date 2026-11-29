@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Trapezium dimensions\nbase = 0.3\n# Top (parallel to base)\ntop = 0.225\nheight = 0.1875\nlength = 0.75\n\n# Calculate half-widths for centering\nbase_half = base / 2\n top_half = top / 2\nheight_half = height / 2\n\n# Vertices of the isosceles trapezium, centered at origin on XY\n# Bottom edge at y = -height/2, top edge at y = +height/2\npoints = [\n    (-base_half, -height_half),\n    (base_half, -height_half),\n    (top_half, height_half),\n    (-top_half, height_half)\n]\n\nresult = (\n    cq.Workplane(\"XY\")\n    .polyline(points)\n    .close()\n    .extrude(length)\n)\n\n# Ensure central axis along Z and correct orientation (already satisfied by construction)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch three points: P1 = (-base_length/2, -height/2), P2 = (base_length/2, -height/2), P3 = (0, height/2) in the XY plane; Connect P1, P2, P3 to form an isosceles triangle profile; Close the wire; Extrude the profile along Z axis by extrude_depth.",
+  "final_answer": "import cadquery as cq; base_length=0.95149; height=0.15482; extrude_depth=0.11183; pts=[(-base_length/2,-height/2),(base_length/2,-height/2),(0,height/2)]; result=cq.Workplane('XY').polyline(pts).close().extrude(extrude_depth); result.val().exportStl('CTP.stl')"
+}

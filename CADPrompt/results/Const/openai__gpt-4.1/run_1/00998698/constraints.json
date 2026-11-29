@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a rectangle to represent the desk surface base.",
+      "constraint": "rectangle.width == 0.5 \u2227 rectangle.height == 0.433013"
+    },
+    {
+      "step_id": 2,
+      "intent": "At each corner, cut out a right-angle triangle to convert the rectangle into an octagonal surface.",
+      "constraint": "\u2200 corner \u2208 rectangle.corners, remove_triangle(corner, right_angle) \u2227 resulting_shape == regular_octagon"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the octagonal surface to give the desk surface thickness.",
+      "constraint": "extrusion.height == 0.125 \u2227 direction == +Z"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create two regular hexagons of equal size to serve as leg profiles.",
+      "constraint": "\u2200 hex \u2208 {hex1, hex2}, hex.diameter == 0.5 \u2227 hex.sides == 6"
+    },
+    {
+      "step_id": 5,
+      "intent": "Place each hexagon symmetrically on opposite ends of the octagonal surface, aligned with the surface ends.",
+      "constraint": "distance(center(hex1), center(octagon)) == distance(center(hex2), center(octagon)) \u2227 line(center(hex1), center(hex2)) \u22a5 octagon.surface \u2227 hex1.position == octagon.end1 \u2227 hex2.position == octagon.end2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both hexagons outwards to form the hexagonal columns (legs).",
+      "constraint": "\u2200 hex \u2208 {hex1, hex2}, extrusion(hex).length == 0.75 \u2227 extrusion(hex).direction == away_from(octagon.surface)"
+    }
+  ]
+}

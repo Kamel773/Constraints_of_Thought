@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch rectangle of width 0.333015 and height 0.908225 centered at origin. 2. Extrude rectangle to height 0.006055 symmetrically about z=0. 3. For each corner at (\u00b10.1210965, \u00b10.4087015, 0) where 0.1210965 = 0.333015/2 - 0.090822/2 and 0.4087015 = 0.908225/2 - 0.090822/2, create a square of size 0.090822x0.090822. 4. Extrude each square cutout downwards through the full height (0.006055) to create through cutouts at all four corners.",
+  "final_answer": "import cadquery as cq; length=0.333015; width=0.908225; height=0.006055; cutout=0.090822; x_off=length/2-cutout/2; y_off=width/2-cutout/2; pts=[( x_off, y_off),( x_off,-y_off),(-x_off, y_off),(-x_off,-y_off)]; result=cq.Workplane('XY').box(length,width,height,centered=(True,True,True)).faces('>Z').workplane().pushPoints(pts).rect(cutout,cutout).cutBlind(-height); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.02857 \u2227 height ==0.17143"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the positions of the four holes relative to the corners of the rectangular prism.",
+      "constraint": "hole1_position == (0.263507, 0.219429, 0.17143) \u2227 hole2_position == (1.5 - 0.263507, 0.219429, 0.17143) \u2227 hole3_position == (0.263507, 1.02857 - 0.219429, 0.17143) \u2227 hole4_position == (1.5 - 0.263507, 1.02857 - 0.219429, 0.17143)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create four cylindrical holes with specified diameter at the defined positions.",
+      "constraint": "hole_diameter == 0.095635 \u2227 hole1_center == hole1_position \u2227 hole2_center == hole2_position \u2227 hole3_center == hole3_position \u2227 hole4_center == hole4_position"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform Boolean subtraction to remove the holes from the rectangular prism.",
+      "constraint": "result == base - hole1 - hole2 - hole3 - hole4"
+    }
+  ]
+}

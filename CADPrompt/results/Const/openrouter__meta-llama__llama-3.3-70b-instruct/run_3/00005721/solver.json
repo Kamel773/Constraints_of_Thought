@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the triangle\nlength = 1.5\nwidth = 0.73113\ndepth = 0.00472\n\n# Create a 2D triangle with the specified dimensions\ntriangle = cq.Workplane(\"XY\").polygon(3, length, forConstruction=True)\ntriangle = triangle.vertices().fillet(0.1).wires().toPending().extrude(0, both=True)\ntriangle = triangle.faces(\"<Z\").fillet(0.1)\n\n# Orient the triangle with one angle facing upwards\ntriangle = triangle.rotate((0,0,0), (0,0,1), 60)\n\n# Extrude the 2D triangle to create a 3D model\ntriangle = triangle.extrude(depth)\n\n# Center the 3D triangle\ntriangle = triangle.translate((0, 0, -depth/2))\n\n# Export the 3D model as an STL file\ntriangle.val().exportStl(\"Const.stl\")"
+}

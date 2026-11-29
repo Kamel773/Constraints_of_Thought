@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the right-angled triangle's base length and height to match the rack proportions.",
+      "constraint": "triangle.base == 0.037173 \u2227 triangle.height == 0.759401 \u2227 triangle.angle(base, height) == 90\u00b0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right-angled triangle with the given base and height dimensions on the XY plane.",
+      "constraint": "sketch.shape == triangle \u2227 sketch.on_plane == XY \u2227 triangle.base == 0.037173 \u2227 triangle.height == 0.759401"
+    },
+    {
+      "step_id": 3,
+      "intent": "Offset the triangle inwards to create a hollow rack outline.",
+      "constraint": "offset(triangle, distance=wall_thickness) \u2227 wall_thickness > 0 \u2227 hollow_triangle = triangle - offset_triangle"
+    },
+    {
+      "step_id": 4,
+      "intent": "Set the wall thickness of the rack by ensuring the hollow region is present and the outer and inner triangles are similar.",
+      "constraint": "wall_thickness == min(0.015931, 0.5 * triangle.base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the hollow triangular sketch into 3D to obtain the rack with specified thickness.",
+      "constraint": "extrusion.depth == 0.015931 \u2227 extrusion.direction == Z \u2227 solid == extrude(hollow_triangle, 0.015931)"
+    }
+  ]
+}

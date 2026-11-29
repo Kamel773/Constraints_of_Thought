@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylindrical ring with height h = 0.26068, outer diameter D = 1.5, and a central hole of diameter d = D - 2 * delta, where delta = 0.013033; then extrude the ring along the y-axis.",
+  "state_parameters": [
+    "height (h)",
+    "outer_diameter (D)",
+    "delta",
+    "inner_diameter (d)"
+  ],
+  "hard_constraints": [
+    "h = 0.26068",
+    "D = 1.5",
+    "delta = 0.013033",
+    "d = D - 2 * delta",
+    "outer_cylinder: diameter = D, height = h",
+    "inner_cylinder: diameter = d, height = h, centered with outer_cylinder",
+    "ring = outer_cylinder minus inner_cylinder",
+    "extrusion axis is the y-axis",
+    "cylindrical profile is centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 1.125, width 1.5, height 0.039474, and two through-holes (diameter 0.059211) positioned at the left side inset 0.108553 from the left edge and 0.098684 from the top and bottom edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_inset_length",
+    "hole_inset_width"
+  ],
+  "hard_constraints": [
+    "length = 1.125",
+    "width = 1.5",
+    "height = 0.039474",
+    "hole_diameter = 0.059211",
+    "hole_radius = hole_diameter / 2",
+    "hole_inset_length = 0.108553",
+    "hole_inset_width = 0.098684",
+    "rectangular solid is aligned so that its lower-left corner is at (0, 0, 0)",
+    "two through-holes are centered at (hole_inset_length, hole_inset_width, height/2) and (hole_inset_length, width - hole_inset_width, height/2)",
+    "holes are normal to the rectangular face and pass completely through the height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "intent": "The assembly is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The assembly is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The square has dimensions 1.3125 inches by 1.3125 inches",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.3125,
+      1.3125
+    ],
+    "measured": [
+      1.3125002,
+      1.3125002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The square extrudes to a height of 0.0625 inches",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.0625,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are four tiny circular holes, each with a diameter of 0.05 inches",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 4,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each hole is positioned near a corner of the square",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.5,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.05; found 0"
+  },
+  {
+    "id": 7,
+    "intent": "The hollow cylinder has an outer diameter of 1 inch",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The hollow cylinder has an inner diameter of 0.9375 inches",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.9375,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The hollow cylinder extrudes to a height of 0.6875 inches",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.6875,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 10,
+    "intent": "The assembly is translated slightly in the Z-axis by approximately 0.03125 inches",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for checking the translation of the assembly in the Z-axis"
+  }
+]

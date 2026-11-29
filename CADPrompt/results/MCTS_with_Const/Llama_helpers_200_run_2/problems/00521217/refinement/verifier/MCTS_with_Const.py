@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: cylinder_height because my initial cylinder will be extruded to the correct height before the second cylinder is added.
+result = (cq.Workplane("XY").circle(0.059646 / 2).extrude(0.750036).faces("<Z").circle(0.059646 / 2).extrude(3.75018)); result.val().exportStl("MCTS_with_Const.stl")

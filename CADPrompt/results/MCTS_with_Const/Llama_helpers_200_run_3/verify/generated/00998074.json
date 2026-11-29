@@ -1,0 +1,115 @@
+[
+  {
+    "id": 1,
+    "intent": "The CAD model is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Sketch a circle with a diameter of 0.358436 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.358436,
+    "measured": [
+      0.358436,
+      0.358436,
+      0.358436,
+      0.358436
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The rectangle has a length of 0.192347 units and a width of 0.592709 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No single helper fits to check both length and width of the rectangle. Separate checks for length and width are needed, but helpers for these specific dimensions are not provided."
+  },
+  {
+    "id": 5,
+    "intent": "The height of the rectangle is approximately 7 times its width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is provided to check the height of the rectangle directly or its relation to the width. However, we can calculate the expected height as 7 * 0.592709 = 4.148963 units, but there is no helper to check this height directly."
+  },
+  {
+    "id": 6,
+    "intent": "The bottom of the rectangle overlaps the circle by 0.02193 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is provided to check the overlap between the rectangle and the circle."
+  },
+  {
+    "id": 7,
+    "intent": "A small circular hole with a diameter of 0.052367 units is created near the top edge of the rectangle.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.052367,
+    "measured": [
+      0.358436,
+      0.358436,
+      0.358436,
+      0.358436
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The small circular hole is positioned 0.048552 units from the edge of the rectangle.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.048552,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.052367; found 0"
+  },
+  {
+    "id": 9,
+    "intent": "The sketch forms a closed area that can be extruded.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is provided to check if a sketch forms a closed area."
+  },
+  {
+    "id": 10,
+    "intent": "Extrude the sketch to a depth of 0.029536 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.029536,
+    "measured": [
+      0.029643740189986084,
+      0.029643740189986098
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

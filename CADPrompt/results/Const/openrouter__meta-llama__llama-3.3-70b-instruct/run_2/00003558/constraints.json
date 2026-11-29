@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.59437 \u2227 width == 0.44577"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base plate to the specified height to form the rectangular prism.",
+      "constraint": "height == 0.37148 \u2227 aligned(base, prism)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Verify the rectangular prism's dimensions and alignment.",
+      "constraint": "length == 0.59437 \u2227 width == 0.44577 \u2227 height == 0.37148 \u2227 orthogonal(length, width) \u2227 orthogonal(width, height) \u2227 orthogonal(height, length)"
+    }
+  ]
+}

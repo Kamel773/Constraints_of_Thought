@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a regular hexagon as the base, with a precise side length to define the main footprint.",
+      "constraint": "polygon(sides=6, side_length=1.50001) \u2227 center == origin \u2227 plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagonal base to give it thickness.",
+      "constraint": "extrude(height=0.409382, direction=+Z, from=hexagon)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a smaller square, centered on the hexagon, to form the upper tier.",
+      "constraint": "polygon(sides=4, side_length=0.867904) \u2227 center == origin \u2227 plane == XY"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the square by 45 degrees so its edges are not parallel to those of the hexagon.",
+      "constraint": "rotate(angle=45\u00b0, axis=Z, object=square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rotated square upward from the top face of the hexagon to create the second tier.",
+      "constraint": "extrude(height=0.272921, direction=+Z, from=top_face_of_hexagon, object=rotated_square)"
+    }
+  ]
+}

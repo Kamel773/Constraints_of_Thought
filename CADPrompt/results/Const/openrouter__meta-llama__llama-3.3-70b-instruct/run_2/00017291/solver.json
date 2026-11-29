@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncube = cq.Workplane(\"XY\").rect(0.747683, 0.747683).extrude(0.747683)\n\ncube_base_length = 0.747683\ncube_base_width = 0.747683\ncube_base_height = 0.747683\n\ncube_position_x = 0\ncube_position_y = 0\ncube_position_z = 0\n\nprism_base_length = 0.498375\nprism_base_height = 0.498375\nprism_extrusion_length = 0.747683\n\nprism = (cq.Workplane(\"XY\")\n           .polygon(3, prism_base_length)\n           .extrude(prism_extrusion_length))\n\nprism = prism.translate((cube_base_length - prism_base_length, 0, 0))\n\nresult = cube.union(prism)\n\nresult.val().exportStl(\"Const.stl\")"
+}

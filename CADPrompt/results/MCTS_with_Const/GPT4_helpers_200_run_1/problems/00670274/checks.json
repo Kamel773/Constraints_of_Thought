@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single rectangular object (one solid).",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of approximately 0.333015 units and a width of approximately 0.908225 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle is 0.006055 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.006055
+    },
+    {
+      "id": 5,
+      "intent": "There are four square cutouts, one at each corner.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to check multiple square cutouts at the corners."
+    },
+    {
+      "id": 6,
+      "intent": "Each cutout has dimensions of 0.090822 units by 0.090822 units and is as deep as the height of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the size and depth of non-circular, non-through, square cutouts."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "dde422c118ab0b6513816cfdf70b3e150665da4b43de29ad656336d32d244fe2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single rectangular object (one solid).",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of approximately 0.333015 units and a width of approximately 0.908225 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle is 0.006055 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.006055
+    },
+    {
+      "id": 5,
+      "intent": "There are four square cutouts, one at each corner.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to check multiple square cutouts at the corners."
+    },
+    {
+      "id": 6,
+      "intent": "Each cutout has dimensions of 0.090822 units by 0.090822 units and is as deep as the height of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the size and depth of non-circular, non-through, square cutouts."
+    }
+  ],
+  "lint_rejections": []
+}

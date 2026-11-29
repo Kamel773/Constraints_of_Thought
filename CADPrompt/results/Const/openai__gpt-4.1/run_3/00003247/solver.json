@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Define dimensions\nlength = 0.3  # X direction\nwidth = 0.7   # Y direction\nheight = 0.3  # Z direction\n\n# Create the rectangular prism\nresult = (\n    cq.Workplane(\"XY\")\n    .box(length, width, height)\n)\n\n# Export the solid to STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.75; width=0.375; height=0.015611; hole_dia=0.09375; padding=0.015625; x_hole=length/2-padding; y_hole=width/2-padding; result = cq.Workplane('XY').rect(length, width).extrude(height).faces('>Z').workplane().pushPoints([(x_hole, y_hole)]).hole(hole_dia); result.val().exportStl('CoV.stl')

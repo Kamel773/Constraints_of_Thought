@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate as the main body of the object.",
+      "constraint": "length == 0.25 \u2227 width == 0.75 \u2227 height == 0.02"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the base plate such that its lower face is on the XY plane for reference.",
+      "constraint": "base_plate.bottom_face coincident XY_plane"
+    },
+    {
+      "step_id": 3,
+      "intent": "Select one end of the rectangle (the 0.75 unit wide face) to place the cylinders.",
+      "constraint": "cylinders_centered_on (base_plate.width_edge_at_x_min)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch two small circles with diameter 0.07 units, side by side, near the selected end and on top of the base plate.",
+      "constraint": "for i in {0,1}: circle_i.diameter == 0.07 \u2227 circle_i.center.y == base_plate.width/2 + (i-0.5)*cylinder_spacing \u2227 circle_i.center.x == 0 \u2227 circle_i.center.z == base_plate.height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Constrain the spacing between the two circles so that they are next to each other but not intersecting.",
+      "constraint": "cylinder_spacing >= 0.07 \u2227 circles_tangent_or_min_clearance"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both circles upward by 0.04 units to create two small cylinders on the base plate.",
+      "constraint": "cylinder.height == 0.04 \u2227 cylinder.base coincident base_plate.top_face"
+    }
+  ]
+}

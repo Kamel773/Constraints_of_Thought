@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of an L shape for the main body of the bracket.",
+      "constraint": "L_shape(main_body, length == 0.75, width == 0.015, height == 0.3)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the L-shaped sketch to form the 3D main body of the bracket.",
+      "constraint": "extrude(L_shape, depth == 0.3)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of a rectangular shape for the top extension of the bracket.",
+      "constraint": "rectangle(top_extension, width == 0.15, height == 0.015)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the top extension sketch at the top of the main body sketch.",
+      "constraint": "aligned(top_extension, main_body, top)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the top extension sketch to form the 3D top extension of the bracket.",
+      "constraint": "extrude(top_extension, depth == 0.3)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the main body and top extension to form the complete L-shaped bracket.",
+      "constraint": "union(main_body, top_extension)"
+    }
+  ]
+}

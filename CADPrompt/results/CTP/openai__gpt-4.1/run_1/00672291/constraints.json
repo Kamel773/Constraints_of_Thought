@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid long L-shaped bracket with a main body of length main_length, width main_width, and height main_height, and a top extension of width ext_width and height ext_height (equal to main_width)",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "main_height",
+    "ext_width",
+    "ext_height"
+  ],
+  "hard_constraints": [
+    "main_length = 0.75",
+    "main_width = 0.015",
+    "main_height = 0.3",
+    "ext_width = 0.15",
+    "ext_height = main_width",
+    "L-shape 2D profile consists of a vertical rectangle (main_width x main_height) joined at its bottom to a horizontal rectangle (ext_width x ext_height), with the horizontal rectangle's left edge aligned with the vertical rectangle's left edge",
+    "3D solid is created by extruding the L-shaped 2D profile to a depth of main_length",
+    "extrusion direction is along the X axis",
+    "base of L-shape is located at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

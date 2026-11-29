@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D sketch on the XY plane starting at the origin. Step 2: Draw a square with sides of 0.32592 units, with its bottom left corner at the origin. Step 3: Attach a right-angle triangle to the top edge of the square so that one of its right-angle edges aligns perfectly with the top edge, and both right-angle triangle legs are 0.32592 units. Step 4: Combine the square and triangle into a single closed profile. Step 5: Extrude the combined profile by 0.023387 units along the Z-axis to create the 3D object. Step 6: Export the resulting solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; s=0.32592; h=0.023387; pts=[(0,0),(s,0),(s,s),(s,s+s),(0,s),(0,0)]; result=cq.Workplane('XY').polyline(pts).close().extrude(h); result.val().exportStl('CoV.stl')"
+}

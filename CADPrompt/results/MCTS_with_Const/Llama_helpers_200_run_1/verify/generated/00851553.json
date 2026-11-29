@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 4,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the rectangle to form the upper part of the workbench",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.05974,
+      0.362338
+    ],
+    "measured": [
+      0.10848846940909271,
+      0.10852220000000011
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Cut out a smaller rectangle from the center",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.954546,
+      0.261039
+    ],
+    "measured": [
+      0.10848846940909271,
+      0.10852220000000011
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Add legs to the left and right side of the object",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.041039,
+      0.136796
+    ],
+    "measured": [
+      0.10848846940909271,
+      0.10852220000000011
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Add a rod connecting the bottom of the left and right leg",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.108522,
+    "measured": [
+      0.108522,
+      0.108522
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Position the rod near the bottom ends of the legs",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the position of the rod"
+  },
+  {
+    "id": 8,
+    "intent": "Ensure the legs are centered and perpendicular to the upper surface",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the orientation and position of the legs"
+  },
+  {
+    "id": 9,
+    "intent": "Ensure the rod connects the legs near their bottom ends",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the connection of the rod to the legs"
+  }
+]

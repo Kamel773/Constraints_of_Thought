@@ -1,0 +1,36 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Create a 2D rectangle sketch with dimensions 0.75 units in length and 0.5 units in width as the base for the solid.",
+      "Reason": "This action establishes the primary shape necessary for a single solid body, providing the foundation for subsequent 3D operations while fulfilling the intent to begin with a single, unified object."
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Extrude the rectangle sketch upward to a height of 0.375 units to form a 3D solid block.",
+      "Reason": "Extruding the base rectangle converts the 2D sketch into a valid 3D solid, which is necessary for maintaining a single solid body and supports further modifications as required by the design intent."
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular 3D object must have overall dimensions 0.75 units in length, 0.5 units in width, and 0.375 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.375
+      ],
+      "Step": "On one of the longer (0.75 unit) side faces of the block, sketch a semi-circle with a diameter of 0.5357 units so that its flat edge is perfectly aligned with the rectangular face.",
+      "Reason": "This step prepares the precise geometry for the semi-circular cutout by accurately locating and sizing the semi-circle, ensuring the final object will maintain the specified overall dimensions after the cut."
+    }
+  ],
+  "checks_sha256": "f09fca61d88cb57b1fcc159886ae800a8450345d7cb69179ddd556842aacd055"
+}

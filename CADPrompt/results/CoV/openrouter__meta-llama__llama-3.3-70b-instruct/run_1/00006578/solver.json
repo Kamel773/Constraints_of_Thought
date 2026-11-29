@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular prism base with dimensions 1.5 units in length, 1.02857 units in width, and 0.17143 units in height on the XY plane, Step 2: Create four small holes within the top face of the rectangle, each one positioned close to a different corner, Step 3: Position the holes inset from the edges by 0.263507 units along the length and 0.219429 units along the width, Step 4: Define the holes as cylinders with a diameter of 0.095635 units, Step 5: Use the workplane and hole functions from CadQuery to implement these steps",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").box(1.5, 1.02857, 0.17143); result = result.faces(\"-top\").hole(0.095635/2, 0.17143); result = result.faces(\"top\").workplane().rect(1.5 - 2*0.263507, 1.02857 - 2*0.219429, forConstruction=True).vertices().hole(0.095635/2); result = result.val().exportStl(\"CoV.stl\")"
+}

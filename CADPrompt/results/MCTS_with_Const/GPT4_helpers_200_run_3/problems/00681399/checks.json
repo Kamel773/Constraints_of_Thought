@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The square block has a top face 0.990099 by 0.415842 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.990099,
+        0.415842
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The square block is 0.990099 units tall",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.990099
+    },
+    {
+      "id": 5,
+      "intent": "There is a circular hole of diameter 0.471867 units on top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The circular hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 7,
+      "intent": "The hole of 0.471867 units diameter is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The hollow pipe annulus has an inner diameter matching the hole (0.471867 units)",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.471867
+    },
+    {
+      "id": 9,
+      "intent": "The hollow pipe annulus has an outer diameter of 0.517113 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.517113
+    },
+    {
+      "id": 10,
+      "intent": "The pipe (annulus) is extruded by 0.334158 units above the block",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.334158
+    },
+    {
+      "id": 11,
+      "intent": "The entire part is translated by (0, -0.207921, 0.025308) units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures translation or absolute position in space"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4a3d1116ab0d15f09585266121b086fa5613b990c403d14a4a425d360fcaab1f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The square block has a top face 0.990099 by 0.415842 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.990099,
+        0.415842
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The square block is 0.990099 units tall",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.990099
+    },
+    {
+      "id": 5,
+      "intent": "There is a circular hole of diameter 0.471867 units on top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The circular hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 7,
+      "intent": "The hole of 0.471867 units diameter is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The hollow pipe annulus has an inner diameter matching the hole (0.471867 units)",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.471867
+    },
+    {
+      "id": 9,
+      "intent": "The hollow pipe annulus has an outer diameter of 0.517113 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.517113
+    },
+    {
+      "id": 10,
+      "intent": "The pipe (annulus) is extruded by 0.334158 units above the block",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.334158
+    },
+    {
+      "id": 11,
+      "intent": "The entire part is translated by (0, -0.207921, 0.025308) units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures translation or absolute position in space"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a circle with a radius of 0.27226 units on the XY plane, centered at the origin\ncylinder = (\n    cq.Workplane(\"XY\")\n    .center(0, 0)\n    .circle(0.27226)\n    # Step 2: Extrude the sketched circle to a height of 1.23718 units\n    .extrude(1.23718, both=False)\n)\n\n# Step 3: The cylinder is already centered on the origin due to sketch placement\n\n# Export the result as STL\ncylinder.val().exportStl(\"MCTS.stl\")\n"
+}

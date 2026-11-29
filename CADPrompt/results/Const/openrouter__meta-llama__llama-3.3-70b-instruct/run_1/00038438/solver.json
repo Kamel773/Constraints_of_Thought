@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndef create_rhombus(length, width, height):\n    # Create a rhombus base with specified dimensions\n    rhombus_base = cq.Workplane('XY').polygon(4, [length, width])\n    # Extrude the rhombus base to a specified height\n    rhombus_solid = rhombus_base.extrude(height)\n    return rhombus_solid\n\n# Define the dimensions\nlength = 0.375\nwidth = 0.11438\nheight = 0.75\n\n# Create the rhombus solid\nrhombus_solid = create_rhombus(length, width, height)\n\n# Export the solid to STL\nrhombus_solid.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the key dimensions for the L-bracket based on the description.",
+      "constraint": "width == 0.333333 \u2227 height == 0.083333 \u2227 length == 0.666667"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a 2D rectangle for the vertical leg of the 'L' shape.",
+      "constraint": "rectangle(width=height, height=length) \u2227 origin == (0,0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D rectangle for the horizontal leg of the 'L' shape, sharing the base with the vertical leg.",
+      "constraint": "rectangle(width=width, height=height) \u2227 bottom_left == (0,0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the two rectangles to form an 'L' shaped 2D profile.",
+      "constraint": "profile == union(rectangle_1, rectangle_2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the 'L' shaped 2D profile to form the 3D bracket.",
+      "constraint": "extrude(profile, thickness=height)"
+    }
+  ]
+}

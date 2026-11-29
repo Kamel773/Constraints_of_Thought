@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch a circle of radius 0.3 centered at (0,0) on the XY plane. 2. Extrude this circle symmetrically along the Z axis to height 1.5, so the cylinder extends from Z=-0.75 to Z=+0.75. 3. On the top face (Z=+0.75), sketch a rectangle centered at (0,0) with width 0.6 (Y-direction) and length 0.235 (X-direction). 4. Extrude this rectangle downward (in -Z) by 0.292 units, forming a rectangular prism from Z=+0.75 to Z=+0.75-0.292=+0.458. 5. Subtract this rectangular prism from the cylinder to create the cutout.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.3).extrude(1.5, both=True).faces('>Z').workplane().rect(0.235,0.6,center=True).extrude(-0.292,combine='cut'); result.val().exportStl('CTP.stl')"
+}

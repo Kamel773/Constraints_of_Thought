@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid cylinder with diameter 1.5 and height 0.375, featuring a concentric through-hole of diameter 0.237219.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "cutout_diameter"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 1.5",
+    "cylinder_height = 0.375",
+    "cutout_diameter = 0.237219",
+    "main_cylinder: type = cylinder",
+    "main_cylinder: radius = cylinder_diameter / 2",
+    "main_cylinder: height = cylinder_height",
+    "main_cylinder: base_center = (0, 0, 0)",
+    "cutout: type = cylinder",
+    "cutout: radius = cutout_diameter / 2",
+    "cutout: height = cylinder_height",
+    "cutout: axis coincident with main_cylinder axis",
+    "cutout: base_center = (0, 0, 0)",
+    "final_shape = main_cylinder minus cutout"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

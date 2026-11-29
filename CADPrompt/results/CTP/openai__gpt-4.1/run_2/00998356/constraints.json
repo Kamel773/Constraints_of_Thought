@@ -1,0 +1,39 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rounded isosceles triangular prism with base length 1.19143, height 0.85714, bottom corner fillets with inner radius 0.094286 and outer diameter 0.214604, a top flat cut at height 0.85714, three corner holes of diameter 0.094286, extrusion thickness 0.085714, a rectangular cut on the top flat edge, and a cylindrical hole near the base center.",
+  "state_parameters": [
+    "base_length",
+    "triangle_height",
+    "fillet_inner_radius",
+    "fillet_outer_diameter",
+    "corner_hole_diameter",
+    "extrude_height",
+    "top_flat_cut_height",
+    "rect_cut_width",
+    "rect_cut_height",
+    "rect_cut_offset",
+    "base_cyl_hole_diameter",
+    "base_cyl_hole_offset",
+    "rotation_angle",
+    "translation_vector"
+  ],
+  "hard_constraints": [
+    "base_length = 1.19143",
+    "triangle_height = 0.85714",
+    "isosceles triangle base located at y = 0, centered at x = 0",
+    "triangle apex at (0, triangle_height)",
+    "bottom left and right corners at (-base_length/2, 0) and (base_length/2, 0)",
+    "fillet_inner_radius = 0.094286 at bottom corners",
+    "fillet_outer_radius = fillet_outer_diameter/2 = 0.107302 at bottom corners",
+    "top flat cut: trim triangle at y = top_flat_cut_height = 0.85714 with a straight line parallel to the base, removing the apex",
+    "corner holes: circular holes of diameter = corner_hole_diameter = 0.094286 centered near each triangle vertex (after top cut), positioned inside by at least corner_hole_diameter/2 + 0.01 from each adjacent edge",
+    "extrude_height = 0.085714",
+    "rectangular cut: rectangle of width = rect_cut_width and height = rect_cut_height positioned centrally along the top flat edge, offset by rect_cut_offset below the top edge",
+    "cylindrical hole: diameter = base_cyl_hole_diameter positioned at y = base_cyl_hole_offset above the base, centered at x = 0",
+    "all holes and cuts fully penetrate the extruded solid",
+    "apply rotation of rotation_angle degrees about the appropriate axis",
+    "apply translation by translation_vector (x, y, z)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

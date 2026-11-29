@@ -1,0 +1,3 @@
+{
+  "code": "\nfrom cadquery import cq\n\n# Define the dimensions\nlength = 0.668421\nwidth = 0.334211\ndiameter = 0.2625\nheight = 0.668421\n\n# Create a rectangular base plate\nresult = cq.Workplane(\"XY\").rect(length, width)\n\n# Create a circular cutout at the specified position and dimensions\ncircle_center = (width - diameter/2, length - diameter/2)\ncircle_radius = diameter/2\nresult = result.cut(cq.Workplane(\"XY\").moveTo(circle_center[0], circle_center[1]).circle(circle_radius).extrude(-height))\n\n# Extrude the sketch to form the 3D object\nresult = result.extrude(height)\n\n# Save the result to an STL file\nresult.val().exportStl(\"Const.stl\")\n"
+}

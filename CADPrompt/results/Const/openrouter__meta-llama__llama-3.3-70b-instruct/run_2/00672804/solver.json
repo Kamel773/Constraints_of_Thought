@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a square-shaped base plate with specific dimensions.\nresult = cq.Workplane(\"XY\").rect(1.5, 1.5)\n\n# Step 2: Extrude the square base plate to a specified height.\nresult = result.extrude(0.1125)\n\n# Step 3: Create a small hole in the center of the square with a specified diameter.\nhole = cq.Workplane(\"XY\").circle(0.15 / 2).extrude(0.1125)\n\n# Step 4: Combine the square base plate and the hole using a Boolean subtraction operation.\nresult = result.cut(hole)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

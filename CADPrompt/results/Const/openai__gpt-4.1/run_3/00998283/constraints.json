@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define an isosceles trapezium sketch to form the prism's profile.",
+      "constraint": "base_length == 0.3 \u2227 top_length == 0.225 \u2227 trapezium_height == 0.1875 \u2227 isosceles(trapezium)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center the trapezium sketch at the origin in the XY plane for symmetry and correct orientation.",
+      "constraint": "center(trapezium, origin) \u2227 plane == XY"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the centered sketch along the Z-axis to obtain the prism.",
+      "constraint": "extrude(trapezium, length == 0.75, direction == Z)"
+    }
+  ]
+}

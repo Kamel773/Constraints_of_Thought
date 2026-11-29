@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a short pipe consisting of two connected cylindrical sections, each with different inner diameters, with total height 0.56371 units: the first section has an inner diameter of 0.332143 units and height 0.242143 units, the second section has an inner diameter of 0.728571 units and height 0.321568 units.",
+  "state_parameters": [
+    "outer_radius",
+    "inner_radius_section1",
+    "inner_radius_section2",
+    "height_section1",
+    "height_section2"
+  ],
+  "hard_constraints": [
+    "height_section1 = 0.242143",
+    "height_section2 = 0.321568",
+    "total_height = height_section1 + height_section2 = 0.56371",
+    "inner_diameter_section1 = 0.332143",
+    "inner_radius_section1 = inner_diameter_section1 / 2 = 0.1660715",
+    "inner_diameter_section2 = 0.728571",
+    "inner_radius_section2 = inner_diameter_section2 / 2 = 0.3642855",
+    "outer_radius > inner_radius_section2",
+    "both cylindrical sections are coaxial and centered at the origin",
+    "section1 is extruded first, followed by section2 on top of section1",
+    "the pipe is hollow through both sections (through hole along axis)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

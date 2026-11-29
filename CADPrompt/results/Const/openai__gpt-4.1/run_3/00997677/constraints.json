@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a rectangle for the base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to create a thin plate.",
+      "constraint": "extrude(base, height == 0.034954)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define dimensions for the two column rectangles.",
+      "constraint": "column_length == 0.35911 \u2227 column_width == 0.581568"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first column rectangle at one end of the base, maintaining a margin from the edge.",
+      "constraint": "distance(column1_edge, base_edge) == 0.055864 \u2227 align(column1, base, along_length, min) \u2227 center_y(column1) == center_y(base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second column rectangle at the opposite end, symmetrically, with same margin.",
+      "constraint": "distance(column2_edge, base_opposite_edge) == 0.055864 \u2227 align(column2, base, along_length, max) \u2227 center_y(column2) == center_y(base)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both column rectangles to form columns protruding from the base.",
+      "constraint": "extrude(column1, height == 0.699153) \u2227 extrude(column2, height == 0.699153)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire assembly so the base of the columns is flush with the bottom of the base plate.",
+      "constraint": "align(bottom_of_columns, bottom_of_base)"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a square sketch to define the base shape.",
+      "constraint": "square.length == 0.86802 \u2227 square.width == 0.86802"
+    },
+    {
+      "step_id": 2,
+      "intent": "Attach a semi-circle to the top edge of the square so the flat side aligns perfectly with the square's top.",
+      "constraint": "semicircle.diameter == 0.86802 \u2227 aligned(semicircle.flat_edge, square.top_edge) \u2227 coincident(semicircle.center, midpoint(square.top_edge))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the combined 2D profile into a 3D object for thickness.",
+      "constraint": "extrusion.height == 0.152284 \u2227 extrusion.profile == union(square, semicircle)"
+    }
+  ]
+}

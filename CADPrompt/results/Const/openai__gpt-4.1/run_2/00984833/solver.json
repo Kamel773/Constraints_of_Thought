@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Define dimensions\nlength = 0.475652\nwidth_lower = 0.049547\nwidth_upper = 0.198188\nextrude_height = 0.317101\n\n# Step 1 & 2: Create the lower tier (base)\nlower_tier = (\n    cq.Workplane(\"XY\")\n    .rect(length, width_lower)\n    .extrude(extrude_height)\n)\n\n# Step 3 & 4: Create the upper tier, centered, and stack on top of the lower tier\n# Since both are centered at origin, we just need to move the upper rectangle up by extrude_height\nupper_tier = (\n    cq.Workplane(\"XY\")\n    .rect(length, width_upper)\n    .extrude(extrude_height)\n    .translate((0, 0, extrude_height))\n)\n\n# Combine the two tiers\nresult = lower_tier.union(upper_tier)\n\n# Export the result as STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

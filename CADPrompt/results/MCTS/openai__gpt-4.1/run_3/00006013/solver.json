@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Sketch a rectangle with length 0.42 and width 0.75 on the XY plane\nresult = (\n    cq.Workplane('XY')\n    .rect(0.42, 0.75, centered=True)\n    .extrude(0.015)\n)\n\n# Ensure the solid is oriented with its base on the XY plane (already the case with default settings)\n\n# Export to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

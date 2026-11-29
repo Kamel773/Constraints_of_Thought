@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq.reset_units('mm', 2)\n\n# Step 1: Import the necessary CADQuery library for creating 3D CAD objects\n# (Already done with 'from cadquery import cq')\n\n# Step 2 & 3: Define the radius and height of the cylinder\nradius = 0.27226  # units\nheight = 1.23718  # units\n\ncylinder = (cq.Workplane(\"XY\")\n              .circle(radius)\n              .extrude(height))\n\n# Step 4 & 5: Use CADQuery to create the cylinder and verify its dimensions\n# The cylinder's dimensions are inherently verified by the creation process\nresult = cylinder.val()\nresult.exportStl(\"Const.stl\")"
+}

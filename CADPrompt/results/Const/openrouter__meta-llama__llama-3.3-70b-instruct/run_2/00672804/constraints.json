@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square-shaped base plate with specific dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base plate to a specified height.",
+      "constraint": "height == 0.1125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small hole in the center of the square with a specified diameter.",
+      "constraint": "diameter == 0.15 \u2227 aligned(hole, center_of_square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the square base plate and the hole using a Boolean subtraction operation.",
+      "constraint": "result == square_base_plate - hole"
+    }
+  ]
+}

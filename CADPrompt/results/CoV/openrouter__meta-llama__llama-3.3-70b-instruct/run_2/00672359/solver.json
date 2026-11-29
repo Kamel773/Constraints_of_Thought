@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a square base sketch with each side measuring 0.32592 units on the XY plane, Step 2: Sketch a right-angle triangle with shorter edges matching the square's side length and attach it to the top of the square, ensuring one of the shorter edges aligns with the square, Step 3: Extrude the combined sketch by 023387 units to form the 3D object",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.32592, 0.32592).extrude(0.023387); result = result.faces(\"<Z\").workplane().moveTo(0,0.32592).lineTo(0.32592,0.32592).lineTo(0.32592, 0).close().extrude(0.023387); result.val().exportStl(\"CoV.stl\")"
+}

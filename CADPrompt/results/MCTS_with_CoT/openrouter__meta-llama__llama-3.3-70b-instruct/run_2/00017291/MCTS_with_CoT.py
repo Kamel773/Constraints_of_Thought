@@ -1,0 +1,1 @@
+import cadquery as cq; cube = cq.Workplane('XY').box(0.747683, 0.747683, 0.747683); triangular_prism = (cq.Workplane('XY').polygon(3, 0.1873425).extrude(0.747683)); combined = cube.union(triangular_prism.translate(((0.747683 - 0.1873425) / 2, (0.747683 - 0.1873425) / 2, 0))); combined.val().exportStl("MCTS_with_CoT.stl")

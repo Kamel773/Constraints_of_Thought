@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a 1.5 by 1.5 unit square on the XY plane\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(1.5, 1.5)\n    # Step 2: Extrude the square sketch upward to a height of 0.1125 units\n    .extrude(0.1125)\n    # Step 3: Sketch a circle with a diameter of 0.15 units at the center of the square's top face and cut the hole\n    .faces('>Z').workplane()\n    .hole(0.15)\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

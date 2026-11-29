@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create base cylinder: sketch circle of diameter 1.5 at (0,0), extrude along +Z to height 0.375; Cut central hole: position at (0,0), sketch circle of diameter 0.1875, cut through all; For each of three small holes: for i in 0,1,2, compute angle theta=120*i degrees, compute (x,y) = (0.24375*cos(theta), 0.24375*sin(theta)), at each position sketch circle of diameter 0.1125, cut through all.",
+  "final_answer": "import cadquery as cq; import math; result = cq.Workplane('XY').circle(1.5/2).extrude(0.375).faces('>Z').workplane().hole(0.1875); angles = [0, 120, 240]; for theta in angles: x = 0.24375 * math.cos(math.radians(theta)); y = 0.24375 * math.sin(math.radians(theta)); result = result.faces('>Z').workplane().center(x, y).hole(0.1125); result.val().exportStl('CTP.stl')"
+}

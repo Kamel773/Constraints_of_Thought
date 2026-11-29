@@ -1,0 +1,26 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a square with dimensions 1.3125 inches by1.3125 inches and extrude it to a height of 0.0625 inches, then create four tiny circular holes and a hollow cylinder with specific dimensions and position them accordingly, and translate the entire assembly in the Z-axis",
+  "state_parameters": [
+    "width, height",
+    "hole_diameter",
+    "cylinder_outer_diameter",
+    "cylinder_inner_diameter",
+    "cylinder_height",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "width = 1.3125",
+    "height = 0.0625",
+    "hole_diameter = 0.05",
+    "cylinder_outer_diameter = 1",
+    "cylinder_inner_diameter = 0.9375",
+    "cylinder_height = 0.6875",
+    "translation_z = 0.03125",
+    "square is centered at the origin",
+    "circular holes are positioned near each corner of the square",
+    "hollow cylinder intersects the square in the middle and extends through it"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

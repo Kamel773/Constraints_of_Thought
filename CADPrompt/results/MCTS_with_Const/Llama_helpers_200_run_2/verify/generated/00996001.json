@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid object",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 4,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is a valid CAD model",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the U-shaped sketch to a height of 0.475 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.475,
+    "measured": [
+      0.47504017730977854,
+      0.47504017730977854,
+      0.47504017730977854,
+      0.47504017730977866
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a small circular hole with a diameter of 0.1375 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.1375,
+    "measured": [
+      0.1375,
+      0.1375,
+      0.1375,
+      0.1375,
+      0.1375,
+      0.1375,
+      0.1375,
+      0.1375
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The hole is located at the center of the horizontal surface of the table",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.1375; found 0"
+  }
+]

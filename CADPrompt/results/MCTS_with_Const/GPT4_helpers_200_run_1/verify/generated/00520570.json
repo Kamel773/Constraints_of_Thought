@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face must have a width of 1.04978 meters",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.04978,
+      0.012814
+    ],
+    "measured": [
+      0.5766322,
+      1.0497802
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The base face must have a width of 0.767871 meters",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the base face dimensions of a trapezoid."
+  }
+]

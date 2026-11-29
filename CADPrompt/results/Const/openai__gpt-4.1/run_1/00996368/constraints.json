@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle sketch as the main base with precise dimensions.",
+      "constraint": "rectangle.width == 0.399631 \u2227 rectangle.height == 0.091591"
+    },
+    {
+      "step_id": 2,
+      "intent": "Identify and select the longer edge of the rectangle (the width edge) to attach the semi-hexagonal section.",
+      "constraint": "longer_edge(rectangle) == rectangle.width \u2227 attach_section.edge == longer_edge(rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the semi-hexagonal section: it starts at one end of the selected longer edge and extends for 2/3rd of the rectangle's length (width), with a maximum width of 0.188808 units perpendicular to the edge.",
+      "constraint": "semi_hex.length == (2/3) * rectangle.width \u2227 semi_hex.max_width == 0.188808 \u2227 start(semi_hex) == start(longer_edge(rectangle))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Attach the semi-hexagonal section precisely to the rectangle so their edges are coincident and aligned at the starting point.",
+      "constraint": "coincident(semi_hex.base_edge, segment(rectangle, start=0, length=semi_hex.length)) \u2227 aligned(semi_hex, rectangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the rectangle and the semi-hexagonal section into a single planar sketch for extrusion.",
+      "constraint": "sketch == union(rectangle, semi_hex)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the combined sketch to a depth of 0.133054 units to create the final 3D object.",
+      "constraint": "extrude(sketch, height=0.133054)"
+    }
+  ]
+}

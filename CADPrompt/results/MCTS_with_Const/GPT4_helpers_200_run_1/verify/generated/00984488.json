@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid is a valid CAD object",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The square has a length and width of 0.86802 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.86802,
+      0.86802
+    ],
+    "measured": [
+      0.8680202000000005,
+      1.3018953018801747
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A semi-circle with a diameter of 0.86802 units is attached to the top edge",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.86802,
+    "measured": [
+      0.86802,
+      0.86802
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The entire sketch is extruded to a height of 0.152284 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.152284,
+    "measured": [
+      0.15255399623965174
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

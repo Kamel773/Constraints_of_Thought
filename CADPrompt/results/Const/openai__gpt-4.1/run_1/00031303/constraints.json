@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the rectangle for the upper part of the tag to establish the main body.",
+      "constraint": "rectangle.width == 0.75 \u2227 rectangle.length == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a semi-circle at the bottom edge of the rectangle to form the U-shaped bottom.",
+      "constraint": "semicircle.diameter == 0.75 \u2227 semicircle.center.x == rectangle.center.x \u2227 semicircle.base == rectangle.bottom_edge"
+    },
+    {
+      "step_id": 3,
+      "intent": "Fuse the rectangle and the semi-circle to make a single closed U-shaped 2D profile.",
+      "constraint": "profile == union(rectangle, semicircle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the U-shaped profile to give thickness to the tag.",
+      "constraint": "extrusion.height == 0.16071 \u2227 extrusion.profile == profile"
+    },
+    {
+      "step_id": 5,
+      "intent": "Locate the center of the semi-circle to position the cutout.",
+      "constraint": "cutout_center == semicircle.center"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a circular cutout at the center of the semi-circle for the tag hole.",
+      "constraint": "cutout.diameter == 0.75 / 4 \u2227 cutout.center == cutout_center \u2227 cutout.height == 0.16071"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the circular cutout from the extruded tag body to finalize the tag geometry.",
+      "constraint": "final_object == subtract(extrusion, cutout)"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Resulting CAD model must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Main rectangle is 1.05 units in length, 0.375 units in width, extruded to 0.9 units in height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the base feature's dimensions; overall_dims cannot be used due to protruding features"
+    },
+    {
+      "id": 4,
+      "intent": "Two smaller rectangles, each 0.6 units in length and 0.15 units in width, extruded 0.9 units, are attached to the left and right sides and protrude outwards from the main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check attached protruding features' size, position, or direction"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "08eee617da0ad0544c3f94e5be6fcf2b29e7f5651a36e63c981ca91256fadc14",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Resulting CAD model must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Main rectangle is 1.05 units in length, 0.375 units in width, extruded to 0.9 units in height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the base feature's dimensions; overall_dims cannot be used due to protruding features"
+    },
+    {
+      "id": 4,
+      "intent": "Two smaller rectangles, each 0.6 units in length and 0.15 units in width, extruded 0.9 units, are attached to the left and right sides and protrude outwards from the main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check attached protruding features' size, position, or direction"
+    }
+  ],
+  "lint_rejections": []
+}

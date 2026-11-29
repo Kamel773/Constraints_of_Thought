@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the side profile of the pedestal on the XZ plane by drawing two connected rectangles, the base (0.75 x 0.284211 units) and the second step (0.347368 x 0.135789 units), both sharing the same width (0.658737 units) into the Y direction. Step 2: Position the smaller (second step) rectangle on top of the base rectangle, aligned to one end of the base. Step 3: Use the 'extrude' operation to extend the profile along the Y axis by 0.658737 units, forming the 3D two-step pedestal. Step 4: Export the result as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; profile = (cq.Workplane('XZ').moveTo(-0.75/2, 0).lineTo(0.75/2, 0).lineTo(0.75/2, 0.284211).lineTo(-0.75/2, 0.284211).lineTo(-0.75/2, 0).moveTo(-0.75/2, 0.284211).lineTo(-0.75/2, 0.284211+0.135789).lineTo(-0.75/2+0.347368, 0.284211+0.135789).lineTo(-0.75/2+0.347368, 0.284211).close()); result = profile.extrude(0.658737, both=False); result.val().exportStl('CoV.stl')"
+}

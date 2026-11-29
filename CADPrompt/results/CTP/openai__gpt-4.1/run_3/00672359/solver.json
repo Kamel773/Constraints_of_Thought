@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define s = 0.32592 and h = 0.023387; Start 2D sketch on XY plane at origin; Sketch square with bottom-left corner at (0,0) and side length s; Determine top edge runs from (0,s) to (s,s); Sketch right triangle with vertices at (0,s), (s,s), and (s,s+s); The triangle's right-angle is at (s,s), with legs along positive X and positive Y each of length s; Fuse square and triangle into one closed profile; Extrude closed profile by h along Z to form solid.",
+  "final_answer": "import cadquery as cq; s=0.32592; h=0.023387; result = cq.Workplane('XY').polyline([(0,0),(s,0),(s,s),(s,s+s),(0,s),(0,0)]).close().extrude(h); result.val().exportStl('CTP.stl')"
+}

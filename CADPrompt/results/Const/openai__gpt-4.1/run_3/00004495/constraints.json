@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder to define the outer shape of the object.",
+      "constraint": "type == 'cylinder' \u2227 height == 0.75 \u2227 diameter == 0.85714"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a coaxial inner cylinder to define the hollow region.",
+      "constraint": "type == 'cylinder' \u2227 height == 0.75 \u2227 diameter == 0.535714 \u2227 concentric_with == 'outer cylinder'"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to create a hollow cylinder.",
+      "constraint": "final_solid == difference('outer cylinder', 'inner cylinder')"
+    }
+  ]
+}

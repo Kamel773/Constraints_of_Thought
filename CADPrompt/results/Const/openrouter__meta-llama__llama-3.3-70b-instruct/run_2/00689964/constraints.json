@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a regular hexagon for the screw head",
+      "constraint": "hexagon_side_length == 0.61859"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagon to form the head of the screw",
+      "constraint": "hexagon_extrude_length == 0.214286"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a circle inside the hexagon for the screw bolt",
+      "constraint": "circle_diameter == 0.321427 \u2227 aligned(circle, hexagon)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the circle outward to form the bolt of the screw",
+      "constraint": "circle_extrude_length == 0.75025 \u2227 aligned(circle_extrusion, hexagon_extrusion)"
+    }
+  ]
+}

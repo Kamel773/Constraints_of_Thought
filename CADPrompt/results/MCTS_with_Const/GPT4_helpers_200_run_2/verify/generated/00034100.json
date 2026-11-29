@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid block with a hole and a slit.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular block has overall dimensions 0.47368 units (length), 0.31579 units (width), and 0.75 units (height).",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.47368,
+      0.31579,
+      0.75
+    ],
+    "measured": [
+      0.4736802000000001,
+      0.31579020000000013,
+      0.7500688029581437
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There is a circular hole with a diameter of 0.196206 units through the block.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The circular hole is centered at the midpoint of the rectangle.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.196206; found 0"
+  },
+  {
+    "id": 6,
+    "intent": "The top of the cylinder (and thus the hole) begins 0.146132 units below the top surface of the block.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.146132,
+    "measured": 0.571132,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "There is a slit with a width of 0.007895 units extending from the top of the circular hole to the shorter edge, cut through the top to a depth of 0.196132 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a narrow slit with specified width, depth, and path from the hole to the edge."
+  }
+]

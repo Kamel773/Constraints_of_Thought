@@ -1,0 +1,25 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a crescent-shaped object by subtracting two cylinders",
+  "state_parameters": [
+    "width",
+    "diameter",
+    "translation_z",
+    "cylinder1_radius",
+    "cylinder2_radius"
+  ],
+  "hard_constraints": [
+    "cylinder1_radius = diameter/2",
+    "cylinder2_radius = diameter/2",
+    "cylinder1_height = width",
+    "cylinder2_height = width",
+    "cylinder2_translation_z = translation_z",
+    "result = cylinder1 - cylinder2",
+    "final_result = result.translate((0, -width/2, 0))",
+    "diameter = 0.249945",
+    "width = 0.75",
+    "translation_z = 0.125404"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "final_result"
+}

@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder as the main body of the object.",
+      "constraint": "type == cylinder \u2227 radius == 0.75 \u2227 height == 0.48649"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a central circular cutout that passes through the entire height for the hole.",
+      "constraint": "type == hole \u2227 diameter == 0.243243243243244 \u2227 axis == central \u2227 depth == 0.48649"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the central axis of the cutout with the central axis of the cylinder.",
+      "constraint": "aligned(axis_cylinder, axis_hole)"
+    }
+  ]
+}

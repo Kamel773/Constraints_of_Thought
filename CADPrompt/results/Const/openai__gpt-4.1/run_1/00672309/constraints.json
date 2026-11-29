@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main solid by generating a short cylinder to define the base shape.",
+      "constraint": "cylinder.height == 0.6 \u2227 cylinder.diameter == 1.498046"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a central hole by subtracting a coaxial cylinder with the specified diameter through the entire height.",
+      "constraint": "hole.diameter == 0.748126 \u2227 hole.height == cylinder.height \u2227 centered(hole, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular channel to attach to the outer edge of the cylinder.",
+      "constraint": "channel.length == 0.188827 \u2227 channel.width == cylinder.diameter / 2 \u2227 channel.height == cylinder.height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the channel so that it is tangent to the cylinder's outer edge, with a padding of 0.142454 units from the edge.",
+      "constraint": "distance(channel.edge, cylinder.outer_surface) == 0.142454 \u2227 channel.aligned_with(cylinder, axis='height')"
+    },
+    {
+      "step_id": 5,
+      "intent": "Fuse the channel to the cylinder to complete the composite object.",
+      "constraint": "fused_object == union(cylinder_with_hole, channel)"
+    }
+  ]
+}

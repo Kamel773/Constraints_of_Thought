@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular base has specific dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.051136,
+      0.647727
+    ],
+    "measured": [
+      0.05113620000000001,
+      0.6477272000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The rectangular base has a specific height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.025568,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The small squares have specific dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.051136,
+      0.040483
+    ],
+    "measured": [
+      0.05113620000000001,
+      0.6477272000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The small squares have a specific height",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.008523,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

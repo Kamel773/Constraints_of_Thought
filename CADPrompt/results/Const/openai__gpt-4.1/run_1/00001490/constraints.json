@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder as the main body with specified radius and height.",
+      "constraint": "cylinder.radius == 0.75 \u2227 cylinder.height == 0.48649"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a central axis-aligned cutout to the cylinder to form a hole.",
+      "constraint": "hole.diameter == 0.243243243243244 \u2227 hole.height == cylinder.height \u2227 centered(hole, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the central hole from the main cylinder to complete the cutout.",
+      "constraint": "final_object == difference(cylinder, hole)"
+    }
+  ]
+}

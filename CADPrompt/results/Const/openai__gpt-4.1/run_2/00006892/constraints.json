@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism to serve as the base solid.",
+      "constraint": "length == 1.5 \u2227 width == 0.52105 \u2227 height == 0.15789"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a semi-circular profile with the specified diameter for the cutout.",
+      "constraint": "semi_circle.diameter == (1.5/2) + 2*0.067116 \u2248 1.701232"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the semi-circular profile so its flat edge is aligned with the center of one long face of the prism and its axis is parallel to the prism\u2019s length.",
+      "constraint": "aligned(flat_edge(semi_circle), center(long_face(prism))) \u2227 axis(semi_circle) == axis(length(prism))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the semi-circular profile through the full height of the prism to form a cutting tool.",
+      "constraint": "extrude(semi_circle, height == 0.15789) \u2227 direction == normal(long_face(prism))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the extruded semi-circular solid from the rectangular prism to make the final cutout.",
+      "constraint": "result == difference(prism, extruded_semi_circle)"
+    }
+  ]
+}

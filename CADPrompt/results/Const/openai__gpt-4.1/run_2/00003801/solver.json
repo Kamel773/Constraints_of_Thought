@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define parameters\ncylinder_height = 0.09494\ncylinder_diameter = 1.5\nhole_diameter = 0.93038\n\n# Step 2: Create main solid cylinder\ncylinder = (\n    cq.Workplane(\"XY\")\n    .circle(cylinder_diameter / 2)\n    .extrude(cylinder_height)\n)\n\n# Step 3: Create central hole as a cylinder\nhole = (\n    cq.Workplane(\"XY\")\n    .circle(hole_diameter / 2)\n    .extrude(cylinder_height)\n)\n\n# Step 4: Subtract the hole from the main cylinder\nfinal_object = cylinder.cut(hole)\n\n# Export the result as STL\nfinal_object.val().exportStl(\"Const.stl\")\n"
+}

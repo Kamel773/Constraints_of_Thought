@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the sketch to a height of 1.5 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      0.05002685071756875,
+      0.05002685071756896,
+      0.050020091925245466,
+      0.05002009192524537,
+      0.05002009192524548,
+      1.5000223865082223,
+      0.05002009192524581,
+      0.050026850717568724,
+      0.05002685071756896
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create two small circular holes on the same side as the rounded corners",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Position the holes close to one of the rounded corners",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.3; found 0"
+  },
+  {
+    "id": 6,
+    "intent": "Round two corners of the same long edge of the rectangle with a fillet radius of 0.25 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for fillet radius"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a rectangle sketch for the prism base with specified dimensions.",
+      "constraint": "length == 1.0 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle sketch to form a prism with the specified height.",
+      "constraint": "prism.height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder to be used as a hollow cutout, centered on the top face of the prism.",
+      "constraint": "cylinder.diameter == 0.5 \u2227 cylinder.height == 0.75 \u2227 center(cylinder, prism)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the cylinder from the prism to create a hollow cylindrical hole through the center.",
+      "constraint": "cut(prism, cylinder)"
+    }
+  ]
+}

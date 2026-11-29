@@ -1,0 +1,139 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The sketch is extruded to a height of 1.5 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Two corners have a fillet radius of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available for fillet radius"
+    },
+    {
+      "id": 6,
+      "intent": "Two small circular holes have a diameter of 0.3 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.3,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There are two holes on the top side",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The sketch has a length of 0.875 units and a width of 0.15 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          0.875,
+          0.15,
+          null
+        ],
+        "reason": ""
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [0.875, 0.15, None]"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "The holes are positioned close to the rounded corners with a specific offset",
+        "helper": "hole_offset_from_top_center",
+        "args": {
+          "diameter": 0.3
+        },
+        "expected": null,
+        "reason": "Offset is given but no clear maximum offset is provided"
+      },
+      "reason": "Invalid expected value for hole_offset_from_top_center: None"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "ca633543bbd52fedc1ed805223f4db4403a4d6e84a5c7500bee214f60e6b820b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The sketch is extruded to a height of 1.5 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Two corners have a fillet radius of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available for fillet radius"
+    },
+    {
+      "id": 6,
+      "intent": "Two small circular holes have a diameter of 0.3 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.3,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There are two holes on the top side",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

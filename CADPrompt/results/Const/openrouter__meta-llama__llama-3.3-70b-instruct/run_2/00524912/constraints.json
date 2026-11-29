@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the larger rectangle for the door",
+      "constraint": "length == 0.416808 \u2227 width == 0.033235 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the larger rectangle in the X-Y plane",
+      "constraint": "center_x == 0 \u2227 center_y == 0 \u2227 center_z == 0.375"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the smaller rectangle for the hinge",
+      "constraint": "length == 0.211685 \u2227 width == 0.065736 \u2227 height == 0.411987"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the smaller rectangle 90 degrees around the Z-axis",
+      "constraint": "rotation_z == 90"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the smaller rectangle in the Y-Z plane, centered at the same point as the larger rectangle",
+      "constraint": "center_x == 0 \u2227 center_y == 0 \u2227 center_z == 0.2059935"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the smaller rectangle to connect at one edge to the larger rectangle with a padding",
+      "constraint": "translation_x == 0.208402 \u2227 translation_y == 0.0065309 \u2227 translation_z == 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Combine the larger and smaller rectangles to form the final object",
+      "constraint": "Boolean_union(larger_rectangle, smaller_rectangle)"
+    }
+  ]
+}

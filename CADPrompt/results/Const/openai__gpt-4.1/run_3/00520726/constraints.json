@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the main body.",
+      "constraint": "length == 0.5 \u2227 width == 0.5 \u2227 height == 0.633333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a cylinder on top of the block, centered on the top surface, to form the raised feature.",
+      "constraint": "cylinder.diameter == 0.316667 \u2227 cylinder.height == 0.116667 \u2227 center_xy(cylinder, block.top)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular cavity on the bottom of the block, centered, to hollow out a portion.",
+      "constraint": "cavity.length == 0.411666 \u2227 cavity.width == 0.411666 \u2227 cavity.depth == 0.533333 \u2227 center_xy(cavity, block.bottom)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Recess the cavity so that its bottom is offset 0.05 units above the block's bottom surface.",
+      "constraint": "distance(cavity.bottom, block.bottom) == 0.05"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the cavity from the block to create the hollowed region.",
+      "constraint": "block == block - cavity"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire model so that the bottom of the block aligns with the ground plane (z == 0).",
+      "constraint": "block.bottom.z == 0"
+    }
+  ]
+}

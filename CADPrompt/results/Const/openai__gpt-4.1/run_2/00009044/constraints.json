@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder to serve as the main body.",
+      "constraint": "cylinder.height == 0.375 \u2227 cylinder.diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a small central cylindrical cutout for subtraction.",
+      "constraint": "cutout_cylinder.height == 0.375 \u2227 cutout_cylinder.diameter == 0.237219 \u2227 concentric(cutout_cylinder, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the small cutout cylinder from the main cylinder to create a through-hole.",
+      "constraint": "final_object == cylinder - cutout_cylinder"
+    }
+  ]
+}

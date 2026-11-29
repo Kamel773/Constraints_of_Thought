@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid rectangular plate.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 4,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid CAD solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate has overall dimensions of 1.5 x 0.017559 x 0.546823 units.",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.017559,
+      0.546823
+    ],
+    "measured": [
+      1.5000002000000014,
+      0.017591245296564664,
+      0.5468552452965636
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There are three circular holes through the plate, each with a diameter of 0.301003 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 3,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each circular hole has a diameter of 0.301003 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.301003,
+    "measured": [
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003,
+      0.301003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each circular hole passes completely through the plate.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The first hole is positioned 0.446488 units from the left edge and 0.050167 units from the top edge of the plate.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a hole's offset from the left and top edges separately."
+  },
+  {
+    "id": 8,
+    "intent": "The three holes are aligned along the rectangle's length and spaced apart by 0.35117 units (hole diameter plus 0.050167) along that direction.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks hole-to-hole spacing or alignment along a specific axis."
+  },
+  {
+    "id": 9,
+    "intent": "The final part is rotated 180 degrees around the Z-axis.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the part's rotation or orientation about the Z-axis."
+  }
+]

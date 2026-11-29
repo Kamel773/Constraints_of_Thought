@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle's initial height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.5,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle's initial width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Cutout vertical position",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to check the vertical position of the cutout relative to the rectangle's center"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Square cutout size",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "cutout"
+        },
+        "expected": [
+          0.25,
+          0.25
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 7,
+        "intent": "Extrude the shape to a depth of 0.25 units",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "extruded_shape"
+        },
+        "expected": 0.25,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "7f238f8156439a16d87741a547f8eb70be2915adb782d2d93f4fb7e83a572c57",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle's initial height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.5,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle's initial width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Cutout vertical position",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to check the vertical position of the cutout relative to the rectangle's center"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding the front profile of three connected triangles (center triangle equilateral, sides acute scalene) with specified peaks and troughs, then translate along the x-axis.",
+  "state_parameters": [
+    "base_total_length",
+    "base_width",
+    "peak1_height",
+    "trough1_height",
+    "peak2_height",
+    "trough2_height",
+    "peak3_height",
+    "extrude_depth",
+    "x_translation"
+  ],
+  "hard_constraints": [
+    "base_total_length = 0.676776",
+    "base_width = 0.20312",
+    "peak1_height = 0.102138",
+    "trough1_height = 0.059507",
+    "peak2_height = 0.135891",
+    "trough2_height = 0.05773",
+    "peak3_height = 0.089704",
+    "extrude_depth = 0.75",
+    "x_translation = -0.349931",
+    "the profile is a polyline consisting of: base left point at (0,0), peak1 at (A, peak1_height), trough1 at (B, trough1_height), peak2 at (C, peak2_height), trough2 at (D, trough2_height), peak3 at (E, peak3_height), and base right point at (base_total_length, 0), where A < B < C < D < E are strictly increasing along the base",
+    "the center triangle (formed between B, C, and base) is equilateral",
+    "the two side triangles (first: 0-A-B, third: D-E-base_total_length) are acute-angled scalene triangles",
+    "all triangle bases are contiguous, forming a continuous polyline with no gaps",
+    "the closed profile is extruded along the positive z-axis by extrude_depth",
+    "the resulting solid is translated by x_translation along the x-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

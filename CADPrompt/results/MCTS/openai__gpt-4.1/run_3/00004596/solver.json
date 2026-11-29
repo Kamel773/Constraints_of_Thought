@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Create the base circle (outer diameter) on the XY plane\nresult = (\n    cq.Workplane(\"XY\")\n    .circle(0.75 / 2)\n    .extrude(1.5, dir=(1, 0, 0))  # Extrude along the X axis for horizontal orientation\n)\n\n# Cut the inner hole (concentric, same origin)\nresult = (\n    result\n    .faces(\"<X\")  # Select the start face (at X=0)\n    .workplane(centerOption=\"CenterOfMass\")\n    .circle(0.3125 / 2)\n    .cutThruAll()\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

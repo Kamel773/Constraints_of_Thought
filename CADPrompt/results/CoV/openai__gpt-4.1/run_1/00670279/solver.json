@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base workplane on the YZ plane to allow extrusion along the y-axis. Step 2: Draw two concentric circles on the YZ plane at the origin, with the outer diameter as 1.5 units and the inner diameter as (1.5 - 2*0.013033) = 1.473934 units. Step 3: Extrude the ring profile along the y-axis by a distance of 0.26068 units. Step 4: Export the final solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('YZ').circle(1.5/2).circle((1.5-2*0.013033)/2).extrude(0.26068); result.val().exportStl('CoV.stl')"
+}

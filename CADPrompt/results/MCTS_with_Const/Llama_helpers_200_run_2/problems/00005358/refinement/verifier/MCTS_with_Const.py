@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: cylinder_height, the original code already matches the requested height
+result = cq.Workplane("XY").circle(0.75).extrude(0.01463).faces("+Z").circle(0.72616).cutThruAll(); result.val().exportStl("MCTS_with_Const.stl")

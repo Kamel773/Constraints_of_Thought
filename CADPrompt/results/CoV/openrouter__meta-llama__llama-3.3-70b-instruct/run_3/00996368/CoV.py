@@ -1,0 +1,1 @@
+import cadquery as cq; rect = cq.Workplane('XY').rect(0.399631, 0.091591).extrude(0.133054); semi_hex = cq.Workplane('XY').moveTo(0, 0).lineTo(0.399631 * 2/3, 0).lineTo(0.399631 * 2/3 + 0.188808/2, 0.091591/2).lineTo(0.399631 * 2/3, 0.091591).lineTo(0, 0.091591).close().extrude(0.133054); result = rect.union(semi_hex); result.val().exportStl('CoV.stl')

@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch two circles of radius outer_radius centered at (center_x, 0) and (-center_x, 0). 2. Union these two circles to form the base 2D profile. 3. Sketch two smaller circles of radius hole_radius at the same centers. 4. Union the two smaller circles. 5. Subtract the union of the inner circles from the base 2D profile to create two holes. 6. Extrude the resulting 2D profile along the z-axis by thickness to form the 3D solid.",
+  "final_answer": "import cadquery as cq; outer_radius=0.489821; hole_radius=0.319623; center_x=0.130154; thickness=0.006808; result=(cq.Workplane('XY').moveTo(center_x,0).circle(outer_radius).moveTo(-2*center_x,0).circle(outer_radius).moveTo(center_x,0).circle(hole_radius).moveTo(-2*center_x,0).circle(hole_radius).consolidateWires().combine().split(keepTop=True).toPending().extrude(thickness)); result.val().exportStl('CTP.stl')"
+}

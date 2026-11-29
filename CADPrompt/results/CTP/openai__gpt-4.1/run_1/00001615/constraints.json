@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 0.6 units and height 1.5 units, then remove a rectangular prism of length 0.235 units, width 0.6 units, and height 0.292 units starting from the top center and extending downwards.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "cut_length",
+    "cut_width",
+    "cut_height"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 0.6",
+    "cylinder_radius = cylinder_diameter / 2",
+    "cylinder_height = 1.5",
+    "cut_length = 0.235",
+    "cut_width = cylinder_diameter",
+    "cut_height = 0.292",
+    "cylinder axis is aligned along the Z axis",
+    "cylinder base is centered at the origin (0, 0, 0)",
+    "rectangular prism (the cut) is positioned such that its width is aligned along the Y axis, length along the X axis, and its top face is flush with the top of the cylinder at z = cylinder_height",
+    "the center of the cut's width and length aligns with the cylinder's center at (0, 0) in XY plane",
+    "the cut extends from z = cylinder_height downward by cut_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 0.6 and height 1.5, then cut a rectangular prism from the top such that the prism has length 0.235, width 0.6, and height 0.292, starting at the top center and extending downward.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "cut_length",
+    "cut_width",
+    "cut_height"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 0.6",
+    "cylinder_radius = cylinder_diameter / 2",
+    "cylinder_height = 1.5",
+    "cut_length = 0.235",
+    "cut_width = cylinder_diameter",
+    "cut_height = 0.292",
+    "cylinder axis is aligned along Z and centered at origin",
+    "rectangular cut is a prism with cross-section (cut_length x cut_width) extruded downward by cut_height",
+    "rectangular cut is centered on X and Y axes at the top face of the cylinder",
+    "rectangular cut starts at Z = cylinder_height / 2 and extends to Z = cylinder_height / 2 - cut_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

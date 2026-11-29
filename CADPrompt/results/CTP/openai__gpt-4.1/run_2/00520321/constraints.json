@@ -1,0 +1,32 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a lego-like block with a rectangular prism base and two symmetrically placed short cylinders attached to its bottom face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cyl_diameter",
+    "cyl_height",
+    "edge_padding"
+  ],
+  "hard_constraints": [
+    "length = 1.23418",
+    "width = 0.617188",
+    "height = 0.75",
+    "cyl_diameter = 0.380469",
+    "cyl_height = 0.140625",
+    "edge_padding = 0.118359",
+    "prism is a rectangular box with dimensions length x width x height",
+    "bottom face of prism lies in the XY-plane at z = 0",
+    "two cylinders are positioned parallel to each other along the length axis (X-axis)",
+    "center of each cylinder is offset from the Y-axis by \u00b1(width/4)",
+    "center of each cylinder is offset from the X-axis by (length/2 - edge_padding - cyl_diameter/2) and -(length/2 - edge_padding - cyl_diameter/2)",
+    "cylinders are attached to the bottom face of the prism (z = 0), with their axes perpendicular to the bottom face (along z)",
+    "cylinder bases coincide with the bottom face of the prism",
+    "cylinders are fully below the prism and do not intersect except at the bottom face",
+    "diameter of each cylinder = cyl_diameter",
+    "height of each cylinder = cyl_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

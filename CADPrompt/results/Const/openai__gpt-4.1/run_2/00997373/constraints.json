@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a 3D rectangular solid as the base object with the specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.016304 \u2227 height == 1.22283"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the cylindrical hole diameter to ensure consistent sizing for all holes.",
+      "constraint": "hole_diameter == 0.130435"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure each cylindrical hole passes completely through the rectangle along its width (thru-holes).",
+      "constraint": "hole_axis == width_axis \u2227 hole_depth == width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the center of each hole along the height dimension (z-axis), positioned towards one side (left edge).",
+      "constraint": "hole_centers_x == 0.433378"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center each hole along the width of the rectangle to ensure symmetry.",
+      "constraint": "hole_centers_y == width / 2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Space the three holes evenly along the height, with each center separated by 0.195652 units.",
+      "constraint": "\u2200i\u2208{1,2} : hole_centers_z[i+1] - hole_centers_z[i] == 0.195652"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the first hole along the height so that the bottommost hole is at a logical starting point.",
+      "constraint": "hole_centers_z[1] == chosen_start_z"
+    },
+    {
+      "step_id": 8,
+      "intent": "Ensure all hole centers are within the rectangle's height boundaries.",
+      "constraint": "0 <= hole_centers_z[i] <= height \u2200i\u2208{1,2,3}"
+    },
+    {
+      "step_id": 9,
+      "intent": "Subtract the three cylindrical holes from the rectangular solid to complete the part.",
+      "constraint": "final_object == base_rectangle \u2212 \u22c3_{i=1}^3 hole_cylinder_i"
+    }
+  ]
+}

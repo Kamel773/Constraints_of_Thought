@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid for the bench",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The resulting CAD model must be valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the sketch along the Z-axis by 0.1016 meters, then scale by 7.38186180173805",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.1016,
+      7.38186180173805
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the scaled extrusion height; overall_dims not allowed since no overall size is specified."
+  },
+  {
+    "id": 4,
+    "intent": "Polyline sketch must use the specified 11 points and be closed",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 11,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks polyline point counts or closure."
+  },
+  {
+    "id": 5,
+    "intent": "Rotate the object by -90 degrees around X, then -90 degrees around Z",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      -90,
+      -90
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the history of applied rotations."
+  }
+]

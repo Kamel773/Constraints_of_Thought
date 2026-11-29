@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile's square must have a length of 1.1056 units and a width of 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each rectangle on the side must have a length of 1.76342 units and a width of 0.368852 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the size of secondary rectangles/features on the side of a profile."
+    },
+    {
+      "id": 6,
+      "intent": "Each rectangle's height must be twice its width (0.368852 * 2 = 0.737704 units).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a specific rectangle feature on the side."
+    },
+    {
+      "id": 7,
+      "intent": "Each rectangle must be centered along the horizontal centerline of the square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check centering of attached features relative to the main profile."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The model must be extruded to a depth of 0.122951 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.122951
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.122951]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "75135ed39c30c8c772243f300268edbea03eee1642a51e7ad852e65898778437",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile's square must have a length of 1.1056 units and a width of 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each rectangle on the side must have a length of 1.76342 units and a width of 0.368852 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the size of secondary rectangles/features on the side of a profile."
+    },
+    {
+      "id": 6,
+      "intent": "Each rectangle's height must be twice its width (0.368852 * 2 = 0.737704 units).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a specific rectangle feature on the side."
+    },
+    {
+      "id": 7,
+      "intent": "Each rectangle must be centered along the horizontal centerline of the square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check centering of attached features relative to the main profile."
+    }
+  ],
+  "lint_rejections": []
+}

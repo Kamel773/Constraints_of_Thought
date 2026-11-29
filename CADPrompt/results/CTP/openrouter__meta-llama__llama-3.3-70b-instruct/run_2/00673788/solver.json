@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 1.5, Sketch rectangle of height 1.5, Extrude to height 0.09375, Sketch right triangle of base 1.125 and height 1.3125, Cut triangle from rectangle",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(1.5, 1.5).extrude(0.09375).faces('<Z').rect(1.125, 1.3125, center=True).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

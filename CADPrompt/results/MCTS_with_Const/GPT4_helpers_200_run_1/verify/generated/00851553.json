@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top surface must be a rectangle with length ~1.05974 units and width ~0.362338 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.05974,
+      0.362338
+    ],
+    "measured": [
+      0.36233820000000044,
+      1.0597402000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top part is extruded to a depth equal to the width (0.362338 units).",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.362338,
+    "measured": 0.314632,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The hollow cutout inside the top is a rectangle of length ~0.954546 units and width ~0.261039 units, cut to a depth of 0.314632 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring internal rectangular cutout dimensions and depth."
+  },
+  {
+    "id": 6,
+    "intent": "Each leg is a rectangle with length 0.041039 units and width 0.136796 units, extruded to a height of 0.314632 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring dimensions and height of separate rectangular legs."
+  },
+  {
+    "id": 7,
+    "intent": "A rod connects the bottom of the legs, with a diameter of approximately 0.108522 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.108522,
+    "measured": [
+      0.108522,
+      0.108522,
+      0.108522,
+      0.108522
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The rod has a height (length) equal to the distance between the legs.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 1.05974,
+    "measured": [
+      0.10855593059090751,
+      0.10855593059090757
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The rod connects the legs near their bottom ends.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying rod position relative to leg bottoms."
+  }
+]

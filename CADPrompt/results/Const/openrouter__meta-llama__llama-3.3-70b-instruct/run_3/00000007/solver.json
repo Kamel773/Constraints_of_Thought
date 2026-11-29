@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndef create_3d_model():\n    # Define the radius of the circular sketch\n    radius = 0.75\n    \n    # Create a circular sketch with the defined radius\n    circle = cq.Workplane(\"XY\").circle(radius).center((0, 0))\n    \n    # Define the height of the extrusion\n    height = 0.20923\n    \n    # Extrude the circular sketch to the defined height\n    model = circle.extrude(height)\n    \n    return model\n\n# Create and export the 3D model\nmodel = create_3d_model()\nmodel.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions\nlength = 0.74999\nwidth = 0.73843\nheight = 0.11078\nfillet_radius = 0.038\n\n# Create a rectangular base plate\nbase_plate = cq.Workplane(\"XY\").rect(length, width).extrude(height)\n\n# Apply a fillet to the edges of the extruded shape\nrounded_square = base_plate.fillet(fillet_radius)\n\n# Export the result as an STL file\nrounded_square.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the parameters for the irregular pentagonal prism design",
+      "constraint": "extrude_length == 0.75 \u2227 mid_length == 0.234841 \u2227 bottom_length == 0.11742 \u2227 mid_height == 0.280088 \u2227 top_height == 0.204477 \u2227 bottom_height == 0.279461 \u2227 mid_shift == 0.004644 \u2227 bottom_shift == 0.002349"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the coordinates of the top vertex of the irregular pentagon",
+      "constraint": "top_vertex_x == 0 \u2227 top_vertex_y == top_height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the coordinates of the middle left vertex of the irregular pentagon",
+      "constraint": "mid_left_vertex_x == -mid_length/2 + mid_shift \u2227 mid_left_vertex_y == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the coordinates of the bottom left vertex of the irregular pentagon",
+      "constraint": "bottom_left_vertex_x == -bottom_length/2 + bottom_shift \u2227 bottom_left_vertex_y == -bottom_height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Calculate the coordinates of the bottom right vertex of the irregular pentagon",
+      "constraint": "bottom_right_vertex_x == bottom_length/2 + bottom_shift \u2227 bottom_right_vertex_y == -bottom_height"
+    },
+    {
+      "step_id": 6,
+      "intent": "Calculate the coordinates of the middle right vertex of the irregular pentagon",
+      "constraint": "mid_right_vertex_x == mid_length/2 + mid_shift \u2227 mid_right_vertex_y == 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create the irregular pentagon sketch using the calculated vertices",
+      "constraint": "pentagon_sketch == polygon([top_vertex, mid_left_vertex, bottom_left_vertex, bottom_right_vertex, mid_right_vertex])"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the irregular pentagon sketch to form the 3D pentagonal prism",
+      "constraint": "prism == extrude(pentagon_sketch, extrude_length * 1.9)"
+    }
+  ]
+}

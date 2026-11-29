@@ -1,0 +1,1 @@
+import cadquery as cq; base = cq.Workplane("XY").rect(0.337772, 0.75).extrude(0.021792); smaller_rect_length = 0.337772 - 2 * 0.01816; smaller_rect_width = 0.75 - 2 * 0.01816; u_shape = base - cq.Workplane("XY").rect(smaller_rect_length, smaller_rect_width).extrude(0.021792); result = u_shape; result.val().exportStl("MCTS_with_CoT.stl")

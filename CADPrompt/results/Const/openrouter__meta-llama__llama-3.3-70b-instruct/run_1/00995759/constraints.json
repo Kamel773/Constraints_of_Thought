@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.5 \u2227 height == 0.0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular base plate to the specified height.",
+      "constraint": "height == 0.375 \u2227 aligned(base, extrusion)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a semi-circle with a diameter of 0.5357 units on one of the longer sides of the rectangle.",
+      "constraint": "diameter == 0.5357 \u2227 center_on_edge(longer_side) \u2227 flat_edge_aligned(rectangle_surface)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the semi-circle to create a cutout in the original rectangular object.",
+      "constraint": "cutout_depth == 0.375 \u2227 aligned(cutout, rectangle) \u2227 boolean_op(subtract)"
+    }
+  ]
+}

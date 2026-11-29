@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create circular profile centered at the origin with outer radius 0.42857, Create circular profile centered at the origin with inner radius 0.267857, Cut centered cylinder of outer radius 0.42857 to height 0.75, Cut centered cylinder of inner radius 0.267857 to height 0.75, Subtract inner cylinder from outer cylinder",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.42857).extrude(0.75) - cq.Workplane('XY').circle(0.267857).extrude(0.75); result.val().exportStl('CTP.stl')"
+}

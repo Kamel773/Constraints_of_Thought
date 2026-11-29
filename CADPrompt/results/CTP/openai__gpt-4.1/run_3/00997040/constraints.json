@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a closed 2D profile consisting of a thin rectangle, a square, and a slightly smaller square stacked above, with specified alignments and dimensions.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "square1_side",
+    "square2_side",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.75",
+    "rect_width = 0.042",
+    "rect_height = 0.0018",
+    "square1_side = 0.021",
+    "square2_side = 0.0192",
+    "extrude_depth = 0.84",
+    "rectangle base: bottom left at (0, 0), bottom right at (rect_length, 0), top left at (0, rect_height), top right at (rect_length, rect_height)",
+    "square1 bottom right corner coincides with (rect_length, rect_height)",
+    "square1 bottom left corner is aligned vertically above rectangle center: (rect_length/2, rect_height)",
+    "square1 top left at (rect_length/2, rect_height + square1_side)",
+    "square1 top right at (rect_length, rect_height + square1_side)",
+    "square2 bottom right corner coincides with (rect_length, rect_height + square1_side)",
+    "square2 bottom left at (rect_length - square2_side, rect_height + square1_side)",
+    "square2 top left at (rect_length - square2_side, rect_height + square1_side + square2_side)",
+    "square2 top right at (rect_length, rect_height + square1_side + square2_side)",
+    "the profile is a single, closed, non-intersecting path connecting all points in order",
+    "the 2D profile is extruded perpendicular to its plane by extrude_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

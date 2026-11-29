@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with a large central circular hole and two smaller circular holes symmetrically placed on the left and right sides.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "large_hole_diameter",
+    "small_hole_diameter",
+    "edge_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 1.2",
+    "height = 0.15",
+    "large_hole_diameter = 0.675",
+    "large_hole_radius = large_hole_diameter / 2",
+    "small_hole_diameter = 0.1968",
+    "small_hole_radius = small_hole_diameter / 2",
+    "edge_offset = 0.033",
+    "rectangular prism centered at (0, 0, 0)",
+    "large circular hole axis passes through (0, 0) in XY plane",
+    "large circular hole is extruded through the full height of the prism",
+    "small holes are extruded through the full height of the prism",
+    "small hole center (left) at (-(length/2 - edge_offset - small_hole_radius), 0) in XY plane",
+    "small hole center (right) at ((length/2 - edge_offset - small_hole_radius), 0) in XY plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

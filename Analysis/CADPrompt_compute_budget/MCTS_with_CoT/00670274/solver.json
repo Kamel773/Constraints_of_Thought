@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Parameters\ndx = 0.333015\n dy = 0.908225\n dz = 0.006055\n cutout_size = 0.090822\n\n# Main rectangle\nresult = cq.Workplane('XY').rect(dx, dy).extrude(dz)\n\n# Corner offsets (from center to each corner)\nx_off = dx/2 - cutout_size/2\ny_off = dy/2 - cutout_size/2\n\n# Create all four cutout positions\ncutout_centers = [\n    ( x_off,  y_off),\n    (-x_off,  y_off),\n    (-x_off, -y_off),\n    ( x_off, -y_off)\n]\n\n# Add cutouts at each corner\nfor (x, y) in cutout_centers:\n    result = result.faces('>Z').workplane().center(x, y).rect(cutout_size, cutout_size).cutBlind(-dz)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

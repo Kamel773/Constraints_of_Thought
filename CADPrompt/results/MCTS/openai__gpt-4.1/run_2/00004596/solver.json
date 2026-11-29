@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# 1. Sketch a circle with a diameter of 0.75 units on the XY plane.\nouter_diameter = 0.75\ninner_diameter = 0.3125\nlength = 1.5\n\n# Create outer cylinder, oriented along X\ncylinder = (\n    cq.Workplane(\"XY\")\n    .circle(outer_diameter / 2)\n    .extrude(length, dir=(1, 0, 0))\n)\n\n# Cut the inner concentric hole\nhollow_cylinder = (\n    cylinder.faces(\"<X\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .circle(inner_diameter / 2)\n    .cutThruAll()\n)\n\n# Export to STL\nhollow_cylinder.val().exportStl(\"MCTS.stl\")"
+}

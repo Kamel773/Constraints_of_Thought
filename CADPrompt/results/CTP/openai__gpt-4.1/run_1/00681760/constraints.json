@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a rectangular block surmounted by an inverted isosceles trapezoidal prism, both extruded along the same axis, with precise alignment.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "trap_long_base",
+    "trap_short_base",
+    "trap_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.525",
+    "rect_width = 0.75",
+    "rect_height = 0.1125",
+    "trap_long_base = rect_length",
+    "trap_short_base = 0.3",
+    "trap_height = rect_height",
+    "rectangular block is a rectangle of rect_length by rect_width extruded by rect_height along Z, centered at origin",
+    "isosceles trapezium has bases trap_long_base and trap_short_base, height trap_height",
+    "trapezium is sketched in the XZ plane with the longer base (trap_long_base) on top, shorter base (trap_short_base) at the bottom",
+    "the bottom (shorter) base of the trapezium is coincident with one long edge of the rectangle at Z = rect_height/2",
+    "trapezium is extruded along Y by rect_width",
+    "the entire structure is centered along the Y axis",
+    "the trapezium is translated in X so its shorter base aligns with the rectangle's edge at X = rect_length/2",
+    "the combined solid is a union of the block and the extruded trapezium"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

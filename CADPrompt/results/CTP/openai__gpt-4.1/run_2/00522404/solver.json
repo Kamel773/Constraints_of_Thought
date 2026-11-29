@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define base_length=0.307377, base_width=0.307377, base_thickness=0.012295, body_length=base_length, body_width=0.184426, body_height=0.737705; Sketch rectangle of size base_length x base_width centered at origin on XZ-plane; Extrude rectangle by base_thickness along +Y to form base; On top face of base, sketch rectangle of size body_length x body_width centered at origin; Extrude this rectangle upwards by body_height to form body.",
+  "final_answer": "import cadquery as cq;base_length=0.307377;base_width=0.307377;base_thickness=0.012295;body_length=base_length;body_width=0.184426;body_height=0.737705;result=cq.Workplane('XZ').rect(base_length,base_width).extrude(base_thickness).faces('>Y').workplane().rect(body_length,body_width).extrude(body_height);result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tag-shaped solid by extruding a U-shaped 2D sketch formed from a rectangle and a bottom-attached semicircle, then cutting a central circular hole at the semicircle's center.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "semicircle_diameter",
+    "semicircle_radius",
+    "extrude_height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_center"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.75",
+    "rect_width = 0.75",
+    "semicircle_diameter = 0.75",
+    "semicircle_radius = semicircle_diameter / 2",
+    "extrude_height = 0.16071",
+    "hole_diameter = semicircle_diameter / 4",
+    "hole_radius = hole_diameter / 2",
+    "2D sketch consists of a rectangle (rect_length x rect_width) with a semicircle (semicircle_diameter) attached tangentially at the midpoint of one width edge",
+    "semicircle is attached to the bottom edge of the rectangle, centered horizontally",
+    "sketch is extruded perpendicular to the sketch plane by extrude_height",
+    "circular cutout is centered at the center of the semicircle (on the bottom face), has diameter hole_diameter, and is cut through the entire extrude_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

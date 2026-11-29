@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular block with length 0.5 units and width 0.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create a rectangular block with height 0.633333 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.5,
+        0.633333
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Add a cylinder on top with diameter 0.316667 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.316667
+    },
+    {
+      "id": 4,
+      "intent": "Add a cylinder on top with height 0.116667 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.116667
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder is centered on the top surface of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.316667
+      },
+      "expected": 0.005
+    },
+    {
+      "id": 6,
+      "intent": "Hollow out a cavity from the bottom with length 0.411666 units and width 0.411666 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for measuring the dimensions of a cavity or pocket feature."
+    },
+    {
+      "id": 7,
+      "intent": "Cavity has a depth of 0.533333 units and is recessed 0.05 units from the bottom",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the depth or recessed bottom of a non-through cavity."
+    },
+    {
+      "id": 8,
+      "intent": "Cavity is centered within the bottom surface of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the centering of a cavity within a face."
+    },
+    {
+      "id": 9,
+      "intent": "Translate the model so the base of the rectangle aligns with the ground plane",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify the vertical position of the part relative to the ground plane."
+    },
+    {
+      "id": 10,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 11,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6fff61527a27e65623556e705be49bd34dfb2aceea9140fda4cfbc0f6eb23504",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular block with length 0.5 units and width 0.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create a rectangular block with height 0.633333 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.5,
+        0.633333
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Add a cylinder on top with diameter 0.316667 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.316667
+    },
+    {
+      "id": 4,
+      "intent": "Add a cylinder on top with height 0.116667 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.116667
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder is centered on the top surface of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.316667
+      },
+      "expected": 0.005
+    },
+    {
+      "id": 6,
+      "intent": "Hollow out a cavity from the bottom with length 0.411666 units and width 0.411666 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for measuring the dimensions of a cavity or pocket feature."
+    },
+    {
+      "id": 7,
+      "intent": "Cavity has a depth of 0.533333 units and is recessed 0.05 units from the bottom",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the depth or recessed bottom of a non-through cavity."
+    },
+    {
+      "id": 8,
+      "intent": "Cavity is centered within the bottom surface of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the centering of a cavity within a face."
+    },
+    {
+      "id": 9,
+      "intent": "Translate the model so the base of the rectangle aligns with the ground plane",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify the vertical position of the part relative to the ground plane."
+    },
+    {
+      "id": 10,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 11,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

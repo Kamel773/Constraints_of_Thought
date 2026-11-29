@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single 3D solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid 3D object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a rectangle with length 0.875 units and width 0.15 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.875,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the rectangle sketch to a height of 1.5 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 5,
+      "intent": "Two small, evenly-spaced circular holes, each with diameter 0.3 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each of the two holes is a through hole with diameter 0.3 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "Round two corners of the same long edge with a fillet radius of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to directly measure fillet radius or which corners are filleted"
+    },
+    {
+      "id": 8,
+      "intent": "Hole placement uses a padding of -0.639071 units from both length and height during creation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check hole offset from rectangle edges or custom padding"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca633543bbd52fedc1ed805223f4db4403a4d6e84a5c7500bee214f60e6b820b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single 3D solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid 3D object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a rectangle with length 0.875 units and width 0.15 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.875,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the rectangle sketch to a height of 1.5 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 5,
+      "intent": "Two small, evenly-spaced circular holes, each with diameter 0.3 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each of the two holes is a through hole with diameter 0.3 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "Round two corners of the same long edge with a fillet radius of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to directly measure fillet radius or which corners are filleted"
+    },
+    {
+      "id": 8,
+      "intent": "Hole placement uses a padding of -0.639071 units from both length and height during creation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check hole offset from rectangle edges or custom padding"
+    }
+  ],
+  "lint_rejections": []
+}

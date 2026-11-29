@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with length length = 1.5, width width = 0.017559, and height height = 0.546823, with three circular holes of diameter hole_diameter = 0.301003, positioned symmetrically near the top left corner, aligned along the length, first hole center at (x = 0.446488, y = width/2, z = height - 0.050167), subsequent holes spaced apart by hole_diameter + 0.050167 along the length, and rotate the final part 180 degrees around the Z axis.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_center_x0",
+    "hole_center_y",
+    "hole_center_z",
+    "hole_spacing"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.017559",
+    "height = 0.546823",
+    "hole_diameter = 0.301003",
+    "hole_radius = hole_diameter / 2",
+    "plate is a box of size (length, width, height) with bottom-left-front corner at (0, 0, 0)",
+    "number_of_holes = 3",
+    "hole_center_y = width / 2",
+    "hole_center_z = height - 0.050167",
+    "hole_center_x0 = 0.446488",
+    "hole_spacing = hole_diameter + 0.050167",
+    "hole_centers_i = (hole_center_x0 + i * hole_spacing, hole_center_y, hole_center_z) for i in [0,1,2]",
+    "holes are through all (cut through the plate thickness)",
+    "holes are circular and aligned along the length (x-axis)",
+    "final part is rotated 180 degrees around the Z axis (about the center of the plate)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

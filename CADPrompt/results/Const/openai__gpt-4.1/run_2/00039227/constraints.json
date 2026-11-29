@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder to serve as the main body.",
+      "constraint": "diameter == 1.27949 \u2227 axis == Z \u2227 centered == true"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a rectangle to be used as a cutout at the center of the cylinder.",
+      "constraint": "rectangle.length == 0.787604 \u2227 rectangle.width == 0.506095 \u2227 centered(rectangle, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the rectangle through the full height of the cylinder to create an empty slot.",
+      "constraint": "extrusion.height == cylinder.height \u2227 aligned(rectangle, cylinder.axis) \u2227 centered(extrusion, cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the extruded rectangle from the cylinder to form a central rectangular void.",
+      "constraint": "final_object == cylinder - extruded_rectangle"
+    }
+  ]
+}

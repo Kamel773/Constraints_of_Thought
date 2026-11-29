@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at (0,0) in XY plane with width=0.5 and length=0.75; extrude rectangle along +Z to height=0.75 to create base solid; on top face (Z=0.75), sketch rectangle with width=0.25 and height=0.5 centered at (0,0); cut (extrude negatively along -Z) slot rectangle by 0.25 to remove material and form 'U' shape.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75,0.5).extrude(0.75).faces('>Z').workplane().rect(0.25,0.5).cutBlind(-0.25); result.val().exportStl('CTP.stl')"
+}

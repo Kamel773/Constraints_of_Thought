@@ -1,0 +1,17 @@
+{
+  "prompt_tokens": 12859,
+  "completion_tokens": 1184,
+  "total_tokens": 14043,
+  "api_calls": 32,
+  "wall_clock_time": 69.68798545800013,
+  "rollouts_completed": 7,
+  "rollout_budget": 7,
+  "top_k": 2,
+  "step_max_tokens": 2000,
+  "evaluation_max_tokens": 5000,
+  "code_max_tokens": 3000,
+  "fix_max_tokens": 4000,
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "Traceback (most recent call last):\n  File \"/Users//Desktop/TMLR/CADPrompt/results/MCTS_with_CoT/openrouter__meta-llama__llama-3.3-70b-instruct/run_3/00984488/MCTS_with_CoT.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.86802, 0.86802).extrude(0.152284).edges(\">|Z\").fillet(0.43401)); result.val().exportStl(\"MCTS_with_CoT.stl\")\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 951, in edges\n    return self._selectObjects(\"Edges\", selector, tag)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 834, in _selectObjects\n    return self.newObject(self._filter(toReturn, selector))\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 841, in _filter\n    selectorObj = StringSyntaxSelector(selector)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/selectors.py\", line 865, in __init__\n    parse_result = _expression_grammar.parseString(selectorString, parseAll=True)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/pyparsing/util.py\", line 466, in _inner\n    return fn(self, *args, **kwargs)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/pyparsing/core.py\", line 1346, in parse_string\n    raise exc.with_traceback(None)\npyparsing.exceptions.ParseException: Expected {'XY' | 'XZ' | 'X' | 'YZ' | 'Y' | 'Z' | Combine:({'(' Combine:({Combine:({['+' | '-'] W:(0-9)}) ['.' [W:(0-9)]]}) ',' Combine:({Combine:({['+' | '-'] W:(0-9)}) ['.' [W:(0-9)]]}) ',' Combine:({Combine:({['+' | '-'] W:(0-9)}) ['.' [W:(0-9)]]}) ')'})}, found '|'  (at char 1), (line:1, col:2)\n"
+}

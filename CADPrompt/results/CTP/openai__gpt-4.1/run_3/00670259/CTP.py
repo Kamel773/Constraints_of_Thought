@@ -1,0 +1,1 @@
+import cadquery as cq; outer_width=0.06; outer_length=0.06; height=0.75; wall_thickness=0.0045; inner_width=outer_width-2*wall_thickness; inner_length=outer_length-2*wall_thickness; result = cq.Workplane('XY').rect(outer_width, outer_length).extrude(height).cut(cq.Workplane('XY').rect(inner_width, inner_length).extrude(height)); result.val().exportStl('CTP.stl')

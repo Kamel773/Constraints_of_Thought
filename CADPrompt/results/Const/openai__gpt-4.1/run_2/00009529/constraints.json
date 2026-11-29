@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base by extruding a rectangle as the main body.",
+      "constraint": "length == 1.5 \u2227 width == 0.55102 \u2227 extrusion_height == 0.08347"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the right square prism, ensuring it is the larger of the two squares.",
+      "constraint": "side_length == 0.438776 \u2227 extrusion_height == 0.280162"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the left square prism, ensuring its surface area is 75% smaller than the right square.",
+      "constraint": "side_length == 0.331633 \u2227 area(left_square) == 0.25 * area(right_square) \u2227 extrusion_height == 0.127551"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the right square is extruded exactly twice as high as the left square.",
+      "constraint": "extrusion_height(right_square) == 2 * extrusion_height(left_square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the left square so it is attached to the left edge of the base rectangle and vertically centered.",
+      "constraint": "align(left_face(left_square), left_face(base)) \u2227 center_y(left_square) == center_y(base)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the right square so it is attached to the right edge of the base rectangle and vertically centered.",
+      "constraint": "align(right_face(right_square), right_face(base)) \u2227 center_y(right_square) == center_y(base)"
+    }
+  ]
+}

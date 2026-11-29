@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a regular octagon with each side measuring 1.00328 units\noctagon = cq.Workplane(\"XY\").polygon(8, 1.00328)\n\n# Extrude the octagon to a height of 0.271665 units\nextruded_octagon = octagon.extrude(0.271665)\n\n# Rotate the object 22.4 degrees around the Z-axis\nrotated_z = extruded_octagon.rotate((0, 0, 1), (0, 0, 0), 22.4)\n\n# Rotate the object -90 degrees around the X-axis\nrotated_x = rotated_z.rotate((1, 0, 0), (0, 0, 0), -90)\n\n# Translate the object to the position (-0.176576, 0, 0.286546)\ntranslated = rotated_x.translate((-.176576, 0, .286546))\n\n# Save the output as an STL file\ntranslated.val().exportStl(\"Const.stl\")"
+}

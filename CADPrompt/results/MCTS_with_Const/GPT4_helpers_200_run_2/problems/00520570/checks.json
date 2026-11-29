@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "the part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "the top face width must be 1.04978 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "the base width must be 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.767871,
+      "reason": "No helper measures the width of the bottom face of a trapezoidal prism."
+    },
+    {
+      "id": 5,
+      "intent": "the height must be 0.576632 meters",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.576632
+    },
+    {
+      "id": 6,
+      "intent": "the length must be 0.012814 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.012814,
+      "reason": "No helper measures the depth or length of the prism except on the top face, which is already checked."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "eaa253ccc153cb79320eae2b2fdefc30a788c97026e385fc4fb50faa63db3ef3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "the part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "the top face width must be 1.04978 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "the base width must be 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.767871,
+      "reason": "No helper measures the width of the bottom face of a trapezoidal prism."
+    },
+    {
+      "id": 5,
+      "intent": "the height must be 0.576632 meters",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.576632
+    },
+    {
+      "id": 6,
+      "intent": "the length must be 0.012814 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.012814,
+      "reason": "No helper measures the depth or length of the prism except on the top face, which is already checked."
+    }
+  ],
+  "lint_rejections": []
+}

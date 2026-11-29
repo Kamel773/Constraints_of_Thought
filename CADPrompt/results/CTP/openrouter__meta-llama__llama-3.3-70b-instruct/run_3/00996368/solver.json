@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.399631, height 0.091591, Attach semi-hexagonal section to longer edge, centered at one end, with maximum width 0.188808, extending 2/3 of rectangle's length, Extrude combined sketch to height 0.133054",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.399631, 0.091591).edges('|X').fillet(0.188808); result = result.edges('>X').wedge(0.188808, 60).extrude(0.133054); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,4 @@
+{
+  "verification": "The code first creates the rectangle and extrudes it, then creates the square cutout as a separate object and subtracts it. The sizing and placement of the square cutout are correct: its center is at (0, 0.125), so its top edge is at y = 0.25, matching the rectangle's top edge, and its bottom edge is at y = 0.0, aligning with the rectangle's center. Extrusion depths are correct, with the cutout extruded slightly more to ensure full subtraction. The modeling plan and code accurately follow the description.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.5).extrude(0.25); cutout_center_x = 0; cutout_center_y = 0.25 - 0.25/2; cutout = cq.Workplane('XY').center(cutout_center_x, cutout_center_y).rect(0.25, 0.25).extrude(0.251); result = result.cut(cutout); result.val().exportStl('CoV.stl')"
+}

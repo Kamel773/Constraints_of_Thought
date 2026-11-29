@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the outer rectangular profile of the pipe as a box with length 0.1875 units, width 0.1875 units, and height 0.75 units on the XY plane. Step 2: Create the inner hollow by cutting a centered box from the outer box, where the internal box dimensions are reduced by twice the internal padding (0.014063 units) on each side, resulting in an inner length and width of 0.159374 units and the same height as the outer box. Step 3: Rotate the entire object 90 degrees around the x-axis to achieve the required orientation. Step 4: Export the final solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.1875, 0.1875, 0.75).faces('>Z').workplane(invert=True).center(0,0).cutBlind(-0.75).box(0.159374, 0.159374, 0.75, combine=False); result = result.rotate((0,0,0), (1,0,0), 90); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.231564, 0.028954, 0.926255); small_rect = result.faces('>Z').workplane().rect(0.057891, 7.238).extrude(-0.926255 + 0.005463, combine=True); result = small_rect.translate((-0.050509,0.014477, 0.286873)); result.val().exportStl('CoV.stl')

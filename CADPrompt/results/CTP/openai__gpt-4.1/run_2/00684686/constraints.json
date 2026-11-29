@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with length plate_length = 0.231564, width plate_width = 0.028954, and height plate_height = 0.926255, containing a rectangular hole of length hole_length = 0.057891 and height hole_height = 0.231564, positioned so that its bottom edge is offset 0.005463 units above the bottom of the plate, and translate the entire part by translation = (-0.050509, -0.014477, 0.286873)",
+  "state_parameters": [
+    "plate_length",
+    "plate_width",
+    "plate_height",
+    "hole_length",
+    "hole_height",
+    "hole_offset_bottom",
+    "translation"
+  ],
+  "hard_constraints": [
+    "plate_length = 0.231564",
+    "plate_width = 0.028954",
+    "plate_height = 0.926255",
+    "hole_length = plate_length / 4",
+    "hole_height = plate_height / 4",
+    "hole_offset_bottom = 0.005463",
+    "rectangular plate profile is centered at (0,0)",
+    "plate extruded in +Z by plate_height",
+    "rectangular hole is centered horizontally in X, its bottom is at Z = hole_offset_bottom above the plate's base",
+    "hole is cut through the plate along Z direction to the full plate_height",
+    "entire part is translated by (translation_x, translation_y, translation_z) = (-0.050509, -0.014477, 0.286873)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

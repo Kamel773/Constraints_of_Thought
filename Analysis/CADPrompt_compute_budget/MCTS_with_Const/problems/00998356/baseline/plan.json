@@ -1,0 +1,33 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "Generate a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Sketch an isosceles triangle with a base length of approximately 1.19143 units and a height of approximately 0.85714 units on the XY plane.",
+      "Reason": "Creating the base triangle establishes the fundamental 2D profile needed for constructing a single solid part, serving as the foundation for all subsequent features and modifications."
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Round the two bottom corners of the triangle with fillets matching a radius of 0.094286 units and an outer diameter of 0.214604 units.",
+      "Reason": "Adding fillets to the bottom corners refines the triangle's geometry while maintaining a single, valid solid, ensuring the model remains suitable for subsequent modifications."
+    },
+    {
+      "id": 3,
+      "intent": "Base length of isosceles triangle is approximately 1.19143 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.19143,
+      "reason": "No helper exists to measure a specific triangle side length",
+      "Step": "Trim the top vertex of the triangle by cutting a straight line near the top to create a flat edge at a height of approximately 0.85714 units from the base.",
+      "Reason": "Cutting off the top vertex at the specified height maintains the isosceles triangle's intended base length of approximately 1.19143 units while preparing the profile for further 3D operations."
+    }
+  ],
+  "checks_sha256": "2e6ee242e53102f3412f3ce3e1c6295ab7544cc7a3e30d95ec8ca7dcf7c2c527"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; radius =0.419231 / 2; height = 0.75; result = (cq.Workplane('XY').circle(radius).extrude(height).translate([-0.09259, -0.022198, height/2]) + cq.Workplane('XY').circle(radius).extrude(height).translate([0.082574, 0.01872, height/2])); result.val().exportStl('CoV.stl')

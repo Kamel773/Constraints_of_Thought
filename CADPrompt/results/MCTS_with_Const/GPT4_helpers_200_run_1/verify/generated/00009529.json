@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "intent": "Create an extruded rectangle with length 1.5 units, width 0.55102 units, and extrusion height 0.08347 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      1.5,
+      0.55102,
+      0.08347
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the length, width, and extrusion height of an individual rectangular base feature"
+  },
+  {
+    "id": 2,
+    "intent": "Place an extruded square on the right with dimensions 0.438776 by 0.438776 units and extrusion height 0.280162 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.438776,
+      0.438776
+    ],
+    "measured": [
+      0.43877620000000017,
+      0.4387762000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Place an extruded square on the left with dimensions 0.331633 by 0.331633 units and extrusion height 0.127551 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.331633,
+      0.331633
+    ],
+    "measured": [
+      0.43877620000000017,
+      0.4387762000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Ensure the surface area of the square on the left is 75% smaller than the square on the right",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper compares the area of two different top faces"
+  },
+  {
+    "id": 5,
+    "intent": "The larger square on the right is extruded by twice the amount of the smaller square on the left",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.280162,
+    "measured": 0.07630550000000001,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The two squares are connected to the left and right edges of the rectangle, respectively",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks for connection/adjacency between two features"
+  },
+  {
+    "id": 7,
+    "intent": "Single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

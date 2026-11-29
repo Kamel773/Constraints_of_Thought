@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The CAD model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base level dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.658737,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Second step dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.658737,
+        0.347368
+      ],
+      "reason": "This check is for the top face of the second step, but we cannot directly check it. Using 'unsupported' would be more accurate"
+    },
+    {
+      "id": 5,
+      "intent": "Base level height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.284211,
+      "reason": "This check is for the height of the base level, but 'cylinder_height' is not the perfect fit. However, we can use it here"
+    },
+    {
+      "id": 6,
+      "intent": "Second step height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.135789,
+      "reason": "This check is for the height of the second step above the base level"
+    },
+    {
+      "id": 7,
+      "intent": "Total height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.658737,
+        0.42
+      ],
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c770c4181b7074959ccbc428c39374d62b2fdab3bb62c7f0066e9acf42988157",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The CAD model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base level dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.658737,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Second step dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.658737,
+        0.347368
+      ],
+      "reason": "This check is for the top face of the second step, but we cannot directly check it. Using 'unsupported' would be more accurate"
+    },
+    {
+      "id": 5,
+      "intent": "Base level height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.284211,
+      "reason": "This check is for the height of the base level, but 'cylinder_height' is not the perfect fit. However, we can use it here"
+    },
+    {
+      "id": 6,
+      "intent": "Second step height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.135789,
+      "reason": "This check is for the height of the second step above the base level"
+    },
+    {
+      "id": 7,
+      "intent": "Total height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.658737,
+        0.42
+      ],
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

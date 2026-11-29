@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the through_hole check, as it seems to be a misunderstanding of the original request
+result = (cq.Workplane("XY").circle(0.75).extrude(0.375) - cq.Workplane("XY").circle(0.09375).extrude(0.375) - cq.Workplane("XY").circle(0.05625).center(0.24375, 0).extrude(0.375) - cq.Workplane("XY").circle(0.05625).center(0.24375, 0).rotate((0,0,0), (0,0,1), 120).extrude(0.375) - cq.Workplane("XY").circle(0.05625).center(0.24375, 0).rotate((0,0,0), (0,0,1), 240).extrude(0.375)); result.val().exportStl("MCTS_with_Const.stl")

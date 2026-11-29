@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Create a rectangle on the XY plane with width 0.36026 and length 0.61135, centered at the origin. 2. Extrude the rectangle symmetrically about the XY plane to a total height of 0.33843 so the prism is centered at the origin.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').center(0,0).rect(0.61135,0.36026,forConstruction=False).extrude(0.33843, both=True); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The horizontal section of the L is approximately 0.024896 units in length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.024896,
+      "reason": "No helper exists to measure the length of a specific segment of a sketch or feature other than overall_dims."
+    },
+    {
+      "id": 4,
+      "intent": "The vertical section curves from the end of the horizontal section with a curved length of approximately 0.752339 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.752339,
+      "reason": "No helper exists to measure the curved length of a sketch segment."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The entire sketch is extruded to a depth of 0.018672 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.018672
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.018672]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "51fef59f0cbd80e2fd989275dff86ec2acd80ac7efb618cdc24dc3c5729558f2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The horizontal section of the L is approximately 0.024896 units in length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.024896,
+      "reason": "No helper exists to measure the length of a specific segment of a sketch or feature other than overall_dims."
+    },
+    {
+      "id": 4,
+      "intent": "The vertical section curves from the end of the horizontal section with a curved length of approximately 0.752339 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.752339,
+      "reason": "No helper exists to measure the curved length of a sketch segment."
+    }
+  ],
+  "lint_rejections": []
+}

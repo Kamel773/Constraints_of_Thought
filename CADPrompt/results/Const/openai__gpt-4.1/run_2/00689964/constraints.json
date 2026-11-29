@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a regular hexagon to serve as the screw head.",
+      "constraint": "polygon(sides=6, side_length=0.61859) \u2227 center == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagonal sketch to form the 3D head of the screw.",
+      "constraint": "extrude(sketch, height=0.214286, direction=+Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a centered circle on top of the hexagonal head to define the shaft cross-section.",
+      "constraint": "circle(diameter=0.321427) \u2227 center == origin \u2227 plane == top_face(hex_head)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the circular profile upward to form the shaft (bolt) of the screw.",
+      "constraint": "extrude(circle, height=0.75025, direction=+Z)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the shaft is perfectly aligned and fused with the hexagonal head.",
+      "constraint": "aligned(axis(shaft), axis(hex_head)) \u2227 coincident(base(shaft), top_face(hex_head)) \u2227 union(hex_head, shaft)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch trapezoid of length 0.75, width 0.340821, right margin 0.16366, and left margin 0.117823, Extrude to height 0.031444, Sketch trapezoidal hole by subtracting 0.047166 from outer dimensions, Extrude trapezoidal hole through the trapezoid, Cut trapezoidal hole from trapezoid",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75,0.340821).extrude(0.031444).faces('+Z').rect(0.75-2*0.047166,0.340821-2*0.047166).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

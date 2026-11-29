@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define rectangle base dimensions such that the length is approximately 1.5 times the width, with length 0.345 units and width 0.0024 units.",
+      "constraint": "length == 0.345 \u2227 width == 0.0024 \u2227 length \u2248 1.5 * width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Marginally extrude the rectangle to give it a thin thickness.",
+      "constraint": "extrude_thickness > 0 \u2227 extrude_thickness << length \u2227 extrude_thickness << width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the base plate thickness to a reasonable minimal value (e.g., 0.001 units).",
+      "constraint": "extrude_thickness == 0.001"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular rod to add at one corner, with dimensions 0.00375 units (width) by 0.75 units (height) by 0.0075 units (depth).",
+      "constraint": "rod_width == 0.00375 \u2227 rod_height == 0.75 \u2227 rod_depth == 0.0075"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the rod height is 3 times the rectangle's length, as specified.",
+      "constraint": "rod_height == 3 * length \u2227 rod_height == 0.75 \u2227 length == 0.25"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the rod at one corner of the base rectangle.",
+      "constraint": "aligned(rod_base, base_corner)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Orient the rod so it points upwards from the base (along positive Z), sitting flush with the rectangle's top face.",
+      "constraint": "rod_axis == base_normal \u2227 rod_base coincident with base_top_face at corner"
+    },
+    {
+      "step_id": 8,
+      "intent": "Fuse (union) the rod with the base to form a single solid.",
+      "constraint": "solid == union(base, rod)"
+    }
+  ]
+}

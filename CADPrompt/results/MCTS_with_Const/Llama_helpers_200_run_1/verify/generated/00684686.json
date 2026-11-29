@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the original rectangle to the specified height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.926255,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a rectangular hole with the specified dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the dimensions of a rectangular hole"
+  },
+  {
+    "id": 5,
+    "intent": "Position the smaller rectangle at the bottom of the original object with a small space",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the position of a feature with a specific offset"
+  },
+  {
+    "id": 6,
+    "intent": "Translate the entire part to the desired placement",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the translation of the entire part"
+  },
+  {
+    "id": 7,
+    "intent": "Create the original rectangle with the specified dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.231564,
+      0.028954
+    ],
+    "measured": [
+      0.028954200000000027,
+      0.2315642
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  }
+]

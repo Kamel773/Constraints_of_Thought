@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base length of the trapezium is 0.3 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the base length of a trapezium"
+  },
+  {
+    "id": 4,
+    "intent": "Top length of the trapezium is 0.225 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.225,
+      0.3
+    ],
+    "measured": [
+      0.1875002,
+      0.3000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Height of the trapezium is 0.1875 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the height of a trapezium"
+  },
+  {
+    "id": 6,
+    "intent": "Extrude the trapezium by 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

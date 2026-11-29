@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a main rectangular sketch.",
+      "constraint": "length == 0.636792 \u2227 width == 0.56638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add two smaller rectangular sketches symmetrically on either side of the main rectangle.",
+      "constraint": "small_length == 0.636792 + 0.113207*2 \u2227 small_width == 0.141509 \u2227 aligned(small_rect, main_rect, center)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Combine the main and smaller rectangular sketches into a single shape.",
+      "constraint": "combined_shape == union(main_rect, small_rect1, small_rect2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined shape to a specified height.",
+      "constraint": "height == 0.099057 \u2227 extruded_shape == extrude(combined_shape, height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a circular hole sketch at the center of the extruded object.",
+      "constraint": "hole_diameter == 0.318396 \u2227 hole_radius == hole_diameter/2 \u2227 hole_center == center_of_extruded_shape"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut the circular hole through the center of the extruded object.",
+      "constraint": "final_shape == subtract(extruded_shape, cylinder(hole_radius, height))"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a rectangle to define the base outline for the inverted table.",
+      "constraint": "base.length == 1.5 \u2227 base.width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to create a thin base plate.",
+      "constraint": "base.extrude_height == 0.034954"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the first column outline by drawing a smaller rectangle at one end of the base, offset from the edge.",
+      "constraint": "col1.length == 0.35911 \u2227 col1.width == 0.581568 \u2227 col1.offset_from_end == 0.055864"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the second column outline by drawing a rectangle identical to the first, positioned symmetrically at the opposite end of the base.",
+      "constraint": "col2.length == 0.35911 \u2227 col2.width == 0.581568 \u2227 symmetric_at_opposite_end(col2, col1, base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude both column rectangles upwards to form the table legs.",
+      "constraint": "col1.extrude_height == 0.699153 \u2227 col2.extrude_height == 0.699153"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire assembly so the base of the columns aligns with the bottom of the base plate.",
+      "constraint": "align(bottom(col1, col2), bottom(base))"
+    }
+  ]
+}

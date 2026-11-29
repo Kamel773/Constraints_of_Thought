@@ -1,0 +1,1 @@
+import cadquery as cq; d = 0.6; h = 1.5; cut_length = 0.235; cut_width = d; cut_height = 0.292; result = cq.Workplane('XY').circle(d/2).extrude(h).cut(cq.Workplane('XY').center(0,0).transformed(offset=(0,0,h-cut_height/2)).box(cut_length, cut_width, cut_height, centered=(True,True,True))); result.val().exportStl('CoV.stl')

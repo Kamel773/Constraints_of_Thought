@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane with a rectangle of length 0.345 units and width 0.0024 units, Step 2: Extrude the sketch marginally to create a thin solid, Step 3: Create a small rectangular rod at one corner of the rectangle with dimensions 0.00375 units by 0.75 units by 0.0075 units, Step 4: Position the rod so it points upwards from the corner of the rectangle, Step 5: Combine the rectangle and rod into a single solid",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.345, 0.0024, 0.001); result = result.union(cq.Workplane('XY').rect(0.00375, 0.75).extrude(0.0075).translate((0, 0, 0.001))); result.val().exportStl('CoV.stl')"
+}

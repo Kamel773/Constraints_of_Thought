@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism as the base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.2 \u2227 height == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Locate the center point of the top face of the base for the central hole.",
+      "constraint": "center_hole_center == (length/2, width/2, height/2)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Cut a large circular hole at the center of the base.",
+      "constraint": "hole_diameter == 0.675 \u2227 center(hole, base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Determine left and right positions for smaller holes, each offset 0.033 units from their respective rectangle edges along the length.",
+      "constraint": "left_hole_center_x == 0.033 + small_hole_diameter/2 \u2227 right_hole_center_x == length - 0.033 - small_hole_diameter/2 \u2227 both_hole_center_y == width/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut two smaller circular holes at the left and right positions established in the previous step.",
+      "constraint": "small_hole_diameter == 0.1968 \u2227 both_holes_aligned_y(center_hole) \u2227 both_holes_offset_from_edges == 0.033"
+    }
+  ]
+}

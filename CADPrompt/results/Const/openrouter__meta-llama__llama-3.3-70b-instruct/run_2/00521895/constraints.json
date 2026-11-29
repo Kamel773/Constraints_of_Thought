@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the rectangular prism",
+      "constraint": "length == 1.0 \u2227 width == 0.75 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a rectangular prism with the given dimensions",
+      "constraint": "exists(rectangular_prism) \u2227 rectangular_prism.length == 1.0 \u2227 rectangular_prism.width == 0.75 \u2227 rectangular_prism.height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the rectangular prism",
+      "constraint": "exists(extruded_rectangle) \u2227 extruded_rectangle == extrude(rectangular_prism)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the dimensions of the hollow cylinder",
+      "constraint": "cylinder_diameter == 0.5 \u2227 cylinder_height == 0.75"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a hollow cylinder with the given dimensions",
+      "constraint": "exists(hollow_cylinder) \u2227 hollow_cylinder.diameter == 0.5 \u2227 hollow_cylinder.height == 0.75"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the hollow cylinder in the center of the rectangle",
+      "constraint": "aligned(hollow_cylinder, extruded_rectangle) \u2227 centered(hollow_cylinder, extruded_rectangle)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Combine the extruded rectangle and the hollow cylinder",
+      "constraint": "exists(final_object) \u2227 final_object == combine(extruded_rectangle, hollow_cylinder)"
+    }
+  ]
+}

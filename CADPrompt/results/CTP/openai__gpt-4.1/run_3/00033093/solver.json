@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length=1.16102 and width=0.0729 on XY plane at (0,0); Extrude rectangle to height=1.5 along Z; On top face (Z=1.5), locate left hole center at (0.252909, 0.0729/2, 1.5 - 0.595655); Cut cylinder hole of diameter=0.072899 through plate normal to top face; Locate right hole center at (1.16102-0.127776, 0.0729/2, 1.5 - 0.595655); Cut identical cylinder hole through plate normal to top face.",
+  "final_answer": "import cadquery as cq; length=1.16102; width=0.0729; height=1.5; hole_diameter=0.072899; left_hole_offset=0.252909; right_hole_offset=0.127776; hole_top_offset=0.595655; result=cq.Workplane('XY').rect(length,width).extrude(height).faces('>Z').workplane().pushPoints([(left_hole_offset,width/2),(length-right_hole_offset,width/2)]).hole(hole_diameter); result.val().exportStl('CTP.stl')"
+}

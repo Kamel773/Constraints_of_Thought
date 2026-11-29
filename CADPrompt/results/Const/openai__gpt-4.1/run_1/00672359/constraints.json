@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the side length for the square base as the fundamental unit for subsequent geometry.",
+      "constraint": "square_side == 0.32592"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a square with each side equal to the defined length.",
+      "constraint": "is_square(square) \u2227 side_length(square) == square_side"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the right-angle triangle to be attached to the top of the square, with legs equal to the square's side length.",
+      "constraint": "is_right_triangle(triangle) \u2227 leg1_length(triangle) == square_side \u2227 leg2_length(triangle) == square_side"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align one of the triangle's legs (adjacent to right angle) with the top edge of the square so the two are flush.",
+      "constraint": "aligned(triangle.leg1, square.top_edge) \u2227 coincident(triangle.leg1, square.top_edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure that the triangle is attached such that its right angle is at the left or right endpoint of the square's top edge.",
+      "constraint": "coincident(triangle.right_angle_vertex, square.top_left_vertex) \u2228 coincident(triangle.right_angle_vertex, square.top_right_vertex)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the square and triangle sketches into a single closed profile for extrusion.",
+      "constraint": "union_profile := union(square, triangle)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the combined 2D profile by the specified thickness to form the 3D solid.",
+      "constraint": "extrude(union_profile, height=0.023387)"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The sketch must include a rectangle of length 0.848067 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.848067,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the length of a rectangle within a composite sketch"
+  },
+  {
+    "id": 4,
+    "intent": "The sketch must include a rectangle of width 0.197368 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.197368,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the width of a rectangle within a composite sketch"
+  },
+  {
+    "id": 5,
+    "intent": "One end of the wrench must have a circle of diameter 0.157782 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.157782,
+    "measured": [
+      0.15778199999999998,
+      0.15778199999999998,
+      0.094737,
+      0.15778200000000023,
+      0.19662600000000005,
+      0.19662600000000005,
+      0.094737,
+      0.15778200000000023,
+      0.19662600000000005,
+      0.19662600000000005
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The other end of the wrench must have a circle of diameter 0.196626 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.196626,
+    "measured": [
+      0.15778199999999998,
+      0.15778199999999998,
+      0.094737,
+      0.15778200000000023,
+      0.19662600000000005,
+      0.19662600000000005,
+      0.094737,
+      0.15778200000000023,
+      0.19662600000000005,
+      0.19662600000000005
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The smaller circular end must have a hole of diameter 0.094737 units",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The larger circular end must have a hole of diameter 0.094737 units",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "Both holes must go through the part",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The object has the specified overall dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.016304,
+      1.22283
+    ],
+    "measured": [
+      1.5000002000000006,
+      0.016332652525522885,
+      1.206540426262762
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The object has three cylindrical holes with the specified diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.130435,
+    "measured": [
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435,
+      0.130435
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylindrical holes have the specified height",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.016304,
+    "measured": [
+      0.016332652525522073,
+      0.016332652525522517,
+      0.032636652525522614,
+      0.032636652525522614,
+      0.01633265252552296,
+      0.016332652525522517,
+      0.04894065252552271,
+      0.04894065252552271,
+      0.016332652525522517,
+      0.016332652525522517,
+      0.032636652525522614,
+      0.032636652525522614,
+      0.016332652525522073,
+      0.016332652525522517
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The holes are spaced with the specified distance between centers",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the distance between hole centers"
+  },
+  {
+    "id": 7,
+    "intent": "The first hole is placed at the specified distance from the left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the offset of a hole from an edge"
+  },
+  {
+    "id": 8,
+    "intent": "The holes are centered through the width of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.008152,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.130435; found 0"
+  }
+]

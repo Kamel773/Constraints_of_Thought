@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid block with features.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are 0.47368 x 0.31579 x 0.75 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The block contains a circular hole of diameter 0.196206 units through it.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered on the block's top face.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 6,
+      "intent": "The top of the circular hole begins 0.146132 units below the block's top surface.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.146132
+    },
+    {
+      "id": 7,
+      "intent": "A thin slit of width 0.007895 units extends from the top of the circular hole to the short edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures a slit or slot extending from a hole to an edge."
+    },
+    {
+      "id": 8,
+      "intent": "The slit passes through the entire height of the block from the top surface down to a depth of 0.196132 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures a slit with a specific depth or its correspondence to a surface."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "5f662d2b4a492429c81b54cbd8f3aca5dd6adaa5d2ab63249473cb796ea87722",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid block with features.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are 0.47368 x 0.31579 x 0.75 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The block contains a circular hole of diameter 0.196206 units through it.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered on the block's top face.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 6,
+      "intent": "The top of the circular hole begins 0.146132 units below the block's top surface.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.146132
+    },
+    {
+      "id": 7,
+      "intent": "A thin slit of width 0.007895 units extends from the top of the circular hole to the short edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures a slit or slot extending from a hole to an edge."
+    },
+    {
+      "id": 8,
+      "intent": "The slit passes through the entire height of the block from the top surface down to a depth of 0.196132 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures a slit with a specific depth or its correspondence to a surface."
+    }
+  ],
+  "lint_rejections": []
+}

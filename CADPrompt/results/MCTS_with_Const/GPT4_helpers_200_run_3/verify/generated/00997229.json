@@ -1,0 +1,96 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid for the wrench",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is a valid solid",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle in the sketch is 0.848067 units long",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.848067,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring a rectangle feature's length in a composite 2D profile"
+  },
+  {
+    "id": 4,
+    "intent": "Rectangle in the sketch is 0.197368 units wide",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.197368,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring a rectangle feature's width in a composite 2D profile"
+  },
+  {
+    "id": 5,
+    "intent": "Circle on one end has a diameter of 0.157782 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.157782,
+    "measured": [
+      0.157782,
+      0.094737,
+      0.196626,
+      0.196626,
+      0.157782,
+      0.094737
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Circle on the other end has a diameter of 0.196626 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.196626,
+    "measured": [
+      0.157782,
+      0.094737,
+      0.196626,
+      0.196626,
+      0.157782,
+      0.094737
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "There is a hole in the smaller circle with a diameter of 0.094737 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The hole in the smaller circle is a through hole of diameter 0.094737 units",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

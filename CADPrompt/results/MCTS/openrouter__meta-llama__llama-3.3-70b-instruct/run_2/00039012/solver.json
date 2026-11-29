@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch two concentric circles\ninner_circle = cq.Workplane(\"XY\").circle(0.35124).extrude(0.75)\nouter_circle = cq.Workplane(\"XY\").circle(0.4125).extrude(-0.01125)\n\n# Step 2: Combine the inner and outer circles to form the hollow pipe\npipe = inner_circle.cut(outer_circle)\n\n# Step 3: The positioning is implicit in the extrusion directions and orders\nresult = pipe\n\n# Export the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

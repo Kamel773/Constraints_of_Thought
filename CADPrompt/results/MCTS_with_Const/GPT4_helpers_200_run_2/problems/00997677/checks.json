@@ -1,0 +1,138 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Base rectangle is 1.5 units by 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Base thickness is 0.034954 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.034954
+    },
+    {
+      "id": 5,
+      "intent": "Each column has a top face of 0.35911 x 0.581568 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.35911,
+        0.581568
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Each column is extruded by 0.699153 units above the base",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.699153
+    },
+    {
+      "id": 7,
+      "intent": "Columns are placed symmetrically at each end with a margin of 0.055864 units from the edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring the margin/offset of non-circular features from the edge"
+    },
+    {
+      "id": 8,
+      "intent": "Assembly is translated so the base of the columns aligns with the bottom of the base rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly check if two features' bases are coplanar or aligned"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a7b6df10db024366e9a9cf0ac26decd281418f285714a9910236c2d728c42e38",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Base rectangle is 1.5 units by 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Base thickness is 0.034954 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.034954
+    },
+    {
+      "id": 5,
+      "intent": "Each column has a top face of 0.35911 x 0.581568 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.35911,
+        0.581568
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Each column is extruded by 0.699153 units above the base",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.699153
+    },
+    {
+      "id": 7,
+      "intent": "Columns are placed symmetrically at each end with a margin of 0.055864 units from the edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring the margin/offset of non-circular features from the edge"
+    },
+    {
+      "id": 8,
+      "intent": "Assembly is translated so the base of the columns aligns with the bottom of the base rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly check if two features' bases are coplanar or aligned"
+    }
+  ],
+  "lint_rejections": []
+}

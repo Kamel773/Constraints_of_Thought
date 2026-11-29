@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large cylindrical object",
+      "constraint": "height == 0.375 \u2227 diameter == 1.5 \u2227 shape == cylinder"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a central hole through the cylinder",
+      "constraint": "diameter_central_hole == 0.1875 \u2227 center_central_hole == center_cylinder \u2227 shape_central_hole == cylinder"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the position of the smaller holes",
+      "constraint": "distance_to_center == 0.24375 \u2227 number_of_holes == 3 \u2227 arrangement == triangular"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create three smaller holes around the central hole",
+      "constraint": "diameter_smaller_holes == 0.1125\u2227 positions_smaller_holes == calculate_positions(distance_to_center, number_of_holes, arrangement) \u2227 shape_smaller_holes == cylinder"
+    }
+  ]
+}

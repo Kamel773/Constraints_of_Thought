@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the original square 0.75 units along the Y-axis",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a square with dimensions 0.23077 by 0.23077 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.23077,
+      0.23077
+    ],
+    "measured": [
+      0.2307702,
+      0.7500002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Center the hole in the original square",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.023077,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.18462; found 0"
+  }
+]

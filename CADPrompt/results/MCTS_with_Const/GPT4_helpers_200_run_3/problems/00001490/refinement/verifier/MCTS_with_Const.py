@@ -1,0 +1,4 @@
+import cadquery as cq
+result = cq.Workplane("XY").cylinder(height=0.48649, radius=0.75)
+result = result.faces("<Z").workplane(centerOption="CenterOfMass").hole(0.243243243243244, depth=0.48649)
+result.val().exportStl("MCTS_with_Const.stl")

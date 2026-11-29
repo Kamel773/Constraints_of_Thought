@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a square with dimensions 1.5 units in length and width, and 0.0255 units in height",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.0255
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001,
+      0.025500200000000108
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a smaller empty rectangle in the center of the square",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": false,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for a rectangle cutout"
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle has dimensions 0.12 units in length and 0.24 units in width, and the same height as the square",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": false,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for a rectangle cutout with specific dimensions"
+  },
+  {
+    "id": 4,
+    "intent": "The square has a solid count of 1",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The square is a valid shape",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

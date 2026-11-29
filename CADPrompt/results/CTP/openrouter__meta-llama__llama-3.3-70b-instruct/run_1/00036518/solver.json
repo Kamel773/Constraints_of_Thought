@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder of radius 0.1875, Cut centered cylinder of radius 0.1875 with height 0.691189, Sketch rectangle of width 0.375 and height 0.691189, Extrude to height 0.691189, Cut at angle 30 degrees, Slice cylinder with cutting plane defined by points",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().cylinder(0.1875, 0.691189).faces('>Z').workplane().rect(0.208765, 0.375).extrude(-0.691189).rotate(30, 0, 0); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Resulting solid should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base has length 0.647727 and width 0.051136 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.647727,
+        0.051136
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle base is extruded to height 0.025568 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.025568
+    },
+    {
+      "id": 5,
+      "intent": "Each square has width 0.051136 units and length approximately 0.040483 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.051136,
+        0.040483
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Each square is extruded to approximately 0.008523 units above the rectangle",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.008523
+    },
+    {
+      "id": 7,
+      "intent": "Squares are positioned symmetrically on the center of the rectangle's shorter edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the symmetric position of the squares on the rectangle's short edges"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a623e22be933091497526b72424d802faacf566f85e376fd95dd8730c32a2b29",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Resulting solid should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base has length 0.647727 and width 0.051136 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.647727,
+        0.051136
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle base is extruded to height 0.025568 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.025568
+    },
+    {
+      "id": 5,
+      "intent": "Each square has width 0.051136 units and length approximately 0.040483 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.051136,
+        0.040483
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Each square is extruded to approximately 0.008523 units above the rectangle",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.008523
+    },
+    {
+      "id": 7,
+      "intent": "Squares are positioned symmetrically on the center of the rectangle's shorter edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the symmetric position of the squares on the rectangle's short edges"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").polyline([(0, 0), (0.20312, 0), (0.20312, 0.20312)]).close().extrude(0.75).rotateAboutCenter((0, 1, 0), -90); result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ncylinder_diameter = 1.5\ncylinder_height = 0.440903\n\n# Step 1: Create the main cylinder body (default axis is Z)\nresult = cq.Workplane(\"XY\").circle(cylinder_diameter / 2).extrude(cylinder_height)\n\n# Step 2: Orient the cylinder so its axis aligns with the X-axis\n# Rotate -90 degrees about Y so Z-axis becomes X-axis\nresult = result.rotate((0,0,0), (0,1,0), -90)\n\n# Export the solid\nresult.val().exportStl(\"Const.stl\")\n"
+}

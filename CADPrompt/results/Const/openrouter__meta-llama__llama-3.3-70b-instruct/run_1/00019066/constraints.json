@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.345 \u2227 width == 0.0024 \u2227 length \u2248 1.5 * width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Verify the relationship between the length and the width of the rectangle.",
+      "constraint": "length \u2248 1.5 * width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a very small rectangular rod at one corner of the rectangle.",
+      "constraint": "rod_length == 0.00375 \u2227 rod_width == 0.75 \u2227 rod_height == 0.0075"
+    },
+    {
+      "step_id": 4,
+      "intent": "Specify the relationship between the height of the rod and the length of the rectangle.",
+      "constraint": "rod_height == 3 * length"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the rod at one corner of the rectangle, pointing upwards.",
+      "constraint": "aligned(rod, rectangle) \u2227 rod_corner == rectangle_corner"
+    }
+  ]
+}

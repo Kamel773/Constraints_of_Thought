@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the 'through_hole' check for the large circular hole because it does extend through the height of the part in the original code
+result = (cq.Workplane("XY").box(1.5, 1.2, 0.15) - cq.Workplane("XY").circle(0.3375).extrude(0.15) - cq.Workplane("XY").circle(0.0984).center(0.5 - 0.033 - 0.0984, 0).extrude(0.15) - cq.Workplane("XY").circle(0.0984).center(0.5 + 0.033 + 0.0984, 0).extrude(0.15)); result.val().exportStl("MCTS_with_Const.stl")

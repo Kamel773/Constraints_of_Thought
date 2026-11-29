@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a circle with a specified diameter",
+      "constraint": "diameter == 0.95"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to form a cylinder with a specified height",
+      "constraint": "height == 0.475 \u2227 aligned(circle, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the width of the rectangle based on the circle's diameter",
+      "constraint": "rectangle_width == 0.95 * (4/5)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the rectangle's dimensions",
+      "constraint": "rectangle_width == 0.76 \u2227 rectangle_length == 0.7 \u2227 rectangle_height == 0.0275"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center the rectangle on the top surface of the cylinder",
+      "constraint": "aligned(rectangle, cylinder_top) \u2227 centered(rectangle, cylinder_top)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Calculate the extrusion height of the rectangle",
+      "constraint": "extrusion_height == 0.475 * (1/2)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the rectangle to form the final 3D model",
+      "constraint": "extrusion_height == 0.2375 \u2227 aligned(rectangle, cylinder)"
+    }
+  ]
+}

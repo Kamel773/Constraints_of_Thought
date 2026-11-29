@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base sketch of a square with dimensions 1.5 units by 1.5 units on the XY plane, centered at the origin. Step 2: Extrude the base square upward by 0.023438 units to form the bottom layer. Step 3: Create a second sketch of a square, centered at the same position, with each side reduced by 0.1125 units (margin of 0.05625 units on each side), resulting in a 1.3875 units by 1.3875 units square, on the top face of the first extrusion. Step 4: Extrude the smaller square upward by 0.023438 units to form the top layer. Step 5: Combine both extrusions into a single solid.",
+  "answer": "import cadquery as cq; base_size = 1.5; margin = 0.05625; base_height = 0.023438; top_size = base_size - 2 * margin; result = cq.Workplane('XY').rect(base_size, base_size).extrude(base_height).faces('>Z').workplane().rect(top_size, top_size).extrude(base_height); result.val().exportStl('CoV.stl')"
+}

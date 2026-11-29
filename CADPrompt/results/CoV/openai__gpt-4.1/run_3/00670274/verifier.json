@@ -1,0 +1,4 @@
+{
+  "verification": "The code follows the modeling plan and the natural language description accurately. It creates the main box with the specified length, width, and height. The cutouts are correctly sized and positioned at each corner by offsetting from the center. Each square is cut through the full height of the solid. The resulting solid is exported as 'CoV.stl'. The logic and parameters are consistent with the requirements.",
+  "final_answer": "import cadquery as cq; length=0.333015; width=0.908225; height=0.006055; cutout=0.090822; result = cq.Workplane('XY').box(length, width, height); x_off=(length-cutout)/2; y_off=(width-cutout)/2; for sign_x, sign_y in [(-1,-1),(-1,1),(1,-1),(1,1)]: result = result.faces('>Z').workplane().transformed(offset=(sign_x*x_off,sign_y*y_off,0)).rect(cutout,cutout).cutBlind(-height); result.val().exportStl('CoV.stl')"
+}

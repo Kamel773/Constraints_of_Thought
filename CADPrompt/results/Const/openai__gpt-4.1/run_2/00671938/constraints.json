@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall height and diameter of the object per the specification.",
+      "constraint": "height == 0.75 \u2227 diameter == 0.419231"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the radius as half the diameter to use for both circles.",
+      "constraint": "radius == diameter / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D sketch plane at z == 0 to draw the two circles.",
+      "constraint": "sketch_plane.z == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw the first circle centered at (-0.09259, -0.022198) with the computed radius.",
+      "constraint": "center1 == (-0.09259, -0.022198) \u2227 circle1.radius == radius"
+    },
+    {
+      "step_id": 5,
+      "intent": "Draw the second circle centered at (0.082574, 0.01872) with the computed radius, overlapping the first.",
+      "constraint": "center2 == (0.082574, 0.01872) \u2227 circle2.radius == radius \u2227 overlapping(circle1, circle2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the two circles into a single region using union, forming the sketch profile.",
+      "constraint": "profile == union(circle1, circle2)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the combined sketch profile along the z-axis to the specified height.",
+      "constraint": "extrusion.direction == +z \u2227 extrusion.height == height"
+    },
+    {
+      "step_id": 8,
+      "intent": "Ensure the final solid is positioned so that both circle centers are at z == height/2 (object centered vertically).",
+      "constraint": "solid.center_z == height/2"
+    }
+  ]
+}

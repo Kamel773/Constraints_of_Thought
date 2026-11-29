@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Define the vertices of the trapezoidal face in the XY plane, ensuring it is centered and shifted by 0.026423 units along the x-axis. Step 2: Create the trapezoidal wire by connecting the four points in order. Step 3: Close the wire to form a planar face. Step 4: Extrude the face symmetrically along the Z axis to a total width of 0.589754 units to form the prism. Step 5: Export the resulting solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; base=1.49593; top=0.910569; height=0.382114; width=0.589754; x_shift=0.026423; p1=(x_shift-base/2, -height/2); p2=(x_shift+base/2, -height/2); p3=(x_shift+top/2, height/2); p4=(x_shift-top/2, height/2); result=cq.Workplane('XY').polyline([p1, p2, p3, p4, p1]).close().extrude(width, both=True); result.val().exportStl('CoV.stl')"
+}

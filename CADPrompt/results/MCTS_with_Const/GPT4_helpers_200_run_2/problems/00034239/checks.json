@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular prism with dimensions 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude a large circular hole in the center with a diameter of 0.675 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The large central hole is centered.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 6,
+      "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units, on the left and right sides.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": 2
+    },
+    {
+      "id": 7,
+      "intent": "The two smaller holes are spaced 0.033 units from the rectangle's left and right edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the distance from a hole to the part's edge."
+    },
+    {
+      "id": 8,
+      "intent": "All holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": true
+    },
+    {
+      "id": 9,
+      "intent": "All holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c67f51c44283636ffcfe4462116a545c64359854e79bdd47191e4a24c9c55bcf",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular prism with dimensions 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude a large circular hole in the center with a diameter of 0.675 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The large central hole is centered.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 6,
+      "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units, on the left and right sides.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": 2
+    },
+    {
+      "id": 7,
+      "intent": "The two smaller holes are spaced 0.033 units from the rectangle's left and right edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the distance from a hole to the part's edge."
+    },
+    {
+      "id": 8,
+      "intent": "All holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": true
+    },
+    {
+      "id": 9,
+      "intent": "All holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

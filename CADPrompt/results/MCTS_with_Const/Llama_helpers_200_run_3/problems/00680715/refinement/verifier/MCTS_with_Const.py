@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the checker on the height measurement, my original model had the correct height
+ring = cq.Workplane("XY").circle(0.75).extrude(0.00656).cut(cq.Workplane("XY").circle(0.75 - 0.203459).extrude(0.00656)); result = ring.translate((0, 0, 0.00328)); result.val().exportStl("MCTS_with_Const.stl")

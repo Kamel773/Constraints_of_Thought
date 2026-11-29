@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main arm of the L by sketching a rectangle for the vertical leg.",
+      "constraint": "rectangle.width == 0.333333 \u2227 rectangle.height == 0.083333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add the horizontal leg to complete the 'L' profile by sketching another rectangle attached at the bottom right.",
+      "constraint": "horizontal_leg.width == 0.083333 \u2227 horizontal_leg.height == 0.666667 \u2227 aligned(horizontal_leg.left, rectangle.right) \u2227 aligned(horizontal_leg.bottom, rectangle.bottom)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Union both rectangles to form a single L-shaped 2D profile.",
+      "constraint": "L_profile == union(rectangle, horizontal_leg)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the L-shaped profile to create the 3D bracket with the specified width.",
+      "constraint": "extrusion.depth == 0.333333 \u2227 profile == L_profile"
+    }
+  ]
+}

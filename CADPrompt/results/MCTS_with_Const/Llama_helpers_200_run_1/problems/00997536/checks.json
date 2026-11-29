@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single cylindrical part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Create a cylinder with a specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.988192,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create a cylinder with a specified height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Create an octagonal hole with a specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.79436,
+      "reason": "No helper for octagon diameter, using circle diameter instead"
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the octagonal hole extends through the entire height of the cylinder",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.79436
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Ensure the octagonal hole is centered within the cylinder",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.79436
+      },
+      "expected": 0.01,
+      "reason": "Using a small value to represent centered"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "868d95786baf3e609291316dd6dd7cd9e07aa409a21ada67f46cad5af1ae8f78",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single cylindrical part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Create a cylinder with a specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.988192,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create a cylinder with a specified height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Create an octagonal hole with a specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.79436,
+      "reason": "No helper for octagon diameter, using circle diameter instead"
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the octagonal hole extends through the entire height of the cylinder",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.79436
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Ensure the octagonal hole is centered within the cylinder",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.79436
+      },
+      "expected": 0.01,
+      "reason": "Using a small value to represent centered"
+    }
+  ],
+  "lint_rejections": []
+}

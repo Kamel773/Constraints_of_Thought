@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single trapezoidal prism part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The base of the trapezoidal face must be 1.49593 units long",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for measuring the base length of a trapezoidal face; top_face_dims only applies to the top face."
+    },
+    {
+      "id": 5,
+      "intent": "The height of the trapezoidal face must be 0.382114 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the height of a non-rectangular (trapezoidal) face."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The top face of the prism must have a length of 0.910569 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.910569,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.910569, None]"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "The prism must be extruded to a width of 0.589754 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          0.589754,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, 0.589754, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "94079609ef864a92e6e41b47ce3498c75fe1e03435bc41ea6551912b092c1e75",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single trapezoidal prism part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The base of the trapezoidal face must be 1.49593 units long",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for measuring the base length of a trapezoidal face; top_face_dims only applies to the top face."
+    },
+    {
+      "id": 5,
+      "intent": "The height of the trapezoidal face must be 0.382114 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the height of a non-rectangular (trapezoidal) face."
+    }
+  ],
+  "lint_rejections": []
+}

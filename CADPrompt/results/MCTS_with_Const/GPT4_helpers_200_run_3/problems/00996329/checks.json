@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Bracket is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Bracket is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "Bracket width is 0.333333 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          0.333333,
+          null,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [0.333333, None, None]"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "Bracket height is 0.083333 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.083333
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.083333]"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Bracket length is 0.666667 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          0.666667,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, 0.666667, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "98ab04676711acf3ba14e30547825beb4808e9dbb8947641c3e83e822e041b04",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Bracket is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Bracket is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

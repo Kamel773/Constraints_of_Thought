@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the diameter of the large and small circles to match the chain ends.",
+      "constraint": "diameter_large == 0.485133 \u2227 diameter_small == 0.157385"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the radii for both circles for positioning and tangent construction.",
+      "constraint": "radius_large == diameter_large / 2 \u2227 radius_small == diameter_small / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the center-to-center separation so the circles are spaced as described.",
+      "constraint": "separation == 0.993343 - (radius_large + radius_small)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the large circle at the origin to serve as a reference.",
+      "constraint": "center_large == (0, 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the small circle along the X-axis, separated by the calculated distance.",
+      "constraint": "center_small == (separation, 0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Draw the large circle at its defined center and radius.",
+      "constraint": "circle(center_large, radius_large)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Draw the small circle at its defined center and radius.",
+      "constraint": "circle(center_small, radius_small)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Construct two lines tangent to both circles, forming a closed, chain-shaped profile.",
+      "constraint": "line_tangent(circle(center_large, radius_large), circle(center_small, radius_small)), 2 lines"
+    },
+    {
+      "step_id": 9,
+      "intent": "Join the two circles and the tangent lines to form a closed planar loop.",
+      "constraint": "closed_profile == union(circle_large, tangent_lines, circle_small)"
+    },
+    {
+      "step_id": 10,
+      "intent": "Extrude the closed chain-like profile to the specified width to create a 3D solid.",
+      "constraint": "extrude(closed_profile, distance=0.243343)"
+    }
+  ]
+}

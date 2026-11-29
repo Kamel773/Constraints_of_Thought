@@ -1,0 +1,3 @@
+from cadquery import cq
+
+cq.Workplane("XY").moveTo(0.595715, 0).lineTo(1.19143, 0).lineTo(0.595715, 0.85714).close().fillet(0.094286).fillet(0.094286).edges("<Z").fillet({"radius": 0.094286, "outer_diameter": 0.214604}).edges("<Z").fillet({"radius": 0.094286, "outer_diameter": 0.214604}).faces().fillet(0.1).faces().rect(0.1, 0.1, (0, 0), (1, 1)).cutThruAll().faces().hole(0.047143).faces().hole(0.047143).faces().hole(0.047143).extrude(0.085714).translate((0, 0, 0.042857)).rotate((0, 0, 0), (0, 0, 1), 0).val().exportStl("ToT.stl")

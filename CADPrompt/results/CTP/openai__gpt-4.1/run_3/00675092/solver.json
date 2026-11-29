@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define base=0.75, triangle_height=0.75, thickness=0.03; Draw a right triangle in the ZX plane with vertices at (0,0,0), (0,0,0.75), (0.75,0,0); Extrude this triangle along Y by thickness=0.03, centered so that the prism centroid along Y is at 0 (i.e., extrudeSymmetric=True); Assign the solid to variable 'result'; Export as STL.",
+  "final_answer": "import cadquery as cq; base=0.75; triangle_height=0.75; thickness=0.03; tri_pts=[(0,0,0),(0,0,triangle_height),(base,0,0)]; result=cq.Workplane('ZX').polyline([(p[0],p[2]) for p in tri_pts]).close().extrude(thickness, both=True); result.val().exportStl('CTP.stl')"
+}

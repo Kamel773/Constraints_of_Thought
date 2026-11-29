@@ -1,0 +1,1 @@
+import cadquery as cq; inner_diameter=0.70248; outer_diameter=0.825; pipe_height=0.75; flange_height=0.01125; inner_radius=inner_diameter/2; outer_radius=outer_diameter/2; result=cq.Workplane('XY').circle(outer_radius).extrude(flange_height).faces('>Z').workplane().circle(outer_radius).circle(inner_radius).extrude(pipe_height); result.val().exportStl('CTP.stl')

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the width of the L-shaped bracket.",
+      "constraint": "width == 0.333333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the height of the L-shaped bracket.",
+      "constraint": "height == 0.083333"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the length of the L-shaped bracket based on given dimensions.",
+      "constraint": "length == 0.75 - height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a sketch of an L shape with the given dimensions.",
+      "constraint": "sketch == L_shape(width, height, length)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the L-shaped sketch to form the 3D bracket.",
+      "constraint": "extrude(sketch, depth == length)"
+    }
+  ]
+}

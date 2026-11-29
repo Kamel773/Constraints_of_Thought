@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square to define the base profile with specified length and width.",
+      "constraint": "length == 1.5 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square sketch to create a solid of the required height.",
+      "constraint": "extrude_height == 0.1125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Locate the center of the top face for hole placement.",
+      "constraint": "hole_center == (length/2, width/2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a through hole at the center with the specified small diameter.",
+      "constraint": "hole_diameter == 0.15 \u2227 hole_axis == normal_to_top_face \u2227 hole_through == True"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "intent": "Ensure the part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The object is a 3D rectangular object with dimensions 1.5 x 0.016304 x 1.22283 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.016304,
+      1.22283
+    ],
+    "measured": [
+      1.5000002000000006,
+      0.01634474154572364,
+      1.2228302000000006
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There are three cylindrical holes with diameter 0.130435 units",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 3,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "All three holes are through holes of diameter 0.130435 units",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The holes are centered through the width of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.00016304,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.130435; found 0"
+  },
+  {
+    "id": 7,
+    "intent": "The center-to-center spacing between the holes is 0.195652 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures center-to-center spacing between multiple holes"
+  },
+  {
+    "id": 8,
+    "intent": "The first hole is 0.433378 units from the left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the offset from an edge to a hole center"
+  }
+]

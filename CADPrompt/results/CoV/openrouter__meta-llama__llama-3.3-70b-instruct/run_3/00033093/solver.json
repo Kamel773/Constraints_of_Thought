@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane with a length of 1.16102 units and a width of 0.0729 units, Step 2: Extrude the sketch to a height of 1.5 units, Step 3: Cut out two small symmetric holes with a diameter of 0.072899 units from the extruded rectangle, Step 4: Position the left hole 0.252909 units from the left edge and the right hole 0.127776 units from the right edge of the rectangle, Step 5: Place both holes 0.595655 units from the top of the rectangle",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").box(1.16102, 0.0729, 1.5); result = result.faces(\"Z\").hole(0.072899); result = result.faces(\"Z\").workplane(-0.595655).hole(0.072899); result = result.faces(\"X\").workplane(0.252909).hole(0.072899); result = result.faces(\"X\").workplane(-0.127776).hole(0.072899); result.val().exportStl(\"CoV.stl\")"
+}

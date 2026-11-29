@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The object is a 3D rectangular object with dimensions 1.5 x 0.016304 x 1.22283 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.016304,
+        1.22283
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are three cylindrical holes with diameter 0.130435 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "All three holes are through holes of diameter 0.130435 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The holes are centered through the width of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 0.00016304
+    },
+    {
+      "id": 7,
+      "intent": "The center-to-center spacing between the holes is 0.195652 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures center-to-center spacing between multiple holes"
+    },
+    {
+      "id": 8,
+      "intent": "The first hole is 0.433378 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the offset from an edge to a hole center"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "20899260b50b10a67a8dbeb9588842b23bd087f6b73d003779c392c038e55c9e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The object is a 3D rectangular object with dimensions 1.5 x 0.016304 x 1.22283 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.016304,
+        1.22283
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are three cylindrical holes with diameter 0.130435 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "All three holes are through holes of diameter 0.130435 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The holes are centered through the width of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 0.00016304
+    },
+    {
+      "id": 7,
+      "intent": "The center-to-center spacing between the holes is 0.195652 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures center-to-center spacing between multiple holes"
+    },
+    {
+      "id": 8,
+      "intent": "The first hole is 0.433378 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the offset from an edge to a hole center"
+    }
+  ],
+  "lint_rejections": []
+}

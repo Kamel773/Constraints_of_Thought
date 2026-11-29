@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").box(1.5, 1.02857, 0.17143); result = result.faces("top").workplane().rect(1.5 - 2*0.263507, 12857 - 2*0.219429, forConstruction=True).vertices().hole(0.095635/2); result = result.val().exportStl("CoV.stl")

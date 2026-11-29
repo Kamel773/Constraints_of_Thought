@@ -1,0 +1,26 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a complex 3D object consisting of a U-shaped body with overlapping squares at its bottom corners",
+  "state_parameters": [
+    "u_length",
+    "u_width",
+    "u_height",
+    "square_size_x",
+    "square_size_y",
+    "overlap_distance"
+  ],
+  "hard_constraints": [
+    "u_length = 0.75",
+    "u_width = 0.199115",
+    "u_height = 0.165929",
+    "square_size_x = 0.126106",
+    "square_size_y = 0.225664",
+    "square_position_left = (-u_length/2 + overlap_distance, -u_width/2, 0)",
+    "square_position_right = (u_length/2 - overlap_distance, -u_width/2, 0)",
+    "U-shape is centered at the origin",
+    "squares are extruded along the Z-axis by u_height",
+    "U-shape is extruded along the Z-axis by u_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

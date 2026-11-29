@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The trapezium base must have a length of 0.495408 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.495408,
+      "reason": "No helper measures the length of a non-rectangular trapezium base"
+    },
+    {
+      "id": 4,
+      "intent": "The trapezium top must have a length of 0.148743 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.148743,
+        0.744939
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The trapezium has a height of 0.233091 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.233091,
+      "reason": "No helper measures the height between parallel sides of a trapezium face"
+    },
+    {
+      "id": 6,
+      "intent": "Extrude the trapezium to a width of 0.744939 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.744939,
+        0.495408,
+        0.233091
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c373db91f380752decf311a4e0b7b8987c5871020dde1d680ab2f7c4f0c552b1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The trapezium base must have a length of 0.495408 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.495408,
+      "reason": "No helper measures the length of a non-rectangular trapezium base"
+    },
+    {
+      "id": 4,
+      "intent": "The trapezium top must have a length of 0.148743 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.148743,
+        0.744939
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The trapezium has a height of 0.233091 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.233091,
+      "reason": "No helper measures the height between parallel sides of a trapezium face"
+    },
+    {
+      "id": 6,
+      "intent": "Extrude the trapezium to a width of 0.744939 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.744939,
+        0.495408,
+        0.233091
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

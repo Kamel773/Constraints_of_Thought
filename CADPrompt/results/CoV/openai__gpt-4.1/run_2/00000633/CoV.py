@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.75, 0.1875, 0.00391).faces('>Z').workplane(centerOption='CenterOfMass').hole(0.12512); result.val().exportStl('CoV.stl')

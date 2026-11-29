@@ -1,0 +1,1 @@
+import cadquery as cq; w=0.477273; h=0.2727275; tri_base=0.204545; thickness=0.75; half_w=w/2; half_tri=tri_base/2; p1=(-half_w,0); p2=(half_w,0); p3=(half_w,h); p4=(half_tri,h); p5=(0,h+(half_w-half_tri)); p6=(-half_tri,h); p7=(-half_w,h); pts=[p1,p2,p3,p4,p5,p6,p7]; result=cq.Workplane('XY').polyline(pts+[p1]).close().extrude(thickness); result.val().exportStl('CoV.stl')

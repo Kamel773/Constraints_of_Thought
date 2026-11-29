@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid block with a hole and a slit.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block has overall dimensions 0.47368 units (length), 0.31579 units (width), and 0.75 units (height).",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a circular hole with a diameter of 0.196206 units through the block.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered at the midpoint of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 6,
+      "intent": "The top of the cylinder (and thus the hole) begins 0.146132 units below the top surface of the block.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.146132
+    },
+    {
+      "id": 7,
+      "intent": "There is a slit with a width of 0.007895 units extending from the top of the circular hole to the shorter edge, cut through the top to a depth of 0.196132 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures a narrow slit with specified width, depth, and path from the hole to the edge."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "5f662d2b4a492429c81b54cbd8f3aca5dd6adaa5d2ab63249473cb796ea87722",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid block with a hole and a slit.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block has overall dimensions 0.47368 units (length), 0.31579 units (width), and 0.75 units (height).",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a circular hole with a diameter of 0.196206 units through the block.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered at the midpoint of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 6,
+      "intent": "The top of the cylinder (and thus the hole) begins 0.146132 units below the top surface of the block.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.146132
+    },
+    {
+      "id": 7,
+      "intent": "There is a slit with a width of 0.007895 units extending from the top of the circular hole to the shorter edge, cut through the top to a depth of 0.196132 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures a narrow slit with specified width, depth, and path from the hole to the edge."
+    }
+  ],
+  "lint_rejections": []
+}

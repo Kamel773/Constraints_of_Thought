@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Define triangle base of length 1.5 units centered on the X axis. 2. Determine height (width) of 0.73113 units from base to top vertex. 3. Select obtuse scalene triangle: place base vertices at (-0.75, -0.25) and (0.75, -0.25), obtuse vertex at (0, 0.48113) to ensure obtuse angle at the top and all sides different. 4. Sketch triangle with these three points. 5. Extrude profile along +Z by 0.00472 units. 6. Resulting solid is centered at XY origin, obtuse angle pointing upward.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(-0.75,-0.25),(0.75,-0.25),(0,0.48113)]).close().extrude(0.00472); result.val().exportStl('CTP.stl')"
+}

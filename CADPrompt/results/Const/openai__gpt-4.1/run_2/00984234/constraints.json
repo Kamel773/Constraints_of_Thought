@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a 2D rectangle sketch as the base with specified dimensions.",
+      "constraint": "length == 0.982759 \u2227 width == 0.124138"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a small rectangle at the bottom left corner for cutout, matching the main rectangle's width.",
+      "constraint": "cutout1.length == 0.444828 \u2227 cutout1.width == 0.124138 \u2227 aligned(bottom_left(cutout1), bottom_left(base))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch another small rectangle at the bottom right corner for cutout, same size as the first.",
+      "constraint": "cutout2.length == 0.444828 \u2227 cutout2.width == 0.124138 \u2227 aligned(bottom_right(cutout2), bottom_right(base))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract both corner cutouts from the main rectangle sketch.",
+      "constraint": "sketch_final == base - cutout1 - cutout2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting 2D sketch to create a 3D solid.",
+      "constraint": "extrusion_height == 0.827586"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the 3D object to center it along width and shift its height by a set amount.",
+      "constraint": "center(object, width_axis) \u2227 translate_z(object, 0.077586)"
+    }
+  ]
+}

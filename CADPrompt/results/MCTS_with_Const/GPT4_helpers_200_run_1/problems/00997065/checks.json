@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model must be a valid, closed solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile's main square is 1.1056 units by 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The whole part is extruded to a depth of 0.122951 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.122951
+    },
+    {
+      "id": 5,
+      "intent": "Each side rectangle is centered along the horizontal centerline of the square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the lateral rectangles are centered along the horizontal centerline."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "75135ed39c30c8c772243f300268edbea03eee1642a51e7ad852e65898778437",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model must be a valid, closed solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile's main square is 1.1056 units by 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The whole part is extruded to a depth of 0.122951 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.122951
+    },
+    {
+      "id": 5,
+      "intent": "Each side rectangle is centered along the horizontal centerline of the square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the lateral rectangles are centered along the horizontal centerline."
+    }
+  ],
+  "lint_rejections": []
+}

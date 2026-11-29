@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long isosceles trapezoidal prism by extruding a centered isosceles trapezium profile with base_length 0.3, top_length 0.225, and trapezium_height 0.1875 by prism_length 0.75",
+  "state_parameters": [
+    "base_length",
+    "top_length",
+    "trapezium_height",
+    "prism_length"
+  ],
+  "hard_constraints": [
+    "base_length = 0.3",
+    "top_length = 0.225",
+    "trapezium_height = 0.1875",
+    "prism_length = 0.75",
+    "isosceles trapezium is sketched in the XY plane",
+    "trapezium is centered at the origin (0,0) in the XY plane",
+    "base of length base_length is parallel to X axis and centered at Y = -trapezium_height/2",
+    "top of length top_length is parallel to X axis and centered at Y = +trapezium_height/2",
+    "sides connect corresponding base and top vertices to form an isosceles trapezium",
+    "trapezium profile is extruded along Z axis by prism_length centered at Z = 0",
+    "final solid is centered at the global origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular base has dimensions 0.337772 units in length, 0.75 units in width, and 0.021792 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.337772,
+        0.75,
+        0.021792
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A smaller rectangle is subtracted from the center to leave a margin of 0.01816 units on the sides and top.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the thickness of the U arms or the margin of the cutout directly."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ebab732d00ace821ed115e0c9b048f0581c57bfb5edaa37dcd95dc36092ffbfc",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular base has dimensions 0.337772 units in length, 0.75 units in width, and 0.021792 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.337772,
+        0.75,
+        0.021792
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A smaller rectangle is subtracted from the center to leave a margin of 0.01816 units on the sides and top.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the thickness of the U arms or the margin of the cutout directly."
+    }
+  ],
+  "lint_rejections": []
+}

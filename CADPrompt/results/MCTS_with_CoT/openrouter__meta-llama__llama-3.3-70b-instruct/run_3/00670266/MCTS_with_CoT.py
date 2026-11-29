@@ -1,0 +1,1 @@
+import cadquery as cq; rect = cq.Workplane("XY").rect(1.08869, 0.870954); extruded = rect.extrude(0.108869); fillet_rect = extruded.fillet(0.217746); circular_cutout = fillet_rect.faces("<Z").workplane().center(0.228625, 0).hole(0.195965/2); circular_cutout.val().exportStl("MCTS_with_CoT.stl")

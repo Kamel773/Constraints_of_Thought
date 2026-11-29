@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the third step must be 0.25 units long and 0.5 units wide.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of each step must be 0.25 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.25
+    },
+    {
+      "id": 5,
+      "intent": "The model must be translated to (0.375, -0.25, -0.020659).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures translation or absolute position of the entire part."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "1d0196d186b773d31a4a8626f698814b7f013f3d4528b02559820c4da26fee05",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the third step must be 0.25 units long and 0.5 units wide.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of each step must be 0.25 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.25
+    },
+    {
+      "id": 5,
+      "intent": "The model must be translated to (0.375, -0.25, -0.020659).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures translation or absolute position of the entire part."
+    }
+  ],
+  "lint_rejections": []
+}

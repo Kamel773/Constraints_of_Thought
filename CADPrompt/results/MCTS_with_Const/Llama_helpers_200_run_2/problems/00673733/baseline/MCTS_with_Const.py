@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").cylinder(0.1244725, 0.75) - cq.Workplane("XY").transformed(offset=(0, 0, 0.125404)).cylinder(0.1244725, 0.75)).translate((0, -0.375, 0)); result.val().exportStl("MCTS_with_Const.stl")

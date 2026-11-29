@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a small L-shaped bracket with width, height, and length, by sketching an 'L' and extruding it.",
+  "state_parameters": [
+    "width",
+    "height",
+    "length"
+  ],
+  "hard_constraints": [
+    "width = 0.333333",
+    "height = 0.083333",
+    "length = 0.75 - height",
+    "L-shape profile is sketched in the XY plane at the origin",
+    "vertical leg of 'L' : rectangle of width = height, height = length",
+    "horizontal leg of 'L' : rectangle of width = width, height = height, bottom-left corner at (0, 0)",
+    "legs of 'L' are joined at the origin",
+    "the union of both rectangles forms the 'L' profile",
+    "L profile is extruded along Z axis by height = width",
+    "resulting solid is a single monolithic bracket"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

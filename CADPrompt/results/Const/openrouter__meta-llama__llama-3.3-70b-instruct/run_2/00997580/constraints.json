@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch for the larger rectangular base object.",
+      "constraint": "length == 1.125 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketch to form the base object with specified height.",
+      "constraint": "height == 0.06 \u2227 aligned(base, sketch)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch for the smaller rectangular slot on the top face.",
+      "constraint": "slot_length == 0.3825 \u2227 slot_width == 0.7575 \u2227 centered(slot, top_face)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the slot sketch to form the slot with specified depth.",
+      "constraint": "slot_depth == 0.03 \u2227 slot_depth < height \u2227 aligned(slot, top_face)"
+    }
+  ]
+}

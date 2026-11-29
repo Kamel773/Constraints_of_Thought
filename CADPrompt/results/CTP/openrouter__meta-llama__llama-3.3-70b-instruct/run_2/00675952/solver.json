@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of trapezoid with base length 1.49593 and top length 0.910569, Sketch centered trapezoid and shift along x-axis by 0.026423, Extrude trapezoid to height 0.382114 and width 0.589754 to form trapezoidal prism",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(1.49593, 0.589754).vertices().spline([(-0.747565, 0.294877), (0.747565, 0.294877), (0.455284, -0.294877), (-0.455284, -0.294877)]).close().extrude(0.382114); result = result.translate((0.026423, 0, 0)); result.val().exportStl('CTP.stl')"
+}

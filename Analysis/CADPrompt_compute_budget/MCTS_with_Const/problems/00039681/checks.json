@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Single solid pipe part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "First half has a hole diameter of approximately 0.332143 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.332143
+    },
+    {
+      "id": 4,
+      "intent": "Second half has a hole diameter of approximately 0.728571 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.728571
+    },
+    {
+      "id": 5,
+      "intent": "First half of pipe is extruded to height 0.242143 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.242143
+    },
+    {
+      "id": 6,
+      "intent": "Second half of pipe is extruded to height 0.321568 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.321568
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 7,
+        "intent": "Total pipe height is 0.56371 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.56371
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.56371]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "b4e799d9b5238f6070dce0ad0119850c55575f9b3d2cede24e21474bf6ba14fe",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Single solid pipe part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "First half has a hole diameter of approximately 0.332143 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.332143
+    },
+    {
+      "id": 4,
+      "intent": "Second half has a hole diameter of approximately 0.728571 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.728571
+    },
+    {
+      "id": 5,
+      "intent": "First half of pipe is extruded to height 0.242143 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.242143
+    },
+    {
+      "id": 6,
+      "intent": "Second half of pipe is extruded to height 0.321568 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.321568
+    }
+  ],
+  "lint_rejections": []
+}

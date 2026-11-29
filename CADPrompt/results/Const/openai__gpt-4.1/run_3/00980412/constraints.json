@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for the right-angled triangle base to match a pool triangle, with base much shorter than height.",
+      "constraint": "triangle_base == 0.037173 \u2227 triangle_height == 0.759401 \u2227 triangle_height > 2 * triangle_base"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right-angled triangle in the XY plane with the right angle at the origin, base along X, height along Y.",
+      "constraint": "vertices == [(0,0), (triangle_base,0), (0,triangle_height)] \u2227 right_angle_at == (0,0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Offset the triangle's outline inward to create a hollow profile representing the rack's thickness.",
+      "constraint": "offset_distance > 0 \u2227 offset_distance << triangle_base \u2227 offset_distance << triangle_height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a closed hollow profile by subtracting the inner triangle from the outer triangle.",
+      "constraint": "hollow_profile == outer_triangle - inner_triangle \u2227 both_triangles_similar \u2227 same_orientation"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the hollow triangular sketch to form the 3D rack with the specified thickness.",
+      "constraint": "extrude_distance == 0.015931 \u2227 extrusion_direction == Z"
+    }
+  ]
+}

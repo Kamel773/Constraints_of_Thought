@@ -1,0 +1,1 @@
+import cadquery as cq; rect = cq.Workplane('XY').rect(0.051687, 0.120604).extrude(0.75); trap = cq.Workplane('XY').moveTo(0, 0).line(0.051687, 0).line(0, 0.030302).line(-0.051687, 0).close().extrude(0.75); combined = rect.union(trap); result = combined.fillet(0.01); result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a U-shape profile defining the base and two parallel vertical walls.",
+      "constraint": "base_length == 0.75 \u2227 u_width == 0.3 \u2227 wall_thickness == 0.15 \u2227 symmetry(u_shape, y_axis)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Fill in the empty space of the U-shape to create a solid region representing the bracket's body.",
+      "constraint": "filled_region == interior(u_shape) \u2227 walls_aligned_with_base \u2227 region_continuous"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a closing rectangle at the open end of the U to strengthen the bracket, making it wider than the U by 0.45 units.",
+      "constraint": "closing_rect_width == (u_width + 0.45) \u2227 closing_rect_length == wall_thickness \u2227 closing_rect_aligned_with_open_end(u_shape)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the base of the U-shape to a height of 0.15 units.",
+      "constraint": "extrude(base_region, height=0.15)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the vertical arms and the closing rectangle up to a total height of 0.45 units, forming the 3D U-bracket.",
+      "constraint": "extrude(walls_and_closing_rect, height=0.45) \u2227 walls_and_closing_rect \u2283 (vertical_arms \u222a closing_rectangle)"
+    }
+  ]
+}

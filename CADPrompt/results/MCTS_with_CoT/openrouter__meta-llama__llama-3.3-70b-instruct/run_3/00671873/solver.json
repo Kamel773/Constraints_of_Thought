@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a new workplane\nwp = cq.Workplane('XY')\n# Define the base rectangle\nbase_rect = wp.rect(0.75, 0.658737).extrude(0.284211)\n# Define the second step rectangle\nsecond_step_rect = wp.rect(0.347368, 0.658737).extrude(0.135789)\n# Translate the second step to the top of the base\nsecond_step_rect = second_step_rect.translate((0, 0, 0.284211))\n# Combine the two steps\npedestal = base_rect.union(second_step_rect)\n# Add fillets to the edges\npedestal = pedestal.fillet(0.01)\n# Export the solid\npedestal.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

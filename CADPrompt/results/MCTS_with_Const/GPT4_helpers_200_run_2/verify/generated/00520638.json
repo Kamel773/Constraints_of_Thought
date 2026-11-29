@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid CAD solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base box must have dimensions 1.10769 units in length, 0.474725 units in width, and 0.18989 units in height.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      1.10769,
+      0.474725,
+      0.18989
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure a sub-feature box's dimensions; overall_dims is not allowed unless the overall size is specified, and it is not."
+  },
+  {
+    "id": 4,
+    "intent": "The cylinder must have a diameter of approximately half the length of the base.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.553845,
+    "measured": [
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylinder must have a height equal to the width of the base.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.474725,
+    "measured": [
+      0.35621075775920086
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The connector box must have the same diameter as the cylinder and half the height of the cylinder.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": {
+      "width": 0.553845,
+      "height": 0.2373625
+    },
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure a sub-feature rectangular prism's dimensions unless it is the overall or the top face."
+  },
+  {
+    "id": 7,
+    "intent": "Subtract an inner cylinder with a diameter of 0.194358 units.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.194358,
+    "measured": [
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845,
+      0.553845
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Subtract an inner box with dimensions equal to the inner cylinder's diameter, cutting through the center of the cylinder and connector.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.194358,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure a subtracted box (cutout) with given dimensions."
+  },
+  {
+    "id": 9,
+    "intent": "Add an arm shaped like a polyline and extrude it along the base width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for confirming the presence or shape of an arbitrary polyline-extruded arm."
+  }
+]

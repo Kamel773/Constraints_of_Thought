@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular block with dimensions 0.47368 x 0.31579 x 0.75 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create a circular hole with diameter 0.196206 units through the block.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered above the midpoint of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.0047368
+    },
+    {
+      "id": 6,
+      "intent": "The top of the cylinder (hole) is positioned 0.146132 units below the top surface.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the Z-offset of a hole's top from the top surface."
+    },
+    {
+      "id": 7,
+      "intent": "Create a thin slit with width 0.007895 units extending from the top of the circular hole to the shorter edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the presence, width, or position of a slit feature."
+    },
+    {
+      "id": 8,
+      "intent": "The slit extends from the top surface to a depth of 0.196132 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the depth or vertical extent of a slit feature."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "5f662d2b4a492429c81b54cbd8f3aca5dd6adaa5d2ab63249473cb796ea87722",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular block with dimensions 0.47368 x 0.31579 x 0.75 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create a circular hole with diameter 0.196206 units through the block.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered above the midpoint of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.0047368
+    },
+    {
+      "id": 6,
+      "intent": "The top of the cylinder (hole) is positioned 0.146132 units below the top surface.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the Z-offset of a hole's top from the top surface."
+    },
+    {
+      "id": 7,
+      "intent": "Create a thin slit with width 0.007895 units extending from the top of the circular hole to the shorter edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the presence, width, or position of a slit feature."
+    },
+    {
+      "id": 8,
+      "intent": "The slit extends from the top surface to a depth of 0.196132 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the depth or vertical extent of a slit feature."
+    }
+  ],
+  "lint_rejections": []
+}

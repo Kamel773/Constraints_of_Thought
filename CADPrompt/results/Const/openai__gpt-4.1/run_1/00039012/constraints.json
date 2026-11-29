@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the pipe's main inner cylinder to define the hollow region.",
+      "constraint": "cylinder(diameter == 0.70248 in \u2227 height == 0.75 in \u2227 axis == Z)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the flange as a thin outer cylinder at the base of the pipe.",
+      "constraint": "cylinder(diameter == 0.825 in \u2227 height == 0.01125 in \u2227 axis == Z \u2227 base == coincident_with(base(main_inner_cylinder)))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Merge the flange with the main pipe body to form a single part.",
+      "constraint": "union(main_inner_cylinder, flange_outer_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Hollow out the pipe by removing the inner volume, ensuring it is open.",
+      "constraint": "subtract(outer_body, cylinder(diameter == 0.70248 in \u2227 height == 0.75 in \u2227 axis == Z \u2227 base == coincident_with(base(outer_body))))"
+    }
+  ]
+}

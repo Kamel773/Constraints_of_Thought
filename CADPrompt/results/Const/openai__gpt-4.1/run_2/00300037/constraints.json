@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a rectangular outline for the U-shape on the X-Y plane to set the overall footprint.",
+      "constraint": "sketch1: rectangle(length == 0.75 \u2227 width == 0.199115) \u2227 plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut out a central rectangular section from the bottom edge of the rectangle to form a U-shape.",
+      "constraint": "sketch1: subtract rectangle(width_cutout > 0 \u2227 width_cutout < 0.75 \u2227 height_cutout > 0 \u2227 positioned at bottom center) \u2227 result == U_shape"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the U-shaped sketch along the Z-axis to give it thickness.",
+      "constraint": "extrude(U_shape, height == 0.165929 \u2227 direction == Z+)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw a square at the bottom left corner of the U-shape, slightly overlapping it.",
+      "constraint": "sketch2: rectangle(width == 0.126106 \u2227 height == 0.225664) \u2227 position == (left_bottom corner of U_shape \u2227 overlap > 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Draw a square at the bottom right corner of the U-shape, slightly overlapping it.",
+      "constraint": "sketch3: rectangle(width == 0.126106 \u2227 height == 0.225664) \u2227 position == (right_bottom corner of U_shape \u2227 overlap > 0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both corner squares along the Z-axis to match the height of the U-shaped object.",
+      "constraint": "extrude(sketch2, height == 0.165929 \u2227 direction == Z+) \u2227 extrude(sketch3, height == 0.165929 \u2227 direction == Z+)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Fuse the extruded squares with the extruded U-shape to create a single solid object.",
+      "constraint": "fuse([extruded_U_shape, extruded_sketch2, extruded_sketch3])"
+    }
+  ]
+}

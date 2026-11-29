@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of an isosceles trapezium on the XY plane with a base angle of approximately 70 degrees, Step 2: Define the trapezium dimensions with a bottom length of 0.628103 units and a top length of 0.240157 units, Step 3: Set the height of the trapezium to 0.722001 units and position the top edge horizontally centered and shifted slightly to the right by 0.009237 units, Step 4: Extrude the sketch by 0.011084 units to form the 3D plate, Step 5: Translate the extruded shape slightly to the left by 0.018474 units to center it properly",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.628103, 0.722001).extrude(0.011084); result = result.translate((0.018474 - 0.009237, 0, 0)); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D profile by sketching an isosceles triangle with specified base and height to form the main shape.",
+      "constraint": "triangle.base == 1.19143 \u2227 triangle.height == 0.85714 \u2227 is_isosceles(triangle)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply fillets to the lower two corners to round them using the specified radii for inner and outer arcs.",
+      "constraint": "fillet.lower_corners.radius_inner == 0.094286 \u2227 fillet.lower_corners.radius_outer == 0.214604"
+    },
+    {
+      "step_id": 3,
+      "intent": "Trim the top vertex of the triangle to create a flat edge at the specified height, removing the sharp top point.",
+      "constraint": "flat_top_edge.position_y == 0.85714 \u2227 flat_top_edge.parallel_to_base == True"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add small circular holes near each of the three triangle corners with the given diameter.",
+      "constraint": "\u2200corner \u2208 triangle.corners: hole_at(corner, diameter == 0.094286)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the completed 2D profile to the required thickness to form the 3D body.",
+      "constraint": "extrude.height == 0.085714"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut a rectangular section from the flat top edge to further refine the top shape.",
+      "constraint": "cut.rectangle.from_flat_top \u2227 cut.rectangle.aligned_with_top_edge == True"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut a cylindrical hole near the center of the base edge for additional refinement.",
+      "constraint": "hole.centered_on(base.midpoint) \u2227 hole.shape == cylinder"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate and translate the final object for proper alignment and positioning as required.",
+      "constraint": "apply(rotation \u2227 translation) \u2227 final_alignment == required_orientation"
+    }
+  ]
+}

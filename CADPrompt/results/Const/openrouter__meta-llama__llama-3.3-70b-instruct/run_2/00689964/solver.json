@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of a regular hexagon for the screw head\nhexagon = cq.Workplane(\"XY\").polygon(6, 0.61859)\n\n# Extrude the hexagon to form the head of the screw\nhexagon_extrusion = hexagon.extrude(0.214286)\n\n# Draw a circle inside the hexagon for the screw bolt\ncircle = cq.Workplane(\"XY\").circle(0.1607135).extrude(0.75025)\n\n# Combine the hexagon and circle extrusions to form the screw\nscrew = hexagon_extrusion.union(circle)\n\n# Export the screw as an STL file\nscrew.val().exportStl(\"Const.stl\")"
+}

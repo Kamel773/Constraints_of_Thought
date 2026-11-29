@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with specified diameter and extrusion height.",
+      "constraint": "diameter == 1.5 \u2227 height == 0.1"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the radius of the main cylinder.",
+      "constraint": "main_radius == diameter / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the offset distance for the holes from the center.",
+      "constraint": "offset_distance == (main_radius / 2) - (0.1124 / 2) - 0.041187"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create four smaller cylindrical holes with specified diameter.",
+      "constraint": "hole_diameter == 0.1124"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the holes symmetrically around the center in a square layout.",
+      "constraint": "aligned(hole1, hole2, hole3, hole4, main_center) \u2227 distance(hole1, main_center) == offset_distance \u2227 distance(hole2, main_center) == offset_distance \u2227 distance(hole3, main_center) == offset_distance \u2227 distance(hole4, main_center) == offset_distance"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire configuration by 45 degrees around the main cylinder's axis.",
+      "constraint": "rotation_angle == 45 \u2227 rotation_axis == main_axis"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the part 90 degrees around the Y-axis.",
+      "constraint": "rotation_angle == 90 \u2227 rotation_axis == Y_axis"
+    },
+    {
+      "step_id": 8,
+      "intent": "Adjust the part's position to center it properly in the 3D space.",
+      "constraint": "centered(part, origin)"
+    }
+  ]
+}

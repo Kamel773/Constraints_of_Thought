@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified length, width, and height.",
+      "constraint": "length == 0.333333 \u2227 width == 0.066667 \u2227 height == 0.083333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the rectangle with its bottom face at z = 0 (for easy placement of the cylinder on top).",
+      "constraint": "rect.z_min == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder with radius 0.022222 units (1/3 of rectangle width) and height 0.666667 units.",
+      "constraint": "cyl.radius == 0.022222 \u2227 cyl.height == 0.666667"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the cylinder so its base is flush with the top surface of the rectangle (cylinder protrudes upward).",
+      "constraint": "cyl.z_min == rect.z_max"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align the cylinder laterally so it is very close to one edge of the rectangle (centered along rectangle width, offset along length to be near one short edge).",
+      "constraint": "cyl.center_y == rect.center_y \u2227 abs(cyl.center_x - rect.x_min) == cyl.radius + \u03b5 \u2227 \u03b5 \u2248 0"
+    }
+  ]
+}

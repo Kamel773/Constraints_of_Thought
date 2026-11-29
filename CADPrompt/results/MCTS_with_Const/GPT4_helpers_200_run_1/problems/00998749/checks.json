@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has width 0.440093 units and height 0.143395 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base is extruded to a depth of 0.143395 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.143395
+    },
+    {
+      "id": 5,
+      "intent": "The inner wall rectangle has width 0.382387 units and length 0.721321 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.382387,
+        0.721321
+      ],
+      "reason": "No helper available to measure the inner rectangle dimensions of a hollow feature"
+    },
+    {
+      "id": 6,
+      "intent": "The inside corners of the wall have a fillet or chamfer radius of 0.017381 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.017381,
+      "reason": "No helper exists to measure fillet or chamfer radius on inside corners"
+    },
+    {
+      "id": 7,
+      "intent": "The walls are extruded upwards by 0.131228 units from the base top",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.131228
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "daae200bf6826139baed95352b241a2b2b243db337978cfe63cce6679f7a4e03",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has width 0.440093 units and height 0.143395 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base is extruded to a depth of 0.143395 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.143395
+    },
+    {
+      "id": 5,
+      "intent": "The inner wall rectangle has width 0.382387 units and length 0.721321 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.382387,
+        0.721321
+      ],
+      "reason": "No helper available to measure the inner rectangle dimensions of a hollow feature"
+    },
+    {
+      "id": 6,
+      "intent": "The inside corners of the wall have a fillet or chamfer radius of 0.017381 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.017381,
+      "reason": "No helper exists to measure fillet or chamfer radius on inside corners"
+    },
+    {
+      "id": 7,
+      "intent": "The walls are extruded upwards by 0.131228 units from the base top",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.131228
+    }
+  ],
+  "lint_rejections": []
+}

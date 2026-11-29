@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangle with length 0.75 units and width 0.375 units on the XY plane, centered at the origin. Step 2: Extrude the rectangle to a height of 0.015611 units to form the base solid. Step 3: On the top face (positive Z), locate the center point for the hole at 0.75/2 - 0.015625 units along X and 0.375/2 - 0.015625 units along Y, to achieve the specified top-right padding. Step 4: Cut a circular hole of diameter 0.09375 units at this location through the entire thickness of the solid.",
+  "answer": "import cadquery as cq; length=0.75; width=0.375; height=0.015611; hole_dia=0.09375; padding=0.015625; x_hole=length/2-padding; y_hole=width/2-padding; result = cq.Workplane('XY').rect(length, width).extrude(height).faces('>Z').workplane().pushPoints([(x_hole, y_hole)]).hole(hole_dia); result.val().exportStl('CoV.stl')"
+}

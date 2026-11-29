@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a 3D CAD object of an obtuse scalene triangle",
+      "constraint": "triangle_type == obtuse_scalene"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the triangle",
+      "constraint": "length == 1.5 \u2227 width == 0.73113"
+    },
+    {
+      "step_id": 3,
+      "intent": "Specify the extrusion depth of the triangle",
+      "constraint": "extrusion_depth == 0.00472"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the triangle",
+      "constraint": "center_x == 0 \u2227 center_y == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Orient the triangle with one angle facing upwards",
+      "constraint": "orientation == upright \u2227 angle_facing_upwards == true"
+    },
+    {
+      "step_id": 6,
+      "intent": "Use CADQuery to create the 3D model",
+      "constraint": "cad_query == True \u2227 python_code == generate_model(length, width, extrusion_depth)"
+    }
+  ]
+}

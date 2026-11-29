@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a parallelogram based on the given four corner points to define the base profile.",
+      "constraint": "vertices == [(0.6147, 0), (1.500795, 0), (0.886095, 0.354438), (0, 0.354438)] \u2227 closed == True"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketched parallelogram upward to give the object a height of 0.425326 units.",
+      "constraint": "extrude(parallelogram, direction == +Z, distance == 0.425326)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a square with dimensions 0.306589 x 0.25874 units inside the top face of the extruded parallelogram to define the hole profile.",
+      "constraint": "rectangle(width == 0.306589, height == 0.25874, centered == True, plane == top_face(parallelogram))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Centrally align the square within the parallelogram's top face for symmetric placement.",
+      "constraint": "center(square) == center(parallelogram.top_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude the square profile downward through the entire height to create a square hole.",
+      "constraint": "cut_extrude(square, direction == -Z, distance == 0.425326, through_all == True)"
+    }
+  ]
+}

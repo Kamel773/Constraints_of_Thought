@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has specific dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.40625,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Extrude to a height of 0.023438 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.023438,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Three small cylindrical holes with a diameter of 0.046875 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": 3,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Holes are centered and have specific padding from the edges",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": 0.242188,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Part is translated so that the base of the rectangle aligns with the origin in the Z-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to check the translation of the part"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a593545c43a65e58794e7f46192e7c6183acbd746c59627085fe414a9930765a",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has specific dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.40625,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Extrude to a height of 0.023438 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.023438,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Three small cylindrical holes with a diameter of 0.046875 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": 3,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Holes are centered and have specific padding from the edges",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": 0.242188,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Part is translated so that the base of the rectangle aligns with the origin in the Z-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to check the translation of the part"
+    }
+  ],
+  "lint_rejections": []
+}

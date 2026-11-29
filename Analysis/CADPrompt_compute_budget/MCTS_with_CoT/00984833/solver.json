@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Base rectangle parameters\nlength = 0.475652\nwidth_base = 0.049547\nheight = 0.317101\nwidth_top = 0.198188\n# Create base rectangle and extrude\nresult = cq.Workplane('XY').rect(length, width_base).extrude(height)\n# Create top (narrower) rectangle, centered on top face, and extrude\nresult = result.faces('>Z').workplane().rect(length, width_top).extrude(height)\n# Export the final solid\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

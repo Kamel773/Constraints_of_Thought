@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a U-shaped sketch with specified dimensions.",
+      "constraint": "width(horizontal_section) == 0.083333 \u2227 width(upright_columns) == 2 * width(horizontal_section) \u2227 aligned(upright_columns, horizontal_section)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the U-shaped sketch to form the inverted table.",
+      "constraint": "height(extrusion) == 0.475 \u2227 base_shape == U_shaped_sketch"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small circular hole at the center of the horizontal surface.",
+      "constraint": "diameter(hole) == 0.1375 \u2227 center(hole) == center(horizontal_surface) \u2227 normal(hole) == normal(horizontal_surface)"
+    }
+  ]
+}

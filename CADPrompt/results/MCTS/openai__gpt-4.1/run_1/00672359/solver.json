@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nsquare_side = 0.32592\nextrude_height = 0.023387\n\n# Start a 2D sketch on the XY plane\nsketch = (\n    cq.Workplane(\"XY\")\n    # Sketch the square\n    .polyline([\n        (0, 0),\n        (square_side, 0),\n        (square_side, square_side),\n        (0, square_side),\n        (0, 0)\n    ])\n    # Move to the top-left corner of the square\n    .moveTo(0, square_side)\n    # Sketch the right triangle attached to the top edge\n    .lineTo(square_side, square_side) # along top edge\n    .lineTo(0, square_side + square_side) # vertical leg up from top-left\n    .close()\n)\n\n# Extrude the profile\nsolid = sketch.extrude(extrude_height)\n\n# Export as STL\nsolid.val().exportStl(\"MCTS.stl\")\n"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq.reset()  # Reset the CadQuery workspace\n\n# Define the cylinder's dimensions\nheight = 0.48649\nradius = 0.75\n\ncylinder = (cq.Workplane(\"XY\")\n             .circle(radius)\n             .extrude(height))\n\n# Define the central circular cutout's dimensions\ncutout_diameter = 0.243243243243244\ncutout_radius = cutout_diameter / 2\n\ncutout = (cq.Workplane(\"XY\")\n           .circle(cutout_radius)\n           .extrude(height))\n\n# Perform a subtractive Boolean operation to remove the cutout from the cylinder\nresult = cylinder - cutout\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

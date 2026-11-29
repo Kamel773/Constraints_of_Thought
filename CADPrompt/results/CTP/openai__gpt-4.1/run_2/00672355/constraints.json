@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid composed of a base cylinder with diameter 0.95 and height 0.475, and a centered rectangular prism on top with width 0.76, length 0.7, and height 0.2375.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "rect_width",
+    "rect_length",
+    "rect_height",
+    "rect_extrude_height"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 0.95",
+    "cylinder_height = 0.475",
+    "cylinder_center = (0, 0, 0)",
+    "rect_width = 0.76",
+    "rect_length = 0.7",
+    "rect_height = 0.0275",
+    "rect_extrude_height = 0.2375",
+    "rect_centered_on_cylinder_top = True",
+    "rect_prism_base_plane = cylinder_top_face",
+    "rect_prism_center = (0, 0, cylinder_height)",
+    "rect_prism_extrude_direction = +Z"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

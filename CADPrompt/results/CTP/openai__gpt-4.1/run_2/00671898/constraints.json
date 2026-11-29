@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D solid by extruding a profile resembling three connected mountain peaks, defined by specific triangle peaks and troughs, with a total base length of 0.676776 units, base width of 0.20312 units, and extrusion depth of 0.75 units, then translate the solid along the x-axis by -0.349931 units.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "extrude_depth",
+    "translate_x",
+    "peak1_height",
+    "trough12_height",
+    "peak2_height",
+    "trough23_height",
+    "peak3_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.676776",
+    "base_width = 0.20312",
+    "extrude_depth = 0.75",
+    "translate_x = -0.349931",
+    "peak1_height = 0.102138",
+    "trough12_height = 0.059507",
+    "peak2_height = 0.135891",
+    "trough23_height = 0.05773",
+    "peak3_height = 0.089704",
+    "the front profile is a continuous polyline along the top, starting from the left base corner at (0,0), ascending to peak1 at (p1_x, peak1_height), descending to trough12 at (t12_x, trough12_height), ascending to peak2 at (p2_x, peak2_height), descending to trough23 at (t23_x, trough23_height), ascending to peak3 at (p3_x, peak3_height), and descending to the right base corner at (base_length, 0)",
+    "the bottom of the profile is a straight line segment from (base_length, 0) back to (0,0)",
+    "the base of all three triangles is colinear and coincident (shared base)",
+    "the center triangle is equilateral and positioned between trough12 and trough23, with its peak at peak2_height",
+    "the side triangles are acute-angled scalene triangles, formed by the segments from (0,0) to peak1, then to trough12 (left triangle), and from trough23 to peak3, then to (base_length,0) (right triangle)",
+    "the profile is extruded along the y-axis by base_width",
+    "the resulting solid is translated along the x-axis by translate_x"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

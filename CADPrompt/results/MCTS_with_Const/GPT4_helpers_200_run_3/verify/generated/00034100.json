@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a rectangular block with dimensions 0.47368 x 0.31579 x 0.75 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.47368,
+      0.31579,
+      0.75
+    ],
+    "measured": [
+      0.4736802000000001,
+      0.31579020000000013,
+      0.7500306921781739
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a circular hole with diameter 0.196206 units through the block.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The circular hole is centered above the midpoint of the rectangle.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.0047368,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.196206; found 0"
+  },
+  {
+    "id": 6,
+    "intent": "The top of the cylinder (hole) is positioned 0.146132 units below the top surface.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the Z-offset of a hole's top from the top surface."
+  },
+  {
+    "id": 7,
+    "intent": "Create a thin slit with width 0.007895 units extending from the top of the circular hole to the shorter edge.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the presence, width, or position of a slit feature."
+  },
+  {
+    "id": 8,
+    "intent": "The slit extends from the top surface to a depth of 0.196132 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the depth or vertical extent of a slit feature."
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer square base to establish the external boundaries of the frame.",
+      "constraint": "outer_length == 1.5 \u2227 outer_width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner square size by applying the inside padding on all sides.",
+      "constraint": "inner_length == outer_length - 2 * inside_padding \u2227 inner_width == outer_width - 2 * inside_padding"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the inner square cutout to form the frame opening.",
+      "constraint": "cutout_length == inner_length \u2227 cutout_width == inner_width \u2227 centered(cutout, outer_square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner cutout from the outer square to form the frame geometry.",
+      "constraint": "frame == outer_square \u2212 cutout"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting 2D frame to the specified height.",
+      "constraint": "extrusion_height == 0.00265"
+    }
+  ]
+}

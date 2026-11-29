@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the triangle\nlength = 1.5\nwidth = 0.73113\ndeep = 0.00472\n\n# Create a 2D triangle shape with the given dimensions\ntriangle = cq.Workplane(\"XY\").moveTo(-length/2, -width/2).lineTo(length/2, -width/2).lineTo(0, width/2).close()\n\n# Orient the triangle to have one angle facing upwards\noriented_triangle = triangle\n\n# Extrude the 2D triangle shape into a 3D object\nextruded_triangle = oriented_triangle.extrude(deep)\n\n# Center the 3D triangle object\ncentered_triangle = extruded_triangle\n\n# Export the solid object as an STL file\ncentered_triangle.val().exportStl(\"Const.stl\")"
+}

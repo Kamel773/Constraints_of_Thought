@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder to serve as the main body with specified height and outer diameter.",
+      "constraint": "type == cylinder \u2227 height == 0.09494 \u2227 diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a concentric cylindrical hole through the main cylinder with specified diameter and same height.",
+      "constraint": "type == cylinder \u2227 diameter == 0.93038 \u2227 height == 0.09494 \u2227 centered(main_body, hole)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the central hole from the main cylinder to form the final object.",
+      "constraint": "final_object == difference(main_body, hole)"
+    }
+  ]
+}

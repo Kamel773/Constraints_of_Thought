@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Define base and height\nbase = 1.04094\nheight = 0.465517\nthickness = 0.75\n\n# Create a right triangle sketch on the XY plane, base on X axis, height on Y axis, origin at (0,0)\ntriangle = (\n    cq.Workplane(\"XY\")\n    .polyline([\n        (0, 0),                # Origin\n        (base, 0),             # Base vertex\n        (0, height),           # Height vertex\n        (0, 0)                 # Close the triangle\n    ])\n    .close()\n)\n\n# Extrude the triangle along Z by the given thickness\nsolid = triangle.extrude(thickness)\n\n# Ensure the base is flush with the XY plane (it is already, since extrusion is along +Z from XY)\n\n# Export as STL\nsolid.val().exportStl(\"MCTS.stl\")\n"
+}

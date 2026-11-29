@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the points of the parallelogram",
+      "constraint": "point1 == (0.6147, 0) \u2227 point2 == (1.500795, 0) \u2227 point3 == (0.886095, 0.354438) \u2227 point4 == (0, 0.354438)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the parallelogram using the defined points",
+      "constraint": "parallelogram == polygon([point1, point2, point3, point4])"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the parallelogram to the specified height",
+      "constraint": "extruded_parallelogram == extrude(parallelogram, 0.425326)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the dimensions of the inner square",
+      "constraint": "square_width == 0.306589 \u2227 square_height ==0.25874"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the square shape",
+      "constraint": "square == rectangle(square_width, square_height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the square centrally within the parallelogram",
+      "constraint": "aligned(square, extruded_parallelogram) \u2227 centered(square, extruded_parallelogram)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Negatively extrude the square through the parallelogram",
+      "constraint": "hole == negative_extrude(square, 0.425326) \u2227 intersect(hole, extruded_parallelogram)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Combine the extruded parallelogram and the square hole",
+      "constraint": "final_object == subtract(extruded_parallelogram, hole)"
+    }
+  ]
+}

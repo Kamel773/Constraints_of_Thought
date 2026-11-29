@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangle as a flat plate with given dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.75 \u2227 height == 0.00195"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a smaller rectangle to serve as the extension.",
+      "constraint": "length == 0.281257 \u2227 width == 0.0625 \u2227 height == 0.00195"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the smaller rectangle such that its left edge touches the right edge of the main rectangle.",
+      "constraint": "left(small_rectangle) == right(main_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the smaller rectangle so its bottom edge is halfway up the height of the main rectangle.",
+      "constraint": "bottom(small_rectangle) == center_y(main_rectangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure both rectangles are coplanar on the same base (z=0).",
+      "constraint": "base_z(main_rectangle) == base_z(small_rectangle) == 0"
+    }
+  ]
+}

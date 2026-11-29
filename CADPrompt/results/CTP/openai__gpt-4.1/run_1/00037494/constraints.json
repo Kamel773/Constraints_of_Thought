@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular pipe by extruding a square of size outer_size by outer_size by pipe_length, then removing a centered square hole of size inner_size by inner_size extruded negatively by pipe_length.",
+  "state_parameters": [
+    "outer_size",
+    "inner_size",
+    "pipe_length",
+    "padding"
+  ],
+  "hard_constraints": [
+    "outer_size = 0.23077",
+    "padding = 0.023077",
+    "inner_size = outer_size - 2 * padding",
+    "pipe_length = 0.75",
+    "both squares are centered at the origin in the X-Z plane",
+    "extrusion direction is along the Y-axis",
+    "outer square is extruded by pipe_length along +Y",
+    "inner square is extruded by pipe_length along -Y",
+    "final object is a solid with a through hole"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

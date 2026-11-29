@@ -1,0 +1,42 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped solid with given length, width, and extrusion, and two overlapping extruded squares at the bottom corners.",
+  "state_parameters": [
+    "u_length",
+    "u_width",
+    "u_extrude_height",
+    "square_width",
+    "square_height",
+    "square_extrude_height",
+    "u_thickness",
+    "u_inner_gap",
+    "square_left_offset_x",
+    "square_left_offset_y",
+    "square_right_offset_x",
+    "square_right_offset_y"
+  ],
+  "hard_constraints": [
+    "u_length = 0.75",
+    "u_width = 0.199115",
+    "u_extrude_height = 0.165929",
+    "u_thickness = (u_width / 2)",
+    "u_inner_gap = u_length - 2 * u_thickness",
+    "U-shaped profile is a rectangle with a centered rectangular cutout along its length, leaving two legs of u_thickness on each side",
+    "U-shaped profile is drawn on the X-Y plane, centered at the origin",
+    "U-shaped profile is extruded along the Z-axis by u_extrude_height",
+    "square_width = 0.126106",
+    "square_height = 0.225664",
+    "square_extrude_height = 0.165929",
+    "square_left_offset_x = -u_length/2 + (square_width/2) - overlap",
+    "square_left_offset_y = -u_width/2 + (square_height/2) - overlap",
+    "square_right_offset_x = u_length/2 - (square_width/2) + overlap",
+    "square_right_offset_y = -u_width/2 + (square_height/2) - overlap",
+    "overlap is a small positive value (e.g., 0.01) ensuring squares slightly overlap U corners",
+    "Left square profile is a rectangle of (square_width x square_height) centered at (square_left_offset_x, square_left_offset_y) on the X-Y plane",
+    "Right square profile is a rectangle of (square_width x square_height) centered at (square_right_offset_x, square_right_offset_y) on the X-Y plane",
+    "Both squares are extruded along the Z-axis by square_extrude_height",
+    "Final object is the union of the extruded U-shape and both extruded squares"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

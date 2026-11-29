@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered solid consisting of a rectangular block surmounted by an inverted isosceles trapezoidal prism attached along one long edge, all extruded along the width.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "trap_long_base",
+    "trap_short_base",
+    "trap_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.525",
+    "rect_width = 0.75",
+    "rect_height = 0.1125",
+    "trap_long_base = rect_length",
+    "trap_short_base = 0.3",
+    "trap_height = rect_height",
+    "the rectangle is a box with dimensions: rect_length x rect_width x rect_height",
+    "trapezium is isosceles, with longer base trap_long_base and shorter base trap_short_base, height trap_height",
+    "trapezium is sketched such that trap_short_base is exactly attached and aligned to one long edge of the rectangle (along rect_length), with trapezium positioned so that its height projects away from the rectangle",
+    "both rectangle and trapezium are extruded together by rect_width along the width direction",
+    "the entire solid is centered along the width (rect_width) and length (rect_length) axes such that the bottom face of the rectangle lies on the XY plane and the extrusion is along the positive Z direction",
+    "the trapezium is translated as needed so its short base coincides with the rectangle\u2019s long edge and is aligned flush with the top face of the rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with three through cylindrical holes aligned along the height, positioned toward one side.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_spacing",
+    "hole_count",
+    "first_hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.016304",
+    "height = 1.22283",
+    "hole_diameter = 0.130435",
+    "hole_radius = hole_diameter / 2",
+    "hole_spacing = 0.195652",
+    "hole_count = 3",
+    "first_hole_offset = 0.433378",
+    "rectangular solid has dimensions length x width x height",
+    "holes are cylindrical and pass through the entire width (width direction)",
+    "holes are positioned such that their centers are located at x = first_hole_offset, x = first_hole_offset + hole_spacing, and x = first_hole_offset + 2*hole_spacing along the height direction, measured from the base",
+    "all holes are centered along the width (y = width/2)",
+    "all holes are aligned parallel to the width axis (y-axis)",
+    "holes are positioned at a fixed distance from the left edge (along the height direction)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

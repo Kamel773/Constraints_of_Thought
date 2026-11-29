@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch regular hexagon with side length 1.50001 centered at origin in XY plane; Extrude hexagon along +Z by 0.409382 to create hexagonal prism; Sketch square of side 0.867904 centered at origin in XY plane; Rotate square 45 degrees about Z axis; Move square sketch to z=0.409382; Extrude square along +Z by 0.272921 to create square prism on top of hexagonal base; Union both prisms to form single solid.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polygon(6, 2*1.50001*3**0.5/3).extrude(0.409382).union(cq.Workplane('XY').rect(0.867904, 0.867904).rotate((0,0,0),(0,0,1),45).translate((0,0,0.409382)).extrude(0.272921)); result.val().exportStl('CTP.stl')"
+}

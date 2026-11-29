@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid shape",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are the requested length, width, and height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.05964,
+        0.56859,
+        0.26362
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The cut-out has a length of 1/4th the original (0.206758 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.206758,
+      "reason": "No helper directly measures the cut-out's length as a feature; overall_dims only reports the whole part"
+    },
+    {
+      "id": 5,
+      "intent": "The cut-out has a height of 3/4th the original (0.186082 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.186082,
+      "reason": "No helper directly measures the cut-out's height as a feature; top_face_dims is not applicable"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ecf0a188d703e156e2309ba150110cd3062feed31f233614b4a0b4f259d8a15c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid shape",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are the requested length, width, and height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.05964,
+        0.56859,
+        0.26362
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The cut-out has a length of 1/4th the original (0.206758 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.206758,
+      "reason": "No helper directly measures the cut-out's length as a feature; overall_dims only reports the whole part"
+    },
+    {
+      "id": 5,
+      "intent": "The cut-out has a height of 3/4th the original (0.186082 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.186082,
+      "reason": "No helper directly measures the cut-out's height as a feature; top_face_dims is not applicable"
+    }
+  ],
+  "lint_rejections": []
+}

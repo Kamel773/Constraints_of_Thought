@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long rectangle with cylindrical holes",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 0.21429",
+    "width = 0.75",
+    "height = 0.21429",
+    "diameter = 0.05371",
+    "padding = 0.048699",
+    "radius = diameter/2",
+    "hole1_center_x = length/2 - padding - radius",
+    "hole1_center_y = width/2",
+    "hole1_center_z = height/2",
+    "hole2_center_x = length/2 + padding + radius",
+    "hole2_center_y = width/2",
+    "hole2_center_z = height/2",
+    "rectangle is centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

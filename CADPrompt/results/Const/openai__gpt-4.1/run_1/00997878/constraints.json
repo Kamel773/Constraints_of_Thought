@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangle for the cinder block face to set base dimensions.",
+      "constraint": "length == 0.448905 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Establish the height of the block so the width is approximately twice the height.",
+      "constraint": "height == 0.375 \u2227 width \u2248 2 \u00d7 height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the main rectangle on the XY plane for the base profile.",
+      "constraint": "sketch_on_plane == XY \u2227 rectangle(length, width)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define two symmetrical inner rectangular holes to create the hollow structure.",
+      "constraint": "hole_length == 0.328467 \u2227 hole_width == 0.229927 \u2227 holes.count == 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the holes have rounded corners for realistic cinder block appearance.",
+      "constraint": "hole_corner_radius > 0 \u2227 fillet_applied(holes)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Align holes symmetrically about the vertical (Y) centerline of the base rectangle.",
+      "constraint": "symmetric(holes, vertical_centerline(rectangle))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Set the spacing between the holes to 0.104015 units to match specifications.",
+      "constraint": "distance_between_holes == 0.104015"
+    },
+    {
+      "step_id": 8,
+      "intent": "Center the holes along the horizontal (X) axis for uniform edge margins.",
+      "constraint": "center(holes, along='X', within=rectangle)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Extrude the base rectangle (with holes) to create the 3D block.",
+      "constraint": "extrude_height == 0.136861"
+    },
+    {
+      "step_id": 10,
+      "intent": "Apply the holes as cutouts through the entire thickness of the block.",
+      "constraint": "cut_through_all(holes, block)"
+    }
+  ]
+}

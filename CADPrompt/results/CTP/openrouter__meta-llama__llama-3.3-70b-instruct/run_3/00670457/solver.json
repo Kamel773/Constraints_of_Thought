@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.051687 and width 0.120604, Sketch isosceles trapezium with base 0.051687 and top 0.051687, Attach trapezium to shorter edge of rectangle, Extrude combined shape to height 0.75",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.120604, 0.051687).extrude(0.75) + cq.Workplane().trap(0.051687, 0.051687, 0.120604, 0.120604).extrude(0.75); result.val().exportStl('CTP.stl')"
+}

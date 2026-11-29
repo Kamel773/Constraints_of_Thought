@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate for the L shape",
+      "constraint": "length == 0.75 \u2227 width == 0.75 \u2227 height == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the L shape by creating two rectangles",
+      "constraint": "rect1_length == 0.75 \u2227 rect1_width == 0.1875 \u2227 rect2_length == 0.75 \u2227 rect2_width == 0.5625"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the two rectangles to form the L shape",
+      "constraint": "aligned(rect1, rect2) \u2227 rect1_x == 0 \u2227 rect1_y == 0 \u2227 rect2_x == 0 \u2227 rect2_y == 0.1875"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the L shape to create the 3D object",
+      "constraint": "extruded_length == 0.1875 \u2227 extruded_width == 0.75 \u2227 extruded_height == 0.1875"
+    }
+  ]
+}

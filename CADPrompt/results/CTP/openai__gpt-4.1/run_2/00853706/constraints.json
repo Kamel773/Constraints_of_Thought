@@ -1,0 +1,38 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a stepped solid consisting of three stacked hexagonal prisms and a triangular prism, each smaller and slightly rotated from the one below, with precise side lengths and heights.",
+  "state_parameters": [
+    "hex1_side",
+    "hex1_height",
+    "hex2_side",
+    "hex2_height",
+    "hex3_side",
+    "hex3_height",
+    "tri_radius",
+    "tri_height",
+    "hex2_rotation",
+    "hex3_rotation",
+    "tri_rotation"
+  ],
+  "hard_constraints": [
+    "hex1_side = 1.15342",
+    "hex1_height = 0.249723",
+    "hex2_side = 0.865066",
+    "hex2_height = 0.199778",
+    "hex3_side = 0.576711",
+    "hex3_height = 0.099889",
+    "tri_radius = 0.228054",
+    "tri_height = 0.079911",
+    "hex1 profile is a regular hexagon centered at the origin on the XY plane, with one edge parallel to the X axis",
+    "extrude hex1 profile along +Z by hex1_height",
+    "hex2 profile is a regular hexagon centered at the origin, with side length hex2_side, rotated by hex2_rotation \u2260 0 degrees relative to hex1 (e.g., 10\u00b0)",
+    "extrude hex2 profile along +Z by hex2_height, starting from the top face of hex1",
+    "hex3 profile is a regular hexagon centered at the origin, with side length hex3_side, rotated by hex3_rotation \u2260 hex2_rotation and \u2260 0 degrees relative to hex2 (e.g., 20\u00b0)",
+    "extrude hex3 profile along +Z by hex3_height, starting from the top face of hex2",
+    "triangle profile is an equilateral triangle centered at the origin, with circumradius tri_radius, rotated by tri_rotation \u2260 hex3_rotation and \u2260 0 degrees relative to hex3 (e.g., 30\u00b0)",
+    "extrude triangle profile along +Z by tri_height, starting from the top face of hex3",
+    "no vertices of any upper shape align with the vertices of the shape immediately below (enforced by distinct nonzero rotations at each step)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

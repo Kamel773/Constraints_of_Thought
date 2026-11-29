@@ -1,0 +1,31 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular 3D object with specific dimensions and three small cylindrical holes",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "side_padding",
+    "width_padding",
+    "left_padding",
+    "right_padding"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.40625",
+    "height = 0.023438",
+    "hole_diameter = 0.046875",
+    "side_padding = 0.048699",
+    "width_padding = 0.039062",
+    "left_padding = 0.242188",
+    "right_padding = 0.242228",
+    "rectangle_center = (0, 0, height/2)",
+    "hole1_center = (left_padding + hole_diameter/2, width/2, 0)",
+    "hole2_center = (length - right_padding - hole_diameter/2, width/2 - width_padding, 0)",
+    "hole3_center = (length - right_padding - hole_diameter/2, width/2 + width_padding, 0)",
+    "hole_radius = hole_diameter/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

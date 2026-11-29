@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 0.00875, width 0.74801, and height 0.03125 units, and cut a rectangular pocket of width 0.1625 and height 0.0125 units, positioned 0.01875 units from the left edge and aligned to the bottom face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_width",
+    "cutout_height",
+    "cutout_offset_left"
+  ],
+  "hard_constraints": [
+    "length = 0.00875",
+    "width = 0.74801",
+    "height = 0.03125",
+    "cutout_width = 0.1625",
+    "cutout_height = 0.0125",
+    "cutout_offset_left = 0.01875",
+    "base solid is a rectangle of size length x width extruded by height along Z",
+    "cutout is a rectangle of size cutout_width x cutout_height, extruded through the height of the base",
+    "cutout bottom face is coplanar with the base bottom face",
+    "cutout left edge is offset cutout_offset_left from the left edge of the base",
+    "cutout is fully contained within the base"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

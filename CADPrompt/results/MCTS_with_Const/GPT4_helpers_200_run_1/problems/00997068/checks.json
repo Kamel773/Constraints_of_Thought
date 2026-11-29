@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular base with length 0.00875, width 0.74801, and height 0.03125 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.00875,
+        0.74801,
+        0.03125
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Add a small rectangular cutout with width 0.1625 and height 0.0125 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying a rectangular cutout or pocket"
+    },
+    {
+      "id": 3,
+      "intent": "Position the cutout 0.01875 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring offset of a non-circular cutout from an edge"
+    },
+    {
+      "id": 4,
+      "intent": "The cutout should be approximately 1/4th the length of the original shape",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check a feature's size as a fraction of the base length"
+    },
+    {
+      "id": 5,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "32bd78b202726bf030c3e4bcce5483cb63e7981df4ddec7bde581a90687fd7dc",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular base with length 0.00875, width 0.74801, and height 0.03125 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.00875,
+        0.74801,
+        0.03125
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Add a small rectangular cutout with width 0.1625 and height 0.0125 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying a rectangular cutout or pocket"
+    },
+    {
+      "id": 3,
+      "intent": "Position the cutout 0.01875 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring offset of a non-circular cutout from an edge"
+    },
+    {
+      "id": 4,
+      "intent": "The cutout should be approximately 1/4th the length of the original shape",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check a feature's size as a fraction of the base length"
+    },
+    {
+      "id": 5,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

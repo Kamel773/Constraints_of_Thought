@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").rect(0.46077, 0.75).extrude(0.048077); result = result.union(cq.Workplane("XY").transformed(rotate=(0, 0, 30)).rect(0.46077, 0.75).extrude(0.048077)); result = result.edges("<Z").fillet(0.01); result.val().exportStl("CoV.stl")

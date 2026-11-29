@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base cylinder to define the main body.",
+      "constraint": "cylinder.height == 1.5 \u2227 cylinder.diameter == 0.6"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a rectangular prism for the cutout with length about 1/4 cylinder diameter, width equal to cylinder diameter, and height about 1/5 cylinder height.",
+      "constraint": "cutout.length == 0.235 \u2227 cutout.width == 0.6 \u2227 cutout.height == 0.292"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cutout such that its bottom face coincides with the top face of the cylinder and it is centered left-to-right and front-to-back.",
+      "constraint": "aligned(center_xy, cutout, cylinder) \u2227 cutout.top == cylinder.top"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the rectangular cutout from the cylinder to form the final geometry.",
+      "constraint": "final_object == cylinder - cutout"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch with specified dimensions.",
+      "constraint": "width == 0.5 \u2227 height == 0.433013"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut out small right-angle triangles from each corner of the rectangle.",
+      "constraint": "\u2203 triangle1, triangle2, triangle3, triangle4: (isRightAngle(triangle1) \u2227 isRightAngle(triangle2) \u2227 isRightAngle(triangle3) \u2227 isRightAngle(triangle4)) \u2227 (corner(rectangle, triangle1) \u2227 corner(rectangle, triangle2) \u2227 corner(rectangle, triangle3) \u2227 corner(rectangle, triangle4))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the octagonal surface upwards by a small amount.",
+      "constraint": "extrusionHeight == 0.125 \u2227 baseShape == octagon"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw two large, regular hexagons on opposite ends of the octagonal surface.",
+      "constraint": "\u2203 hexagon1, hexagon2: (isRegularHexagon(hexagon1) \u2227 isRegularHexagon(hexagon2)) \u2227 (diameter(hexagon1) == 0.5 \u2227 diameter(hexagon2) == 0.5) \u2227 (aligned(hexagon1, octagon) \u2227 aligned(hexagon2, octagon)) \u2227 (symmetric(hexagon1, hexagon2, octagon))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the hexagons outwards to form two hexagonal columns.",
+      "constraint": "extrusionHeight == 0.75 \u2227 baseShape == hexagon"
+    }
+  ]
+}

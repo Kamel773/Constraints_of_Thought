@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The extruded parallelogram has a height of 0.425326 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.425326,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The square-shaped hole has a width of 0.306589 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the width of the square-shaped hole directly. However, we can measure the dimensions of the top face of the part which contains the hole."
+    },
+    {
+      "id": 5,
+      "intent": "The square-shaped hole has a length of 0.25874 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the square-shaped hole directly. However, we can measure the dimensions of the top face of the part which contains the hole."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The square-shaped hole is centrally aligned within the parallelogram.",
+        "helper": "hole_offset_from_top_center",
+        "args": {
+          "diameter": null
+        },
+        "expected": 0.01,
+        "reason": "Since the hole is square, we cannot use the diameter argument. However, we can still use this helper to check if the hole is centered by using a small value for the expected offset."
+      },
+      "reason": "Diameter must be positive"
+    },
+    {
+      "check": {
+        "id": 7,
+        "intent": "The square-shaped hole spans the entire height of the parallelogram.",
+        "helper": "through_hole",
+        "args": {
+          "diameter": null
+        },
+        "expected": true,
+        "reason": "Since the hole is square, we cannot use the diameter argument. However, we can still use this helper to check if the hole spans the entire height of the parallelogram."
+      },
+      "reason": "Diameter must be positive"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "a4890859dac3d431a1c90983e3961be116a5d8aa6194b5e0652a90f8f68c5429",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The extruded parallelogram has a height of 0.425326 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.425326,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The square-shaped hole has a width of 0.306589 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the width of the square-shaped hole directly. However, we can measure the dimensions of the top face of the part which contains the hole."
+    },
+    {
+      "id": 5,
+      "intent": "The square-shaped hole has a length of 0.25874 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the square-shaped hole directly. However, we can measure the dimensions of the top face of the part which contains the hole."
+    }
+  ],
+  "lint_rejections": []
+}

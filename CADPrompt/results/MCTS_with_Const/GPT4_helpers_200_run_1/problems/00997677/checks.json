@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base is a rectangle of 1.5 x 0.75 units extruded by 0.034954 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Each column is a rectangle of 0.35911 x 0.581568 units extruded by 0.699153 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.35911,
+        0.581568,
+        0.699153
+      ],
+      "reason": "No helper exists to directly verify the size and extrusion of two identical rectangular columns as features on the base."
+    },
+    {
+      "id": 5,
+      "intent": "Smaller rectangles are placed symmetrically at each end of the base with a margin of 0.055864 units from the edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying the margin and symmetric placement of features relative to the base."
+    },
+    {
+      "id": 6,
+      "intent": "The entire assembly is translated so that the base of the columns aligns with the bottom of the base rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying relative translation/alignment of multiple features."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a7b6df10db024366e9a9cf0ac26decd281418f285714a9910236c2d728c42e38",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base is a rectangle of 1.5 x 0.75 units extruded by 0.034954 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Each column is a rectangle of 0.35911 x 0.581568 units extruded by 0.699153 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.35911,
+        0.581568,
+        0.699153
+      ],
+      "reason": "No helper exists to directly verify the size and extrusion of two identical rectangular columns as features on the base."
+    },
+    {
+      "id": 5,
+      "intent": "Smaller rectangles are placed symmetrically at each end of the base with a margin of 0.055864 units from the edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying the margin and symmetric placement of features relative to the base."
+    },
+    {
+      "id": 6,
+      "intent": "The entire assembly is translated so that the base of the columns aligns with the bottom of the base rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying relative translation/alignment of multiple features."
+    }
+  ],
+  "lint_rejections": []
+}

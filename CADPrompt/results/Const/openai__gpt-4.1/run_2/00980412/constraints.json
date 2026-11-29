@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for the right-angled triangle to match the base and height requirements.",
+      "constraint": "triangle.base == 0.037173 \u2227 triangle.height == 0.759401 \u2227 triangle.type == 'right-angled'"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the outer profile of the right-angled triangle in the XY-plane.",
+      "constraint": "sketch.plane == 'XY' \u2227 sketch.profile == triangle.outer"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create an inner offset of the triangle to make it hollow, maintaining a consistent wall thickness.",
+      "constraint": "triangle_inner = offset(triangle.outer, distance=wall_thickness) \u2227 wall_thickness > 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner triangle from the outer to create a hollow triangular profile.",
+      "constraint": "triangle_hollow = difference(triangle.outer, triangle_inner)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the hollow triangular profile to the specified thickness to form the 3D rack.",
+      "constraint": "extrude(triangle_hollow, distance=0.015931)"
+    }
+  ]
+}

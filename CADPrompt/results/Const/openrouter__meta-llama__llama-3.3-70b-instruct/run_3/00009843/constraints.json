@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.40217 \u2227 width == 0.062517 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the first rectangle to create a 3D object.",
+      "constraint": "extruded(first_rectangle, height == 0.75)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the second rectangle on top of the first one with specified dimensions.",
+      "constraint": "length == 1.27174 \u2227 width == 0.103421 \u2227 height == 0.75 \u2227 aligned(top, first_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second rectangle to ensure its widths are slightly smaller than the first rectangle.",
+      "constraint": "width(second_rectangle) < width(first_rectangle) \u2227 aligned(left, first_rectangle) \u2227 aligned(right, first_rectangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create an isosceles trapezoid with specified base width, top width, height, and angle.",
+      "constraint": "base_width == 1.33696 \u2227 top_width < base_width \u2227 height == 0.75 \u2227 angle == 72"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the trapezoid on top of the second rectangle, ensuring its width is slightly longer than the second rectangle's width.",
+      "constraint": "width(trapezoid) > width(second_rectangle) \u2227 aligned(top, second_rectangle)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Combine all parts to form the final 3D object.",
+      "constraint": "combined(first_rectangle, second_rectangle, trapezoid)"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\ncyl_height = 0.468766\ndiameter = 1.31858\ncyl = cq.Workplane('XY').circle(diameter/2).extrude(cyl_height)\nprism_length = 1.5\nprism_width = 0.1875\nprism_height = 0.075\nprism_z = cyl_height/2 + prism_height/2\nprism = cq.Workplane('XY').box(prism_length, prism_width, prism_height).translate((0, 0, prism_z))\nresult = cyl.union(prism)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

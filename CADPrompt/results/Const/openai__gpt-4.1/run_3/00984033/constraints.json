@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular plate with specified dimensions as the base solid.",
+      "constraint": "length == 1.5 \u2227 width == 0.017559 \u2227 height == 0.546823"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the diameter for three identical circular holes.",
+      "constraint": "\u2200hole \u2208 Holes, diameter(hole) == 0.301003 \u2227 count(Holes) == 3"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the center of the first hole at a specific offset from the left and top edges (to set reference).",
+      "constraint": "center(hole1).x == left_edge + 0.446488 \u2227 center(hole1).y == top_edge - 0.050167"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the centers of all three holes along the length of the plate (X-axis), keeping constant Y-offset.",
+      "constraint": "\u2200i \u2208 {1,2,3}, center(hole_i).y == center(hole1).y \u2227 center(hole_{i+1}).x == center(hole_i).x + 0.301003 + 0.050167"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the three holes through the plate to create openings.",
+      "constraint": "\u2200hole \u2208 Holes, subtract(hole, plate)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire plate 180 degrees about the Z-axis to set final orientation.",
+      "constraint": "rotate(plate, axis=Z, angle=180\u00b0)"
+    }
+  ]
+}

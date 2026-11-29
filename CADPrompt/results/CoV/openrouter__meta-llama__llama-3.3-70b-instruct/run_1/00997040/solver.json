@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane, Step 2: Sketch a thin rectangle with length 0.75 and height 0.0018, Step 3: Sketch a square with side length 0.021 above the rectangle, Step 4: Sketch another square with side length 0.0192 above the first square, Step 5: Close the sketch to form a shape, Step 6: Extrude the sketch to a depth of 0.84 units",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.0018).extrude(0.021).union(cq.Workplane('XY').rect(0.021, 0.021).translate((0.75-0.021, 0.0018))).union(cq.Workplane('XY').rect(0.0192, 0.0192).translate((0.75-0.021, 0.0018+0.021))).extrude(0.84); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a 2D isosceles triangle profile with the specified base and height to serve as the cross-section.",
+      "constraint": "triangle.isosceles \u2227 base_length == 0.95149 \u2227 height == 0.15482"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the triangle in the XY plane with the base lying along the X-axis and the apex pointing in the positive Y direction.",
+      "constraint": "triangle.base \u2286 XY_plane \u2227 triangle.base.center == (0, 0, 0) \u2227 triangle.apex.y > triangle.base.y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the triangle profile along the Z-axis by the specified depth to create a 3D solid.",
+      "constraint": "extrude(profile=triangle, direction=Z_axis, distance=0.11183)"
+    }
+  ]
+}

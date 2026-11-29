@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch rectangle with width=0.40809 and length=0.70588 centered at (0,0) on the XY plane. 2. Extrude the rectangle upward by height=0.22059. 3. Select all vertical edges (parallel to Z axis). 4. Apply fillet with radius=0.08 to the vertical edges. 5. Translate the solid by (0,0,-0.22059/2) to center the base at the origin.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.40809, 0.70588, centered=True).extrude(0.22059).edges('|Z').fillet(0.08).translate((0,0,-0.22059/2)); result.val().exportStl('CTP.stl')"
+}

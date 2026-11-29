@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall part dimensions",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.5,
+      0.75
+    ],
+    "measured": [
+      0.7500002,
+      0.5000002,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face dimensions before the cutout",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.5
+    ],
+    "measured": [
+      0.5000002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cutout is 0.25 units in length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the cutout's length directly"
+  },
+  {
+    "id": 6,
+    "intent": "The cutout is 0.25 units in height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the cutout's height directly"
+  },
+  {
+    "id": 7,
+    "intent": "The depth of the cutout",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the cutout's depth directly"
+  }
+]

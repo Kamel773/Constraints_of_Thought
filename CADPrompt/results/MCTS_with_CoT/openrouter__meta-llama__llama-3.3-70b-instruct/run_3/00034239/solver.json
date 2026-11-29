@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a rectangular base with dimensions 1.5 units in length, 1.2 units in width, and 0.15 units in height.\nresult = cq.Workplane('XY').rect(1.5, 1.2).extrude(0.15)\n# Create a sketch for the large circular hole and two smaller circular holes on the center of the rectangular base\nhole1 = cq.Workplane('XY').circle(0.3375).extrude(-0.15)\nhole2 = cq.Workplane('XY').center(0.4635, 0).circle(0.0984).extrude(-0.15)\nhole3 = cq.Workplane('XY').center(-0.4635, 0).circle(0.0984).extrude(-0.15)\n# Extrude the large circular hole and two smaller circular holes through the rectangular base solid.\nresult = result.cut(hole1).cut(hole2).cut(hole3)\n# Export the final solid\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

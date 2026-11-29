@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single short rectangular pipe",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Model must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Pipe has a length of 0.1875 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      0.1875,
+      0.1875,
+      0.75
+    ],
+    "measured": [
+      0.18750020000000006,
+      0.7500002,
+      0.18750020000000014
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Pipe has an internal padding of 0.014063 units on all sides",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for measuring wall thickness or internal padding on all sides of a rectangular pipe."
+  },
+  {
+    "id": 7,
+    "intent": "Pipe is rotated 90 degrees around the x-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for verifying orientation or rotation of the part."
+  }
+]

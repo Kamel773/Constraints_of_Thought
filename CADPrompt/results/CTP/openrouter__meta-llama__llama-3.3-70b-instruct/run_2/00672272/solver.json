@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.647727 and width 0.051136, Extrude to height 0.025568, Sketch square of side 0.040483, Extrude to height 0.008523, Position two squares centered on shorter edges of rectangle symmetrically, Union all solids",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.647727, 0.051136).extrude(0.025568).union(cq.Workplane('XY').rect(0.040483, 0.040483).extrude(0.008523).translate((0.303682, 0.025568, 0))).union(cq.Workplane('XY').rect(0.040483, 0.040483).extrude(0.008523).translate((0.303682, -0.025568, 0))); result.val().exportStl('CTP.stl')"
+}

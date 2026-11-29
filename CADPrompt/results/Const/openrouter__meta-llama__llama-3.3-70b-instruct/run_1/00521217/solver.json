@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\nd = 0.059646  # diameter of the large cylinder\nh = 0.750036  # height of the large cylinder\n\n# Create the large cylinder\nlarge_cylinder = cq.Workplane(\"XY\").circle(d/2).extrude(h)\n\n# Create the smaller cylinder\nsmall_d = d / 2  # diameter of the smaller cylinder\nsmall_h = h * 5  # height of the smaller cylinder\nsmall_cylinder = cq.Workplane(\"XY\").circle(small_d/2).extrude(small_h)\n\n# Position the smaller cylinder at the bottom of the large cylinder\ncombined = large_cylinder.union(small_cylinder.translate(cq.Vector(0, 0, -small_h)))\n\n# Export the combined object as an STL file\ncombined.val().exportStl(\"Const.stl\")"
+}

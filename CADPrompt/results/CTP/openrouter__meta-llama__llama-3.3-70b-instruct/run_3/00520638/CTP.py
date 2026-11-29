@@ -1,0 +1,3 @@
+import cadquery as cq
+
+cq.Workplane().rect(1.10769, 0.474725).extrude(0.18989).faces().fillet(0.01).workplane(offset=0.18989).circle(0.553845 / 2).extrude(0.474725).workplane(offset=0.6623625).rect(0.553845, 0.553845).extrude(0.2373625).workplane(offset=-0.2373625).circle(0.1).extrude(0.474725).workplane(offset=-0.2373625).rect(0.194358, 0.194358).extrude(0.18989).workplane().polyline([(0, 0.316484), (-0.056, 0.483119), (0.553845, 0.613244), (0.553845, 0.434708)]).close().extrude(0.474725, both=True).combine().val().exportStl('CTP.stl')

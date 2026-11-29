@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a square with dimensions 1.3125 inches by 1.3125 inches",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.3125,
+        1.3125
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the square to a height of 0.0625 inches",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.0625
+    },
+    {
+      "id": 3,
+      "intent": "Create four tiny circular holes, each with a diameter of 0.05 inches, near the corners",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05
+      },
+      "expected": 4
+    },
+    {
+      "id": 4,
+      "intent": "Create a hollow cylinder with an outer diameter of 1 inch",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.0
+    },
+    {
+      "id": 5,
+      "intent": "Create a hollow cylinder with an inner diameter of 0.9375 inches",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.9375
+    },
+    {
+      "id": 6,
+      "intent": "Extrude the hollow cylinder to a height of 0.6875 inches",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.6875
+    },
+    {
+      "id": 7,
+      "intent": "Position this cylinder so that it intersects the square in the middle and extends through it",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 1.0
+      },
+      "expected": 0.013125
+    },
+    {
+      "id": 8,
+      "intent": "The entire assembly should be translated slightly in the Z-axis by approximately 0.03125 inches",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the absolute Z position or translation of the whole part"
+    },
+    {
+      "id": 9,
+      "intent": "The assembly should be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "The model should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f4e81e1a009af268129f9e27f0ea6a868df7c5bf11260597e6c64b332d3aaa62",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a square with dimensions 1.3125 inches by 1.3125 inches",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.3125,
+        1.3125
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the square to a height of 0.0625 inches",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.0625
+    },
+    {
+      "id": 3,
+      "intent": "Create four tiny circular holes, each with a diameter of 0.05 inches, near the corners",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05
+      },
+      "expected": 4
+    },
+    {
+      "id": 4,
+      "intent": "Create a hollow cylinder with an outer diameter of 1 inch",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.0
+    },
+    {
+      "id": 5,
+      "intent": "Create a hollow cylinder with an inner diameter of 0.9375 inches",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.9375
+    },
+    {
+      "id": 6,
+      "intent": "Extrude the hollow cylinder to a height of 0.6875 inches",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.6875
+    },
+    {
+      "id": 7,
+      "intent": "Position this cylinder so that it intersects the square in the middle and extends through it",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 1.0
+      },
+      "expected": 0.013125
+    },
+    {
+      "id": 8,
+      "intent": "The entire assembly should be translated slightly in the Z-axis by approximately 0.03125 inches",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the absolute Z position or translation of the whole part"
+    },
+    {
+      "id": 9,
+      "intent": "The assembly should be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "The model should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

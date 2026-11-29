@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length, width width, and height height, and four square through cutouts at each corner with side cutout_size and depth equal to height.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_size"
+  ],
+  "hard_constraints": [
+    "length = 0.333015",
+    "width = 0.908225",
+    "height = 0.006055",
+    "cutout_size = 0.090822",
+    "main solid is a rectangle of length x width x height, centered at origin",
+    "each cutout is a square prism of cutout_size x cutout_size x height",
+    "cutouts are positioned at each corner of the rectangle so that their outer edges coincide with the outer edges of the rectangle",
+    "all cutouts fully penetrate the height of the rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

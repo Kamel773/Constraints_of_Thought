@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "create a long and thin cylinder with diameter 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "create a long and thin cylinder with height 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "create three circular holes within the cylinder, each with diameter 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "the model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "the model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "hole positions: specific placements at 0.004167 units, 0.123228 units, and 0.06399 units from the respective edges of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures distance from hole edge to cylinder edge; hole_offset_from_top_center only checks centering."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2b21ec9ff4223fd8bd958d4d0daa45ab2cde41de1783fc53034290802772e64e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "create a long and thin cylinder with diameter 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "create a long and thin cylinder with height 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "create three circular holes within the cylinder, each with diameter 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "the model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "the model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "hole positions: specific placements at 0.004167 units, 0.123228 units, and 0.06399 units from the respective edges of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures distance from hole edge to cylinder edge; hole_offset_from_top_center only checks centering."
+    }
+  ],
+  "lint_rejections": []
+}

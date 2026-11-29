@@ -1,0 +1,17 @@
+{
+  "prompt_tokens": 17096,
+  "completion_tokens": 2319,
+  "total_tokens": 19415,
+  "api_calls": 32,
+  "wall_clock_time": 86.27873804100003,
+  "rollouts_completed": 7,
+  "rollout_budget": 7,
+  "top_k": 2,
+  "step_max_tokens": 2000,
+  "evaluation_max_tokens": 5000,
+  "code_max_tokens": 3000,
+  "fix_max_tokens": 4000,
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "Traceback (most recent call last):\n  File \"/Users//Desktop/TMLR/CADPrompt/results/MCTS_with_CoT/openrouter__meta-llama__llama-3.3-70b-instruct/run_1/00985482/MCTS_with_CoT.py\", line 1, in <module>\n    import cadquery as cq; length = 0.75; width = 0.340821; height = 0.031444; right_margin = 0.16366; left_margin = 0.117823; offset = 0.047166; trapezoid_sketch = cq.Sketch().segment((0, 0), (length, 0)).segment((length, 0), (length, width)).segment((length, width), (0, width)).segment((0, width), (0, 0), 'closed'); trapezoid_solid = cq.Workplane('XY').placeSketch(trapezoid_sketch).extrude(height); hole_sketch = cq.Sketch().segment((offset, offset), (length - offset, offset)).segment((length - offset, offset), (length - offset, width - offset)).segment((length - offset, width - offset), (offset, width - offset)).segment((offset, width - offset), (offset, offset), 'closed'); hole_solid = cq.Workplane('XY').placeSketch(hole_sketch).extrude(height); result = trapezoid_solid.cut(hole_solid); result.val().exportStl(\"MCTS_with_CoT.stl\")\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 3135, in extrude\n    r = self._extrude(until, both=both, taper=taper, upToFace=None)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 3792, in _extrude\n    faces = self._getFaces()\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 3723, in _getFaces\n    rv.extend(wiresToFaces(self.ctx.popPendingWires()))\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 117, in popPendingWires\n    raise ValueError(\"No pending wires present\")\nValueError: No pending wires present\n"
+}

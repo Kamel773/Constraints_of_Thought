@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single cylindrical ring part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Ring has a height of 0.00656 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00656
+    },
+    {
+      "id": 4,
+      "intent": "Ring has an outer diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 5,
+      "intent": "Ring has a central hole with a diameter of 1.093082 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Hole is centered in the ring",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 7,
+      "intent": "Ring is extruded along the x-axis and positioned so center aligns with midpoint of its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper is available to verify orientation or specific axis alignment"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2877626ab06d49f4aa53e28ec52f744889337737f4e517c36d2cad3707c765f5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single cylindrical ring part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Ring has a height of 0.00656 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00656
+    },
+    {
+      "id": 4,
+      "intent": "Ring has an outer diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 5,
+      "intent": "Ring has a central hole with a diameter of 1.093082 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Hole is centered in the ring",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 7,
+      "intent": "Ring is extruded along the x-axis and positioned so center aligns with midpoint of its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper is available to verify orientation or specific axis alignment"
+    }
+  ],
+  "lint_rejections": []
+}

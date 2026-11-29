@@ -1,0 +1,25 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid by combining a cylinder (diameter 0.95, height 0.475) with a centered thin rectangular prism (width 0.76, length 0.7, height 0.2375) on the cylinder's top face",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_height",
+    "rect_width",
+    "rect_length",
+    "rect_height"
+  ],
+  "hard_constraints": [
+    "cyl_diameter = 0.95",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_height = 0.475",
+    "cylinder base is centered at origin in XY plane",
+    "rectangle is centered on top face of cylinder",
+    "rect_width = 0.76",
+    "rect_length = 0.7",
+    "rect_height = 0.2375",
+    "rectangle bottom face is coplanar with top face of cylinder",
+    "rectangle's length and width are oriented along X and Y axes respectively"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

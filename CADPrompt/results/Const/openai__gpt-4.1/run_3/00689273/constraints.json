@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main body of the whistle as a short, wide cylinder, serving as the base shape.",
+      "constraint": "cylinder(diameter == 0.651607 \u2227 height == 0.325804)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a rectangular block to represent the raised mouthpiece or extension, ensuring its width is narrow, its height is very short, and its length is longer than the cylinder's diameter.",
+      "constraint": "block(width == 0.201998 \u2227 height == 0.065161 \u2227 length == 0.839006)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the rectangular block so that its width is centered along the cylinder's X-axis and its length is oriented to extrude outward starting from the top, center of the curved surface.",
+      "constraint": "centered(block.width, cylinder.x) \u2227 centered(block.length, direction == cylinder.y) \u2227 block.base_contact(cylinder.top_surface)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Raise the rectangular block slightly above the top surface of the cylinder to create a margin, making the block appear attached and slightly elevated.",
+      "constraint": "block.bottom_face.offset_above(cylinder.top_surface, offset > 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the cylinder and the rectangular block into a single solid to form the whistle shape.",
+      "constraint": "union(cylinder, block)"
+    }
+  ]
+}

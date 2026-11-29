@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangle with dimensions 1.40217 units in length, 0.062517 units in width, and 0.75 units in height, and extrude it.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the base rectangle's individual dimensions; overall_dims is only for the whole part."
+    },
+    {
+      "id": 2,
+      "intent": "Create another rectangle on top of the first one with dimensions 1.27174 units in length, 0.103421 units in width, and 0.75 units in height, ensuring that the widths on the left and right sides are slightly smaller than the first rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual step or feature rectangle dimensions except top_face_dims, which is reserved for the topmost feature."
+    },
+    {
+      "id": 4,
+      "intent": "Position the trapezoid such that its width is slightly longer than the width of the second rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the relative widths of non-top faces or compares feature widths."
+    },
+    {
+      "id": 5,
+      "intent": "The object consists of a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The object is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "Create a vertically opposite isosceles trapezoid on top of the second rectangle, with a base width of 1.33696 units, a top width slightly smaller than the base, a height of 0.75 units, and an angle of 72 degrees.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          1.33696,
+          "slightly less than 1.33696"
+        ],
+        "reason": "The top face is the (smaller) top of the isosceles trapezoid; base is 1.33696, top is slightly smaller."
+      },
+      "reason": "Invalid expected value for top_face_dims: [1.33696, 'slightly less than 1.33696']"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "88f0894f6081a2cba6fcc388d65983e2d36978e206f63ee27fb4e9b40ecf76f4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangle with dimensions 1.40217 units in length, 0.062517 units in width, and 0.75 units in height, and extrude it.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the base rectangle's individual dimensions; overall_dims is only for the whole part."
+    },
+    {
+      "id": 2,
+      "intent": "Create another rectangle on top of the first one with dimensions 1.27174 units in length, 0.103421 units in width, and 0.75 units in height, ensuring that the widths on the left and right sides are slightly smaller than the first rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual step or feature rectangle dimensions except top_face_dims, which is reserved for the topmost feature."
+    },
+    {
+      "id": 4,
+      "intent": "Position the trapezoid such that its width is slightly longer than the width of the second rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the relative widths of non-top faces or compares feature widths."
+    },
+    {
+      "id": 5,
+      "intent": "The object consists of a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The object is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified length, width, and height.",
+      "constraint": "length(base) == 1.5 \u2227 width(base) == 1.2 \u2227 height(base) == 0.147638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut a centered rectangular hollow from the top face of the base.",
+      "constraint": "length(hollow) == 0.975 \u2227 width(hollow) == 0.675 \u2227 depth(hollow) == 0.11811 \u2227 center(hollow) == center(base) \u2227 hollow \u2282 base"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a second rectangle on top of the base, centered, with given dimensions.",
+      "constraint": "length(top_rect) == 1.25274 \u2227 width(top_rect) == 0.982742 \u2227 height(top_rect) == 0.041339 \u2227 center(top_rect) == center(base) \u2227 bottom_face(top_rect) == top_face(base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place a third rectangle on top of the second rectangle, offset from one end and side by specified distances.",
+      "constraint": "length(small_rect) == 0.059055 \u2227 width(small_rect) == 0.11811 \u2227 height(small_rect) == 0.088583 \u2227 bottom_face(small_rect) == top_face(top_rect) \u2227 x_offset(small_rect, top_rect) == 0.390573 \u2227 y_offset(small_rect, top_rect) == 0.314204"
+    },
+    {
+      "step_id": 5,
+      "intent": "Mirror the third rectangle to the opposite side of the second rectangle, maintaining equal offsets from edges.",
+      "constraint": "mirror(small_rect, axis=Y, about=center(top_rect)) \u2227 x_offset(mirrored_small_rect, top_rect) == 0.390573 \u2227 y_offset(mirrored_small_rect, top_rect) == 0.314204"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire assembly so that the base is centered vertically at its half height.",
+      "constraint": "center_z(base) == height(base)/2 \u2227 all_parts_translated_equally_z"
+    }
+  ]
+}

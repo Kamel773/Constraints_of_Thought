@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "U-shaped base has a length of 0.75 units and width of 0.3 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying the length and width of an internal U-shaped base feature"
+  },
+  {
+    "id": 4,
+    "intent": "Extrusion height of base is 0.15 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.15,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 6,
+    "intent": "Closing rectangle is wider than U's width by 0.45 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring width difference between two connected features"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a thin rectangle for the side profile of the object.",
+      "constraint": "length == 0.75 \u2227 height == 0.0018 \u2227 width == 0.042"
+    },
+    {
+      "step_id": 2,
+      "intent": "Determine the dimensions and position of the first square on top of the rectangle.",
+      "constraint": "square_side_length == 0.021 \u2227 aligned(square_bottom_right, rectangle_top_right) \u2227 aligned(square_bottom_left, rectangle_center_vertical)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the dimensions and position of the second square above the first square.",
+      "constraint": "second_square_side_length == 0.0192 \u2227 aligned(second_square_bottom_right, first_square_top_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the sketch forms a closed shape by connecting the squares and rectangle appropriately.",
+      "constraint": "connected(rectangle, first_square) \u2227 connected(first_square, second_square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the front profile to the specified depth to complete the 3D object.",
+      "constraint": "extrusion_depth == 0.84 \u2227 extruded_shape == closed_sketch"
+    }
+  ]
+}

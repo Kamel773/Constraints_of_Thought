@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a right triangle in the XY plane with specified base and height to define the 2D profile.",
+      "constraint": "right_triangle(base == 1.04094 \u2227 height == 0.465517 \u2227 hypotenuse == sqrt(base^2 + height^2))"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the orientation so that the base of the triangle lies along the X-axis and the height rises along the Y-axis from the origin.",
+      "constraint": "vertex_A == (0, 0) \u2227 vertex_B == (1.04094, 0) \u2227 vertex_C == (0, 0.465517)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the 2D right triangle shape along the Z-axis to add thickness and create a 3D solid.",
+      "constraint": "extrude(profile == right_triangle, distance == 0.75, direction == positive_Z)"
+    }
+  ]
+}

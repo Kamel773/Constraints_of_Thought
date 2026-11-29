@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The trapezoid base length is 1.49593 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.49593,
+      "reason": "No helper exists to directly measure the length of the base edge of a trapezoid."
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoid top length is 0.910569 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.910569,
+        0.589754
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The trapezoid height is 0.382114 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.382114,
+      "reason": "No helper exists to measure the height between the base and top of a trapezoidal face."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezoidal face is shifted along the x-axis by 0.026423 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.026423,
+      "reason": "No helper exists to measure the offset of the center of a face relative to the part's origin or axis."
+    },
+    {
+      "id": 7,
+      "intent": "The prism is extruded to a width of 0.589754 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.589754,
+      "reason": "No helper exists to directly measure the extrusion width (thickness) of a prism that is not a rectangle."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "94079609ef864a92e6e41b47ce3498c75fe1e03435bc41ea6551912b092c1e75",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The trapezoid base length is 1.49593 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.49593,
+      "reason": "No helper exists to directly measure the length of the base edge of a trapezoid."
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoid top length is 0.910569 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.910569,
+        0.589754
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The trapezoid height is 0.382114 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.382114,
+      "reason": "No helper exists to measure the height between the base and top of a trapezoidal face."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezoidal face is shifted along the x-axis by 0.026423 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.026423,
+      "reason": "No helper exists to measure the offset of the center of a face relative to the part's origin or axis."
+    },
+    {
+      "id": 7,
+      "intent": "The prism is extruded to a width of 0.589754 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.589754,
+      "reason": "No helper exists to directly measure the extrusion width (thickness) of a prism that is not a rectangle."
+    }
+  ],
+  "lint_rejections": []
+}

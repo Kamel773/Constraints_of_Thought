@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a sketch of a circle with a specific diameter",
+      "constraint": "diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle vertically to form a solid cylinder",
+      "constraint": "height == 0.113636 \u2227 aligned(cylinder, vertical_axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a circular hole at the center of the cylinder",
+      "constraint": "hole_diameter == 0.738636 \u2227 centered(hole, cylinder) \u2227 aligned(hole, vertical_axis)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extend the hole through the entire height of the cylinder",
+      "constraint": "hole_height == 0.113636 \u2227 coincident(hole_bottom, cylinder_bottom) \u2227 coincident(hole_top, cylinder_top)"
+    }
+  ]
+}

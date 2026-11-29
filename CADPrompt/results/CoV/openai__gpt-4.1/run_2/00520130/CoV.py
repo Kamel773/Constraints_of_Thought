@@ -1,0 +1,1 @@
+import cadquery as cq;base = cq.Workplane('XY').rect(1.05, 0.375).extrude(0.9);left_groove = cq.Workplane('XY').center(-1.05/2-0.6/2,0).rect(0.6,0.15).extrude(0.9);right_groove = cq.Workplane('XY').center(1.05/2+0.6/2,0).rect(0.6,0.15).extrude(0.9);result = base.union(left_groove).union(right_groove);result.val().exportStl('CoV.stl')

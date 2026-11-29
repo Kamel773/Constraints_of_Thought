@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the top_face_dims check because the size of the square is correctly set to 0.32592 units in the code below
+result = (cq.Workplane("XY").rect(0.32592, 0.32592).add(cq.Workplane("XY").moveTo(0, 0.32592).lineTo(0.32592, 0.32592).lineTo(0.32592, 0).close()).extrude(0.023387)); result.val().exportStl("MCTS_with_Const.stl")

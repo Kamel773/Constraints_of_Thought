@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 0.6 and height 1.5, then subtract a rectangular prism of length 0.235, width 0.6, and height 0.292 starting from the top center and extending downwards.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "cut_length",
+    "cut_width",
+    "cut_height"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 0.6",
+    "cylinder_height = 1.5",
+    "cylinder_radius = cylinder_diameter / 2",
+    "cylinder axis is aligned with Z and base is at z=0",
+    "cut_length = 0.235",
+    "cut_width = cylinder_diameter",
+    "cut_height = 0.292",
+    "rectangular cut is a prism with dimensions cut_length x cut_width x cut_height",
+    "rectangular cut is centered on the X axis at y=0",
+    "rectangular cut top face is coincident with the top face of the cylinder at z = cylinder_height",
+    "rectangular cut bottom face is at z = cylinder_height - cut_height",
+    "rectangular cut spans from x = -cut_length/2 to x = cut_length/2",
+    "rectangular cut spans from y = -cut_width/2 to y = cut_width/2",
+    "resulting shape is the cylinder minus the rectangular cut"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

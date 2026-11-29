@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.153061 \u2227 height == 0.918367"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a smaller rectangle on top of the base, centered horizontally and vertically.",
+      "constraint": "sketch_plane == top_face(base) \u2227 center(smaller_rectangle) == center(base) \u2227 length == 1.43878 \u2227 width == 0.841837"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the smaller rectangle upwards to form the top tier.",
+      "constraint": "extrude(smaller_rectangle, direction == +Z, distance == 0.229592)"
+    }
+  ]
+}

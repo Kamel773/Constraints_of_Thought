@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a cylinder with a height of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.75,
+    "measured": [
+      0.7501660692685366,
+      0.7501553099926768
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a cylinder with an outer diameter of 0.533654 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.533654,
+    "measured": [
+      0.533654,
+      0.533654,
+      0.499038,
+      0.499038
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Create a cylinder with a wall thickness of 0.017308 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to directly measure wall thickness"
+  },
+  {
+    "id": 7,
+    "intent": "Create a tiny hollow circle in the middle of the bottom circle with a diameter of 0.090144 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.090144,
+    "measured": [
+      0.533654,
+      0.533654,
+      0.499038,
+      0.499038
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Create a tiny hollow circle with a depth of 0.034616 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.034616,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid star-shaped object by sketching a closed polyline through 11 specified (x, y) coordinates, extruding the resulting face by height extrusion_height, and scaling the entire solid uniformly by scale_factor.",
+  "state_parameters": [
+    "star_points",
+    "extrusion_height",
+    "scale_factor"
+  ],
+  "hard_constraints": [
+    "star_points = [(0, 0.07722659), (0.01489577, 0.03904715), (0.07129721, 0.03904715), (0.01778815, 0.01070181), (0.05105054, -0.0378901), (0, -0.0083879), (-0.0539429, -0.03470857), (-0.02183747, 0.006074), (-0.07071871, 0.02429601), (-0.01865585, 0.036444), (0.0, 0.0772265)]",
+    "Polyline must pass through all star_points in the given order and be closed (last point reconnects to first)",
+    "The resulting closed profile must be planar and lie on the XY plane, centered at the origin",
+    "extrusion_height = 0.0634998086654784",
+    "Extrude the closed profile along the positive Z axis by extrusion_height to create a solid",
+    "scale_factor = 9.711714302145034",
+    "Uniformly scale the entire solid by scale_factor about the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a closed planar profile composed of three connected triangles (two acute-angled scalene triangles on the sides and one equilateral triangle in the center), whose base is 0.676776 units long and 0.20312 units wide, with specified peak and trough heights, and translate the resulting solid along the x-axis by -0.349931 units.",
+  "state_parameters": [
+    "base_total_length",
+    "base_width",
+    "peak1_height",
+    "trough1_height",
+    "peak2_height",
+    "trough2_height",
+    "peak3_height",
+    "extrude_depth",
+    "translate_x"
+  ],
+  "hard_constraints": [
+    "base_total_length = 0.676776",
+    "base_width = 0.20312",
+    "peak1_height = 0.102138",
+    "trough1_height = 0.059507",
+    "peak2_height = 0.135891",
+    "trough2_height = 0.05773",
+    "peak3_height = 0.089704",
+    "extrude_depth = 0.75",
+    "translate_x = -0.349931",
+    "The 2D profile is constructed as a closed polyline with these ordered vertices (x, y): (0, 0), (x1, 0), (x2, 0), (x1, peak1_height), (x2, trough1_height), (x3, peak2_height), (x4, trough2_height), (x5, peak3_height), (base_total_length, 0), (base_total_length, base_width), (0, base_width), (0, 0), where x1 to x5 are chosen such that the base is split into three segments for the three triangles, and each triangle's peak/trough is vertically above its base segment junction.",
+    "The center triangle is equilateral, i.e., its base segment and height correspond to an equilateral triangle.",
+    "The two side triangles are acute-angled scalene triangles, each defined by their respective base segments and peak/trough heights.",
+    "The profile is extruded perpendicular to its plane by extrude_depth.",
+    "The resulting solid is translated by translate_x along the x-axis."
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

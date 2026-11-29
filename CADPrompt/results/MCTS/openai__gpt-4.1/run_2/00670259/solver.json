@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Constants (meters)\nouter_width = 0.06\nouter_length = 0.06\npadding = 0.0045\nextrude_height = 0.75\ninner_width = outer_width - 2 * padding\ninner_length = outer_length - 2 * padding\n\n# Create the outer rectangle on XY plane\npipe = (\n    cq.Workplane(\"XY\")\n    .rect(outer_width, outer_length)\n    .rect(inner_width, inner_length)\n    .extrude(extrude_height)\n)\n\n# Export as STL\npipe.val().exportStl(\"MCTS.stl\")\n"
+}

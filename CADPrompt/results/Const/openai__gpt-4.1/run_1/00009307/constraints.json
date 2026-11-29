@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the tabletop as a rectangular box with specified dimensions.",
+      "constraint": "length(tabletop) == 1.5 \u2227 width(tabletop) == 0.32143 \u2227 height(tabletop) == 0.064286"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the tabletop so its bottom face is at z = 0.",
+      "constraint": "min_z(tabletop) == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a left leg as a rectangular box with the required dimensions.",
+      "constraint": "length(leg) == 0.064286 \u2227 width(leg) == 0.32143 \u2227 height(leg) == 0.47129"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the left leg so its top face touches the bottom of the tabletop and its center is 1/3 of the tabletop's length from the left edge.",
+      "constraint": "top_face_z(leg) == min_z(tabletop) \u2227 center_x(leg) == min_x(tabletop) + (1/3)*length(tabletop)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align the left leg's width and depth with the tabletop.",
+      "constraint": "center_y(leg) == center_y(tabletop)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a right leg identical in size to the left leg.",
+      "constraint": "dimensions(right_leg) == dimensions(leg)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the right leg so its top face touches the bottom of the tabletop and its center is 1/3 of the tabletop's length from the right edge.",
+      "constraint": "top_face_z(right_leg) == min_z(tabletop) \u2227 center_x(right_leg) == max_x(tabletop) - (1/3)*length(tabletop)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Align the right leg's width and depth with the tabletop.",
+      "constraint": "center_y(right_leg) == center_y(tabletop)"
+    }
+  ]
+}

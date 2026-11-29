@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a thin base rectangle to define the primary length and minimal height of the profile.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.height == 0.0018"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the rectangle width as specified for referencing other features.",
+      "constraint": "rectangle.width == 0.042"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a square on top of the base rectangle with side length equal to half the rectangle's width.",
+      "constraint": "square1.side == 0.021 \u2227 square1.bottom == rectangle.top"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the bottom right corner of the square to the top right corner of the rectangle.",
+      "constraint": "square1.bottom_right == rectangle.top_right"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align the bottom left corner of the square to the vertical line through the center of the rectangle.",
+      "constraint": "square1.bottom_left.x == rectangle.center.x \u2227 square1.bottom_left.y == rectangle.top.y"
+    },
+    {
+      "step_id": 6,
+      "intent": "Sketch a second, slightly smaller square above the first square with side length 0.0192 units.",
+      "constraint": "square2.side == 0.0192 \u2227 square2.bottom == square1.top"
+    },
+    {
+      "step_id": 7,
+      "intent": "Align the bottom right corner of the second square to the top right corner of the first square.",
+      "constraint": "square2.bottom_right == square1.top_right"
+    },
+    {
+      "step_id": 8,
+      "intent": "Ensure the profile is a single closed shape by connecting all adjacent vertices of the rectangle and squares in sequence.",
+      "constraint": "closed_profile(vertices=[rectangle.lower_left, rectangle.lower_right, rectangle.top_right, square1.bottom_right, square1.top_right, square2.top_right, square2.top_left, square2.bottom_left, square1.top_left, square1.bottom_left, rectangle.top_left, rectangle.lower_left])"
+    },
+    {
+      "step_id": 9,
+      "intent": "Extrude the closed 2D profile to the specified depth to form the 3D object.",
+      "constraint": "extrusion.depth == 0.84"
+    }
+  ]
+}

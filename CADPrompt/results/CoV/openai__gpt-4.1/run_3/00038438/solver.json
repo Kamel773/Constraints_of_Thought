@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: On the XY plane, sketch a rhombus with a long diagonal of 0.375 units (length) along the X axis and a short diagonal of 0.11438 units (width) along the Y axis, centered at the origin. Step 2: Use the polyline operation to connect the four rhombus corners in order. Step 3: Close the polyline to form a planar face. Step 4: Extrude the rhombus sketch along the Z axis to a height of 0.75 units to create the 3D solid. Step 5: Export the resulting solid to an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; rhombus_pts = [(-0.375/2,0),(0,0.11438/2),(0.375/2,0),(0,-0.11438/2)]; result = cq.Workplane('XY').polyline(rhombus_pts).close().extrude(0.75); result.val().exportStl('CoV.stl')"
+}

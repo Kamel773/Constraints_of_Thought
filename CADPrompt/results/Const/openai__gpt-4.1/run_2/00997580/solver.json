@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define dimensions for the main rectangular base\nlength = 1.125\nwidth = 1.5\nheight = 0.06\n\n# Step 4: Define slot dimensions\nslot_length = 0.3825\nslot_width = 0.7575\nslot_depth = 0.03\n\n# Step 2 & 3: Create the base solid by sketching and extruding\nbase = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n)\n\n# Step 5: Sketch the slot rectangle on the top face, centered\nslot_sketch = (\n    base.faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(slot_length, slot_width)\n)\n\n# Step 6: Cut-extrude the slot downwards into the base\nresult = slot_sketch.cutBlind(-slot_depth)\n\n# Export as STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

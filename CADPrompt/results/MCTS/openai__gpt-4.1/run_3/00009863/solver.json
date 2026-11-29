@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ntotal_length = 1.5\nwidth = 0.83721\nheight = 0.07849\n\n# 1. Sketch rectangle centered on XY plane\n# 2. Extrude upward to form prism\nprism = (\n    cq.Workplane(\"XY\")\n    .rect(total_length, width, centered=True)\n    .extrude(height)\n)\n\n# 3. Ensure the base is centered at the origin in the XY plane\n# Since extrusion is upward from the XY plane, the base is already at z=0\n# and the center in XY is at (0,0). So no move is necessary.\n\n# Export the result\nprism.val().exportStl(\"MCTS.stl\")\n"
+}

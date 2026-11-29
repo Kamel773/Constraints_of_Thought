@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of an irregular rhombus",
+      "constraint": "points == [(-0.215997, -0.071707), (0.283196/2 - 0.086266, -0.571139/2 + 0.128415), (0.283196/2 + 0.154673, 0.571139/2 - 0.103869), (0.283196/3 - 0.094331, 0.571139 - 0.45031)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketch to form the main body of the excavator",
+      "constraint": "height == 0.493701 \u2227 shape == extrude(irregular_rhombus)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular prism",
+      "constraint": "width == 0.1323 \u2227 length == 0.78659 \u2227 height == 0.203642"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the rectangular prism around the Z-axis",
+      "constraint": "rotation_angle == -41.7 \u2227 rotation_axis == Z"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the rectangular prism to the specified position",
+      "constraint": "translation_vector == (0.223543, -0.361526, 0.301748)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Attach the rectangular prism to the center of one of the extruded edges on the rhombus",
+      "constraint": "attachment_point == center(extruded_edge) \u2227 alignment == align(prism, extruded_edge)"
+    }
+  ]
+}

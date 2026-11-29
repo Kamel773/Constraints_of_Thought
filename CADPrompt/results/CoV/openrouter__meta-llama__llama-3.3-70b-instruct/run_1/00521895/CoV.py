@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(1, 0.75, 0.75); cylinder = cq.Workplane('XY').circle(0.25).extrude(0.75); hollow_cylinder = cq.Workplane('XY').circle(0.25).extrude(0.75); result = result.cut(hollow_cylinder); result = result.cut(cq.Workplane('XY').circle(0.25).extrude(0.75)); result.val().exportStl('CoV.stl')

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base rectangular prism with given dimensions.",
+      "constraint": "length == 0.5 \u2227 width == 0.75 \u2227 height == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch and position a second rectangle on top of the base at one end; this will be the upper tier.",
+      "constraint": "upper.length == 0.5 \u2227 upper.width == 0.35 \u2227 upper.height == 0.15 \u2227 aligned(lower.length, upper.length) \u2227 upper.one_end == lower.one_end"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the upper rectangle to form a smaller block on top of the base.",
+      "constraint": "extrude(upper, distance == 0.15) \u2227 upper.bottom_face == base.top_face"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a circular hole through the center of the upper block, passing through both blocks.",
+      "constraint": "hole.diameter == 0.2 \u2227 hole.axis == Z \u2227 center(hole) == center(upper.top_face) \u2227 hole.depth >= base.height + upper.height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the entire object so its geometric center coincides with the origin.",
+      "constraint": "center(model) == origin"
+    }
+  ]
+}

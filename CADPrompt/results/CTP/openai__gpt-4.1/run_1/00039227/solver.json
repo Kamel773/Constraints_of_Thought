@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder with diameter d=1.27949 and height h=1 centered at origin along Z; Sketch rectangle with length l=0.787604 along X and width w=0.506095 along Y centered at origin; Extrude rectangle as a cut through entire cylinder along Z; Result is solid cylinder with rectangular hole through center.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.27949/2).extrude(1).cut(cq.Workplane('XY').rect(0.787604,0.506095).extrude(2)); result.val().exportStl('CTP.stl')"
+}

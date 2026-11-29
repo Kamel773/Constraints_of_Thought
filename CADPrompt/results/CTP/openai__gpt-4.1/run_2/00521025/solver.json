@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width len=1 and height wid=0.1 on XY plane centered at (0,0); Extrude rectangle along Z by h=1.25 to create main prism; Sketch rectangle for hole of width hole_len=0.5 and height hole_wid=0.1 centered at (0,0) on face at z=hole_pad=0.25; Extrude cut this hole rectangle along Z by hole_h=0.075 to create the hole; Translate the resulting solid by (trans_x=0.2, trans_y=0, trans_z=0.1) for visualization.",
+  "final_answer": "import cadquery as cq; len=1; wid=0.1; h=1.25; hole_len=0.5; hole_wid=wid; hole_h=0.075; hole_pad=0.25; trans_x=0.2; trans_y=0; trans_z=0.1; result = cq.Workplane('XY').rect(len, wid).extrude(h).faces('>Z or <Z').workplane(centerOption='CenterOfMass').center(0,0).faces('>Z').workplane(offset=hole_pad).rect(hole_len, hole_wid).cutBlind(hole_h); result = result.translate((trans_x, trans_y, trans_z)); result.val().exportStl('CTP.stl')"
+}

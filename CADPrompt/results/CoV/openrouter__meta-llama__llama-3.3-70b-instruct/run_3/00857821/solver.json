@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane, Step 2: Draw a circle centered at (diameter/2, diameter*2 - 0.187124) with a radius of (diameter/2), Step 3: Draw a custom polygon defined by points at (0,0), (0,diameter), and ((diameter*.7) + 0.01883 - 0.0001, diameter), Step 4: Combine the circle and polygon to form a single 2D shape, Step 5: Extrude the combined 2D shape with a height of 0.1875 units, Step 6: Translate the resulting 3D model to center it vertically",
+  "answer": "import cadquery as cq; diameter = 0.374906; height = 0.1875; result = cq.Workplane(\"XY\").moveTo(diameter/2, diameter*2 - 0.187124).circle(diameter/2).moveTo(0,0).polyline([(0,diameter), ((diameter*.7) + 0.01883 - 0.0001, diameter)]).close().extrude(height).translate((0,0,height/2)); result.val().exportStl(\"CoV.stl\")"
+}

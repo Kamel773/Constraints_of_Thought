@@ -1,0 +1,4 @@
+import cadquery as cq; cyl_d=0.02262; cyl_h=0.75; hole_d=0.015476; t_top=0.004167; t_bot1=0.123228; t_bot2=0.06399; import math; r1=(cyl_d/2)-(hole_d/2); r2=((cyl_d/2)-(hole_d/2))*0.95; r3=((cyl_d/2)-(hole_d/2))*0.9; th1=math.radians(120); th2=math.radians(240); x2=r2*math.cos(th1); y2=r2*math.sin(th1); x3=r3*math.cos(th2); y3=r3*math.sin(th2); result = cq.Workplane('XY').circle(cyl_d/2).extrude(cyl_h)\
+.cut(cq.Workplane('XY').workplane(offset=cyl_h-t_top).center(r1,0).circle(hole_d/2).extrude(-cyl_h))\
+.cut(cq.Workplane('XY').workplane(offset=t_bot1).center(x2,y2).circle(hole_d/2).extrude(-cyl_h))\
+.cut(cq.Workplane('XY').workplane(offset=t_bot2).center(x3,y3).circle(hole_d/2).extrude(-cyl_h)); result.val().exportStl('CTP.stl')

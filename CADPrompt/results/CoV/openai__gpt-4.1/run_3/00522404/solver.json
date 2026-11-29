@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a square base by sketching a 0.307377 x 0.307377 unit rectangle centered on the XZ plane (CadQuery 'XY' plane), then extrude it 0.012295 units along the Y-axis to form a thin platform. Step 2: Sketch a second rectangle, centered at the same location, with the same length (0.307377 units) and a width of 0.184426 units on the top face of the base (workplane shifted up by 0.012295 units along Y). Step 3: Extrude this smaller rectangle upwards by 0.737705 units along the Y-axis to form the main pillar body.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.307377, 0.307377).extrude(0.012295).workplane(offset=0.012295).rect(0.307377, 0.184426).extrude(0.737705); result.val().exportStl('CoV.stl')"
+}

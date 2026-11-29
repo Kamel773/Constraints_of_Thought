@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid two-step pedestal by extruding a side profile composed of two connected rectangles, with specified dimensions for each level.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "step_length",
+    "step_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "base_width = 0.658737",
+    "base_height = 0.284211",
+    "step_length = 0.347368",
+    "step_height = 0.135789",
+    "step_width = base_width",
+    "side profile consists of two rectangles: the base rectangle (base_length x base_height) at the bottom, and the step rectangle (step_length x step_height) placed directly above and aligned with one end of the base rectangle, sharing base_width as thickness (extrusion direction)",
+    "rectangles are connected such that the step rectangle sits atop the base rectangle on one side",
+    "the combined profile is extruded along the width axis (distance = base_width) to form the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

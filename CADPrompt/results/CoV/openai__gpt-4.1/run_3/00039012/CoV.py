@@ -1,0 +1,1 @@
+import cadquery as cq; flange = cq.Workplane('XY').circle(0.825/2).extrude(0.01125); pipe = cq.Workplane('XY').circle(0.70248/2).circle(0.70248/2-0.03).extrude(0.75).translate((0,0,0.01125)); result = flange.union(pipe); result.val().exportStl('CoV.stl')

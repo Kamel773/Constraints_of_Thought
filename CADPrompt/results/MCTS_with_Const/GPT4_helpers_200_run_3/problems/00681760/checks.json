@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block base has dimensions 0.525 x 0.75 x 0.1125 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.525,
+        0.75,
+        0.1125
+      ],
+      "reason": "No helper measures only the base; overall_dims is for the whole part and there is no block_base_dims helper."
+    },
+    {
+      "id": 4,
+      "intent": "The top face of the trapezoidal prism has a width of 0.3 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.3,
+        0.75
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The step height between the base and the trapezoidal tier is 0.1125 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.1125
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "e4a9c475bac879497e91f1954f958b0cc09826136a498c2dff951c6d1c0262b9",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block base has dimensions 0.525 x 0.75 x 0.1125 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.525,
+        0.75,
+        0.1125
+      ],
+      "reason": "No helper measures only the base; overall_dims is for the whole part and there is no block_base_dims helper."
+    },
+    {
+      "id": 4,
+      "intent": "The top face of the trapezoidal prism has a width of 0.3 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.3,
+        0.75
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The step height between the base and the trapezoidal tier is 0.1125 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.1125
+    }
+  ],
+  "lint_rejections": []
+}

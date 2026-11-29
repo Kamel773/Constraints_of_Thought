@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism with specified dimensions.",
+      "constraint": "length == 1.05964 \u2227 width == 0.56859 \u2227 height == 0.26362"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the dimensions of the cut-out prism.",
+      "constraint": "cut_length == 1.05964 / 4 \u2227 cut_width == 0.56859 \u2227 cut_height == 0.26362 * 3 / 4"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cut-out prism on the right side of the original prism.",
+      "constraint": "aligned(cut_out, original, 'right') \u2227 touch(cut_out, original, 'front')"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut out the smaller prism from the original prism.",
+      "constraint": "result == original - cut_out"
+    }
+  ]
+}

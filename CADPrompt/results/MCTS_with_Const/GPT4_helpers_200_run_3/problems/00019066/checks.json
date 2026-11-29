@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have a length of 0.345 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.345,
+        0.0024
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle must have a width of 0.0024 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.345,
+        0.0024
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The length of the rectangle is approximately 1.5 times the width.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "x",
+        "den": "y"
+      },
+      "expected": 0.345
+    },
+    {
+      "id": 6,
+      "intent": "The added rod must have a height of 0.75 units, which is 3 times the length of the rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 7,
+      "intent": "The added rod must have a cross section of 0.00375 units by 0.0075 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper specifically measures the cross-sectional dimensions of a secondary block feature."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6e7efef7888a115cc8f48790d748c51db861069f75810048432173f2820ef065",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have a length of 0.345 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.345,
+        0.0024
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The length of the rectangle is approximately 1.5 times the width.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "x",
+        "den": "y"
+      },
+      "expected": 0.345
+    },
+    {
+      "id": 6,
+      "intent": "The added rod must have a height of 0.75 units, which is 3 times the length of the rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 7,
+      "intent": "The added rod must have a cross section of 0.00375 units by 0.0075 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper specifically measures the cross-sectional dimensions of a secondary block feature."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The base rectangle must have a width of 0.0024 units.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.345,
+          0.0024
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").box(0.75, 0.0075, 0.075).translate((0, 0, 0)); result.val().exportStl("MCTS_with_Const.stl")

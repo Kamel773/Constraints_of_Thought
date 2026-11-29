@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane, Step 2: Draw a trapezoid with base length of 1.49593 units, top length of 0.910569 units, and height of 0.382114 units, Step 3: Center the trapezoid and shift it along the x-axis by 0.026423 units, Step 4: Extrude the trapezoidal face to a width of 0.589754 units to form the prism",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(1.49593, 0.382114).extrude(0.589754); result = result.faces(\"<Z\").rect(0.910569, 0.382114).extrude(-0.589754); result = result.translate((0.026423, 0, 0)); result.val().exportStl(\"CoV.stl\")"
+}

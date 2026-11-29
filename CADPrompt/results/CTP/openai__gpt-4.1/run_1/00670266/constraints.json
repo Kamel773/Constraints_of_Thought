@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tag-shaped solid by extruding a rectangle with rounded top edges and a circular cutout near the top.",
+  "state_parameters": [
+    "length",
+    "width",
+    "fillet_radius",
+    "height",
+    "cutout_diameter",
+    "cutout_offset_from_left"
+  ],
+  "hard_constraints": [
+    "length = 1.08869",
+    "width = 0.870954",
+    "fillet_radius = 0.217746",
+    "height = 0.108869",
+    "cutout_diameter = 0.195965",
+    "cutout_radius = cutout_diameter / 2",
+    "cutout_offset_from_left = 0.228625",
+    "rectangle is positioned so its center is at (length/2, width/2)",
+    "top edges are the two edges parallel to the length at y = width",
+    "fillet is applied only to the two top corners (at (0, width) and (length, width)) with radius = fillet_radius",
+    "sketch is extruded along the Z axis by height",
+    "cutout center is located at (cutout_offset_from_left, width) minus a distance of cutout_radius in the -Y direction, i.e., at (cutout_offset_from_left, width - cutout_radius)",
+    "cutout is a through-hole (hole passes completely through the solid)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=0.725228, height=0.103604, offset=length/4+0.0155; Compute offset=0.196807; Define vertices as [(0,0), (length,0), (0.932436,offset), (1.05676,length/2), (0.932436,length-offset), (length,length), (0,length)]; Create a planar polyline passing through all vertices in order and close it; Extrude the closed profile normal to the plane by height to create a solid; Assign solid to result; Export result as STL.",
+  "final_answer": "import cadquery as cq; length=0.725228; height=0.103604; offset=length/4+0.0155; vertices=[(0,0),(length,0),(0.932436,offset),(1.05676,length/2),(0.932436,length-offset),(length,length),(0,length)]; result=cq.Workplane('XY').polyline(vertices).close().extrude(height); result.val().exportStl('CTP.stl')"
+}

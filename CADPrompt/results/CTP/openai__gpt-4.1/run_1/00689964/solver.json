@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch regular hexagon with side length hex_side_length centered at (0,0) in XY plane; Extrude hexagon along +Z by hex_height; On top face, sketch circle with diameter shaft_diameter centered at (0,0); Extrude circle along +Z by shaft_height; Combine both extrusions as a single solid.",
+  "final_answer": "import cadquery as cq; hex_side_length=0.61859; hex_height=0.214286; shaft_diameter=0.321427; shaft_height=0.75025; result = cq.Workplane('XY').polygon(6,2*hex_side_length/(3**0.5)).extrude(hex_height).faces('>Z').workplane().circle(shaft_diameter/2).extrude(shaft_height); result.val().exportStl('CTP.stl')"
+}

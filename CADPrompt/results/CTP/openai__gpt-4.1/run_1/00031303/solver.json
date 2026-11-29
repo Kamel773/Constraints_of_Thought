@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and height 0.75 centered at (0,0); Sketch semi-circle of diameter 0.75 centered at (0,-0.75/2) tangent to bottom of rectangle; Union rectangle and semi-circle into single closed profile; Extrude profile to height 0.16071; Cut cylinder of diameter 0.267857 and height 0.16071 centered at (0,-0.75/2,extrusion_height/2).",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').center(0,0).rect(0.75,0.75).edges('|Y').vertices('<Y').workplane(offset=0).center(0,-0.75/2).radiusArc((0.75/2,-0.75/2),-(0.75/2,-0.75/2)).close().extrude(0.16071).faces('>Z').workplane(centerOption='CenterOfMass').center(0,-0.75/2).hole(0.267857,0.16071); result.val().exportStl('CTP.stl')"
+}

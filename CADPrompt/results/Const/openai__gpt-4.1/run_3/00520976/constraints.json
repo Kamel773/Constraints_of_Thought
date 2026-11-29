@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square in the X-Y plane as the base profile for extrusion.",
+      "constraint": "sketch_plane == XY \u2227 square.width == 0.75 \u2227 square.height == 0.75 \u2227 square.origin == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base square along the Z-axis to create a 3D plate.",
+      "constraint": "extrude.direction == Z \u2227 extrude.height == 0.25"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position a second square at the top-right corner of the original base, such that their top-right corners coincide.",
+      "constraint": "small_square.width == 0.15 \u2227 small_square.height == 0.15 \u2227 small_square.origin == (0.75-0.15, 0.75-0.15) \u2227 aligned(small_square.top_right, base_square.top_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude (cut) the smaller square downwards into the body to remove material.",
+      "constraint": "cut_profile == small_square \u2227 cut.direction == -Z \u2227 cut.depth == 0.5"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch square of side cube_length=0.747683 at origin; Extrude square to height cube_height=0.747683 to make cube; Sketch right triangle with legs prism_base_length=0.498375 and prism_height=0.498375 at origin; Extrude triangle by prism_extrusion_length=cube_length=0.747683 to form prism; Translate prism so its right-angle vertex coincides with (0,0,0), its base along X axis, its height along Y; Combine cube and prism into a compound object.",
+  "final_answer": "import cadquery as cq; cube=cq.Workplane('XY').box(0.747683,0.747683,0.747683,combine=True); prism_profile=cq.Workplane('XY').polyline([(0,0),(0.498375,0),(0,0.498375),(0,0)]).close(); prism=prism_profile.extrude(0.747683); result=cq.Compound.makeCompound([cube.val(),prism.val()]); result.val().exportStl('CTP.stl')"
+}

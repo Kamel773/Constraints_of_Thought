@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 3001,
+  "completion_tokens": 441,
+  "total_tokens": 3442,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "control",
+  "baseline_sha256": "4ac2f7153cdde72365ce67937d31a7c25a7a0aeb441eefbf360470568f024864",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "21867727ebce4dd5a22b2d334508b13d41c68ece432f618723293af7e6de2ec4",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "4ac2f7153cdde72365ce67937d31a7c25a7a0aeb441eefbf360470568f024864"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00685823\\refinement\\control\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.668421, 0.334211).extrude(0.668421).faces(\"+Z\").hole(cq.Workplane(\"XY\").moveTo((0.668421- 0.2625)/2, (0.334211 - 0.2625)/2).circle(0.2625/2))); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 2974, in hole\n    diameter / 2.0, depth, Vector(), boreDir\n    ~~~~~~~~~^~~~~\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 3509, in __truediv__\n    return self.split(other)\n           ~~~~~~~~~~^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 324, in split\n    solid = self.findSolid()\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 747, in findSolid\n    raise ValueError(\n        \"Cannot find a solid {}in the parent chain\".format(message)\n    )\nValueError: Cannot find a solid on the stack or in the parent chain\n"
+}

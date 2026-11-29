@@ -1,0 +1,1 @@
+import cadquery as cq;base_length=0.345;base_width=0.0024;base_height=0.002;rod_x=0.00375;rod_y=0.0075;rod_z=0.75;base=cq.Workplane('XY').box(base_length,base_width,base_height);rod=cq.Workplane('XY').transformed(offset=( -base_length/2+rod_x/2, -base_width/2+rod_y/2, base_height/2+rod_z/2 )).box(rod_x,rod_y,rod_z);result=base.union(rod);result.val().exportStl('CoV.stl')

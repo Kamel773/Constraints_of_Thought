@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D isosceles trapezoid profile on the XY plane, with the base width of 0.767871 meters at y = -0.576632/2, the top width of 1.04978 meters at y = +0.576632/2, and height of 0.576632 meters. Step 2: Extrude the trapezoid profile along the Z axis to a length of 0.012814 meters, centered about the XY plane. Step 3: Apply any necessary centering so that the solid is centered at the origin. Step 4: Export the final solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(-0.767871/2, -0.576632/2), (0.767871/2, -0.576632/2), (0.104978/2, 0.576632/2), (-1.04978/2, 0.576632/2)]).close().extrude(0.012814, both=True); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an L-shaped solid where the horizontal section is 0.024896 units long, the vertical section consists of a spline curve and a straight line totaling 0.752339 units in length, and the sketch is extruded to a depth of 0.018672 units.",
+  "state_parameters": [
+    "horizontal_length",
+    "vertical_curve_length",
+    "vertical_straight_length",
+    "extrude_depth",
+    "curve_radius"
+  ],
+  "hard_constraints": [
+    "horizontal_length = 0.024896",
+    "vertical_curve_length + vertical_straight_length = 0.752339",
+    "vertical_curve_length > 0",
+    "vertical_straight_length > 0",
+    "curve_radius > 0",
+    "horizontal section is a straight line from (0,0) to (horizontal_length,0)",
+    "vertical section starts from (horizontal_length,0), follows a spline curve upward with radius = curve_radius, then continues with a straight vertical line so that total vertical length is 0.752339",
+    "sketch profile is a single closed L-shaped path",
+    "profile is extruded perpendicular to sketch plane by extrude_depth = 0.018672",
+    "extrusion produces a solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder as the base of the object.",
+      "constraint": "cylinder(diameter == 1.5 \u2227 height == 0.1 \u2227 center == origin)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the small holes' diameter for the four holes.",
+      "constraint": "hole_diameter == 0.1124"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the offset distance from the center for each hole using main cylinder's radius, hole radius, and padding.",
+      "constraint": "offset == (1.5 / 2) - (0.1124 / 2) - 0.041187"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position four cylindrical holes in a square layout symmetrically around the main cylinder center at calculated offset.",
+      "constraint": "\u2200i \u2208 {1,2,3,4}: center(hole_i) == (\u00b1offset, \u00b1offset, 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the four holes through the main cylinder using Boolean subtraction.",
+      "constraint": "subtract(cylinder, {hole_1, hole_2, hole_3, hole_4})"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire object 45 degrees around the Z-axis to align the square of holes diagonally.",
+      "constraint": "rotate(object, axis == Z, angle == 45\u00b0)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the part 90 degrees around the Y-axis as specified.",
+      "constraint": "rotate(object, axis == Y, angle == 90\u00b0)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate or adjust the part to ensure it is centered properly in the 3D space after rotations.",
+      "constraint": "center(object, global_origin)"
+    }
+  ]
+}

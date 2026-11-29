@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the rectangle to the specified height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.32847,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a rectangle with the specified length and width on top",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.66788
+    ],
+    "measured": [
+      0.6678802,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  }
+]

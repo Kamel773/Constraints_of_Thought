@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ndata_length = 0.75      # X axis\nstrip_width = 0.0075    # Y axis\nstrip_height = 0.075    # Z axis\n\n# Create the base rectangle sketch on the XY plane (centered on origin)\nresult = (\n    cq.Workplane(\"XY\")\n      .rect(data_length, strip_width, centered=True)\n      .extrude(strip_height, both=False)\n)\n\n# The extrusion in CadQuery is centered on the starting plane by default. Since the rectangle is centered and extrude is in +Z only, we need to shift to center the prism on the origin:\nresult = result.translate((0, 0, -strip_height/2))\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

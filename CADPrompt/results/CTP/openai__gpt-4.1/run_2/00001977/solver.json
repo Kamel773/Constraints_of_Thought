@@ -1,0 +1,4 @@
+{
+  "reasoning": "Start new 2D workplane; draw polyline through points (0,0), (0.20312,0), (0,0.20312), close to form right triangle; extrude sketch along Z-axis by 0.75 units; rotate solid -90 degrees about Y-axis; export as STL.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(0,0), (0.20312,0), (0,0.20312)]).close().extrude(0.75).rotate((0,0,0),(0,1,0),-90); result.val().exportStl('CTP.stl')"
+}

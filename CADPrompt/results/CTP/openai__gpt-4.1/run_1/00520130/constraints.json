@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length main_length = 1.05, width main_width = 0.375, and height = 0.9, with two smaller rectangular solids (each of length groove_length = 0.6, width groove_width = 0.15, and height = 0.9) attached and extruded outward from the left and right faces along the width axis.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "height",
+    "groove_length",
+    "groove_width"
+  ],
+  "hard_constraints": [
+    "main_length = 1.05",
+    "main_width = 0.375",
+    "height = 0.9",
+    "groove_length = 0.6",
+    "groove_width = 0.15",
+    "Main rectangle is extruded from Z=0 to Z=height in the positive Z direction",
+    "Main rectangle profile is centered at (0, 0) in the X-Y plane",
+    "Left groove rectangle is centered at (-(main_length/2 - groove_length/2), 0) in the X-Y plane and attached to the left face (X = -main_length/2)",
+    "Right groove rectangle is centered at ((main_length/2 - groove_length/2), 0) in the X-Y plane and attached to the right face (X = main_length/2)",
+    "Both groove rectangles are extruded from their respective faces outward by height = 0.9 along the negative and positive X directions, respectively"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

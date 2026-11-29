@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch the base circle on the XY plane\ndiameter_base = 0.567213\nheight_base = 0.5625\ndiameter_top = 0.266022\nheight_top = 0.1875\n\n# Create the base cylinder\nresult = (\n    cq.Workplane(\"XY\")\n    .circle(diameter_base / 2)\n    .extrude(height_base)\n)\n\n# On the top face, sketch and extrude the smaller cylinder\nresult = (\n    result\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .circle(diameter_top / 2)\n    .extrude(height_top)\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

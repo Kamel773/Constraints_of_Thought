@@ -1,0 +1,1 @@
+import cadquery as cq; base=1.5; height=0.73113; depth=0.00472; triangle_pts=[(-base/2,0),(base/2,0),(0.4,height)]; result=cq.Workplane('XY').polyline(triangle_pts).close().extrude(depth); result.val().exportStl('CoV.stl')

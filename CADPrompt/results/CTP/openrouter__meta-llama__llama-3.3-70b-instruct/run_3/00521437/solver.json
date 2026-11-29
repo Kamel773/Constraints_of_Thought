@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.03547 and width 1.27689, Extrude to height 0.14188, Sketch rectangle of length 0.03547 and width 0.5677508, Extrude to height 0.094585, Cut two centered rectangles spaced apart by 0.047292, Translate result by 0.111555 in y-direction and center in z-direction",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.03547, 1.27689).extrude(0.14188).faces(\"+Z\").workplane().rect(0.03547, 0.5677508).extrude(-0.094585).translate((0.283722, 0, 0)).cut(cq.Workplane(\"XY\").rect(0.03547, 0.5677508).extrude(-0.094585).translate((0.647058, 0, 0))); result = result.translate((0, 0.111555, -0.07094)); result.val().exportStl(\"CTP.stl\")"
+}

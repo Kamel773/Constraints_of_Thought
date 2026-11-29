@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base profile of the object.",
+      "constraint": "length == 0.875 \u2227 width == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply fillets to round two corners on the same long edge for ergonomic or aesthetic reasons.",
+      "constraint": "fillet_radius == 0.25 \u2227 fillet_corners == {corner1, corner2} \u2227 corner1 \u2208 long_edge1 \u2227 corner2 \u2208 long_edge1"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the sketch to give the object its 3D thickness.",
+      "constraint": "extrude_height == 1.5 \u2227 extrusion_normal == Z"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position two circular holes close to the filleted corners, along the same long edge, spaced evenly, and offset their centers by -0.639071 units in both length and height from the corresponding rectangle dimensions.",
+      "constraint": "hole_count == 2 \u2227 hole_diameter == 0.3 \u2227 hole_plane == filleted_long_edge_face \u2227 hole_spacing == even \u2227 hole_offset_x == -0.639071 \u2227 hole_offset_z == -0.639071 \u2227 hole_centers \u2248 near_fillet_centers"
+    }
+  ]
+}

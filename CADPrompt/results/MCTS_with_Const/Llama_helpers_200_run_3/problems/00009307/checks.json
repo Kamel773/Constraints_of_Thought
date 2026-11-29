@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The desk is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The desk is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The table surface has specific dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.32143
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each leg has specific dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the dimensions of the legs directly, but we can use the overall dimensions of the part and some math to get the position of the legs"
+    },
+    {
+      "id": 6,
+      "intent": "The legs are extruded by the same amount as the table's height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the extrusion of the legs directly, but we can use the cylinder_height helper for the legs and compare it to the table's height"
+    },
+    {
+      "id": 7,
+      "intent": "The legs are positioned approximately 1/3 of the table's length from the respective ends",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the position of the legs directly"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The table surface has a specific height",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "table"
+        },
+        "expected": 0.064286
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "8d0ad4e61c57edf234bb98d05cb5bbaaad9bbec347cd6e72a3bfda62108d0129",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The desk is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The desk is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The table surface has specific dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.32143
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each leg has specific dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the dimensions of the legs directly, but we can use the overall dimensions of the part and some math to get the position of the legs"
+    },
+    {
+      "id": 6,
+      "intent": "The legs are extruded by the same amount as the table's height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the extrusion of the legs directly, but we can use the cylinder_height helper for the legs and compare it to the table's height"
+    },
+    {
+      "id": 7,
+      "intent": "The legs are positioned approximately 1/3 of the table's length from the respective ends",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits to measure the position of the legs directly"
+    }
+  ],
+  "lint_rejections": []
+}

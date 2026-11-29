@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "intent": "The bracket is a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The bracket is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The bracket has the correct overall dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.333333,
+      0.666667,
+      0.083333
+    ],
+    "measured": [
+      0.5833342000000001,
+      0.08333320000000001,
+      0.08333320000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face of the bracket has the correct dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.333333,
+      0.666667
+    ],
+    "measured": [
+      0.08333320000000001,
+      0.5833342000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  }
+]

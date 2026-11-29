@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder to serve as the main body.",
+      "constraint": "height == 1.5 \u2227 diameter == 0.6"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the rectangular cutout dimensions based on the cylinder's geometry.",
+      "constraint": "rect_length == 0.235 \u2227 rect_width == 0.6 \u2227 rect_height == 0.292"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangular cutout at the top center of the cylinder, so its bottom face is 0.292 units below the cylinder's top and it is centered along the cylinder's diameter.",
+      "constraint": "rect_center_x == 0 \u2227 rect_center_y == 0 \u2227 rect_top_z == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Orient the rectangular cutout so its width aligns with the cylinder's diameter and its length extends along the x-axis.",
+      "constraint": "aligned(rect_width, cylinder_diameter) \u2227 aligned(rect_length, x_axis)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the rectangular cutout from the cylinder to achieve the final shape.",
+      "constraint": "final_shape == cylinder \u2212 rect_cutout"
+    }
+  ]
+}

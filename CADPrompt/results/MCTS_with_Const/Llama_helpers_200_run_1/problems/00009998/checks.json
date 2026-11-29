@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of approximately 0.333333 units and a width of approximately 0.066667 units.",
+      "helper": "top_face_dims",
+      "expected": [
+        0.066667,
+        0.333333
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle is 0.083333 units.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "No helper directly measures the height of a specific feature like the rectangle. However, we can use the step_height helper to measure the difference in height between the top of the cylinder and the top of the rectangle, which indirectly relates to the rectangle's height."
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder has a radius of approximately 0.022222 units.",
+      "helper": "circle_diameter",
+      "expected": 0.044444,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The height of the cylinder is 0.666667 units.",
+      "helper": "cylinder_height",
+      "expected": 0.666667,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The cylinder protrudes from the top surface of the rectangle.",
+      "helper": "step_height",
+      "expected": 0.583334,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0704ef1328756cd2bacdc8ab53dacd98b37adb7ad0ae45f3f060890ee318a0c8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of approximately 0.333333 units and a width of approximately 0.066667 units.",
+      "helper": "top_face_dims",
+      "expected": [
+        0.066667,
+        0.333333
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle is 0.083333 units.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "No helper directly measures the height of a specific feature like the rectangle. However, we can use the step_height helper to measure the difference in height between the top of the cylinder and the top of the rectangle, which indirectly relates to the rectangle's height."
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder has a radius of approximately 0.022222 units.",
+      "helper": "circle_diameter",
+      "expected": 0.044444,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The height of the cylinder is 0.666667 units.",
+      "helper": "cylinder_height",
+      "expected": 0.666667,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The cylinder protrudes from the top surface of the rectangle.",
+      "helper": "step_height",
+      "expected": 0.583334,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

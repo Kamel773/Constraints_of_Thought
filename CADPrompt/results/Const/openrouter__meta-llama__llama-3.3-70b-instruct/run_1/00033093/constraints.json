@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.16102 \u2227 width == 0.0729 \u2227 height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the left hole with specified offset from the left edge and top of the rectangle.",
+      "constraint": "left_hole_x == 0.252909 \u2227 left_hole_y == 0.595655"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the right hole with specified offset from the right edge and top of the rectangle, maintaining symmetry.",
+      "constraint": "right_hole_x == (1.16102 - 0.127776) \u2227 right_hole_y == 0.595655"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the diameter of the holes.",
+      "constraint": "hole_diameter == 0.072899"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut out the left and right holes from the rectangular plate, ensuring they are parallel and symmetric.",
+      "constraint": "cut_out(left_hole) \u2227 cut_out(right_hole) \u2227 parallel(left_hole, right_hole)"
+    }
+  ]
+}

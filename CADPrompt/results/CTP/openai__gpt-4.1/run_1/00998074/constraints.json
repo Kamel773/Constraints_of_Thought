@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D thermometer-like solid by combining a circle and a rectangle with a hole near the top, with specified overlaps and dimensions, and extrude the closed profile.",
+  "state_parameters": [
+    "circle_diameter",
+    "circle_radius",
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "rect_overlap",
+    "hole_diameter",
+    "hole_radius",
+    "hole_offset_from_rect_top",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "circle_diameter = 0.358436",
+    "circle_radius = circle_diameter / 2",
+    "circle is centered at (0, 0)",
+    "rectangle_width = 0.592709",
+    "rectangle_length = 0.192347",
+    "rectangle_height = 7 * rectangle_width",
+    "rectangle bottom edge overlaps circle by rect_overlap = 0.02193",
+    "rectangle is aligned such that its bottom edge is tangent and overlapping to the circle's perimeter at the topmost point (aligned along y axis)",
+    "hole_diameter = 0.052367",
+    "hole_radius = hole_diameter / 2",
+    "hole center is positioned along the rectangle's centerline, offset from rectangle's top edge by hole_offset_from_rect_top = 0.048552",
+    "sketch forms a single closed area suitable for extrusion",
+    "extrude_depth = 0.029536"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

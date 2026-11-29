@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid of length 0.25, width 0.75, and height 0.02 with two cylinders of diameter 0.07 and height 0.04 on one end, side by side, on the top face.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "cyl_diameter",
+    "cyl_radius",
+    "cyl_height",
+    "cyl_spacing"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.25",
+    "rect_width = 0.75",
+    "rect_height = 0.02",
+    "cyl_diameter = 0.07",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_height = 0.04",
+    "Both cylinder bases lie on the same short end (width axis) of the rectangle, on the top face (z = rect_height)",
+    "Cylinder centers are separated along the width axis by exactly cyl_diameter (touching but not overlapping)",
+    "Cylinder centers are offset from the rectangle's short edge by cyl_radius",
+    "Cylinder centers are offset from the rectangle's long sides by (rect_width / 2) - (cyl_diameter / 2) and (rect_width / 2) + (cyl_diameter / 2)",
+    "All geometric features are centered on the rectangle's x-y plane with origin at the rectangle's center"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with length=0.231564 and width=0.028954 on XY plane at origin; Extrude rectangle by height=0.926255 in +Z to create plate; Sketch smaller rectangle with length=0.12897 and width=0.028954 (same as plate width) on bottom face; Center hole rectangle along width by offsetting X by (0.231564-0.12897)/2; Position bottom edge of hole rectangle at Y=0.005463 above bottom face by offsetting Y by 0.005463; Extrude-cut this smaller rectangle through entire plate height to create through rectangular hole; Translate entire part by vector (-0.050509, -0.014477, 0.286873).",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.231564,0.028954).extrude(0.926255).faces('>Z').workplane(origin=(0,0,0)).workplane(offset=-0.926255).center((0.231564-0.12897)/2,0.005463+0.479215/2).rect(0.12897,0.479215).cutBlind(-0.926255).translate((-0.050509,-0.014477,0.286873)); result.val().exportStl('CTP.stl')"
+}

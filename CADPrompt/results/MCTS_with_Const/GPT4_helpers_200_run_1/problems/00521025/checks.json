@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular prism with dimensions of 1 unit in length, 0.1 unit in width, and 1.25 units in height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude this rectangle slightly",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "The request does not specify an amount for the additional extrusion, so it cannot be verified numerically"
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular hole within this prism with dimensions of 0.5 units in length, 0.1 units in width, and 0.075 units in height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring a rectangular hole or its exact dimensions"
+    },
+    {
+      "id": 4,
+      "intent": "Position the hole so it is centered horizontally and close to the bottom with a bottom padding of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for measuring the position or padding of a rectangular hole"
+    },
+    {
+      "id": 5,
+      "intent": "Ensure the entire structure is translated slightly for better positioning and visualization",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying translation or visualization, as it does not affect geometry"
+    },
+    {
+      "id": 6,
+      "intent": "The result should be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The result should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "af81982f9a9afbec1b4c644022bd437678e4453f01b8ea233ef39fa4bad55f9c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular prism with dimensions of 1 unit in length, 0.1 unit in width, and 1.25 units in height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude this rectangle slightly",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "The request does not specify an amount for the additional extrusion, so it cannot be verified numerically"
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangular hole within this prism with dimensions of 0.5 units in length, 0.1 units in width, and 0.075 units in height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring a rectangular hole or its exact dimensions"
+    },
+    {
+      "id": 4,
+      "intent": "Position the hole so it is centered horizontally and close to the bottom with a bottom padding of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for measuring the position or padding of a rectangular hole"
+    },
+    {
+      "id": 5,
+      "intent": "Ensure the entire structure is translated slightly for better positioning and visualization",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying translation or visualization, as it does not affect geometry"
+    },
+    {
+      "id": 6,
+      "intent": "The result should be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The result should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

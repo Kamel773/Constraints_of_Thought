@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: top_face_dims, the original code correctly creates the outer square with dimensions of 0.23077 by 0.23077 units.
+result = (cq.Workplane("XZ").rect(0.23077, 0.23077).extrude(0.75) - cq.Workplane("XZ").rect(0.18462, 0.18462).extrude(-0.75)); result.val().exportStl("MCTS_with_Const.stl")

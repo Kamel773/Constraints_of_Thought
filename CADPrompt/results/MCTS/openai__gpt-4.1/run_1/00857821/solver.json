@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ndiameter = 0.374906\nheight = 0.1875\n\n# Circle parameters\ncircle_center = (diameter/2, diameter*2 - 0.187124)\ncircle_radius = diameter/2\n\n# Polygon points\npoly_points = [\n    (0, 0),\n    (0, diameter),\n    ((diameter*0.7) + 0.01883 - 0.0001, diameter)\n]\n\n# Create a new 2D workplane for sketching\nresult = (\n    cq.Workplane(\"XY\")\n    # Draw the polygon\n    .polyline(poly_points)\n    .close()\n    # Add the circle\n    .moveTo(*circle_center)\n    .circle(circle_radius)\n    # Combine the shapes\n    .consolidateWires()\n    .extrude(height)\n)\n\n# Center the object vertically (along Z)\nresult = result.translate((0, 0, -height/2))\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

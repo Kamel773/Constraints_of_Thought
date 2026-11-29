@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Vertical rectangle height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.9,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Vertical rectangle width and length",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0135,
+        0.036
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Horizontal rectangle offset from top",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Horizontal rectangle width and length",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": 0.15
+        },
+        "expected": [
+          0.0135,
+          0.24
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    },
+    {
+      "check": {
+        "id": 7,
+        "intent": "Extrusion height of horizontal rectangle",
+        "helper": "cylinder_height",
+        "args": {
+          "offset": 0.15
+        },
+        "expected": 0.036,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "0119cb30aaccfa9865c68cb8e394a22c12e0fe5ef5ca2054546db583d8c7b9e2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Vertical rectangle height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.9,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Vertical rectangle width and length",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0135,
+        0.036
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Horizontal rectangle offset from top",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

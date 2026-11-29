@@ -1,0 +1,1 @@
+import cadquery as cq;base_length=0.495408;top_length=0.148743;trapezium_height=0.233091;prism_width=0.744939;bl2=base_length/2;tl2=top_length/2;th2=trapezium_height/2;points=[(-bl2,-th2),(bl2,-th2),(tl2,th2),(-tl2,th2)];result=cq.Workplane('XY').polyline(points).close().extrude(prism_width, both=True);result.val().exportStl('CTP.stl')

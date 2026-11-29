@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base rectangle dimensions",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.5,
+      0.75,
+      0.15
+    ],
+    "measured": [
+      0.5000002000000001,
+      0.7500002000000001,
+      0.1500623635998368
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Upper block dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.5,
+      0.35
+    ],
+    "measured": [
+      0.5000002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Step height",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.15,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 6,
+    "intent": "Hole diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.2,
+    "measured": [
+      0.2,
+      0.2
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Hole passes through both blocks",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Centered hole",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.01,
+    "measured": 4.770686682531226e-16,
+    "suspicious": "",
+    "message": ""
+  }
+]

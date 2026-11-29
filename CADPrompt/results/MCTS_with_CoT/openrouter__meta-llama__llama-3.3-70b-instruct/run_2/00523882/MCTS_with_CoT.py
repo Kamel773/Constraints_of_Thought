@@ -1,0 +1,1 @@
+import cadquery as cq; import numpy as np; trap1 = (cq.Workplane("XY") .rect(1.11043/2, 1.0011) .extrude(-0.625913)); trap2 = (cq.Workplane("XY") .rect(1.27908/2, 0.201835) .extrude(-0.75)); trap2 = trap2.translate((1.11043/2 - 1.27908/2, 0, 0)); result = trap1.union(trap2); result.val().exportStl("MCTS_with_CoT.stl")

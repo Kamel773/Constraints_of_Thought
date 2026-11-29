@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.848067 and width 0.197368, Replace ends with circles of diameters 0.157782 and 0.196626, Extrude to form wrench shape, Cut centered cylinder of radius 0.094737 / 2 in each circular end",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.848067, 0.197368).fillet(0.157782 / 2).fillet(0.196626 / 2); result = result.extrude(1); result = result.faces('<Z').hole(0.094737 / 2); result = result.faces('>Z').hole(0.094737 / 2); result.val().exportStl('CTP.stl')"
+}

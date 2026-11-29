@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch an equilateral triangle with each side measuring 0.929516 units, oriented such that its apex points downward.",
+      "constraint": "triangle.type == equilateral \u2227 triangle.side_length == 0.929516 \u2227 triangle.orientation == downward"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the triangle in the XY plane with its base parallel to the X axis and the apex at the bottom.",
+      "constraint": "triangle.base.parallel_to == X_axis \u2227 triangle.apex.direction == negative_Y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Determine the location of the bottom (apex) corner of the triangle for the semicircular cutout.",
+      "constraint": "semicircle.center == triangle.apex"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a semicircular cutout at the bottom corner, with diameter equal to 2/3 of the triangle's side length (0.619677 units), oriented such that the flat edge is colinear with the triangle's base.",
+      "constraint": "semicircle.diameter == 0.619677 \u2227 semicircle.orientation == flat_edge_parallel_to_triangle_base \u2227 semicircle.center == triangle.apex"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the semicircular cutout from the triangle sketch to form the final 2D profile.",
+      "constraint": "profile == triangle MINUS semicircle"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the resulting 2D profile to a height of 0.3 units to form the 3D object.",
+      "constraint": "extrusion.height == 0.3 \u2227 extrusion.profile == profile"
+    }
+  ]
+}

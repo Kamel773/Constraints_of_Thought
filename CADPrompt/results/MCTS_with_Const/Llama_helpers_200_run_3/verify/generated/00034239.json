@@ -1,0 +1,136 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall dimensions of the rectangular prism.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.2,
+      0.15
+    ],
+    "measured": [
+      1.5000002000000006,
+      1.2000002000000005,
+      0.15020785220692207
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The diameter of the large central hole.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.675,
+    "measured": [
+      0.1968,
+      0.675,
+      0.1968,
+      0.675,
+      0.1968,
+      0.675,
+      0.675,
+      0.675,
+      0.675,
+      0.1968
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The diameter of the smaller holes.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.1968,
+    "measured": [
+      0.1968,
+      0.675,
+      0.1968,
+      0.675,
+      0.1968,
+      0.675,
+      0.675,
+      0.675,
+      0.675,
+      0.1968
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The height of the cylindrical features.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.15,
+    "measured": [
+      0.07506116850409546,
+      0.15020785220692207,
+      0.07506116850409546
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The holes are through the part.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The smaller holes are also through the part.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The offset of the smaller holes from the edges.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for measuring the offset of holes from the edges of a part."
+  },
+  {
+    "id": 10,
+    "intent": "The number of smaller holes.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangular prism has length 1.5, width 0.52105, height 0.15789",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "overall_dims cannot be used because the semi-circular cutout removes material and changes the overall size; no helper fits for checking a cutout-modified block's original dimensions."
+    },
+    {
+      "id": 4,
+      "intent": "Cutout is a semi-circular shape with diameter approximately 1.701232 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.701232
+    },
+    {
+      "id": 5,
+      "intent": "Semi-circular cutout is extruded through the full height of the prism",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.15789
+    },
+    {
+      "id": 6,
+      "intent": "The semi-circular cut is centered on one of the long faces",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the location or centering of a cutout feature relative to a face."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f45101958d624fdd686f3f839e7a74546a8350282fd42c71f0cd311c32062b47",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangular prism has length 1.5, width 0.52105, height 0.15789",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "overall_dims cannot be used because the semi-circular cutout removes material and changes the overall size; no helper fits for checking a cutout-modified block's original dimensions."
+    },
+    {
+      "id": 4,
+      "intent": "Cutout is a semi-circular shape with diameter approximately 1.701232 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.701232
+    },
+    {
+      "id": 5,
+      "intent": "Semi-circular cutout is extruded through the full height of the prism",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.15789
+    },
+    {
+      "id": 6,
+      "intent": "The semi-circular cut is centered on one of the long faces",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the location or centering of a cutout feature relative to a face."
+    }
+  ],
+  "lint_rejections": []
+}

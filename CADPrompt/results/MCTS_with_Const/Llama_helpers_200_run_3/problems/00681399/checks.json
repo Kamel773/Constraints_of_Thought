@@ -1,0 +1,159 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the square block has specific dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.990099,
+        0.415842
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The hole in the square block has a specific diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.471867,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The hole is centered on the top surface of the square block",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The outer diameter of the annulus is specific",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.517113,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The assembly is slightly raised",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to check the translation of the assembly"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The square block has a specific height",
+        "helper": "cylinder_height",
+        "args": {
+          "diameter": 0.471867
+        },
+        "expected": 0.990099,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'diameter'"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "The hollow pipe has a specific height",
+        "helper": "cylinder_height",
+        "args": {
+          "diameter": 0.517113
+        },
+        "expected": 0.334158,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'diameter'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "4a3d1116ab0d15f09585266121b086fa5613b990c403d14a4a425d360fcaab1f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the square block has specific dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.990099,
+        0.415842
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The hole in the square block has a specific diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.471867,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The hole is centered on the top surface of the square block",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.471867
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The outer diameter of the annulus is specific",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.517113,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The assembly is slightly raised",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to check the translation of the assembly"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified dimensions to serve as the foundation.",
+      "constraint": "length == 0.333333 \u2227 width == 0.066667 \u2227 height == 0.083333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the rectangle so that its bottom face is on the XY plane for easy placement of other features.",
+      "constraint": "bottom_face(rectangle) on XY_plane"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder with a radius that is one-third the rectangle's width and a specified height to match requirements.",
+      "constraint": "cylinder.radius == 0.022222 \u2227 cylinder.height == 0.666667"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the cylinder so its base sits exactly on the top surface of the rectangle.",
+      "constraint": "base(cylinder) coincident with top_face(rectangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Place the cylinder very close to one of the short edges of the rectangle, centered along the width direction.",
+      "constraint": "center(cylinder).y == center(rectangle).y \u2227 min_distance(center(cylinder).x, rectangle_edge_x) == cylinder.radius"
+    }
+  ]
+}

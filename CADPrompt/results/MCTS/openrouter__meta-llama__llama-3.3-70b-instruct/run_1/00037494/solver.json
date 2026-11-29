@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of a square with dimensions 0.23077 by 0.23077 units in the X-Z plane.\nresult = cq.Workplane(\"XZ\").rect(0.23077, 0.23077)\n\n# Extrude the sketch of the square 0.75 units along the Y-axis to create the outer wall of the rectangular pipe.\nresult = result.extrude(0.75)\n\n# Create a sketch of a square with dimensions 0.18462 by 0.18462 units in the X-Z plane, centered at the same point as the original square, to define the inner hole of the rectangular pipe.\nhole = cq.Workplane(\"XZ\").rect(0.18462, 0.18462).extrude(-0.75)\n\n# Cut the hole from the outer wall to create the rectangular pipe.\nresult = result.cut(hole)\n\n# Save the result as an STL file.\nresult.val().exportStl(\"MCTS.stl\")"
+}

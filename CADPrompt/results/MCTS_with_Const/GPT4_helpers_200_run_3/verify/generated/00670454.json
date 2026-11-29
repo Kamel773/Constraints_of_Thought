@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle has a length of 1.125 units and a width of 1.5 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.125,
+      1.5
+    ],
+    "measured": [
+      1.1250002000000003,
+      1.5000002000000003
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The rectangle is extruded to a height of 0.039474 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.039474,
+    "measured": [
+      0.03949260384454988,
+      0.03949260384454988
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are two holes on the left side, each with a diameter of 0.059211 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 2,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each hole is through the part and has a diameter of 0.059211 units",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The hole positions are inset by 0.108553 units in length and 0.098684 units in width from the respective edges",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly measures 2D hole position offsets from edges"
+  }
+]

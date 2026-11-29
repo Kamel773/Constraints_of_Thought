@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with width=1.5 and length=1.5 centered at origin; Extrude rectangle to height=0.0255 to form square plate; Sketch smaller rectangle with width=0.24 and length=0.12 centered at origin on plate top face; Cut through-extrude smaller rectangle by height=0.0255 to create central rectangular cutout.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5,1.5).extrude(0.0255).faces('>Z').workplane().rect(0.24,0.12).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

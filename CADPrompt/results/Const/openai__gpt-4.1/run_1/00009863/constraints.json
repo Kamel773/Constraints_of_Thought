@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for the rectangular prism to match the required size.",
+      "constraint": "length == 1.5 \u2227 width == 0.83721 \u2227 height == 0.07849"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a rectangular prism (box) with the specified dimensions.",
+      "constraint": "is_box(prism) \u2227 box.length == 1.5 \u2227 box.width == 0.83721 \u2227 box.height == 0.07849"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the prism so that its base is centered at the origin in the XY plane.",
+      "constraint": "center_xy(prism.base, origin) \u2227 prism.base.z == 0"
+    }
+  ]
+}

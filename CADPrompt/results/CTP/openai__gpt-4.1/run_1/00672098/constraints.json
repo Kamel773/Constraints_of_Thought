@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped solid by starting with a rectangular base of length base_length = 0.337772, width base_width = 0.75, and height base_height = 0.021792, then subtracting a centered inner rectangle such that the remaining margins are side_margin = 0.01816 on left and right, and top_margin = 0.01816 at the top, resulting in a U profile, and finally extruding this profile by extrude_height to form a solid.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "side_margin",
+    "top_margin",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.337772",
+    "base_width = 0.75",
+    "base_height = 0.021792",
+    "side_margin = 0.01816",
+    "top_margin = 0.01816",
+    "inner_rect_length = base_length - 2 * side_margin",
+    "inner_rect_width = base_width - top_margin",
+    "inner rectangle is centered within the base rectangle",
+    "U-shaped profile is formed by subtracting the inner rectangle from the base rectangle leaving margins as specified",
+    "extrude_height is a small positive value (e.g., extrude_height = 0.021792)",
+    "U-shaped sketch is extruded by extrude_height to form a solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

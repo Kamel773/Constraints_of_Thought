@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.033235 and length 0.416808, Extrude to height 0.75, Sketch rectangle of width 0.065736 and length 0.211685, Rotate 90 degrees around Z-axis, Translate to connect at one edge to larger rectangle with padding 0.0065309, Extrude to height 0.411987, Combine two rectangles into a single compound",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.416808, 0.033235).extrude(0.75).union(cq.Workplane('YZ').rect(0.065736, 0.211685).rotate((0,0,1), 90).translate((0, 0.033235/2 + 0.0065309, 0)).extrude(0.411987)); result.val().exportStl('CTP.stl')"
+}

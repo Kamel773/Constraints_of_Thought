@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the side lengths of the obtuse scalene triangle to fit the given length and width.",
+      "constraint": "longest_side == 1.5 \u2227 base_length == 1.5 \u2227 height == 0.73113 \u2227 triangle_type == obtuse_scalene"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate triangle vertices so that one obtuse angle faces upward, and the centroid is at the origin.",
+      "constraint": "centroid(triangle) == (0, 0) \u2227 orient_obtuse_angle == +Y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Construct a planar face using the triangle's three vertices.",
+      "constraint": "face_type == triangle \u2227 vertices == calculated_from_step_2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the triangular face symmetrically about the XY plane to the specified depth.",
+      "constraint": "extrude_depth == 0.00472 \u2227 extrusion_centered == True"
+    }
+  ]
+}

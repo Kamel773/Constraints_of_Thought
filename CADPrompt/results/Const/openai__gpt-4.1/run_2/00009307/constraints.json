@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the tabletop as a rectangular box with specified length, width, and thickness.",
+      "constraint": "tabletop.length == 1.5 \u2227 tabletop.width == 0.32143 \u2227 tabletop.height == 0.064286"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the tabletop so its bottom face rests on the XY plane.",
+      "constraint": "tabletop.zmin == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a left leg as a rectangular box with specified leg dimensions.",
+      "constraint": "leg.length == 0.064286 \u2227 leg.width == 0.32143 \u2227 leg.height == 0.47129"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the left leg under the tabletop, inset by 1/3 of the tabletop's length from the left edge.",
+      "constraint": "left_leg.xmin == (1.5/3) \u2227 left_leg.ymin == 0 \u2227 left_leg.zmin == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a right leg identical to the left leg.",
+      "constraint": "right_leg.length == 0.064286 \u2227 right_leg.width == 0.32143 \u2227 right_leg.height == 0.47129"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the right leg under the tabletop, inset by 1/3 of the tabletop's length from the right edge.",
+      "constraint": "right_leg.xmin == (1.5 - 1.5/3 - 0.064286) \u2227 right_leg.ymin == 0 \u2227 right_leg.zmin == 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure both legs are aligned along the width with the tabletop and flush with the tabletop's front and back edges.",
+      "constraint": "left_leg.ymin == 0 \u2227 left_leg.ymax == 0.32143 \u2227 right_leg.ymin == 0 \u2227 right_leg.ymax == 0.32143"
+    },
+    {
+      "step_id": 8,
+      "intent": "Combine the tabletop and both legs into a single object.",
+      "constraint": "desk == union(tabletop, left_leg, right_leg)"
+    }
+  ]
+}

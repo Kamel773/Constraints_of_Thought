@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the length and width of the square base.\nlength = 1.5\nwidth = 1.5\n\n# Create a square base plate with the defined dimensions.\nsquare_base = cq.Workplane(\"XY\").rect(length, width)\n\n# Extrude the square base to a specified height.\nheight = 0.75\nresult = square_base.extrude(height)\n\n# Export the result as an STL file.\nresult.val().exportStl(\"Const.stl\")"
+}

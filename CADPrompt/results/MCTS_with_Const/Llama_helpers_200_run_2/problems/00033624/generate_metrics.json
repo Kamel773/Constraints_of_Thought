@@ -1,0 +1,15 @@
+{
+  "prompt_tokens": 3261,
+  "completion_tokens": 461,
+  "total_tokens": 3722,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "stage": "generate",
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+  "max_workers": 20,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00033624\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.21429, 0.75).extrude(0.21429).faces(\"+Z\").hole(cq.Workplane(\"XY\").circle(0.05371 / 2).extrude(0.21429).val(), [0.075554, 0.299446])); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 2974, in hole\n    diameter / 2.0, depth, Vector(), boreDir\n    ~~~~~~~~~^~~~~\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 1827, in __truediv__\n    return split(self, other)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 6767, in split\n    _bool_op(s1, s2, builder, tol)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 6624, in _bool_op\n    tool.Append(s2.wrapped)\n                ^^^^^^^^^^\nAttributeError: 'float' object has no attribute 'wrapped'\n",
+  "wall_clock_time": 38.483054500000435
+}

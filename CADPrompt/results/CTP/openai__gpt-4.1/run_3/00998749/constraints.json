@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an open box with a rectangular base and four walls, base dimensions width=0.440093 units and length=0.143395 units, base thickness=0.143395 units, wall thickness defined by difference between outer and inner rectangles, wall height=0.131228 units, inner wall rectangle width=0.382387 units and length=0.721321 units, inside wall corners filleted with radius=0.017381 units, and final solid translated by (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2).",
+  "state_parameters": [
+    "width",
+    "length",
+    "base_thickness",
+    "wall_height",
+    "inner_width",
+    "inner_length",
+    "fillet_radius",
+    "translate_x",
+    "translate_y",
+    "translate_z"
+  ],
+  "hard_constraints": [
+    "width = 0.440093",
+    "length = 0.143395",
+    "base_thickness = 0.143395",
+    "wall_outer_width = width",
+    "wall_outer_length = length",
+    "wall_inner_width = 0.382387",
+    "wall_inner_length = 0.721321",
+    "wall_height = 0.131228",
+    "fillet_radius = 0.017381",
+    "walls are created by extruding the region between two concentric rectangles (outer: wall_outer_width x wall_outer_length, inner: wall_inner_width x wall_inner_length) upward by wall_height from the top of the base",
+    "inside corners of the wall are filleted with fillet_radius",
+    "final solid is translated by (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, (base_thickness + wall_height)/2)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

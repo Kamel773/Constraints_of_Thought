@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the square base sketch in the X-Z plane for the pillar foundation.",
+      "constraint": "plane == XZ \u2227 center == (0,0,0) \u2227 width == 0.307377 \u2227 length == 0.307377"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base square along the positive Y-axis to create the base thickness.",
+      "constraint": "extrude_direction == +Y \u2227 extrusion_height == 0.012295"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a centered rectangle for the pillar's main shaft, matching the base length and half the width.",
+      "constraint": "plane == XZ \u2227 center == (0,0,0) \u2227 length == 0.307377 \u2227 width == 0.184426"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the smaller rectangle to sit atop the base, so its bottom face touches the top face of the base.",
+      "constraint": "main_rectangle.bottom_face == base.top_face \u2227 centers_aligned(main_rectangle, base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the main shaft rectangle upward along the Y-axis to form the pillar body.",
+      "constraint": "extrude_direction == +Y \u2227 extrusion_height == 0.737705"
+    }
+  ]
+}

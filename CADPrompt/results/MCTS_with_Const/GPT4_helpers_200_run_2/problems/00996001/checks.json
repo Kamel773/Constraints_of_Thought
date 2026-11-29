@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Upright columns are 0.416667 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.416667,
+      "reason": "No helper measures width of a U-shaped section"
+    },
+    {
+      "id": 4,
+      "intent": "Horizontal section of the U is 0.083333 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.083333,
+      "reason": "No helper measures width of a U-shaped section"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the U-shaped sketch to a height of 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 6,
+      "intent": "Create a circular hole of diameter 0.1375 units at the center of the top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "Hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "363ab191e4bad33e15e7598ff9e514e4fb2f572c42036b230b10dd9fd6eac78f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Upright columns are 0.416667 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.416667,
+      "reason": "No helper measures width of a U-shaped section"
+    },
+    {
+      "id": 4,
+      "intent": "Horizontal section of the U is 0.083333 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.083333,
+      "reason": "No helper measures width of a U-shaped section"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the U-shaped sketch to a height of 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 6,
+      "intent": "Create a circular hole of diameter 0.1375 units at the center of the top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "Hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

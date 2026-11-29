@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nfrom cadquery import Vector\n\n# Define the points for the star shape\nstar_points = [\n    (0, 0.07722659),\n    (0.01489577, 0.03904715),\n    (0.07129721, 0.03904715),\n    (0.01778815, 0.01070181),\n    (0.05105054, -0.0378901),\n    (0, -0.0083879),\n    (-0.0539429, -0.03470857),\n    (-0.02183747, 0.006074),\n    (-0.07071871, 0.02429601),\n    (-0.01865585, 0.036444),\n    (0.0, 0.0772265)\n]\n\n# Create the closed polyline for the star\nwp = cq.Workplane(\"XY\").polyline(star_points).close()\n\n# Extrude the closed star shape\nstar_3d = wp.extrude(0.0634998086654784)\n\n# Scale the 3D star\nstar_scaled = star_3d.scale(9.711714302145034)\n\n# Export to STL\nstar_scaled.val().exportStl(\"MCTS_with_CoT.stl\")\n"
+}

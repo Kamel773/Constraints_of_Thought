@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\nside_length = 1.5\nnum_sides = 6\nextrude_height = 0.016238\nradius = side_length / (2 * math.sin(math.pi / num_sides))\nhex_sketch = cq.Workplane(\"XY\").polygon(num_sides, 2 * radius)\nprism = hex_sketch.extrude(extrude_height)\nprism.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,28 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a skewed, T-shaped 3D object by combining a tall vertical rectangular solid and a horizontal rectangular solid joined near the top.",
+  "state_parameters": [
+    "vertical_length",
+    "vertical_width",
+    "vertical_height",
+    "horizontal_length",
+    "horizontal_width",
+    "horizontal_height",
+    "vertical_to_horizontal_offset"
+  ],
+  "hard_constraints": [
+    "vertical_length = 0.036",
+    "vertical_width = 0.0135",
+    "vertical_height = 0.9",
+    "horizontal_length = 0.24",
+    "horizontal_width = 0.0135",
+    "horizontal_height = 0.036",
+    "horizontal rectangle is positioned such that its width is aligned with the vertical rectangle's width",
+    "horizontal rectangle is centered horizontally on the vertical rectangle",
+    "the bottom face of the horizontal rectangle is positioned vertical_to_horizontal_offset = 0.15 below the top face of the vertical rectangle",
+    "all rectangles have extrusion direction normal to their sketch plane",
+    "the two solids are fused into a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

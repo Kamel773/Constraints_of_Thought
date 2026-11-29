@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large vertical cylinder as the main body.",
+      "constraint": "diameter == 0.059646 \u2227 height == 0.750036 \u2227 axis == vertical"
+    },
+    {
+      "step_id": 2,
+      "intent": "Ensure the main cylinder is positioned at the global origin with its base on the XY plane.",
+      "constraint": "base_center(main_cylinder) == (0, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a smaller, longer cylinder to attach to the bottom of the first cylinder.",
+      "constraint": "diameter == 0.029823 \u2227 height == 3.75018 \u2227 axis == vertical"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the smaller cylinder concentrically with the main cylinder and place its top face flush with the base of the main cylinder.",
+      "constraint": "center(smaller_cylinder) == center(main_cylinder) \u2227 top_face(smaller_cylinder) == base_face(main_cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Fuse (union) the two cylinders into a single solid object.",
+      "constraint": "solid == union(main_cylinder, smaller_cylinder)"
+    }
+  ]
+}

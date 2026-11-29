@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a square sketch with specified dimensions\nsquare_length = 0.86802\nsquare_width = 0.86802\nsquare_sketch = cq.Sketch()\nsquare_sketch.rect(square_length, square_width)\n\n# Attach a semi-circle to the top of the square sketch\nsemi_circle_diameter = 0.86802\nsemi_circle_radius = semi_circle_diameter / 2\nsemi_circle_sketch = cq.Sketch()\nsemi_circle_sketch.arc((0, semi_circle_radius), semi_circle_radius, (0, -semi_circle_radius))\ncombined_sketch = square_sketch.combine(semi_circle_sketch)\n\n# Extrude the combined sketch to the specified height\nheight = 0.152284\nresult = combined_sketch.extrude(height)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

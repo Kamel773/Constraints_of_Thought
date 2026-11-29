@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 3449,
+  "completion_tokens": 979,
+  "total_tokens": 4428,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "control",
+  "baseline_sha256": "92d880db43c2940505ab6ad4a640e537f80621c84e9981858b4479197608cc7c",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "48bfc6d9d251a21d61d0bc85f95958526d99b0746bff55d90ae2e141085541ba",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "92d880db43c2940505ab6ad4a640e537f80621c84e9981858b4479197608cc7c"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00983173\\refinement\\control\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.3125, 1.3125).extrude(0.0625).faces(\"<Z\").hole(cq.Workplane(\"XY\").circle(0.025).extrude(0.0625).translate((0.0625, 0.0625, 0))).hole(cq.Workplane(\"XY\").circle(0.025).extrude(0.0625).translate((0.0625, 1.25, 0))).hole(cq.Workplane(\"XY\").circle(0.025).extrude(0.0625).translate((1.25, 0.0625, 0))).hole(cq.Workplane(\"XY\").circle(0.025).extrude(0.0625).translate((1.25, 1.25, 0)))).union(cq.Workplane(\"XY\").circle(0.5).extrude(0.6875).faces(\">Z\").hole(cq.Workplane(\"XY\").circle(0.46875).extrude(0.6875))).translate((0, 0, 0.03125)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 2973, in hole\n    h = Solid.makeCylinder(\n        diameter / 2.0, depth, Vector(), boreDir\n    )  # local coordinates!\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 4250, in makeCylinder\n    BRepPrimAPI_MakeCylinder(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        gp_Ax2(Vector(pnt).toPnt(), Vector(dir).toDir()),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        radians(angleDegrees),\n        ^^^^^^^^^^^^^^^^^^^^^^\n    ).Shape()\n    ^\nTypeError: __init__(): incompatible constructor arguments. The following argument types are supported:\n    1. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(R: float, H: float)\n    2. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(R: float, H: float, Angle: float)\n    3. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(Axes: OCP.OCP.gp.gp_Ax2, R: float, H: float)\n    4. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(Axes: OCP.OCP.gp.gp_Ax2, R: float, H: float, Angle: float)\n\nInvoked with: <OCP.OCP.gp.gp_Ax2 object at 0x000001A8E18EDE30>, <cadquery.cq.Workplane object at 0x000001A8E557BF20>, 1.8572072447629533, 6.283185307179586\n"
+}

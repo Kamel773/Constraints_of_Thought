@@ -1,0 +1,188 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have a length of 1.5 units and width of 0.55102 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.55102
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle must have an extrusion height of 0.08347 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.08347
+    },
+    {
+      "id": 5,
+      "intent": "The right square must have dimensions of 0.438776 units by 0.438776 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.438776,
+        0.438776
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The right square must have an extrusion height of 0.280162 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.280162
+    },
+    {
+      "id": 7,
+      "intent": "The left square must have dimensions of 0.331633 units by 0.331633 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.331633,
+        0.331633
+      ]
+    },
+    {
+      "id": 8,
+      "intent": "The left square must have an extrusion height of 0.127551 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.127551
+    },
+    {
+      "id": 9,
+      "intent": "The surface area of the left square is 75% smaller than the right square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly compares the surface areas of two faces."
+    },
+    {
+      "id": 10,
+      "intent": "The right square is extruded by twice the amount of the left square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper compares extrusion heights between two features."
+    },
+    {
+      "id": 11,
+      "intent": "The two squares are connected to the left and right edges of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper verifies feature connectivity or specific placement on edges."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9029b7d82c1c7bdb75c1385cc59d756f4e8a34fab089883bdeee6adbef5ce7e3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have a length of 1.5 units and width of 0.55102 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.55102
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle must have an extrusion height of 0.08347 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.08347
+    },
+    {
+      "id": 5,
+      "intent": "The right square must have dimensions of 0.438776 units by 0.438776 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.438776,
+        0.438776
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The right square must have an extrusion height of 0.280162 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.280162
+    },
+    {
+      "id": 7,
+      "intent": "The left square must have dimensions of 0.331633 units by 0.331633 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.331633,
+        0.331633
+      ]
+    },
+    {
+      "id": 8,
+      "intent": "The left square must have an extrusion height of 0.127551 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.127551
+    },
+    {
+      "id": 9,
+      "intent": "The surface area of the left square is 75% smaller than the right square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly compares the surface areas of two faces."
+    },
+    {
+      "id": 10,
+      "intent": "The right square is extruded by twice the amount of the left square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper compares extrusion heights between two features."
+    },
+    {
+      "id": 11,
+      "intent": "The two squares are connected to the left and right edges of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper verifies feature connectivity or specific placement on edges."
+    }
+  ],
+  "lint_rejections": []
+}

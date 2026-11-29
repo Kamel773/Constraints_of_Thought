@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base of the isosceles trapezium is 0.3 units long",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.3,
+      "reason": "No helper checks the length of a specific edge of a trapezium"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the isosceles trapezium is 0.1875 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.1875,
+      "reason": "No helper checks the height between non-parallel faces or vertices of a trapezium"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The top of the isosceles trapezium is 0.225 units long",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.225
+        ],
+        "reason": ""
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.225]"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "Extrude the trapezium by 0.75 units to form the prism",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.75
+        ],
+        "reason": ""
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.75]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "2fc2c2cd43a28320cdb5adc4850dde19b93a854b114de044dfc67802a468415b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base of the isosceles trapezium is 0.3 units long",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.3,
+      "reason": "No helper checks the length of a specific edge of a trapezium"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the isosceles trapezium is 0.1875 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.1875,
+      "reason": "No helper checks the height between non-parallel faces or vertices of a trapezium"
+    }
+  ],
+  "lint_rejections": []
+}

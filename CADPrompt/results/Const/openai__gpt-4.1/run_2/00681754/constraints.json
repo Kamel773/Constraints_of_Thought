@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base block's footprint.",
+      "constraint": "length == 1.09115 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular sketch to create a solid block.",
+      "constraint": "extrude_height == 0.361568"
+    },
+    {
+      "step_id": 3,
+      "intent": "Locate the center of the top face of the block for cylinder placement.",
+      "constraint": "circle_center == (length/2, width/2, height)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch a circle on the top face centered on the block.",
+      "constraint": "circle_diameter == 0.427203 \u2227 circle_centered_on_block"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the circle upwards to form the cylinder on top of the block.",
+      "constraint": "cylinder_extrude_height == 0.271176"
+    }
+  ]
+}

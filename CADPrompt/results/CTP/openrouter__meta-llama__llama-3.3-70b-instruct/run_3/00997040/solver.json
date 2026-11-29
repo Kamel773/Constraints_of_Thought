@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.042 and height 0.0018, Sketch square of side length 0.021 centered at rectangle's top edge, Sketch smaller square of side length 0.0192 above first square, Extrude sketch to depth 0.84, Form solid",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.042, 0.0018).faces('<Z').workplane().rect(0.021, 0.021, center=True).faces('>Z').workplane().rect(0.0192, 0.0192, center=True).faces('<Z').workplane().extrude(0.84); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: circle_diameter, as the provided diameter is used to calculate the radius
+result = (cq.Workplane("XY").rect(1.23418, 0.617188).extrude(0.75) + cq.Workplane("XY").circle(0.1902345).extrude(0.140625).translate((0.5 * (1.23418 - 0.380469 - 2 * 0.118359), 0, 0)) + cq.Workplane("XY").circle(0.1902345).extrude(0.140625).translate((-0.5 * (1.23418 - 0.380469 - 2 * 0.118359), 0, 0))); result.val().exportStl("MCTS_with_Const.stl")

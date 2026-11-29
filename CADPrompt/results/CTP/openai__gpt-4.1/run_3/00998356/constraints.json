@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D extruded isosceles triangle with rounded lower corners, a clipped top edge, and specific holes and cutouts, per defined dimensions.",
+  "state_parameters": [
+    "base_length",
+    "triangle_height",
+    "corner_rounding_inner_radius",
+    "corner_rounding_outer_diameter",
+    "corner_hole_diameter",
+    "extrude_height",
+    "top_flat_height",
+    "top_cutout_width",
+    "top_cutout_height",
+    "base_center_hole_diameter",
+    "base_center_hole_offset",
+    "rotation_angle",
+    "translation_vector"
+  ],
+  "hard_constraints": [
+    "base_length = 1.19143",
+    "triangle_height = 0.85714",
+    "isosceles triangle has base on y = 0, vertices at (-base_length/2, 0), (base_length/2, 0), (0, triangle_height)",
+    "corner_rounding_inner_radius = 0.094286",
+    "corner_rounding_outer_diameter = 0.214604",
+    "corner_rounding_outer_radius = corner_rounding_outer_diameter / 2",
+    "lower two triangle corners are rounded with fillets of corner_rounding_inner_radius and extended to outer arc of corner_rounding_outer_radius",
+    "top vertex is clipped by a straight line parallel to base at y = top_flat_height",
+    "top_flat_height = 0.85714",
+    "three through-holes of diameter corner_hole_diameter = 0.094286 placed near each triangle corner, each centered 0.15 units inward from the respective triangle vertex along angle bisector",
+    "sketched profile is extruded perpendicular to the sketch plane by extrude_height = 0.085714",
+    "a rectangular cutout is subtracted from the top flat edge, width = top_cutout_width (e.g., 0.25), height = top_cutout_height (e.g., 0.06), centered on x = 0, base at y = top_flat_height",
+    "a cylindrical through-hole of diameter base_center_hole_diameter (e.g., 0.12) is subtracted near the base midpoint, center at (0, base_center_hole_offset), base_center_hole_offset = 0.11",
+    "resulting solid is rotated by rotation_angle (as required, e.g., 0 deg about Z), then translated by translation_vector (as required, e.g., [0,0,0])"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

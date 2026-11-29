@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.5 \u2227 width == 0.5 \u2227 height == 0.633333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a cylinder on top of the rectangular block with specified dimensions and centered alignment.",
+      "constraint": "cylinder_height == 0.116667 \u2227 cylinder_diameter == 0.316667 \u2227 aligned(cylinder, rectangle_top)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Hollow out a portion from the bottom of the rectangle to create a cavity with specified dimensions and centered alignment.",
+      "constraint": "cavity_length == 0.411666 \u2227 cavity_width == 0.411666 \u2227 cavity_depth == 0.533333 \u2227 aligned(cavity, rectangle_bottom) \u2227 recessed(cavity_bottom, rectangle_bottom, 0.05)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Translate the entire model so that the base of the rectangle aligns with the ground plane.",
+      "constraint": "translated(model, ground_plane, 0, 0, -0.633333 + 0.05 + 0.533333)"
+    }
+  ]
+}

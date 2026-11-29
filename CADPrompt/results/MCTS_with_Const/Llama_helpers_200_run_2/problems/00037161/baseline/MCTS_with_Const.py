@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").box(1.5, 1.5, 0.0255).faces("+Z").rect(0.12, 0.24, forConstruction=True).vertices().rect(0.12,0.24); result = result.cut(cq.Workplane("XY").box(0.12, 0.24, 0.0255)); result.val().exportStl("MCTS_with_Const.stl")

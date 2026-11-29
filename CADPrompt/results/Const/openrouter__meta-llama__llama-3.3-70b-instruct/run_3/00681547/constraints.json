@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified dimensions.",
+      "constraint": "length == 0.043025 \u2227 width == 0.985934"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the target top edge length after cutting corners.",
+      "constraint": "top_edge_length == height - 1.19693"
+    },
+    {
+      "step_id": 3,
+      "intent": "Determine the width of each cut from the side edges.",
+      "constraint": "cut_width == (width - 0.563939) / 2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut off the top two corners to form an irregular hexagon.",
+      "constraint": "aligned(cut, top_edge) \u2227 cut_width == (width - 0.563939) / 2 \u2227 top_edge_length == height - 1.19693"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the hexagonal sketch to form the 3D tile.",
+      "constraint": "extrusion_height == 1.39258"
+    }
+  ]
+}

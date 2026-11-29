@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular prism to serve as the base.",
+      "constraint": "length == 0.647727 \u2227 width == 0.051136 \u2227 height == 0.025568"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the size of the small square prisms to match the rectangle's width and set their length to 1/16 of the rectangle's length.",
+      "constraint": "square_width == 0.051136 \u2227 square_length == 0.040483 \u2227 square_height == 0.008523"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first square prism centered on one of the rectangle's short (width) edges and flush with the base's top face.",
+      "constraint": "center_x == -0.647727/2 + 0.040483/2 \u2227 center_y == 0 \u2227 bottom_face_z == 0.025568"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second square prism symmetrically on the opposite short edge, also flush with the top face.",
+      "constraint": "center_x == 0.647727/2 - 0.040483/2 \u2227 center_y == 0 \u2227 bottom_face_z == 0.025568"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure both square prisms are aligned along the width with the base, and all features are centered in width (y-direction).",
+      "constraint": "aligned_y(square1, base) \u2227 aligned_y(square2, base) \u2227 square_width == base_width"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: cylinder_height and check: step_height
+result = (cq.Workplane("XY").rect(0.036, 0.0135).extrude(0.9) + cq.Workplane("XY").rect(0.24, 0.0135).extrude(0.036).translate((0, 0, 0.75))); result.val().exportStl("MCTS_with_Const.stl")

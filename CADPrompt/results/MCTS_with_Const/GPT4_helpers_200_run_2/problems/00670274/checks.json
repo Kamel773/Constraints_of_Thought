@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Define a rectangle with a length of approximately 0.333015 units and width of approximately 0.908225 units, height 0.006055 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225,
+        0.006055
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create four small square cutouts at each corner, each 0.090822 x 0.090822 units and as deep as the height of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper supports verifying the presence and dimensions of multiple non-circular cutouts at specific positions"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "dde422c118ab0b6513816cfdf70b3e150665da4b43de29ad656336d32d244fe2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Define a rectangle with a length of approximately 0.333015 units and width of approximately 0.908225 units, height 0.006055 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225,
+        0.006055
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create four small square cutouts at each corner, each 0.090822 x 0.090822 units and as deep as the height of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper supports verifying the presence and dimensions of multiple non-circular cutouts at specific positions"
+    }
+  ],
+  "lint_rejections": []
+}

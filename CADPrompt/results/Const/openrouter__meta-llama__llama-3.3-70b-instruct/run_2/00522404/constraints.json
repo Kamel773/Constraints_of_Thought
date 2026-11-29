@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base on the X-Z plane with specified dimensions.",
+      "constraint": "width == 0.307377 \u2227 depth == 0.307377 \u2227 aligned(base, XZ_plane)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base along the Y-axis by a specified amount.",
+      "constraint": "height == 0.012295 \u2227 aligned(extrusion, Y_axis) \u2227 base_of(extrusion, square_base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller rectangle centered at the same location as the square base.",
+      "constraint": "width_small == 0.184426 \u2227 depth_small == 0.307377 \u2227 centered(smaller_rect, square_base) \u2227 aligned(smaller_rect, XZ_plane)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the smaller rectangle along the Y-axis to form the main body of the pillar.",
+      "constraint": "height_main == 0.737705 \u2227 aligned(main_extrusion, Y_axis) \u2227 base_of(main_extrusion, smaller_rect)"
+    }
+  ]
+}

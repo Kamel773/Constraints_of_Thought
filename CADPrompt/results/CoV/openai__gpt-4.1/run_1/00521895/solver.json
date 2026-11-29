@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular prism by sketching a rectangle of 1 unit length and 0.75 unit width on the XY plane and extruding it upwards by 0.75 units. Step 2: Create a cylinder with a diameter of 0.5 units and height of 0.75 units, positioned at the center of the rectangle on the XY plane. Step 3: Subtract the cylinder from the rectangular prism to form a hollow cylindrical hole through the prism.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(1, 0.75, 0.75).cut(cq.Workplane('XY').center(0,0).circle(0.25).extrude(0.75)); result.val().exportStl('CoV.stl')"
+}

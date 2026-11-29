@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a circular sketch for the thermometer's base",
+      "constraint": "diameter == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circular sketch to form a small cylinder",
+      "constraint": "height == 0.0375 \u2227 aligned(cylinder, Z-axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular sketch for the thermometer's extension",
+      "constraint": "length == 0.691425 \u2227 width == 0.093715"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the rectangular sketch to form a long rectangular prism",
+      "constraint": "height == 0.02625 \u2227 aligned(rectangle, top_edge_of_cylinder) \u2227 contained(rectangle, X-Y plane)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the rectangle to extend from the circle",
+      "constraint": "touching(rectangle, circle) \u2227 aligned(rectangle, X-axis)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire assembly for proper orientation",
+      "constraint": "rotated(assembly, 90 degrees, X-axis) \u2227 aligned(assembly, Z-axis)"
+    }
+  ]
+}

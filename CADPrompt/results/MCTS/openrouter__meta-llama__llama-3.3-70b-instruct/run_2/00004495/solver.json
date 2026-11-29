@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of two concentric circles representing the outer and inner diameters of the hollow cylinder.\nresult = (cq.Workplane(\"XY\")\n           .circle(0.42857).circle(0.267857)\n           .extrude(0.75)\n           )\n\n# Position the hollow cylinder at the desired coordinates to complete the CAD model.\nresult = result.translate((0, 0, 0))\n\n# Export the result to an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

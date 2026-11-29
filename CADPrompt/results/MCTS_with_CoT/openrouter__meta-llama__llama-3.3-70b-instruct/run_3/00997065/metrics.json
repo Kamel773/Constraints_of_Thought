@@ -1,0 +1,17 @@
+{
+  "prompt_tokens": 14287,
+  "completion_tokens": 1485,
+  "total_tokens": 15772,
+  "api_calls": 32,
+  "wall_clock_time": 100.47536095800018,
+  "rollouts_completed": 7,
+  "rollout_budget": 7,
+  "top_k": 2,
+  "step_max_tokens": 2000,
+  "evaluation_max_tokens": 5000,
+  "code_max_tokens": 3000,
+  "fix_max_tokens": 4000,
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "Traceback (most recent call last):\n  File \"/Users//Desktop/TMLR/CADPrompt/results/MCTS_with_CoT/openrouter__meta-llama__llama-3.3-70b-instruct/run_3/00997065/MCTS_with_CoT.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane('XY').rect(1.1056, 1.22951).extrude(0.1).faces('>Z').fillet(0.01).faces('>Z').rect(1.76342, 0.368852).extrude(0.737704).faces('<X').workplane().rect(1.76342, 0.368852).extrude(0.737704).faces().extrude(0.122951)); result.val().exportStl(\"MCTS_with_CoT.stl\")\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 3147, in extrude\n    return self._combineWithBase(r, combine, clean)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 3289, in _combineWithBase\n    newS = self._fuseWithBase(obj)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 3314, in _fuseWithBase\n    r = baseSolid.fuse(obj)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/occ_impl/shapes.py\", line 4291, in fuse\n    rv = self._bool_op(args[:1], args[1:], fuse_op)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/occ_impl/shapes.py\", line 1241, in _bool_op\n    return Shape.cast(op.Shape())\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/occ_impl/shapes.py\", line 442, in cast\n    t = shapetype(obj)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/occ_impl/shapes.py\", line 364, in shapetype\n    raise ValueError(\"Null TopoDS_Shape object\")\nValueError: Null TopoDS_Shape object\n"
+}

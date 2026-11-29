@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create right triangle of base 0.75 units and height 0.75 units in ZX plane, Extrude triangle to thickness 0.03 units, Translate prism to center along Y-axis",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('ZX').lineTo(0, 0.75).lineTo(0.75, 0).close().extrude(0.03).translate((0, 0, 0)); result.val().exportStl('CTP.stl')"
+}

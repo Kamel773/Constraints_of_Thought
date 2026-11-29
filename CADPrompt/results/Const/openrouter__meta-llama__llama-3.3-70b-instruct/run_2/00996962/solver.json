@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the rectangular plate\nlength = 1.5\nwidth = 1.37143\nheight = 0.078171\n\ngroove_length = 0.085714\ngroove_height = 0.078171\n\ngroove_position = 0.685714\n\n# Sketch the rectangle for the plate\nplate = cq.Workplane(\"XY\").rect(length, width).extrude(height)\n\n# Sketch the smaller rectangle for the groove on the front profile of the plate\ngroove = cq.Workplane(\"XY\").rect(groove_length, groove_height).translate((groove_position, 0, 0))\n\n# Subtractively extrude the smaller rectangle to create the slotted groove\nresult = plate.cut(groove)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

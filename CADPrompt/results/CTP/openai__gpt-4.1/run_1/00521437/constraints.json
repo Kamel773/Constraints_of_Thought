@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a thin extruded rectangular plate with two symmetric rectangular through-holes, centered and offset in y by 0.111555 units.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_length",
+    "hole_width",
+    "hole_height",
+    "hole_spacing",
+    "y_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.03547",
+    "width = 1.27689",
+    "height = 0.14188",
+    "hole_length = 0.03547",
+    "hole_width = 0.5677508",
+    "hole_height = 0.094585",
+    "hole_spacing = 0.047292",
+    "y_offset = 0.111555",
+    "plate is a rectangle of size length x width extruded by height",
+    "two holes are rectangles of size hole_length x hole_width, extruded negatively by hole_height (through the plate)",
+    "hole centers are symmetric about the x-axis and spaced apart in the y-direction by hole_spacing + hole_width",
+    "hole centers are at y = +((hole_spacing + hole_width)/2) and y = -((hole_spacing + hole_width)/2)",
+    "holes do not touch each other or any edge of the plate (i.e., (width - (2*hole_width + hole_spacing)) > 0)",
+    "hole rectangles are centered along the x-direction of the plate",
+    "final part is translated by y_offset in the y-direction",
+    "final part is centered in z such that the plate's center in z is at z = 0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the main body according to specified length and width.",
+      "constraint": "rectangle.length == 0.051687 \u2227 rectangle.width == 0.120604"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch an isosceles trapezium with its base equal to the rectangle's shorter edge for attachment.",
+      "constraint": "trapezium.base_length == 0.051687 \u2227 isosceles(trapezium)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align and attach the trapezium's base perfectly to one shorter edge of the rectangle.",
+      "constraint": "aligned(trapezium.base, rectangle.short_edge) \u2227 coincident(trapezium.base, rectangle.short_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the rectangle and trapezium sketches into a single 2D profile.",
+      "constraint": "union(profile, [rectangle, trapezium])"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined 2D profile to give the object a height of 0.75 units.",
+      "constraint": "extrude(profile, height == 0.75)"
+    }
+  ]
+}

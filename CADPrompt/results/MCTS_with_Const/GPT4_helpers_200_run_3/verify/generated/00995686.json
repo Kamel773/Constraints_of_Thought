@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "Ensure the result is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a hollow cylinder with an outer diameter of 0.702675 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.702675,
+    "measured": [
+      0.702675,
+      0.702675,
+      0.604113,
+      0.604113
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylinder has a wall thickness of 0.049281 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly measures wall thickness of a hollow cylinder"
+  },
+  {
+    "id": 5,
+    "intent": "The cylinder has a width (height) of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.75,
+    "measured": [
+      0.7502186040375765,
+      0.750187969193941
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Remove a box-shaped sector from the cylinder to create a missing segment",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures whether a box-shaped sector was cut from a cylinder"
+  }
+]

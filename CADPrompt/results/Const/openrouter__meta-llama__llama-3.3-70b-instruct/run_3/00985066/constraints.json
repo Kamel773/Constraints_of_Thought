@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the upright columns.",
+      "constraint": "length_upright == 0.05 \u2227 width_upright == 0.35"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the horizontal section.",
+      "constraint": "length_horizontal == 1.175 \u2227 width_horizontal == 0.3"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of the U-shaped object with the given dimensions.",
+      "constraint": "aligned(upright, horizontal) \u2227 connected(upright, horizontal)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the upright columns to create the table legs.",
+      "constraint": "height_upright == 0.725"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the horizontal section to create the table top.",
+      "constraint": "height_horizontal == 0.025"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the extruded columns and horizontal section to form the upside-down table.",
+      "constraint": "BooleanUnion(upright, horizontal)"
+    }
+  ]
+}

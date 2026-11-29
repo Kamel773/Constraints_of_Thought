@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.49973 \u2227 width == 0.16071"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add semi-circular ends to the rectangular base plate.",
+      "constraint": "semi_circular_end_diameter == width \u2227 semi_circular_end_position == [0, length]"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the shape with semi-circular ends by a specified height.",
+      "constraint": "extrusion_height == 0.05357"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a hole near the center of one of the semi-circular ends.",
+      "constraint": "hole_diameter == 0.080357 \u2227 hole_position == [0.25 * length, 0.5 * width]"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create another hole near the center of the other semi-circular end.",
+      "constraint": "hole_diameter == 0.080357 \u2227 hole_position == [0.75 * length, 0.5 * width]"
+    }
+  ]
+}

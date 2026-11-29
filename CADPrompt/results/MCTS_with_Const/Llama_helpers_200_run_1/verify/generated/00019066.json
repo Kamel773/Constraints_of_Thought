@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle's length and width",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.345,
+      0.0024
+    ],
+    "measured": [
+      0.3450002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Rectangle's length is approximately 1.5 times the width",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 1.5,
+    "measured": 0.4600001439999616,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Rod's dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.00375,
+      0.75
+    ],
+    "measured": [
+      0.3450002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Rod's height is 3 times the rectangle's length",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.0075,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

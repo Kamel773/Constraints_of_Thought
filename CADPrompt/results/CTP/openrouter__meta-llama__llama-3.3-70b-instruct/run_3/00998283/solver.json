@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of isosceles trapezium, Define base length = 0.3, top length = 0.225, trapezium height = 0.1875, Center trapezium at origin, Correctly orient trapezium, Extrude trapezium by 0.75 units to form prism",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.3, 0.1875).extrude(0.75) - cq.Workplane().rect(0.225, 0.1875).translate((0, -0.75)).extrude(0.75); result.val().exportStl('CTP.stl')"
+}

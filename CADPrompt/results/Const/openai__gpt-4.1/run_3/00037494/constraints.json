@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square profile for the pipe's outer boundary on the X-Z plane at the origin.",
+      "constraint": "plane == XZ \u2227 center(square_outer, origin) \u2227 width(square_outer) == 0.23077 \u2227 height(square_outer) == 0.23077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer square profile along the Y-axis to form the main pipe body.",
+      "constraint": "extrude(square_outer, vector(0, 0.75, 0))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch an inner square (for the pipe's hollow) on the X-Z plane, centered at the same point, with reduced dimensions to account for wall thickness.",
+      "constraint": "plane == XZ \u2227 center(square_inner, origin) \u2227 width(square_inner) == 0.18462 \u2227 height(square_inner) == 0.18462"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the inner square negatively along the Y-axis to cut out the pipe's hollow region.",
+      "constraint": "extrude(square_inner, vector(0, -0.75, 0)) \u2227 inner_square_hole \u2286 outer_pipe_body"
+    }
+  ]
+}

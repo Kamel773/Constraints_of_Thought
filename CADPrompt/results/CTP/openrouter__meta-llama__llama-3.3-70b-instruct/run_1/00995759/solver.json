@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.75 and width 0.5, Extrude to height 0.375, Sketch semi-circle of diameter 0.5357 on one of the longer sides, Calculate radius as diameter/2, Cut centered semi-cylinder of radius diameter/2",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.75, 0.5).extrude(0.375).faces(\"<Z\").workplane().circle(0.5357/2).extrude(-0.375, combine=True); result.val().exportStl(\"CTP.stl\")"
+}

@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangle with a length of 0.00875, width of 0.74801, and height of 0.03125 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.00875,
+        0.74801,
+        0.03125
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Add a rectangular cutout with a width of 0.1625 units and height of 0.0125 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure the size of a non-through rectangular cutout feature"
+    },
+    {
+      "id": 5,
+      "intent": "Position the cutout 0.01875 units from the left edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the offset of a rectangular cutout from an edge"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "32bd78b202726bf030c3e4bcce5483cb63e7981df4ddec7bde581a90687fd7dc",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangle with a length of 0.00875, width of 0.74801, and height of 0.03125 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.00875,
+        0.74801,
+        0.03125
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Add a rectangular cutout with a width of 0.1625 units and height of 0.0125 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure the size of a non-through rectangular cutout feature"
+    },
+    {
+      "id": 5,
+      "intent": "Position the cutout 0.01875 units from the left edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the offset of a rectangular cutout from an edge"
+    }
+  ],
+  "lint_rejections": []
+}

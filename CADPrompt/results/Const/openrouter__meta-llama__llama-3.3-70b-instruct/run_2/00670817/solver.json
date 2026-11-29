@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of a circle with a specific diameter\nresult = cq.Workplane(\"XY\").circle(1.5 / 2).extrude(0.113636)\n\n# Create a sketch of a circular hole at the center of the cylinder\nhole = cq.Workplane(\"XY\").circle(0.738636 / 2).extrude(0.113636)\n\n# Subtract the hole from the cylinder\nresult = result.cut(hole)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

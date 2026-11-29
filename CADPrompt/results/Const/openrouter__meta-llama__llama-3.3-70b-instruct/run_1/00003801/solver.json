@@ -1,0 +1,3 @@
+{
+  "code": "\nfrom cadquery import cq\n\ndef create_cylinder_with_hole():\n    # Create a cylindrical object with specified dimensions.\n    cylinder = cq.Workplane('XY').circle(0.75).extrude(0.09494)\n\n    # Define the central hole's dimensions and create it.\n    hole = cq.Workplane('XY').circle(0.46519).extrude(0.09494)\n\n    # Align the central hole with the cylinder's center along the Z-axis and perform a subtractive Boolean operation to create the hole.\n    result = cylinder.cut(hole)\n\n    # Return the resulting solid object\n    return result\n\n# Create the object and export it as an STL file\nresult = create_cylinder_with_hole()\nresult.val().exportStl(\"Const.stl\")\n   "
+}

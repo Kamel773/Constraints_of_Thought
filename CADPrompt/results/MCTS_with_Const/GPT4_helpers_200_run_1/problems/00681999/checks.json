@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall part size must be 0.75 units wide, 0.5 units tall, and 0.25 units deep.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a square cutout 0.25 units on each side.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.25,
+      "reason": "No helper measures the side or position of a non-through rectangular cutout."
+    },
+    {
+      "id": 5,
+      "intent": "The square cutout's top edge aligns with the rectangle's top center and extends downward to the rectangle's center.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the position or alignment of a non-through cutout relative to the part's top edge."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "7f238f8156439a16d87741a547f8eb70be2915adb782d2d93f4fb7e83a572c57",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall part size must be 0.75 units wide, 0.5 units tall, and 0.25 units deep.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a square cutout 0.25 units on each side.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.25,
+      "reason": "No helper measures the side or position of a non-through rectangular cutout."
+    },
+    {
+      "id": 5,
+      "intent": "The square cutout's top edge aligns with the rectangle's top center and extends downward to the rectangle's center.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the position or alignment of a non-through cutout relative to the part's top edge."
+    }
+  ],
+  "lint_rejections": []
+}

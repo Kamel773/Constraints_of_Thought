@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Draw base circle\ndiameter = 0.95\ncylinder_height = 0.475\nrect_width = 0.76\nrect_length = 0.7\nrect_height = 0.0275\nrect_extrude = 0.2375\n\n# Create the base cylinder\ncyl = cq.Workplane(\"XY\").circle(diameter/2).extrude(cylinder_height)\n\n# On the top face, draw and extrude the rectangle\nresult = cyl.faces(\"+Z\").workplane(centerOption=\"CenterOfMass\").rect(rect_width, rect_length).extrude(rect_extrude)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

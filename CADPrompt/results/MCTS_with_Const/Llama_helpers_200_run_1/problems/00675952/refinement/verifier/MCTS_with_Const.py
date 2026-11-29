@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED check for the centering and shift of the trapezoidal prism, as the original code already accounts for the shift along the x-axis. 
+result = (cq.Workplane("XY").moveTo(0.026423 - 0.747465, -0.747465).lineTo(0.026423 + 1.49593 - 0.747465, -0.747465).lineTo(0.026423 + 0.910569 - 0.747465, -0.747465 + 0.382114).lineTo(0.026423 - 0.747465, -0.747465 + 0.382114).close().extrude(0.589754)); result.val().exportStl("MCTS_with_Const.stl")

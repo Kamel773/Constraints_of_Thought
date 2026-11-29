@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular block with length 0.75, width 0.1875, height 0.00391, and a centered through hole with diameter 0.12512",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.1875",
+    "height = 0.00391",
+    "hole_diameter = 0.12512",
+    "block profile is a rectangle with corners at (-length/2, -width/2), (length/2, -width/2), (length/2, width/2), (-length/2, width/2) on the XY plane",
+    "rectangular block is extruded along Z from z=0 to z=height",
+    "circular hole is centered at (0, 0) on the top face",
+    "hole is a through cut normal to the Z axis with diameter = hole_diameter and depth = height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

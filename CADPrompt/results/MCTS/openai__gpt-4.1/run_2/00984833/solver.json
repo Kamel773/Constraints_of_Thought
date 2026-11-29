@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\ntotal_length = 0.475652\nbase_width = 0.049547\nbase_height = 0.317101\ntop_width = 0.198188\n\n# Create the base rectangle and extrude it\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(total_length, base_width)\n    .extrude(base_height)\n)\n\n# Create the top rectangle, centered, and extrude it on top of the base\nresult = (\n    result\n    .faces(\"+Z\")\n    .workplane(centerOption='CenterOfBoundBox')\n    .rect(total_length, top_width)\n    .extrude(base_height)\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

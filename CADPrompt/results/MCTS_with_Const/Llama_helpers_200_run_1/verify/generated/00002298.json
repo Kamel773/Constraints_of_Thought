@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single rectangular prism part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Set the overall dimensions of the rectangular prism",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.28043,
+      0.02045
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.020450200000000182,
+      0.2804302000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a smaller rectangular cut-out",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.157741,
+      0.318403
+    ],
+    "measured": [
+      0.0204502,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Position the cut-out centered along the length and offset above the midpoint of the width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the position of the cut-out"
+  },
+  {
+    "id": 6,
+    "intent": "Rotate the entire part by -90 degrees around the x-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the rotation of the part"
+  },
+  {
+    "id": 7,
+    "intent": "Adjust the position of the part to be centered and aligned properly",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the final position of the part"
+  }
+]

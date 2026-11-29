@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch as the main profile base.",
+      "constraint": "square.side == 0.86802"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw a semi-circle with diameter equal to the square's side and position it so that its flat edge aligns perfectly with the top edge of the square.",
+      "constraint": "semicircle.diameter == square.side \u2227 aligned(flat_side(semicircle), top_edge(square)) \u2227 coincident(center(semicircle), midpoint(top_edge(square)))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Combine the square and semi-circle into a single closed 2D sketch.",
+      "constraint": "sketch == union(square, semicircle) \u2227 connected_edges"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined 2D sketch to form a 3D solid with the specified thickness.",
+      "constraint": "extrusion.height == 0.152284 \u2227 extrude(sketch, height)"
+    }
+  ]
+}

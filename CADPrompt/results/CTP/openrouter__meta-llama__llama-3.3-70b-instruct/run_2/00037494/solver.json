@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.23077, Sketch rectangle of width 0.18462, Extrude to height 0.75, Cut centered rectangle of width 0.18462",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XZ').rect(0.23077, 0.23077).extrude(0.75) - cq.Workplane('XZ').rect(0.18462, 0.18462).extrude(-0.75); result.val().exportStl('CTP.stl')"
+}

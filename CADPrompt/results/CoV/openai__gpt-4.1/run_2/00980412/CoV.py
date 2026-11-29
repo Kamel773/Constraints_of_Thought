@@ -1,0 +1,1 @@
+import cadquery as cq;base=0.037173;height=0.759401;thickness=0.015931;pts=[(0,0),(base,0),(0,height)];result=(cq.Workplane('XY').polyline(pts).close().offset2D(-thickness, kind='arc').extrude(thickness));result.val().exportStl('CoV.stl')

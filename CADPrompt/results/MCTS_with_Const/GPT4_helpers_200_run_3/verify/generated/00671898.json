@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The profile must have a base width of 0.676776 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.676776,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the width of a non-rectangular profile at the base."
+  },
+  {
+    "id": 4,
+    "intent": "The profile must have a height corresponding to the tallest peak at 0.135891 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.135891,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the vertical height of a non-rectangular profile."
+  },
+  {
+    "id": 5,
+    "intent": "The model must be extruded by 0.75 units in depth.",
+    "helper": "overall_dims_any_orientation",
+    "status": "FAIL",
+    "expected": [
+      0.676776,
+      0.75,
+      0.135891
+    ],
+    "measured": [
+      0.6767762,
+      0.13589120000000005,
+      0.20312020000000006
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The model must be translated by -0.349931 units along the x-axis.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": -0.349931,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the absolute translation of the model's position."
+  }
+]

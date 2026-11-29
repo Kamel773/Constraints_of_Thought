@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the rectangular block\nlength = 0.75\nwidth = 0.1875\nheight = 0.00391\n\n# Create a rectangular base plate with the given dimensions\nrectangular_block = cq.Workplane(\"XY\").rect(length, width).extrude(height)\n\n# Define the diameter of the circular hole\nhole_diameter = 0.12512\n\n# Calculate the radius of the circular hole\nhole_radius = hole_diameter /2\n\n# Create a circular hole in the center of the rectangle\ncircular_hole = cq.Workplane(\"XY\").circle(hole_radius).extrude(height)\n\n# Perform a Boolean subtraction to remove the hole from the block\nresult = rectangular_block - circular_hole\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

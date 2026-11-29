@@ -1,0 +1,24 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular solid with length base_length = 0.75, width base_width = 0.75, and height base_height = 0.00195, and attach a second rectangular solid of length tab_length = 0.281257 and width tab_width = 0.0625 to the right edge of the first solid, with the tab's left edge aligned to the right face of the base and its lower edge starting at base_height/2 along the base's right edge.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "tab_length",
+    "tab_width"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "base_width = 0.75",
+    "base_height = 0.00195",
+    "tab_length = 0.281257",
+    "tab_width = 0.0625",
+    "tab_height = base_height",
+    "base rectangular solid is axis-aligned and its lower-left-bottom corner is at (0, 0, 0)",
+    "tab rectangular solid is axis-aligned and its lower-left-bottom corner is at (base_length, base_width/2, 0)",
+    "tab is joined to the base solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

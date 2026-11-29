@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall height of the pipe to match the total specified height.",
+      "constraint": "total_height == 0.56371"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the height of the first (lower) pipe segment to the specified value.",
+      "constraint": "first_segment_height == 0.242143"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the height of the second (upper) pipe segment to the remainder of the total height.",
+      "constraint": "second_segment_height == 0.321568 \u2227 total_height == first_segment_height + second_segment_height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the outer diameter of the pipe so both segments are coaxial and uniform.",
+      "constraint": "outer_diameter > 0.728571 \u2227 concentric(outer_profile, holes)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch a circular profile for the lower pipe segment with the chosen outer diameter.",
+      "constraint": "sketch(circle, diameter == outer_diameter)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude this circular profile to the first segment height.",
+      "constraint": "extrude(sketch, height == first_segment_height)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Add a concentric hole through the first segment with the smaller specified diameter.",
+      "constraint": "cut(cylinder, diameter == 0.332143, height == first_segment_height, axis == pipe_axis)"
+    },
+    {
+      "step_id": 8,
+      "intent": "On top of the first segment, sketch a circular profile for the upper pipe segment using the same outer diameter.",
+      "constraint": "sketch(circle, diameter == outer_diameter, plane == top_face(first_segment))"
+    },
+    {
+      "step_id": 9,
+      "intent": "Extrude this profile upward by the second segment height.",
+      "constraint": "extrude(sketch, height == second_segment_height, direction == +Z)"
+    },
+    {
+      "step_id": 10,
+      "intent": "Add a concentric hole through the second segment with the larger specified diameter.",
+      "constraint": "cut(cylinder, diameter == 0.728571, height == second_segment_height, axis == pipe_axis, base == top_face(first_segment))"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base profile of the U-shaped object with specified outer dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle upward to give the object its height.",
+      "constraint": "extrude_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller rectangle on the top face to define the region to cut out, centered horizontally and aligned with the top edge.",
+      "constraint": "cutout_length == 0.25 \u2227 cutout_height == 0.5 \u2227 align_top_edge(cutout, base) \u2227 center_x(cutout, base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude (cut) the smaller rectangle downwards to create the U-shaped opening.",
+      "constraint": "cut_depth == 0.25 \u2227 direction == -z"
+    }
+  ]
+}

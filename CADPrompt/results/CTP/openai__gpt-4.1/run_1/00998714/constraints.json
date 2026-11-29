@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a sketch consisting of an equilateral triangle (side_length = 0.929516 units, pointing downwards) with a semicircular cutout (diameter = 2/3 * side_length) at the bottom vertex, to a height of 0.3 units.",
+  "state_parameters": [
+    "side_length",
+    "extrude_height",
+    "semicircle_diameter",
+    "semicircle_radius"
+  ],
+  "hard_constraints": [
+    "side_length = 0.929516",
+    "triangle is equilateral",
+    "triangle base is parallel to the X-axis and top vertex points downwards along the Y-axis",
+    "semicircle_diameter = (2/3) * side_length",
+    "semicircle_radius = semicircle_diameter / 2",
+    "semicircle is centered at the bottom vertex of the triangle",
+    "semicircle is subtracted from the triangle",
+    "extrude_height = 0.3"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

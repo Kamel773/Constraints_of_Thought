@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch as the base of the irregular rhombus.",
+      "constraint": "side_length == 0.32592"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right-angle triangle to attach to the top of the square.",
+      "constraint": "triangle_short_edge == 0.32592 \u2227 triangle_long_edge == 0.32592"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align one of the shorter right-angle edges of the triangle with the square.",
+      "constraint": "aligned(triangle_short_edge, square_side)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined sketch of the square and triangle to form the 3D object.",
+      "constraint": "extrusion_height == 0.023387"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the main rectangle with specified dimensions.",
+      "constraint": "length == 0.636792 \u2227 width == 0.56638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate dimensions for the smaller rectangles.",
+      "constraint": "small_length == 0.636792 + 0.113207*2 \u2227 small_width == 0.141509"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the smaller rectangles symmetrically on either side of the main rectangle.",
+      "constraint": "aligned(main_rect, small_rect1, 'center', 'longer_edge') \u2227 aligned(main_rect, small_rect2, 'center', 'longer_edge') \u2227 symmetric(small_rect1, small_rect2, main_rect)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the main rectangle and the smaller rectangles into a single shape.",
+      "constraint": "combined_shape == union(main_rect, small_rect1, small_rect2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined shape to the specified height.",
+      "constraint": "height == 0.099057 \u2227 extruded_shape == extrude(combined_shape, height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Define the circular hole with the specified diameter.",
+      "constraint": "hole_diameter == 0.318396 \u2227 hole_radius == hole_diameter/2"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the circular hole at the center of the extruded object.",
+      "constraint": "aligned(hole, extruded_shape, 'center', 'center')"
+    },
+    {
+      "step_id": 8,
+      "intent": "Cut the circular hole through the extruded object.",
+      "constraint": "final_shape == subtract(extruded_shape, hole)"
+    }
+  ]
+}

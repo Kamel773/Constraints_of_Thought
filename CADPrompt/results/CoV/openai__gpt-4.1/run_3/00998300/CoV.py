@@ -1,0 +1,1 @@
+import cadquery as cq; base = cq.Workplane('XY').rect(0.036, 0.0135).extrude(0.9); hor_center_z = 0.9 - 0.15 - 0.0135/2; hor = cq.Workplane('YZ').workplane(offset=0).center(0, hor_center_z).rect(0.24, 0.0135).extrude(0.036); result = base.union(hor); result.val().exportStl('CoV.stl')

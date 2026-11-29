@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid object.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base circle has a diameter of 1.5 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5,
+      0.738636,
+      0.738636
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylinder is extruded to a height of 0.113636 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.113636,
+    "measured": [
+      0.11410242699877583,
+      0.05704778136364522
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There is a circular hole on top with a diameter of 0.738636 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The circular hole is centered on the top face.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.015,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.738636; found 0"
+  },
+  {
+    "id": 7,
+    "intent": "The hole of diameter 0.738636 units passes through the entire height of the cylinder.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

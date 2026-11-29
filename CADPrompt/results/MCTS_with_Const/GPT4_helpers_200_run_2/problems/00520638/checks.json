@@ -1,0 +1,158 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base box must have dimensions 1.10769 units in length, 0.474725 units in width, and 0.18989 units in height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        1.10769,
+        0.474725,
+        0.18989
+      ],
+      "reason": "No helper exists to directly measure a sub-feature box's dimensions; overall_dims is not allowed unless the overall size is specified, and it is not."
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder must have a diameter of approximately half the length of the base.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.553845
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder must have a height equal to the width of the base.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.474725
+    },
+    {
+      "id": 6,
+      "intent": "The connector box must have the same diameter as the cylinder and half the height of the cylinder.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": {
+        "width": 0.553845,
+        "height": 0.2373625
+      },
+      "reason": "No helper exists to directly measure a sub-feature rectangular prism's dimensions unless it is the overall or the top face."
+    },
+    {
+      "id": 7,
+      "intent": "Subtract an inner cylinder with a diameter of 0.194358 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.194358
+    },
+    {
+      "id": 8,
+      "intent": "Subtract an inner box with dimensions equal to the inner cylinder's diameter, cutting through the center of the cylinder and connector.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.194358,
+      "reason": "No helper exists to measure a subtracted box (cutout) with given dimensions."
+    },
+    {
+      "id": 9,
+      "intent": "Add an arm shaped like a polyline and extrude it along the base width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for confirming the presence or shape of an arbitrary polyline-extruded arm."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0093f6f398a9c211ce7ecde1bc0d98fbb81f4f01211a6faa24ebe3e411f54fc7",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base box must have dimensions 1.10769 units in length, 0.474725 units in width, and 0.18989 units in height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        1.10769,
+        0.474725,
+        0.18989
+      ],
+      "reason": "No helper exists to directly measure a sub-feature box's dimensions; overall_dims is not allowed unless the overall size is specified, and it is not."
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder must have a diameter of approximately half the length of the base.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.553845
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder must have a height equal to the width of the base.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.474725
+    },
+    {
+      "id": 6,
+      "intent": "The connector box must have the same diameter as the cylinder and half the height of the cylinder.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": {
+        "width": 0.553845,
+        "height": 0.2373625
+      },
+      "reason": "No helper exists to directly measure a sub-feature rectangular prism's dimensions unless it is the overall or the top face."
+    },
+    {
+      "id": 7,
+      "intent": "Subtract an inner cylinder with a diameter of 0.194358 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.194358
+    },
+    {
+      "id": 8,
+      "intent": "Subtract an inner box with dimensions equal to the inner cylinder's diameter, cutting through the center of the cylinder and connector.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.194358,
+      "reason": "No helper exists to measure a subtracted box (cutout) with given dimensions."
+    },
+    {
+      "id": 9,
+      "intent": "Add an arm shaped like a polyline and extrude it along the base width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for confirming the presence or shape of an arbitrary polyline-extruded arm."
+    }
+  ],
+  "lint_rejections": []
+}

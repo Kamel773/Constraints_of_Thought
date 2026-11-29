@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.08869 \u2227 width == 0.870954"
+    },
+    {
+      "step_id": 2,
+      "intent": "Rounding the top edges of the rectangle with a fillet.",
+      "constraint": "fillet_radius == 0.217746 \u2227 fillet_edges == top_edges"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the rounded rectangle to a specified height.",
+      "constraint": "height == 0.108869 \u2227 extrude_shape == rounded_rectangle"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small circular cutout centered below the top edges.",
+      "constraint": "cutout_diameter == 0.195965 \u2227 cutout_offset == 0.228625 \u2227 cutout_position == below_top_edges"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the circular cutout at the specified offset from the left edge.",
+      "constraint": "cutout_center_x == 0.228625 \u2227 cutout_center_y == 0.5 * 0.870954 \u2227 cutout_center_z == 0.108869 - 0.5 * 0.195965"
+    }
+  ]
+}

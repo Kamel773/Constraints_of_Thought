@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.333333; width=0.066667; base_height=0.083333; cyl_radius=0.022222; cyl_height=0.666667; base = cq.Workplane('XY').box(length, width, base_height); cyl_x = length/2 - cyl_radius; cyl = cq.Workplane('XY').center(cyl_x,0).workplane(offset=base_height).circle(cyl_radius).extrude(cyl_height); result = base.union(cyl); result.val().exportStl('CoV.stl')

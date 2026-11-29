@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the rectangular base plate\nlength = 0.00875\nwidth = 0.74801\nheight = 0.03125\n\ncutout_width = 0.1625\ncutout_height = 0.0125\ncutout_x = 0.01875\ncutout_y = (length * 0.75)\ncutout_z = 0\n\n# Create the rectangular base plate\nbase_plate = cq.Workplane(\"XY\").rect(width, length).extrude(height)\n\n# Create the small rectangular cutout\ncutout = (cq.Workplane(\"XY\")\n              .rect(cutout_width, cutout_height)\n              .translate((cutout_x, cutout_y, cutout_z))\n              .extrude(-cutout_height))\n\n# Subtract the cutout from the base object to form the final shape\nresult = base_plate.cut(cutout)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

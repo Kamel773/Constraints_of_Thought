@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the main body of the plate.",
+      "constraint": "rectangle.length == 1.49973 \u2227 rectangle.width == 0.16071"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add semi-circular ends to both short sides of the rectangle to create rounded ends.",
+      "constraint": "\u2200 end \u2208 {left, right}: semicircle.radius == 0.080355 \u2227 tangent(semicircle, rectangle.short_side)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the 2D profile to make it a 3D plate.",
+      "constraint": "extrude.height == 0.05357"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a hole near the center of the left semi-circular end.",
+      "constraint": "hole1.diameter == 0.080357 \u2227 center(hole1) == center(left_semicircle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a hole near the center of the right semi-circular end.",
+      "constraint": "hole2.diameter == 0.080357 \u2227 center(hole2) == center(right_semicircle)"
+    }
+  ]
+}

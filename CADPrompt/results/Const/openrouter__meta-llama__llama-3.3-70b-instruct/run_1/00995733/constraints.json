@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a horizontal sketch segment for the L-shaped object",
+      "constraint": "length == 0.024896"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a vertical sketch segment with a spline curve for the L-shaped object",
+      "constraint": "curve_length == 0.752339 \u2227 curve_type == spline"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extend the vertical sketch segment with a straight line",
+      "constraint": "straight_length == remaining_length \u2227 straight_line == true"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the L-shaped sketch to create a 3D object",
+      "constraint": "extrude_depth == 0.018672 \u2227 sketch == L_shape"
+    }
+  ]
+}

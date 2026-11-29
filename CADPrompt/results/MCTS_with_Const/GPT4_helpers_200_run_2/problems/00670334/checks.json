@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid object.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle's length is 0.75 units and width is 0.4 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.4
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is extruded to a height of 0.2375 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.2375
+    },
+    {
+      "id": 5,
+      "intent": "There is a circular hole at the center with a diameter of 0.11875 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.11875
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The hole is centered on the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.11875
+      },
+      "expected": 0.0075
+    },
+    {
+      "id": 7,
+      "intent": "The hole is through the entire height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.11875
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "3822d7f705cf0cb8c6e813c4e832c5f9fcb2311596fd91f739162c2fbce22f25",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid object.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle's length is 0.75 units and width is 0.4 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.4
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is extruded to a height of 0.2375 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.2375
+    },
+    {
+      "id": 5,
+      "intent": "There is a circular hole at the center with a diameter of 0.11875 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.11875
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The hole is centered on the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.11875
+      },
+      "expected": 0.0075
+    },
+    {
+      "id": 7,
+      "intent": "The hole is through the entire height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.11875
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

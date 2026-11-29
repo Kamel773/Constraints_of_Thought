@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The structure is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The structure is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular prism has a length of 1 unit, a width of 0.1 unit, and a height of 1.25 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The hole has a length of 0.5 units, a width of 0.1 units, and a height of 0.075 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the specific dimensions of the hole"
+    },
+    {
+      "id": 5,
+      "intent": "The hole is centered horizontally",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The hole is positioned close to the bottom of the prism with a bottom padding of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the offset from the bottom of the prism"
+    },
+    {
+      "id": 7,
+      "intent": "The structure is translated slightly for better positioning and visualization",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Translation for visualization does not affect the geometric properties of the part"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "af81982f9a9afbec1b4c644022bd437678e4453f01b8ea233ef39fa4bad55f9c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The structure is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The structure is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular prism has a length of 1 unit, a width of 0.1 unit, and a height of 1.25 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.1,
+        1.25
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The hole has a length of 0.5 units, a width of 0.1 units, and a height of 0.075 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the specific dimensions of the hole"
+    },
+    {
+      "id": 5,
+      "intent": "The hole is centered horizontally",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The hole is positioned close to the bottom of the prism with a bottom padding of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the offset from the bottom of the prism"
+    },
+    {
+      "id": 7,
+      "intent": "The structure is translated slightly for better positioning and visualization",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Translation for visualization does not affect the geometric properties of the part"
+    }
+  ],
+  "lint_rejections": []
+}

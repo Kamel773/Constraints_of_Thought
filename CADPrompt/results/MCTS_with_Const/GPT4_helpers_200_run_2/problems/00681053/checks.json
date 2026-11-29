@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must consist of a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Each rectangle must have dimensions 0.46077 x 0.75 x 0.048077 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check the dimensions of each individual rectangle within a multi-rectangular solid."
+    },
+    {
+      "id": 4,
+      "intent": "The two rectangles must connect at one edge to form an obtuse angle, simulating an open book spine.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the angle or connection between two sub-bodies within a solid."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "46bf306676cda4662df746a402d762e7ea06772a30272f1e52d10bd66d97aac0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must consist of a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Each rectangle must have dimensions 0.46077 x 0.75 x 0.048077 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check the dimensions of each individual rectangle within a multi-rectangular solid."
+    },
+    {
+      "id": 4,
+      "intent": "The two rectangles must connect at one edge to form an obtuse angle, simulating an open book spine.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the angle or connection between two sub-bodies within a solid."
+    }
+  ],
+  "lint_rejections": []
+}

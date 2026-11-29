@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an outer cylinder to define the main body of the pipe.",
+      "constraint": "diameter == 0.702675 \u2227 height == 0.75 \u2227 axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create an inner cylinder to hollow out the main cylinder, forming the pipe wall.",
+      "constraint": "diameter == (0.702675 - 2*0.049281) \u2227 height == 0.75 \u2227 axis == Z \u2227 concentric_with(outer_cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer to form a hollow pipe.",
+      "constraint": "pipe == outer_cylinder - inner_cylinder"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a box to cut away a sector from the hollow pipe.",
+      "constraint": "box.width == 0.702675 \u2227 box.height == 0.702675 \u2227 box.depth == 0.75"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the cutting box such that it intersects with the pipe, removing a sector.",
+      "constraint": "box.aligned_with(pipe, Z) \u2227 box.center_x == pipe.center_x + 0.702675/2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the positioned box from the hollow pipe to create the final open pipe form.",
+      "constraint": "final_object == pipe - box"
+    }
+  ]
+}

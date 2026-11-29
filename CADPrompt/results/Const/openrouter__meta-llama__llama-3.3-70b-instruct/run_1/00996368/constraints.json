@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch with specified dimensions.",
+      "constraint": "width == 0.399631 \u2227 height == 0.091591"
+    },
+    {
+      "step_id": 2,
+      "intent": "Attach a semi-hexagonal section to the longer edge of the rectangle.",
+      "constraint": "semi_hex_width == 0.188808 \u2227 semi_hex_length == (2/3) * rectangle_length \u2227 aligned(semi_hex, rectangle_longer_edge)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the combined sketch to form the 3D object.",
+      "constraint": "extrude_depth == 0.133054 \u2227 extrude_axis == Z_axis"
+    }
+  ]
+}

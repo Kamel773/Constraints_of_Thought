@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a circle to define the base of the cylinder with the specified diameter.",
+      "constraint": "circle.diameter == 0.955953"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the height of the trapezium to be removed by subtracting the offset from the cylinder's diameter.",
+      "constraint": "trapezium.height == cylinder.diameter - 0.698688"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw an isosceles trapezium at the top of the circle with base and top lengths equal to 0.163062 units and the computed height.",
+      "constraint": "trapezium.base_length == 0.163062 \u2227 trapezium.top_length == 0.163062 \u2227 aligned(trapezium.base, circle.top) \u2227 trapezium.height == step2.trapezium.height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the trapezium so that its base is tangent to the topmost point of the circle and centered horizontally.",
+      "constraint": "tangent(trapezium.base, circle.top) \u2227 centered(trapezium, circle.x_axis)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the trapezium from the circle to create a sketch with a trapezoidal sector removed.",
+      "constraint": "sketch == difference(circle, trapezium)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the resulting 2D sketch to the specified cylinder width to form the 3D object.",
+      "constraint": "extrude(sketch, distance=0.295686)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the finished cylinder to center it according to the given offset values.",
+      "constraint": "translate(object, (0, 0.295686/2, -0.272116))"
+    }
+  ]
+}

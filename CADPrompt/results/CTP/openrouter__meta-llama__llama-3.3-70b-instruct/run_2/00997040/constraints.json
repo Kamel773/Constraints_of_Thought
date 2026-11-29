@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D object with a side profile consisting of a thin rectangle and two squares, extruded to a specified depth",
+  "state_parameters": [
+    "width",
+    "height",
+    "square_size_1",
+    "square_size_2",
+    "depth"
+  ],
+  "hard_constraints": [
+    "width = 0.042",
+    "height = 0.0018",
+    "square_size_1 = width / 2",
+    "square_size_2 = 0.0192",
+    "depth = 20 * width",
+    "rectangle is centered at the origin",
+    "first square's bottom right corner aligns with rectangle's top right corner",
+    "first square's bottom left corner aligns with vertical line through rectangle's center",
+    "second square's bottom right corner aligns with first square's top right corner"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

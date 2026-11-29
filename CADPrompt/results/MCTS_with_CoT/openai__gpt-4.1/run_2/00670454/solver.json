@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.125\nwidth = 1.5\nheight = 0.039474\nhole_dia = 0.059211\ninset_x = 0.108553\ninset_y = 0.098684\n# Create base rectangle\nresult = cq.Workplane('XY').rect(length, width).extrude(height)\n# Compute hole positions (relative to lower-left corner)\nhole1_center = (-(length/2)+inset_x, -(width/2)+inset_y)\nhole2_center = (-(length/2)+inset_x, (width/2)-inset_y)\n# Add two holes\nresult = result.faces('>Z').workplane().pushPoints([hole1_center, hole2_center]).hole(hole_dia)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

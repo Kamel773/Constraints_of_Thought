@@ -1,0 +1,41 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an open box with a rectangular base, four walls formed by extruding the region between two concentric rectangles, and rounded inside wall corners.",
+  "state_parameters": [
+    "base_width",
+    "base_height",
+    "base_depth",
+    "wall_thickness_x",
+    "wall_thickness_y",
+    "wall_height",
+    "corner_radius",
+    "translate_x",
+    "translate_y",
+    "translate_z"
+  ],
+  "hard_constraints": [
+    "base_width = 0.440093",
+    "base_height = 0.143395",
+    "base_depth = 0.143395",
+    "outer_wall_width = base_width",
+    "outer_wall_height = base_height",
+    "inner_wall_width = 0.382387",
+    "inner_wall_height = 0.721321",
+    "wall_thickness_x = (outer_wall_width - inner_wall_width) / 2",
+    "wall_thickness_y = (outer_wall_height - inner_wall_height) / 2",
+    "wall_height = 0.131228",
+    "corner_radius = 0.017381",
+    "base rectangle is centered at origin in XY plane",
+    "base is extruded along positive Z by base_depth",
+    "wall sketch is drawn on top face of base",
+    "wall region is defined by subtracting inner rectangle from outer rectangle",
+    "inside corners of inner rectangle have fillets with radius = corner_radius",
+    "walls are extruded upwards by wall_height from base top",
+    "final object is translated by (translate_x, translate_y, translate_z)",
+    "translate_x = (outer_wall_width/2) - 0.030417",
+    "translate_y = (outer_wall_height/2) - 0.030417 + 0.001564",
+    "translate_z = (base_depth + wall_height)/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

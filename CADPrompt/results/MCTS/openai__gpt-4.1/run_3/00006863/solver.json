@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ndx = 0.66788  # length (X direction)\ndy = 0.75     # width (Y direction)\ndz = 0.32847  # height (extrusion along Z)\n\n# Create the centered extruded rectangle\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(dx, dy, centered=True)\n    .extrude(dz, both=False)\n)\n\n# Ensure the solid is centered in all axes (it is by construction)\n# Export to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

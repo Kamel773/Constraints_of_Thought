@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the part are as specified.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.28043,
+        0.02045
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The cut-out has the specified dimensions.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.157741,
+        0.318403
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The part is rotated by -90 degrees around the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to check the rotation of the part."
+    },
+    {
+      "id": 7,
+      "intent": "The part is centered and aligned properly in the 3D space after rotation.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to check the centering and alignment of the part after rotation."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The cut-out is offset from the center of the width by the specified amount.",
+        "helper": "hole_offset_from_top_center",
+        "args": {
+          "diameter": null
+        },
+        "expected": 0.021963,
+        "reason": "No diameter is specified for the cut-out, so it is not a hole, but the offset is still relevant."
+      },
+      "reason": "Diameter must be positive"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "434d33ee56071a33737d97d8f3b9ca4120381a55ec46dfd35464bee864169a5f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the part are as specified.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.28043,
+        0.02045
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The cut-out has the specified dimensions.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.157741,
+        0.318403
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The part is rotated by -90 degrees around the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to check the rotation of the part."
+    },
+    {
+      "id": 7,
+      "intent": "The part is centered and aligned properly in the 3D space after rotation.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to check the centering and alignment of the part after rotation."
+    }
+  ],
+  "lint_rejections": []
+}

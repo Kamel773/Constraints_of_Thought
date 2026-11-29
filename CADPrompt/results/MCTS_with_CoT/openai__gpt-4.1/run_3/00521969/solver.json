@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.74999\nwidth = 0.73843\nheight = 0.11078\nfillet_radius = 0.038\nrounded_rect = cq.Workplane('XY').rect(length, width, forConstruction=False).vertices().fillet(fillet_radius)\nsolid = rounded_rect.extrude(height)\nvertical_edges = solid.edges('|Z')\nfilleted = solid.edges('|Z').fillet(fillet_radius)\nfilleted.val().exportStl('MCTS_with_CoT.stl')"
+}

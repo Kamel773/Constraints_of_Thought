@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane with an obtuse scalene triangle, Step 2: Define the triangle's vertices using the given length and width, Step 3: Use the vertices to create a polygon, Step 4: Extrude the polygon to create a 3D solid with the specified depth, Step 5: Center and orient the solid",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").polyline([(0, -0.365565, 0), (0.75, 0.365565, 0), (-0.75, 0.365565, 0)]).close().extrude(0.00472); result.val().exportStl(\"CoV.stl\")"
+}

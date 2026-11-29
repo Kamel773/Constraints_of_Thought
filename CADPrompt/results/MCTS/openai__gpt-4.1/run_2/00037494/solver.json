@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nouter_dim = 0.23077\npadding = 0.023077\ninner_dim = outer_dim - 2 * padding  # 0.18462\nlength = 0.75\n\n# Create the outer square tube\npipe = (\n    cq.Workplane(\"XZ\")\n    .rect(outer_dim, outer_dim)\n    .extrude(length, both=False, axis=(0, 1, 0))\n)\n\n# Create the inner square (cutout)\npipe = (\n    pipe\n    .faces(\"-Y\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(inner_dim, inner_dim)\n    .cutBlind(-length)\n)\n\n# Export as STL\npipe.val().exportStl(\"MCTS.stl\")\n"
+}

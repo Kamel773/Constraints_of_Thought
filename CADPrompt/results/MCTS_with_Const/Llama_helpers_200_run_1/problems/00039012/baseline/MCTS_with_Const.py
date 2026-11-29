@@ -1,0 +1,1 @@
+import cadquery as cq; pipe = cq.Workplane("XY").circle(0.41274).extrude(0.75).union(cq.Workplane("XY").circle(0.41274).extrude(-0.01125)); result = pipe.cut(cq.Workplane("XY").circle(0.35124).extrude(0.75)); result.val().exportStl("MCTS_with_Const.stl")

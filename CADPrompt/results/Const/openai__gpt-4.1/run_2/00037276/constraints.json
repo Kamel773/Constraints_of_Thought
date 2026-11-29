@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the diameters of the two circles to set their sizes for the chain link ends.",
+      "constraint": "large_circle.diameter == 0.485133 \u2227 small_circle.diameter == 0.157385"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the large circle at the origin to serve as one end of the chain link.",
+      "constraint": "large_circle.center == (0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Compute the separation between centers to achieve the desired total length, accounting for both radii.",
+      "constraint": "center_distance == 0.993343 - (large_circle.radius + small_circle.radius)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place the small circle along the X-axis at the computed center distance from the large circle.",
+      "constraint": "small_circle.center == (center_distance, 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Connect the two circles with two straight lines tangent to both circles, forming a closed chain-like shape.",
+      "constraint": "lines.tangent_to(large_circle) \u2227 lines.tangent_to(small_circle) \u2227 shape.closed"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a planar face from the closed profile composed of the two circles and the tangent lines.",
+      "constraint": "face == closed_profile(large_circle, small_circle, tangent_lines)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the planar face by the specified width to form a 3D solid.",
+      "constraint": "extrude(face, distance=0.243343)"
+    }
+  ]
+}

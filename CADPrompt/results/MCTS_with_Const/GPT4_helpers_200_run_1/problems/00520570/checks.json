@@ -1,0 +1,89 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face must have a width of 1.04978 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base face must have a width of 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the base face dimensions of a trapezoid."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The overall height (Z) must be 0.576632 meters",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.576632
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.576632]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "eaa253ccc153cb79320eae2b2fdefc30a788c97026e385fc4fb50faa63db3ef3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face must have a width of 1.04978 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base face must have a width of 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the base face dimensions of a trapezoid."
+    }
+  ],
+  "lint_rejections": []
+}

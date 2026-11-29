@@ -1,0 +1,26 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular pipe with outer dimensions 0.23077 by 0.23077 units and inner dimensions 0.18462 by 0.18462 units, and height 0.75 units",
+  "state_parameters": [
+    "outer_width",
+    "outer_length",
+    "inner_width",
+    "inner_length",
+    "height",
+    "padding"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.23077",
+    "outer_length = 0.23077",
+    "inner_width = outer_width - 2 * padding",
+    "inner_length = outer_length - 2 * padding",
+    "padding = 0.023077",
+    "height = 0.75",
+    "outer_square is centered at the origin in the X-Z plane",
+    "inner_square is centered at the origin in the X-Z plane",
+    "outer_square is extruded positively along the Y-axis by height",
+    "inner_square is extruded negatively along the Y-axis by height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "rectangular_pipe"
+}

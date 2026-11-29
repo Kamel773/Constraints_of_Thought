@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base rectangle sketch by drawing a rectangle of width 0.75 units and height 0.5 units on the XY plane, centered at the origin. Step 2: Draw a square cutout of 0.25 units per side, positioning it so that its top edge aligns with the center of the rectangle's top edge and it extends downward to the midline of the rectangle. Step 3: Subtract the square cutout from the rectangle sketch to form the final 2D profile. Step 4: Extrude the resulting shape along the Z axis to a depth of 0.25 units to create the 3D object. Step 5: Export the solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.5).extrude(0); cutout_top = 0.25; cutout_left = -0.125; result = cq.Workplane('XY').rect(0.75, 0.5).cut(cq.Workplane('XY').rect(0.25, 0.25).translate((0, 0.25/2, 0))); result = result.extrude(0.25); result.val().exportStl('CoV.stl')"
+}

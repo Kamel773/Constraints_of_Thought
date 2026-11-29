@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq = cq\n\n# Create a sketch of two concentric circles\nring = (cq.Workplane(\"XY\")\n           .circle(1.5 / 2).circle((1.5 - 0.013033 - 0.013033) / 2)\n           .extrude(0.26068))\n\n# Align the extruded cylindrical ring with the global y-axis\nring = ring.faces(\"<Y\").fillet(0.01)\n\n# Position the cylindrical ring at the desired coordinates in the CAD environment\nring = ring.translate((0, 0, 0))\n\n# Save the output with .val().exportStl(\"MCTS.stl\")\nring.val().exportStl(\"MCTS.stl\")"
+}

@@ -1,0 +1,127 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The diameter of the circle is 0.95 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.95,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The height of the cylinder is 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The width of the rectangle is approximately 0.76 units and the length is 0.7 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.76,
+        0.7
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The height of the rectangle is about 0.0275 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.0275,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 7,
+        "intent": "The rectangle is extruded vertically to about half the height of the cylinder, approximately 0.2375 units",
+        "helper": "cylinder_height",
+        "args": {
+          "num": 0.2375,
+          "den": 0.475
+        },
+        "expected": 0.2375,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'num'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "b67c3dee15917a911d5635a336310fab0add2f11afdbbb277b678525721d8f3c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The diameter of the circle is 0.95 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.95,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The height of the cylinder is 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The width of the rectangle is approximately 0.76 units and the length is 0.7 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.76,
+        0.7
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The height of the rectangle is about 0.0275 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.0275,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

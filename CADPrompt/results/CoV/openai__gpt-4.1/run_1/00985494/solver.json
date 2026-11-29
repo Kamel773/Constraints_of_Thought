@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D sketch of the regular trapezium on the XY plane, centered at the origin, with a bottom length of 0.495408 units, top length of 0.148743 units, and height of 0.233091 units. Step 2: Draw the four points of the trapezium such that the base is centered at y = -0.233091/2 and the top is at y = +0.233091/2, with both centered on the X axis. Step 3: Use the polyline operation to connect the points and close the sketch. Step 4: Extrude the 2D trapezium symmetrically along the Z axis to a width of 0.744939 units to create the prism.",
+  "answer": "import cadquery as cq; base_length = 0.495408; top_length = 0.148743; height = 0.233091; width = 0.744939; y0 = -height/2; y1 = height/2; x0 = -base_length/2; x1 = base_length/2; x2 = -top_length/2; x3 = top_length/2; points = [(x0, y0), (x1, y0), (x3, y1), (x2, y1)]; result = cq.Workplane('XY').polyline(points).close().extrude(width, both=True); result.val().exportStl('CoV.stl')"
+}

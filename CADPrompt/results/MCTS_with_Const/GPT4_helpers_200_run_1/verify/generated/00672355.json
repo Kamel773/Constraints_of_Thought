@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "intent": "Draw a circle with a diameter of 0.95 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.95,
+    "measured": [
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude the circle vertically to form a cylinder with a height of 0.475 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.475,
+    "measured": [
+      0.47529115333744754
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "On the top surface of this cylinder, center a thin rectangle with a width of approximately 0.76 units and a length of 0.7 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.76,
+      0.7
+    ],
+    "measured": [
+      0.7000002,
+      0.7600002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The height of the rectangle should be small, about 0.0275 units",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.0275,
+    "measured": 0.2375,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Extrude this rectangle vertically to about half the height of the cylinder, approximately 0.2375 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.2375,
+    "measured": [
+      0.47529115333744754
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Model is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Model is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

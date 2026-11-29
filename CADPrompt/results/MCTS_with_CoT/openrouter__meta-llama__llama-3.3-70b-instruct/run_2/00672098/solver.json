@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a rectangular base with dimensions 0.337772 units in length, 0.75 units in width, and 0.021792 units in height.\nbase = cq.Workplane(\"XY\").rect(0.337772, 0.75).extrude(0.021792)\n# Subtract a smaller rectangle from the center of the base, leaving a margin of 0.01816 units on the sides and top, to form the \"U\" shape.\nsmaller_rect_length = 0.337772 - 2 * 0.01816\nsmaller_rect_width = 0.75 - 2 * 0.01816\nu_shape = base - cq.Workplane(\"XY\").rect(smaller_rect_length, smaller_rect_width).extrude(0.021792)\n# Extrude the U-shaped sketch by a small amount to create the 3D object.\nresult = u_shape.extrude(0.01)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

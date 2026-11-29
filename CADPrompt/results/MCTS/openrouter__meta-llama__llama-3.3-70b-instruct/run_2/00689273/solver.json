@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncylinder = cq.Workplane(\"XY\").circle(0.325804).extrude(0.651607)\nblock = (cq.Workplane(\"XY\")\n              .rect(0.201998, 0.839006)\n              .extrude(0.065161)\n              .translate((0, 0, 0.325804 + 0.065161/2)))\nresult = cylinder.faces(\">Z\").workplane().split(block)\nresult = result.faces(\">Z\").workplane().circle(0.1).cutThruAll()\nresult.val().exportStl(\"MCTS.stl\")"
+}

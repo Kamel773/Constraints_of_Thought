@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "First rectangle has specified dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "First rectangle has specified height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00195,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Second rectangle has specified dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.281257,
+        0.0625
+      ],
+      "reason": "This check might not be accurate, as top_face_dims helper is used for the top feature, not a specific rectangle. A more suitable helper is needed."
+    },
+    {
+      "id": 6,
+      "intent": "Second rectangle is positioned at the right edge of the first rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to check the relative position of two features."
+    },
+    {
+      "id": 7,
+      "intent": "Second rectangle starts halfway up the height of the first rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to check the vertical position of a feature relative to another feature's height."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "3816feb29331f5843bc63d5136392a5442f8f356b78f9398e1c9fd6faed77418",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "First rectangle has specified dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "First rectangle has specified height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00195,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Second rectangle has specified dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.281257,
+        0.0625
+      ],
+      "reason": "This check might not be accurate, as top_face_dims helper is used for the top feature, not a specific rectangle. A more suitable helper is needed."
+    },
+    {
+      "id": 6,
+      "intent": "Second rectangle is positioned at the right edge of the first rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to check the relative position of two features."
+    },
+    {
+      "id": 7,
+      "intent": "Second rectangle starts halfway up the height of the first rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to check the vertical position of a feature relative to another feature's height."
+    }
+  ],
+  "lint_rejections": []
+}

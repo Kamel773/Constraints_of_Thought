@@ -1,0 +1,1 @@
+import cadquery as cq;base_size=1.5;margin=0.05625;top_size=base_size-2*margin;height=0.023438;result=cq.Workplane('XY').rect(base_size,base_size).extrude(height).faces('>Z').workplane().rect(top_size,top_size).extrude(height);result.val().exportStl('CoV.stl')

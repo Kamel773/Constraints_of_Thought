@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall rectangle base representing the block's footprint.",
+      "constraint": "length == 0.448905 \u2227 width == 0.229453 \u2227 (width \u2248 0.5*length)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to give the block its height.",
+      "constraint": "height == 0.136861 \u2227 extrude(base_rectangle, height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create two inner rectangles for the cinder block holes, symmetrically placed about the vertical centerline.",
+      "constraint": "\u2200hole \u2208 {left, right}: hole.length == 0.328467 \u2227 hole.width == 0.229927 \u2227 symmetric_about(hole.center.x, block_center.x) \u2227 distance_between(hole1.center.x, hole2.center.x) == 0.328467 + 0.104015 + 0.328467"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply rounded corners to the rectangular holes for a realistic cinder block appearance.",
+      "constraint": "\u2200hole: corner_radius > 0 \u2227 rounded_rectangle(hole.length, hole.width, corner_radius)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the two rounded-rectangle holes through the extruded block to form voids.",
+      "constraint": "\u2200hole: subtract(hole, block) \u2227 through_all_depth"
+    }
+  ]
+}

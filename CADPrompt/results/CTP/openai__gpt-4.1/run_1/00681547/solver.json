@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=l=0.043025, width=w=0.985934, top_edge_length=le=l-1.19693, cut_width=cw=(w-0.563939)/2, extrusion_height=h=1.39258. Sketch rectangle with bottom-left at (0,0), width w along x, length l along y. Remove top corners: left cut starts at (0,l) and ends at (cw,l-le), right cut starts at (w,l) and ends at (w-cw,l-le). Create polygon with vertices: (0,0), (w,0), (w,l-le), (w-cw,l), (cw,l), (0,l-le). Close polygon. Extrude profile by h.",
+  "final_answer": "import cadquery as cq; l=0.043025; w=0.985934; le=l-1.19693; cw=(w-0.563939)/2; h=1.39258; pts=[(0,0),(w,0),(w,l-le),(w-cw,l),(cw,l),(0,l-le)]; result=cq.Workplane('XY').polyline(pts).close().extrude(h); result.val().exportStl('CTP.stl')"
+}

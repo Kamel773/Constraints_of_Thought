@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 0.668421\nwidth = 0.334211\nheight = 0.668421\ndia = 0.2625\n\n# Create base rectangle (on XY plane, lower-left at (0,0))\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n)\n\n# Position of the top-right corner (on XY plane, z=0)\nx_corner = length / 2\ny_corner = width / 2\n\n# Cut the circular quadrant at the top-right corner\nresult = (\n    result.faces(\"<Z\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .center(x_corner, y_corner)\n    .hole(dia)\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

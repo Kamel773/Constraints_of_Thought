@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "intent": "Exactly one solid part is created",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle has length 0.345 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.345,
+      0.0024
+    ],
+    "measured": [
+      0.0037502000000002034,
+      0.007500200000000222
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Length is approximately 1.5 times the width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.345,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for ratio of two top-face dimensions"
+  },
+  {
+    "id": 6,
+    "intent": "A rectangular rod is added at one corner, pointing upwards, with dimensions 0.00375 by 0.75 by 0.0075 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.00375,
+      0.75,
+      0.0075
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for block feature with those three dimensions"
+  },
+  {
+    "id": 7,
+    "intent": "Height of the rod is 3 times the length of the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.345,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for checking one feature's height as a multiple of another's length"
+  }
+]

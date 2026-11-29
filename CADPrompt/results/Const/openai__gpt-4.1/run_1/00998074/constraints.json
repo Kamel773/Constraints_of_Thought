@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a base circle to represent the thermometer bulb.",
+      "constraint": "circle.diameter == 0.358436"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a rectangle to represent the thermometer stem, oriented vertically.",
+      "constraint": "rectangle.width == 0.592709 \u2227 rectangle.length == 0.192347 \u2227 rectangle.height == 0.592709 * 7"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangle so its bottom edge overlaps the circle by 0.02193 units, with centers horizontally aligned.",
+      "constraint": "aligned_horizontally(circle.center, rectangle.center) \u2227 overlap(circle, rectangle) == 0.02193 \u2227 rectangle.bottom touches circle.perimeter"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch a small hole near the top edge of the rectangle for a hanging feature.",
+      "constraint": "hole.diameter == 0.052367 \u2227 distance(hole.center, rectangle.top_edge) == 0.048552 \u2227 aligned_horizontally(hole.center, rectangle.center)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Form a closed sketch profile by uniting the circle and rectangle and subtracting the hole.",
+      "constraint": "sketch.closed == true \u2227 sketch == (circle \u222a rectangle) \\ hole"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the closed sketch to give the model thickness.",
+      "constraint": "extrusion.depth == 0.029536"
+    }
+  ]
+}

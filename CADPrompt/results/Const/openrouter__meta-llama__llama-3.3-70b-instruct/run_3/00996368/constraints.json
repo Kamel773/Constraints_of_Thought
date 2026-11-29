@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "width == 0.399631 \u2227 height == 0.091591"
+    },
+    {
+      "step_id": 2,
+      "intent": "Attach a semi-hexagonal section to the longer edge of the rectangle.",
+      "constraint": "aligned(semi_hexagon, rectangle) \u2227 starts_at(semi_hexagon, end_of(rectangle)) \u2227 extends_along(semi_hexagon, 2/3 * length_of(rectangle))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the maximum width of the semi-hexagonal section.",
+      "constraint": "max_width_of(semi_hexagon) == 0.188808"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined sketch to form the 3D object with specified depth.",
+      "constraint": "extruded_depth == 0.133054"
+    }
+  ]
+}

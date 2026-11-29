@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square with rounded corners to define the outer boundary of the mold.",
+      "constraint": "square.length == 1.5 \u2227 square.width == 1.5 \u2227 fillet.radius == 0.157235 \u2227 center == (0,0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer rounded square sketch to create the 3D base of the mold.",
+      "constraint": "extrusion.height == 0.655147 \u2227 extrusion.direction == +Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the extruded base, sketch an inner square with smaller size and rounded corners, centered on the same origin.",
+      "constraint": "inner_square.length == 1.44759 \u2227 inner_square.width == 1.44759 \u2227 fillet.radius == 0.13103 \u2227 center == (0,0) \u2227 plane == top_face"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude (cut) the inner rounded square downwards through the entire mold height to create the cavity.",
+      "constraint": "cut_extrusion.height == 0.655147 \u2227 cut_extrusion.direction == -Z \u2227 cut_profile == inner_square"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the entire mold vertically so it is centered about the XY plane.",
+      "constraint": "translate.z == 0.655147 / 2"
+    }
+  ]
+}

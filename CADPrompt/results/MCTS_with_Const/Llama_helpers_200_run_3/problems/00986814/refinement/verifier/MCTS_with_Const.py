@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with check: overall_dims_any_orientation, as original code already matches the request on this point
+result = (cq.Workplane("XY").rect(0.25, 0.75).extrude(0.02) + cq.Workplane("XY").moveTo(0.1, 0.35).circle(0.035).extrude(0.04) + cq.Workplane("XY").moveTo(0.1, 0.1).circle(0.035).extrude(0.04)); result.val().exportStl("MCTS_with_Const.stl")

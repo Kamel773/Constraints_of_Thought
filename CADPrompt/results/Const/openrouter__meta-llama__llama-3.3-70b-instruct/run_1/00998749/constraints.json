@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle for the base of the box.",
+      "constraint": "width == 0.440093 \u2227 height == 0.143395"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form the base of the box.",
+      "constraint": "depth == 0.143395 \u2227 aligned(base, z_axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the outer walls of the box on the top surface of the base.",
+      "constraint": "outer_width == 0.440093 \u2227 outer_height == 0.143395 \u2227 aligned(outer_walls, base_top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch the inner walls of the box on the top surface of the base.",
+      "constraint": "inner_width == 0.382387 \u2227 inner_height == 0.721321 \u2227 aligned(inner_walls, base_top) \u2227 contained(inner_walls, outer_walls)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add a small rounded edge or chamfer to the inside corners of the wall.",
+      "constraint": "chamfer_radius == 0.017381 \u2227 applied_to(inner_walls)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the sketch upwards to create the walls of the open box.",
+      "constraint": "wall_height == 0.131228 \u2227 aligned(wall_extrusion, z_axis)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the box to the center with the given coordinates.",
+      "constraint": "translation_x == length/2 - 0.030417 \u2227 translation_y == width/2 - 0.030417 + 0.001564 \u2227 translation_z == height/2"
+    }
+  ]
+}

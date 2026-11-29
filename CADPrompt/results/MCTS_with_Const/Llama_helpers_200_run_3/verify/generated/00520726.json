@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "intent": "The model is a single part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular block has a length of 0.5 units and a width of 0.5 units on top",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.5,
+      0.5
+    ],
+    "measured": [
+      0.31656877419665264,
+      0.3166672000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylinder on top has a diameter of 0.316667 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.316667,
+    "measured": [
+      0.316667,
+      0.316667
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylinder on top has a height of 0.116667 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.116667,
+    "measured": [
+      0.11676562580334748
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The cylinder is centered on the top surface of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.01,
+    "measured": 7.506236660691218e-16,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The cavity has a length of 0.411666 units and a width of 0.411666 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the size of the cavity"
+  },
+  {
+    "id": 8,
+    "intent": "The cavity has a depth of 0.533333 units and is recessed from the bottom surface by 0.05 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the depth and recess of the cavity"
+  },
+  {
+    "id": 9,
+    "intent": "The entire model is translated so that the base of the rectangle aligns with the ground plane",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the translation of the model"
+  }
+]

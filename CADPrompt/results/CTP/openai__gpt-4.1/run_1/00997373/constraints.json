@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 1.5, width 0.016304, and height 1.22283, featuring three through-holes of diameter 0.130435 aligned vertically, spaced 0.195652 apart, with the first hole 0.433378 from the left edge and all holes centered across the width.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_spacing",
+    "first_hole_offset",
+    "num_holes"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.016304",
+    "height = 1.22283",
+    "hole_diameter = 0.130435",
+    "hole_radius = hole_diameter / 2",
+    "hole_spacing = 0.195652",
+    "first_hole_offset = 0.433378",
+    "num_holes = 3",
+    "rectangular solid has its lower-left-bottom corner at (0,0,0)",
+    "holes are positioned at (first_hole_offset, width/2, height/2 - hole_spacing), (first_hole_offset, width/2, height/2), (first_hole_offset, width/2, height/2 + hole_spacing)",
+    "holes are oriented parallel to the width axis (Y-axis) and pass through the entire width",
+    "all holes are through-holes (i.e., depth = width)",
+    "holes are aligned along the height (Z-axis) and on a plane parallel to the length-height face offset by first_hole_offset from the left edge (X=first_hole_offset)",
+    "holes are centered along the width (Y = width / 2)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle sketch for the base with specified length and width.",
+      "constraint": "length == 1.5 \u2227 width == 0.40625"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a 3D solid with the specified height.",
+      "constraint": "extrude_height == 0.023438"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the first cylindrical hole centered along the width near one end, using the side padding for its X position.",
+      "constraint": "hole1.diameter == 0.046875 \u2227 hole1.center_x == 0.048699 \u2227 hole1.center_y == width/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the second cylindrical hole near the opposite end, offset from the left edge and padded from the bottom edge.",
+      "constraint": "hole2.diameter == 0.046875 \u2227 hole2.center_x == length - 0.242228 \u2227 hole2.center_y == 0.039062"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the third cylindrical hole near the opposite end, offset from the left edge and padded from the top edge.",
+      "constraint": "hole3.diameter == 0.046875 \u2227 hole3.center_x == length - 0.242228 \u2227 hole3.center_y == width - 0.039062"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut all three cylindrical holes through the base plate.",
+      "constraint": "forall i \u2208 {1,2,3}: cut_through(hole_i, base_plate)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire part upwards so that the base of the rectangle aligns with the Z origin.",
+      "constraint": "translate_z == 0.023438 / 2"
+    }
+  ]
+}

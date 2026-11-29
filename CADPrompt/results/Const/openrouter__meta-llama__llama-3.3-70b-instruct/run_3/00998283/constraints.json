@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of an isosceles trapezium with specified dimensions",
+      "constraint": "base_length == 0.3 \u2227 top_length == 0.225 \u2227 height == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center the trapezium sketch",
+      "constraint": "centered(trapezium) \u2227 orientation == 'normal_to_x'"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the trapezium sketch to form the prism",
+      "constraint": "extrusion_length == 0.75 \u2227 normal_to_x"
+    },
+    {
+      "step_id": 4,
+      "intent": "Validate the final prism dimensions and orientation",
+      "constraint": "prism_length == 0.75 \u2227 prism_base_length == 0.3 \u2227 prism_top_length == 0.225 \u2227 prism_height == 0.1875 \u2227 orientation == 'normal_to_x'"
+    }
+  ]
+}

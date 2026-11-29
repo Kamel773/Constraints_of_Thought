@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').circle(0.75).extrude(0.375).faces('>Z').workplane(centerOption='CenterOfMass').hole(0.237219); result.val().exportStl('CTP.stl')

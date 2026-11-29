@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a rectangle to define the initial desk surface footprint.",
+      "constraint": "rectangle.width == 0.5 \u2227 rectangle.height == 0.433013 \u2227 rectangle.plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "At each rectangle corner, cut a small right-angle triangle to chamfer the corners and form an octagon.",
+      "constraint": "forall(corner in rectangle.corners) \u2192 remove_right_triangle(corner, legs == x, x > 0 \u2227 x << rectangle.width)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the resulting octagonal surface upward to create the desktop thickness.",
+      "constraint": "extrude(octagon, direction == +Z, distance == 0.125)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Construct a regular hexagon with diameter 0.5 units, centered on one end of the octagonal surface.",
+      "constraint": "hexagon1.diameter == 0.5 \u2227 hexagon1.normal == +Z \u2227 hexagon1.center == octagon.edge_center(long_edge, side == minY)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Construct a second regular hexagon, identical to the first, centered on the opposite end of the octagonal surface.",
+      "constraint": "hexagon2.diameter == 0.5 \u2227 hexagon2.normal == +Z \u2227 hexagon2.center == octagon.edge_center(long_edge, side == maxY)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both hexagonal sketches outward from the octagonal surface to form the legs.",
+      "constraint": "forall(hex in [hexagon1, hexagon2]) \u2192 extrude(hex, direction == \u00b1Y, distance == 0.75 \u2227 start == octagon.top_face)"
+    }
+  ]
+}

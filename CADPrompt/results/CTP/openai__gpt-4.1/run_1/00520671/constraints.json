@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a composite solid consisting of a base cylinder with diameter 1.5 and height 0.06, a second cylinder of diameter 0.75 and height 0.375 centered on the base, and a rectangular cutout of length 0.21 and width 0.45 positioned on the right side of the smaller cylinder with a padding of 0.12 from the edge of the base cylinder.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "top_diameter",
+    "top_height",
+    "rectangle_length",
+    "rectangle_width",
+    "rectangle_padding"
+  ],
+  "hard_constraints": [
+    "base_diameter = 1.5",
+    "base_radius = base_diameter / 2",
+    "base_height = 0.06",
+    "top_diameter = 0.75",
+    "top_radius = top_diameter / 2",
+    "top_height = 0.375",
+    "rectangle_length = 0.21",
+    "rectangle_width = 0.45",
+    "rectangle_padding = 0.12",
+    "base cylinder is centered at the origin in the XY plane",
+    "top cylinder is centered at the origin in the XY plane and sits on top of the base cylinder (z = base_height)",
+    "rectangle is extruded through the full base height (z = 0 to z = base_height)",
+    "rectangle's long side (length) is along the Y axis, short side (width) is along the X axis",
+    "rectangle is positioned such that its left edge (in +X) is at x = top_radius + rectangle_padding",
+    "rectangle is centered vertically on the Y axis (y = 0)",
+    "the rectangle is subtracted from the base cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

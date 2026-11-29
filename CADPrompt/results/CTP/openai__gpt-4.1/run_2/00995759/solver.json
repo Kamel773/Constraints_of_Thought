@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=l=0.75, width=w=0.5, height=h=0.375, cutout_diameter=d=0.5357, cutout_radius=r=d/2=0.26785, cutout_depth=h. 1) Sketch rectangle of size l x w on XY plane centered at origin. 2) Extrude rectangle upward along Z by h to create base solid. 3) Select the -X face (one long side). 4) On this face, sketch a semi-circle of radius r (diameter d), centered at Y=0 (vertical center of the face), with the flat edge coincident with the side face (the sketch's X=0 line aligned with the rectangle's face). 5) Negatively extrude (cut) this semi-circle profile into the solid by h (cutout_depth) to fully remove material through the thickness.",
+  "final_answer": "import cadquery as cq; l=0.75; w=0.5; h=0.375; d=0.5357; r=d/2; result=cq.Workplane('XY').rect(l,w).extrude(h).faces('<<X').workplane(centerOption='CenterOfMass').center(0,0).moveTo(0,0).radiusArc((0,r),(r,0)).lineTo(-r,0).close().cutBlind(-h); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "width == 0.75 \u2227 height == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the square cutout.",
+      "constraint": "cutout_side == 0.25"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the square cutout on the rectangle.",
+      "constraint": "aligned(cutout_top, rectangle_top_center) \u2227 cutout_bottom == rectangle_center"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform a subtraction operation to create the cutout in the rectangle.",
+      "constraint": "result == rectangle - cutout"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting shape to form the final 3D object with specified depth.",
+      "constraint": "depth == 0.25 \u2227 final_object == extrude(result, depth)"
+    }
+  ]
+}

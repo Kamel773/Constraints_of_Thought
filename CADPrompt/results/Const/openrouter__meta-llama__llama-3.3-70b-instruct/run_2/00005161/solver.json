@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncylinder1_diameter = 0.38527\nradius1 = cylinder1_diameter / 2\ncylinder1_height = 0.256849\ncylinder1 = cq.Workplane(\"XY\").circle(radius1).extrude(cylinder1_height)\n\ncylinder2_diameter = 0.256849\nradius2 = cylinder2_diameter / 2\ncylinder2_height = 0.493151\ncylinder2 = (cq.Workplane(\"XY\").circle(radius2).extrude(cylinder2_height)).translate((0, 0, cylinder1_height))\n\nobject = cylinder1.union(cylinder2)\nresult = object.val()\nresult.exportStl(\"Const.stl\")"
+}

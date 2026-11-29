@@ -1,0 +1,30 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a cylinder with a diameter of 1.5 units and an extrusion height of 0.1 units, then create four smaller cylindrical holes positioned symmetrically around the center of the main cylinder",
+  "state_parameters": [
+    "diameter",
+    "height",
+    "hole_diameter",
+    "padding",
+    "rotation_angle",
+    "rotation_axis"
+  ],
+  "hard_constraints": [
+    "diameter = 1.5",
+    "height = 0.1",
+    "hole_diameter = 0.1124",
+    "padding = 0.041187",
+    "rotation_angle_1 = 45",
+    "rotation_axis_1 = [0, 0, 1]",
+    "rotation_angle_2 = 90",
+    "rotation_axis_2 = [0, 1, 0]",
+    "radius = diameter/2",
+    "hole_radius = hole_diameter/2",
+    "offset = radius - hole_radius - padding",
+    "circular profile of main cylinder is centered at the origin",
+    "four holes are positioned symmetrically in a square layout around the center of the main cylinder",
+    "each hole is offset from the center by the calculated distance"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

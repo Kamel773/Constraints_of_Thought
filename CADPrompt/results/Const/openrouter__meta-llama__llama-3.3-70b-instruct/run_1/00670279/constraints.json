@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer diameter and height of the cylindrical ring",
+      "constraint": "outer_diameter == 1.5 \u2227 height ==0.26068"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner diameter of the central hole",
+      "constraint": "inner_diameter == outer_diameter - 2 * 0.013033"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylindrical ring with the specified outer and inner diameters and height",
+      "constraint": "aligned(outer_cylinder, inner_cylinder) \u2227 outer_cylinder.diameter == outer_diameter \u2227 inner_cylinder.diameter == inner_diameter \u2227 height ==0.26068"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the cylindrical ring along the y-axis",
+      "constraint": "extruded_shape == extrude(cylindrical_ring, direction=y_axis)"
+    }
+  ]
+}

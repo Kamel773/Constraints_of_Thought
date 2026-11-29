@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.31579 and length 0.47368, Extrude to height 0.75, Cut centered cylinder of radius 0.098103, Position cylinder at height 0.75 - 0.146132, Cut slit of width 0.007895 from top of cylinder to shorter edge, Extend slit through height of rectangle from top surface down to 0.196132",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.47368, 0.31579).extrude(0.75).faces('+Z').workplane().circle(0.098103).extrude(-0.603868, combine=True).workplane().moveTo(0.23684, 0).lineTo(0.23684 + 0.007895, 0).lineTo(0.23684 + 0.007895, -0.196132).close().extrude(-0.75, combine=True); result.val().exportStl('CTP.stl')"
+}

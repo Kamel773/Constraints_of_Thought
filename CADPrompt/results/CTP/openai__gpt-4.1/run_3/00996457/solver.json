@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch two circles of radius large_radius at (0,0) and (center_offset,0); union the circles to form the base profile; sketch two concentric circles of radius hole_radius at (0,0) and (center_offset,0); union these smaller circles to form the hole profile; subtract the hole profile from the base profile; extrude the resulting 2D profile by thickness along the z-axis to form the solid.",
+  "final_answer": "import cadquery as cq; large_radius=0.489821; hole_radius=0.319623; center_offset=0.260308; thickness=0.006808; result = cq.Workplane('XY').circle(large_radius).center(center_offset,0).circle(large_radius).union(cq.Workplane('XY').circle(large_radius).center(center_offset,0).circle(large_radius)).cut(cq.Workplane('XY').circle(hole_radius).center(center_offset,0).circle(hole_radius)).extrude(thickness); result.val().exportStl('CTP.stl')"
+}

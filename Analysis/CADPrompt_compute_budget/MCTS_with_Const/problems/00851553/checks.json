@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with length 1.05974 and width 0.362338 units as the upper part of the workbench",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05974,
+        0.362338
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the rectangle to a depth equal to the width (0.362338 units)",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.362338
+    },
+    {
+      "id": 3,
+      "intent": "Hollow out the inside by cutting a centered rectangle (0.954546 x 0.261039 units) to depth 0.314632",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a centered rectangular cutout with specific length, width, and depth."
+    },
+    {
+      "id": 4,
+      "intent": "Add left and right legs, each an extruded rectangle 0.041039 x 0.136796 units, height 0.314632 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the size or placement of multiple separate rectangular legs beneath a surface."
+    },
+    {
+      "id": 5,
+      "intent": "Add a rod connecting the bottom of the left and right leg, cylindrical, diameter approximately 0.108522 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.108522
+    },
+    {
+      "id": 6,
+      "intent": "Solid should be a single valid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "Solid should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0b2795fe76f1e2d35a20143ab99333763bdeb67e2e1a81fae76a06b41a6a8d20",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with length 1.05974 and width 0.362338 units as the upper part of the workbench",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05974,
+        0.362338
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the rectangle to a depth equal to the width (0.362338 units)",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.362338
+    },
+    {
+      "id": 3,
+      "intent": "Hollow out the inside by cutting a centered rectangle (0.954546 x 0.261039 units) to depth 0.314632",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a centered rectangular cutout with specific length, width, and depth."
+    },
+    {
+      "id": 4,
+      "intent": "Add left and right legs, each an extruded rectangle 0.041039 x 0.136796 units, height 0.314632 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the size or placement of multiple separate rectangular legs beneath a surface."
+    },
+    {
+      "id": 5,
+      "intent": "Add a rod connecting the bottom of the left and right leg, cylindrical, diameter approximately 0.108522 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.108522
+    },
+    {
+      "id": 6,
+      "intent": "Solid should be a single valid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "Solid should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

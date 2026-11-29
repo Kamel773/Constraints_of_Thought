@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw the outer circle for the cylinder's base.",
+      "constraint": "diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Perform a positive extrusion to form the cylinder.",
+      "constraint": "height == 0.381001 \u2227 aligned(extrusion, Z-axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a smaller circle within the center of the outer circle for the hole.",
+      "constraint": "diameter == 0.060198 \u2227 centered(smaller_circle, outer_circle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the smaller circle to create the hole through the cylinder.",
+      "constraint": "height == 0.381001 \u2227 aligned(extrusion, Z-axis) \u2227 contained(hole, cylinder)"
+    }
+  ]
+}

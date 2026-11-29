@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width main_width=0.75 and depth main_depth=0.75 at (0,0), extrude along +Z by main_height=0.25 to form main prism; sketch rectangle of width cut_width=0.15 and depth cut_depth=0.15 at (main_width-cut_width, main_depth-cut_depth)=(0.6,0.6) on the top face at Z=main_height=0.25, extrude along -Z by cut_height=0.5 to form cut prism; subtract cut prism from main prism.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.75).extrude(0.25).cut(cq.Workplane('XY').workplane(offset=0.25).transformed(offset=(0.6,0.6,0)).rect(0.15,0.15).extrude(-0.5)); result.val().exportStl('CTP.stl')"
+}

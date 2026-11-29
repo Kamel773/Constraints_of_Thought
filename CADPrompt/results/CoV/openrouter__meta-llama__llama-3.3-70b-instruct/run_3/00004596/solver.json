@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane in the XY plane, Step 2: Draw a circle with an outer diameter of 0.75 units, Step 3: Draw a circle with an inner diameter of 0.3125 units, Step 4: Extrude the circles to create a hollow cylinder with a height of 1.5 units",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(0.375).extrude(1.5) - cq.Workplane(\"XY\").circle(0.15625).extrude(1.5); result.val().exportStl(\"CoV.stl\")"
+}

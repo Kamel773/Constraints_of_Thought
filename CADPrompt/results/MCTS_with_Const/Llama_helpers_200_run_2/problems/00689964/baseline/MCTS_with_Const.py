@@ -1,0 +1,1 @@
+import cadquery as cq; import math; hexagon = cq.Workplane("XY").polygon(6, 0.61859); hexagon_extruded = hexagon.extrude(0.214286); circle = cq.Workplane("XY").circle(0.1607135).extrude(0.75025); result = hexagon_extruded.union(circle); result.val().exportStl("MCTS_with_Const.stl")

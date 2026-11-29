@@ -1,0 +1,64 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer diameter of the ring",
+      "constraint": "outer_diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner diameter of the ring",
+      "constraint": "inner_diameter == outer_diameter - 0.342858"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the height of the ring",
+      "constraint": "height == 0.010714"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the ring shape",
+      "constraint": "ring_shape == cylinder(outer_diameter/2, height) - cylinder(inner_diameter/2, height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Define the diameter of the small circular holes",
+      "constraint": "hole_diameter == 0.105429"
+    },
+    {
+      "step_id": 6,
+      "intent": "Calculate the radius for hole placement",
+      "constraint": "hole_radius == (outer_diameter/2) - ((outer_diameter - inner_diameter)/4)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the first hole at the calculated radius",
+      "constraint": "hole1_center == (hole_radius, 0, 0)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Position the second hole at the calculated radius, 120 degrees from the first hole",
+      "constraint": "hole2_center == (hole_radius*cos(120), hole_radius*sin(120), 0)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Position the third hole at the calculated radius, 240 degrees from the first hole",
+      "constraint": "hole3_center == (hole_radius*cos(240), hole_radius*sin(240), 0)"
+    },
+    {
+      "step_id": 10,
+      "intent": "Create the small circular holes",
+      "constraint": "holes == cylinder(hole_diameter/2, height) @ hole1_center + cylinder(hole_diameter/2, height) @ hole2_center + cylinder(hole_diameter/2, height) @ hole3_center"
+    },
+    {
+      "step_id": 11,
+      "intent": "Subtract the holes from the ring shape",
+      "constraint": "ring_with_holes == ring_shape - holes"
+    },
+    {
+      "step_id": 12,
+      "intent": "Rotate the final object by -90 degrees around the Z-axis",
+      "constraint": "final_object == ring_with_holes rotated(-90, 0, 0)"
+    }
+  ]
+}

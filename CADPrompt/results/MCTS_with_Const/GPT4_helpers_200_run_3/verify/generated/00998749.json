@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "intent": "Ensure the result is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Sketch the base rectangle with width 0.440093 units and height 0.143395 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.440093,
+      0.143395
+    ],
+    "measured": [
+      0.1433952000000001,
+      0.4400932000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the base rectangle to a depth of 0.143395 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.143395,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The inner wall rectangle is 0.382387 units by 0.721321 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.382387,
+      0.721321
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the inside dimensions of a wall feature or inner rectangle."
+  },
+  {
+    "id": 7,
+    "intent": "Add a fillet or chamfer to the inside wall corners with a radius of 0.017381 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.017381,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks for fillet/chamfer radius at specific edges or corners."
+  },
+  {
+    "id": 8,
+    "intent": "Extrude the wall sketch upwards by 0.131228 units",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.131228,
+    "measured": 0.131228,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "Translate the box to the center coordinates as specified",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the global translation or absolute position of the part."
+  }
+]

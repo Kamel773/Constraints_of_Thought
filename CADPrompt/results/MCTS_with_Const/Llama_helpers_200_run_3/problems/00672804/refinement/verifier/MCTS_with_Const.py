@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the cylinder_height check, my original extrusion height was correct
+result = cq.Workplane("XY").rect(1.5, 1.5).extrude(0.1125).faces("<Z").hole(0.075); result.val().exportStl("MCTS_with_Const.stl")

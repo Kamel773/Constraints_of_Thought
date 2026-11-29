@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nside = 0.32592\nextrude_height = 0.023387\n# Define square base\npts = [\n    (0, 0),\n    (side, 0),\n    (side, side),\n    (0, side)\n]\n# Define triangle vertices (attached to top of square)\ntri_pts = [\n    (0, side),\n    (side, side),\n    (0, side + side)\n]\nwp = cq.Workplane('XY').polyline(pts).close()\nwp = wp.polyline(tri_pts).close()\nresult = wp.extrude(extrude_height)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 1.5 and height 1.5 centered at (0,0); fillet all corners with radius 0.157235; extrude profile in +Z by 0.655147; select top face; sketch rectangle of width 1.44759 and height 1.44759 centered at (0,0); fillet all corners with radius 0.13103; cut negative extrusion of profile by 0.655147; translate solid in Z by 0.655147/2.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5,1.5).fillet(0.157235).extrude(0.655147).faces('>Z').workplane().rect(1.44759,1.44759).fillet(0.13103).cutBlind(-0.655147).translate((0,0,0.655147/2)); result.val().exportStl('CTP.stl')"
+}

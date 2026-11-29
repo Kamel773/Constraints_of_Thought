@@ -1,0 +1,174 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular prism has dimensions 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.15
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "There is a large circular hole with a diameter of 0.675 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.675,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The large circular hole extends through the height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The large circular hole is centered in the X and Y dimensions.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.1968,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The smaller circular holes are spaced 0.033 units from the edges of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper available to directly measure the offset of the smaller holes from the edges of the rectangle."
+    },
+    {
+      "id": 9,
+      "intent": "The smaller circular holes extend through the height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c67f51c44283636ffcfe4462116a545c64359854e79bdd47191e4a24c9c55bcf",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular prism has dimensions 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.15
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "There is a large circular hole with a diameter of 0.675 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.675,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The large circular hole extends through the height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The large circular hole is centered in the X and Y dimensions.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.675
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.1968,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The smaller circular holes are spaced 0.033 units from the edges of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper available to directly measure the offset of the smaller holes from the edges of the rectangle."
+    },
+    {
+      "id": 9,
+      "intent": "The smaller circular holes extend through the height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1968
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

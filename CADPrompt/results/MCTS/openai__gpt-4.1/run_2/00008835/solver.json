@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a square with sides of 0.02812 units on the XY plane\nsquare_sketch = (\n    cq.Workplane(\"XY\")\n    .rect(0.02812, 0.02812)\n)\n\n# Step 2: Extrude the square sketch by 0.75 units along the Z axis\nextruded_solid = square_sketch.extrude(0.75)\n\n# Step 3: Ensure the extruded solid is properly oriented with the base square on the XY plane\n# (By default, extrusion in CadQuery is along +Z from XY plane, so this is already satisfied)\n\n# Export to STL\nextruded_solid.val().exportStl(\"MCTS.stl\")"
+}

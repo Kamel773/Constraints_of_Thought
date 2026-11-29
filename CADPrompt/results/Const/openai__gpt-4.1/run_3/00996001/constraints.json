@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define dimensions and positions for the 'U'-shaped sketch to match the upside-down table profile.",
+      "constraint": "leg_width == 0.416667 \u2227 horizontal_width == 0.083333 \u2227 leg_height > 0 \u2227 horizontal_height == horizontal_width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw left vertical leg of the 'U' at x=0.",
+      "constraint": "rect(left_leg).width == leg_width \u2227 rect(left_leg).height == leg_height \u2227 rect(left_leg).x == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw right vertical leg of the 'U' at x = (leg_width + horizontal_width).",
+      "constraint": "rect(right_leg).width == leg_width \u2227 rect(right_leg).height == leg_height \u2227 rect(right_leg).x == (leg_width + horizontal_width)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw the horizontal section of the 'U' connecting the two legs at the top.",
+      "constraint": "rect(horizontal).width == horizontal_width \u2227 rect(horizontal).height == horizontal_height \u2227 rect(horizontal).x == leg_width \u2227 rect(horizontal).y == (leg_height - horizontal_height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the three rectangles into a single closed 'U'-shaped profile.",
+      "constraint": "profile == union(left_leg, right_leg, horizontal)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the 'U'-shaped profile to give the object its thickness (height of the table).",
+      "constraint": "extrude(profile, distance=0.475)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Find the center of the horizontal section's top face for hole placement.",
+      "constraint": "hole_center == center(face(horizontal, top))"
+    },
+    {
+      "step_id": 8,
+      "intent": "Create a circular hole of diameter 0.1375 units at the center of the horizontal surface.",
+      "constraint": "cylinder(hole).diameter == 0.1375 \u2227 hole.center == hole_center \u2227 hole.axis == normal(face(horizontal, top))"
+    },
+    {
+      "step_id": 9,
+      "intent": "Cut the hole through the horizontal section.",
+      "constraint": "subtract(extruded_U, hole)"
+    }
+  ]
+}

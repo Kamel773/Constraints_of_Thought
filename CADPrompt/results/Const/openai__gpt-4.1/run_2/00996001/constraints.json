@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall bounding rectangle for the 'U'-shaped sketch to set total width and height.",
+      "constraint": "U_width == 1.0 \u2227 U_height == 0.475"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the width of the vertical columns of the 'U' to twice that of the horizontal section for proportionality.",
+      "constraint": "column_width == 0.416667 \u2227 horizontal_width == 0.083333 \u2227 column_width == 2 * horizontal_width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw the left vertical column of the 'U' with specified width and full height.",
+      "constraint": "left_column.x == 0 \u2227 left_column.width == 0.416667 \u2227 left_column.height == 0.475"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw the right vertical column of the 'U' with the same width and height, aligned to the right edge.",
+      "constraint": "right_column.x == 1.0 - 0.416667 \u2227 right_column.width == 0.416667 \u2227 right_column.height == 0.475"
+    },
+    {
+      "step_id": 5,
+      "intent": "Draw the horizontal connecting section of the 'U' at the bottom, spanning between the two columns.",
+      "constraint": "horizontal.y == 0 \u2227 horizontal.height == 0.083333 \u2227 horizontal.x_start == 0.416667 \u2227 horizontal.x_end == 1.0 - 0.416667"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the 'U'-shaped sketch to give it thickness in the Z-direction, forming the inverted table.",
+      "constraint": "extrusion_depth == 0.475"
+    },
+    {
+      "step_id": 7,
+      "intent": "Locate the center of the horizontal 'tabletop' section to position the hole.",
+      "constraint": "hole_center.x == 0.5 \u2227 hole_center.y == 0.0416665 \u2227 hole_center.z == 0.475"
+    },
+    {
+      "step_id": 8,
+      "intent": "Create a circular hole at the center of the horizontal section with specified diameter.",
+      "constraint": "hole.diameter == 0.1375 \u2227 hole.axis == Z \u2227 hole.center == hole_center"
+    }
+  ]
+}

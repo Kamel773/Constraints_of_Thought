@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the tabletop as a rectangular box with the specified dimensions.",
+      "constraint": "length(tabletop) == 1.5 \u2227 width(tabletop) == 0.32143 \u2227 height(tabletop) == 0.064286"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the tabletop so its bottom face is at Z=0.",
+      "constraint": "bottom_face(tabletop).z == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a leg as a rectangular box with specified leg dimensions.",
+      "constraint": "length(leg) == 0.064286 \u2227 width(leg) == 0.32143 \u2227 height(leg) == 0.47129"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first leg (left leg) under the tabletop, 1/3 of the tabletop length from the left end.",
+      "constraint": "center_x(leg1) == center_x(tabletop) - (1.5/2) + (1.5/3) + 0.064286/2 \u2227 center_y(leg1) == center_y(tabletop) \u2227 bottom_face(leg1).z == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the second leg (right leg) with the same dimensions as the first leg.",
+      "constraint": "dimensions(leg2) == dimensions(leg1)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the second leg (right leg) under the tabletop, 1/3 of the tabletop length from the right end.",
+      "constraint": "center_x(leg2) == center_x(tabletop) + (1.5/2) - (1.5/3) - 0.064286/2 \u2227 center_y(leg2) == center_y(tabletop) \u2227 bottom_face(leg2).z == 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure both legs are vertically aligned and the tabletop rests on them.",
+      "constraint": "top_face(leg1).z == top_face(leg2).z == bottom_face(tabletop).z"
+    }
+  ]
+}

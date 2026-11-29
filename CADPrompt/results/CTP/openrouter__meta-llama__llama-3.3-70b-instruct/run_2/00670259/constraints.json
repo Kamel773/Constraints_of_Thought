@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long rectangular pipe with inside padding",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 0.06",
+    "width = 0.06",
+    "height = 0.75",
+    "padding = 0.0045",
+    "outer_length = length",
+    "outer_width = width",
+    "inner_length = outer_length - 2 * padding",
+    "inner_width = outer_width - 2 * padding",
+    "rectangular profile is centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

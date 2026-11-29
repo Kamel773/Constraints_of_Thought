@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an extruded rectangle for the upper part of the workbench.",
+      "constraint": "length == 1.05974 \u2227 width == 0.362338 \u2227 depth == 0.362338"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow the inside of the rectangle by cutting out a smaller rectangle.",
+      "constraint": "inner_length == 0.954546 \u2227 inner_width == 0.261039 \u2227 inner_depth == 0.314632 \u2227 aligned(inner_rect, outer_rect)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create legs for the workbench.",
+      "constraint": "leg_length == 0.041039 \u2227 leg_width == 0.136796 \u2227 leg_height == 0.314632"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the legs at the bottom of the workbench, centered and perpendicular to the upper surface.",
+      "constraint": "aligned(leg, workbench_bottom) \u2227 centered(leg, workbench_bottom)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add a rod connecting the bottom of the left and right leg.",
+      "constraint": "rod_diameter == 0.108522 \u2227 rod_length == distance(left_leg, right_leg) \u2227 aligned(rod, left_leg) \u2227 aligned(rod, right_leg)"
+    }
+  ]
+}

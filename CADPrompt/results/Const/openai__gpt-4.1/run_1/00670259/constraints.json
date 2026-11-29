@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer rectangle profile for the pipe's cross-section to establish overall dimensions.",
+      "constraint": "outer_width == 0.06 \u2227 outer_length == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner rectangle profile for the pipe, ensuring uniform padding of 0.0045 meters on all sides.",
+      "constraint": "inner_width == outer_width - 2*0.0045 \u2227 inner_length == outer_length - 2*0.0045"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the outer rectangular profile and subtract the inner profile to form a hollow rectangle.",
+      "constraint": "pipe_cross_section == rectangle(outer_width, outer_length) - rectangle(inner_width, inner_length)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the hollow rectangular profile along the Z axis to form the pipe's body.",
+      "constraint": "extrusion_height == 0.75"
+    }
+  ]
+}

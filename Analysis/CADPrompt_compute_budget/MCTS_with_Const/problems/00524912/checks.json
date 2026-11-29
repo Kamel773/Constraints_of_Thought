@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The larger rectangle is 0.416808 units in length (X), 0.033235 units in width (Y), and extruded to 0.75 units in height (Z)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check individual block dimensions when part has multiple features; overall_dims would measure the whole part including the hinge."
+    },
+    {
+      "id": 4,
+      "intent": "The smaller rectangle is 0.211685 units in length and 0.065736 units in width, extruded to a height of 0.411987 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure the dimensions or height of a non-cylindrical, non-topmost feature."
+    },
+    {
+      "id": 5,
+      "intent": "The smaller rectangle is positioned in the Y-Z plane, centered at the same point as the larger rectangle but rotated 90 degrees around Z",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify relative orientation or coordinate alignment of features."
+    },
+    {
+      "id": 6,
+      "intent": "The smaller rectangle is connected at one edge to the larger rectangle, with a padding of 0.0065309 units from the base",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure edge-to-edge or face-to-face spacing between features."
+    },
+    {
+      "id": 7,
+      "intent": "The smaller rectangle's length and width are approximately half those of the larger rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check proportionality between separate feature dimensions."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0ca95ecfc886543693acadb7ff0f9c5033a2c2c8977cd800303be5c3925f542d",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The larger rectangle is 0.416808 units in length (X), 0.033235 units in width (Y), and extruded to 0.75 units in height (Z)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check individual block dimensions when part has multiple features; overall_dims would measure the whole part including the hinge."
+    },
+    {
+      "id": 4,
+      "intent": "The smaller rectangle is 0.211685 units in length and 0.065736 units in width, extruded to a height of 0.411987 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure the dimensions or height of a non-cylindrical, non-topmost feature."
+    },
+    {
+      "id": 5,
+      "intent": "The smaller rectangle is positioned in the Y-Z plane, centered at the same point as the larger rectangle but rotated 90 degrees around Z",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify relative orientation or coordinate alignment of features."
+    },
+    {
+      "id": 6,
+      "intent": "The smaller rectangle is connected at one edge to the larger rectangle, with a padding of 0.0065309 units from the base",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure edge-to-edge or face-to-face spacing between features."
+    },
+    {
+      "id": 7,
+      "intent": "The smaller rectangle's length and width are approximately half those of the larger rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check proportionality between separate feature dimensions."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.605769 and length 0.75, Sketch isosceles trapezium with base length 0.375, angular side length 0.028846, and base angle 45, Attach trapezium to shorter edge of rectangle centered at (0.605769/2 + 0.05*0.605769, 0.75/2), Extrude to height 0.018035",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.605769, 0.75).faces('<Z').workplane().moveTo(0.605769/2 + 0.05*0.605769 - 0.375/2, 0).lineTo(0.605769/2 + 0.05*0.605769 + 0.375/2, 0).lineTo(0.605769/2 + 0.05*0.605769 + 0.375/2 + 0.028846, 0.028846).lineTo(0.605769/2 + 0.05*0.605769 - 0.375/2 + 0.028846, 0.028846).close().extrude(0.018035); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq;outer_diameter=1.5;outer_radius=outer_diameter/2;height=0.381001;hole_diameter=0.060198;hole_radius=hole_diameter/2;result=cq.Workplane('XY').circle(outer_radius).extrude(height).faces('>Z').workplane().circle(hole_radius).cutThruAll();result.val().exportStl('CTP.stl')

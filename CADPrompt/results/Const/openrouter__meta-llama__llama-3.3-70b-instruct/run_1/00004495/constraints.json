@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with the specified outer diameter and height",
+      "constraint": "outer_diameter == 0.85714 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a cylindrical hole with the specified inner diameter and height",
+      "constraint": "inner_diameter == 0.535714 \u2227 height == 0.75\u2227 aligned(hole, outer_cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to create a hollow cylinder",
+      "constraint": "hollow_cylinder == outer_cylinder - inner_cylinder \u2227 aligned(hole, outer_cylinder)"
+    }
+  ]
+}

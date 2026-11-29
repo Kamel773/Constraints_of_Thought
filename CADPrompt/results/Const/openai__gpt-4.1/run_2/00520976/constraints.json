@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square on the X-Y plane to serve as the base profile.",
+      "constraint": "plane == XY \u2227 square.width == 0.75 \u2227 square.height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base square along the Z-axis to create the main body.",
+      "constraint": "extrude.direction == Z \u2227 extrude.height == 0.25"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller square at the top-right corner of the base, so that their top-right corners touch.",
+      "constraint": "plane == top_face(main_body) \u2227 square.width == 0.15 \u2227 square.height == 0.15 \u2227 coincide(small_square.top_right, main_body.top_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude (cut) the smaller square downwards to remove material and create the missing chunk.",
+      "constraint": "extrude.direction == -Z \u2227 extrude.height == 0.5 \u2227 operation == cut"
+    }
+  ]
+}

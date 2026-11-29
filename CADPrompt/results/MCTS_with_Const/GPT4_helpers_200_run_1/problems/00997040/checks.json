@@ -1,0 +1,193 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The thin rectangle at the base must have a length of 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper directly measures the length of a specific rectangle feature."
+    },
+    {
+      "id": 4,
+      "intent": "The thin rectangle at the base must have a height of 0.0018 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.0018,
+      "reason": "No helper directly measures the height of a specific rectangle feature."
+    },
+    {
+      "id": 5,
+      "intent": "The base rectangle must have a width (depth) of 0.042 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.042,
+        0.84
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The front profile must be extruded to a depth of 0.84 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.042,
+        0.84
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "The first square above the rectangle must have a side length of 0.021 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0192,
+        0.0192
+      ]
+    },
+    {
+      "id": 8,
+      "intent": "The second square above must have a side length of 0.0192 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0192,
+        0.0192
+      ]
+    },
+    {
+      "id": 9,
+      "intent": "The first square must be positioned so its bottom right corner aligns with the top right corner of the rectangle, and its bottom left corner aligns with the vertical centerline of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the relative alignment of corners between features."
+    },
+    {
+      "id": 10,
+      "intent": "The second square must be positioned so its bottom right corner aligns with the top right corner of the first square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the alignment of corners between two stacked squares."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "00b43641a0ea626a3c18b1a62b0321f6c80208d256b26dc513686ffd89c67c6b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The thin rectangle at the base must have a length of 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper directly measures the length of a specific rectangle feature."
+    },
+    {
+      "id": 4,
+      "intent": "The thin rectangle at the base must have a height of 0.0018 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.0018,
+      "reason": "No helper directly measures the height of a specific rectangle feature."
+    },
+    {
+      "id": 5,
+      "intent": "The base rectangle must have a width (depth) of 0.042 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.042,
+        0.84
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "The first square above the rectangle must have a side length of 0.021 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0192,
+        0.0192
+      ]
+    },
+    {
+      "id": 9,
+      "intent": "The first square must be positioned so its bottom right corner aligns with the top right corner of the rectangle, and its bottom left corner aligns with the vertical centerline of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the relative alignment of corners between features."
+    },
+    {
+      "id": 10,
+      "intent": "The second square must be positioned so its bottom right corner aligns with the top right corner of the first square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the alignment of corners between two stacked squares."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The front profile must be extruded to a depth of 0.84 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          0.75,
+          0.042,
+          0.84
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "The second square above must have a side length of 0.0192 units.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.0192,
+          0.0192
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

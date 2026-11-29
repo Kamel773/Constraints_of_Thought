@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the overall bounding box for the 'L' shape to set the maximum extents.",
+      "constraint": "length == 0.75 \u2227 width == 0.75 \u2227 height == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a rectangle with the full length and width as the base 2D profile.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Cut out a square from one corner to form the 'L' shape; size of cutout matches the thickness of the 'L' leg.",
+      "constraint": "cutout.length == 0.5625 \u2227 cutout.width == 0.5625 \u2227 position == (0.1875, 0.1875) from corner"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the resulting 'L'-shaped 2D profile to the specified height.",
+      "constraint": "extrusion.height == 0.1875"
+    }
+  ]
+}

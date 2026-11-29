@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the total bounding rectangle that will contain the L-shape.",
+      "constraint": "length == 0.75 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the extrusion height for all 2D shapes.",
+      "constraint": "height == 0.1875"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the full rectangle as a 2D base for the L-shape.",
+      "constraint": "rectangle(length == 0.75, width == 0.75)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract a square from the top right corner to form the L-shape profile.",
+      "constraint": "remove rectangle(length == 0.5, width == 0.5) from (corner == top right)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting L-shaped 2D profile to the specified height.",
+      "constraint": "extrude(height == 0.1875)"
+    }
+  ]
+}

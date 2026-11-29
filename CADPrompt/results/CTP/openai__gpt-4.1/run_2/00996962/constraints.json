@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with length 1.5, width 1.37143, height 0.078171, and a slotted rectangular groove of length 0.085714 and height 0.078171 starting at 0.685714 from the left edge, centered vertically and passing fully through the plate.",
+  "state_parameters": [
+    "plate_length",
+    "plate_width",
+    "plate_height",
+    "groove_length",
+    "groove_height",
+    "groove_start_x"
+  ],
+  "hard_constraints": [
+    "plate_length = 1.5",
+    "plate_width = 1.37143",
+    "plate_height = 0.078171",
+    "groove_length = 0.085714",
+    "groove_height = plate_height",
+    "groove_start_x = 0.685714",
+    "plate profile is a rectangle of plate_length x plate_width extruded by plate_height",
+    "groove profile is a rectangle of groove_length x groove_height",
+    "groove is centered vertically on the front face of the plate",
+    "groove lower left corner is at (groove_start_x, 0) relative to the bottom left corner of the front face",
+    "groove is subtractively extruded through the entire thickness of the plate, normal to the front face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylindrical ring with a height of 0.26068 units and an outer diameter of 1.5 units, with a central hole",
+  "state_parameters": [
+    "height",
+    "outer_diameter",
+    "hole_diameter_reduction"
+  ],
+  "hard_constraints": [
+    "height = 0.26068",
+    "outer_diameter = 1.5",
+    "hole_diameter_reduction = 0.013033",
+    "outer_radius = outer_diameter / 2",
+    "hole_diameter = outer_diameter - 2 * hole_diameter_reduction",
+    "hole_radius = hole_diameter / 2",
+    "cylindrical ring is centered at the origin",
+    "ring is extruded along the y-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

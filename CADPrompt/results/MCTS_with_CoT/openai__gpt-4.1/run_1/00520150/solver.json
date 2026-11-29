@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\nlength = 0.75\nwidth = 0.75\nheight = 0.1875\nleg_width = 0.25\n\nprofile = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .rect(length - leg_width, width - leg_width, forConstruction=False)\n    .cut(\n        cq.Workplane(\"XY\")\n        .move((length - leg_width)/2, (width - leg_width)/2)\n        .rect(length - leg_width, width - leg_width)\n    )\n)\n\nsolid = profile.extrude(height)\n\nsolid.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder body to serve as the base geometry.",
+      "constraint": "cylinder.diameter == 0.02262 \u2227 cylinder.height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the diameter for all three holes to ensure consistent sizing.",
+      "constraint": "\u2200hole \u2208 {hole1, hole2, hole3}: hole.diameter == 0.015476"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position hole1 near the top edge by offsetting its center from the top face of the cylinder.",
+      "constraint": "hole1.axis == cylinder.axis \u2227 distance(hole1.center, cylinder.top_face) == 0.004167"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position hole2 near the bottom edge by offsetting its center from the bottom face of the cylinder.",
+      "constraint": "hole2.axis == cylinder.axis \u2227 distance(hole2.center, cylinder.bottom_face) == 0.123228"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position hole3 closer to the cylinder center near the bottom by offsetting from the bottom face.",
+      "constraint": "hole3.axis == cylinder.axis \u2227 distance(hole3.center, cylinder.bottom_face) == 0.06399"
+    },
+    {
+      "step_id": 6,
+      "intent": "Orient all holes to be perpendicular to the cylinder axis, ensuring through-holes.",
+      "constraint": "\u2200hole \u2208 {hole1, hole2, hole3}: angle(hole.axis, cylinder.axis) == 90\u00b0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Arrange holes radially at 120\u00b0 intervals around the cylinder for even spacing.",
+      "constraint": "hole1.angle == 0\u00b0 \u2227 hole2.angle == 120\u00b0 \u2227 hole3.angle == 240\u00b0 (about cylinder axis)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Subtract all three holes from the main cylinder using Boolean difference to form through-holes.",
+      "constraint": "final_object == cylinder \u2212 {hole1, hole2, hole3}"
+    },
+    {
+      "step_id": 9,
+      "intent": "Rotate the final assembly so the cylinder lies along the X axis, and translate as needed for proper orientation.",
+      "constraint": "rotate(final_object, axis=Y, angle=90\u00b0) \u2227 translate(final_object, vector=desired_position)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid tag shape by extruding a rectangle with length length_rect = 1.08869 and width width_rect = 0.870954, filleting the top two corners with fillet_radius = 0.217746, and adding a circular cutout of diameter hole_diameter = 0.195965, centered offset_x = 0.228625 from the left edge and vertically aligned just below the top edge, all extruded to height tag_thickness = 0.108869.",
+  "state_parameters": [
+    "length_rect",
+    "width_rect",
+    "fillet_radius",
+    "tag_thickness",
+    "hole_diameter",
+    "offset_x"
+  ],
+  "hard_constraints": [
+    "Rectangle base has length = length_rect = 1.08869 and width = width_rect = 0.870954",
+    "Top-left and top-right corners of the rectangle are filleted with radius = fillet_radius = 0.217746",
+    "The rectangle is extruded in the positive Z direction to height = tag_thickness = 0.108869",
+    "A circular cutout of diameter = hole_diameter = 0.195965 is made through the entire thickness",
+    "The center of the cutout is offset_x = 0.228625 from the left edge and is positioned vertically at y = width_rect/2 - fillet_radius - hole_diameter/2 (just below the filleted top edge), measured from the rectangle's center",
+    "The rectangle is centered at the origin in the XY plane before all operations"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

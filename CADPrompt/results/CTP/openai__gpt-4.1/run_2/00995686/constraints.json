@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylindrical pipe segment by subtracting a box from a hollow cylinder with specified dimensions.",
+  "state_parameters": [
+    "outer_diameter",
+    "wall_thickness",
+    "width",
+    "box_size"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.702675",
+    "wall_thickness = 0.049281",
+    "width = 0.75",
+    "inner_diameter = outer_diameter - 2 * wall_thickness",
+    "cylinder_height = width",
+    "hollow cylinder axis is aligned with the Z axis and centered at the origin",
+    "box_size = outer_diameter",
+    "box dimensions: (length = box_size, width = cylinder_height, height = box_size)",
+    "box is positioned such that it fully intersects the cylinder and removes a sector from it",
+    "the box is aligned so that its length and height are along the X and Z axes, and width along Y, and positioned such that its face is tangent to the cylinder's outer wall at X=0",
+    "result = hollow cylinder minus intersecting box"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

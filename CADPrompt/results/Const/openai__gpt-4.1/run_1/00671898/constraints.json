@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the total base width and the height/depth for the 3D object as per the parameters.",
+      "constraint": "base_length == 0.676776 \u2227 extrusion_depth == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Specify the positions along the base (x-axis) for each key point of the mountain profile: left end, first peak, first trough, center peak, second trough, third peak, and right end.",
+      "constraint": "let x0 == 0.0 \u2227 x1 == x0 + 0.20312 \u2227 x2 == x1 + 0.066535 \u2227 x3 == x2 + 0.20312 \u2227 x4 == x3 + 0.066534 \u2227 x5 == base_length"
+    },
+    {
+      "step_id": 3,
+      "intent": "Assign the y-coordinates for each key profile point as per the provided heights (peaks and troughs).",
+      "constraint": "y0 == 0.0 \u2227 y1 == 0.102138 \u2227 y2 == 0.059507 \u2227 y3 == 0.135891 \u2227 y4 == 0.05773 \u2227 y5 == 0.089704 \u2227 y6 == 0.0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Construct the 2D profile polyline by connecting the points in sequence: left base, first peak, first trough, center peak, second trough, third peak, right base.",
+      "constraint": "profile == polyline([(x0,y0),(x1,y1),(x2,y2),(x3,y3),(x4,y4),(x5,y5),(base_length,0.0)])"
+    },
+    {
+      "step_id": 5,
+      "intent": "Close the polyline profile to form a planar face suitable for extrusion.",
+      "constraint": "closed(profile)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the closed profile along the z-axis by 0.75 units to create the 3D body.",
+      "constraint": "extrude(profile, axis==z, distance==0.75)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire 3D object along the x-axis by -0.349931 units for correct positioning.",
+      "constraint": "translate(object, vector==(-0.349931, 0, 0))"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base square with length 1.1056 units and width 1.22951 units on the XY plane, Step 2: Add two small rectangles to the left and right edges of the square, each centered along the horizontal centerline, with length 1.76342 units, width 0.368852 units, and height twice the width, Step 3: Ensure the sketch is closed and can be extruded, Step 4: Extrude the entire sketch to a depth of 0.122951 units to form the final 3D object",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.1056, 1.22951).faces('<Z').fillet(0.1); result = result.union(cq.Workplane('XY').rect(1.76342, 0.368852).translate((-0.8829, 0, 0))); result = result.union(cq.Workplane('XY').rect(1.76342, 0.368852).translate((0.2327, 0, 0))); result = result.extrude(0.122951); result.val().exportStl('CoV.stl')"
+}

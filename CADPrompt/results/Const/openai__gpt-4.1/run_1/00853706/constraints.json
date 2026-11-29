@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first (largest) hexagon as the base with specified side length.",
+      "constraint": "polygon(sides=6, side_length=1.15342) \u2227 position.z == 0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base hexagon to the specified height to form the first layer.",
+      "constraint": "extrude(height=0.249723, direction=+z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the second (smaller) hexagon on top of the first, with its own side length and a small rotation to offset vertices.",
+      "constraint": "polygon(sides=6, side_length=0.865066) \u2227 position.z == 0.249723 \u2227 rotate(z, angle=10\u00b0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the second hexagon upward to form the second layer.",
+      "constraint": "extrude(height=0.199778, direction=+z)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the third (even smaller) hexagon atop the second, with a further rotation to avoid vertex alignment.",
+      "constraint": "polygon(sides=6, side_length=0.576711) \u2227 position.z == 0.249723+0.199778 \u2227 rotate(z, angle=23\u00b0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the third hexagon upward to form the third layer.",
+      "constraint": "extrude(height=0.099889, direction=+z)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create an equilateral triangle on top of the third hexagon, with effective radius 0.228054 units, and a further unique rotation.",
+      "constraint": "polygon(sides=3, circumscribed_radius=0.228054) \u2227 position.z == 0.249723+0.199778+0.099889 \u2227 rotate(z, angle=37\u00b0)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the triangle upward to form the final (top) layer.",
+      "constraint": "extrude(height=0.079911, direction=+z)"
+    }
+  ]
+}

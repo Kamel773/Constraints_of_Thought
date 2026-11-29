@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define four 2D points to create an irregular rhombus sketch as the main shovel excavator body base.",
+      "constraint": "pts == [(-0.215997, -0.071707), (0.055332, -0.127154), (0.295271, 0.182701), (0.000731, 0.120829)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Connect the four points in sequence to form a closed polyline for the rhombus sketch.",
+      "constraint": "closed_polyline(pts)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the closed rhombus sketch perpendicular to the sketch plane to create the main body.",
+      "constraint": "extrude(sketch, height == 0.493701, direction == Z+)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular prism to act as the shovel arm or attachment.",
+      "constraint": "box(width == 0.1323, depth == 0.78659, height == 0.203642)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Rotate the rectangular prism by -41.7 degrees about the Z-axis to align it with the intended orientation.",
+      "constraint": "rotate(prism, axis == Z, angle == -41.7\u00b0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the rotated prism to the specified attachment position relative to the main body.",
+      "constraint": "translate(prism, x == 0.223543, y == -0.361526, z == 0.301748)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Attach (fuse) the translated, rotated prism to the center of one of the extruded rhombus's edges to complete the excavator assembly.",
+      "constraint": "fuse(main_body, prism) \u2227 attached(center(prism_base), center(edge_on_rhombus_extrusion))"
+    }
+  ]
+}

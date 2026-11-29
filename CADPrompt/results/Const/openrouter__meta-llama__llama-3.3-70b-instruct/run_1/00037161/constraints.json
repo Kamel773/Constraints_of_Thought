@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.5 \u2227 height == 0.0255"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the position of the smaller rectangle to center it within the base plate.",
+      "constraint": "smaller_length == 0.12 \u2227 smaller_width == 0.24 \u2227 smaller_height == 0.0255 \u2227 center_x == (1.5 - 0.12) / 2 \u2227 center_y == (1.5 - 0.24) / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the smaller empty rectangle at the calculated center position.",
+      "constraint": "aligned(smaller_rect, base_plate) \u2227 smaller_rect_x == center_x \u2227 smaller_rect_y == center_y"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform a Boolean subtraction to remove the smaller rectangle from the base plate, creating the desired empty space.",
+      "constraint": "result == base_plate - smaller_rect"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.4 and length 0.75 centered at origin in XY-plane; Extrude sketch to height 0.2375 along Z; Cut a centered cylinder of diameter 0.11875 through full height along Z axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.4, centered=True).extrude(0.2375).faces('>Z').workplane(centerOption='CenterOfMass').hole(0.11875); result.val().exportStl('CTP.stl')"
+}

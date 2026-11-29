@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create base circle sketch (diameter 0.681818) on XY plane at origin\nresult = cq.Workplane(\"XY\").circle(0.681818 / 2)\n\n# Step 2: Extrude the base circle by 0.681818 units to form the main cylinder\nresult = result.extrude(0.681818)\n\n# Step 3: Create a larger circle (diameter 1.5) on top face at Z = 0.681818\nresult = result.faces(\"+Z\").workplane().circle(1.5 / 2)\n\n# Step 4: Extrude the larger circle by 0.252273 units upward to form the upper segment\nresult = result.extrude(0.252273)\n\n# Export the final solid\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

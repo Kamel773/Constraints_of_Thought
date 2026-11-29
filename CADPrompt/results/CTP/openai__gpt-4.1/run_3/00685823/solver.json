@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=0.668421, width=0.334211, height=0.668421, cutout_diameter=0.2625, cutout_radius=0.13125. Start sketch on XY plane. Draw rectangle from (0,0) to (length,width). Draw circle of radius cutout_radius centered at (length,width). Subtract circle from rectangle (only the quadrant inside the rectangle is removed). Extrude the resulting 2D profile along Z axis by height.",
+  "final_answer": "import cadquery as cq; length=0.668421; width=0.334211; height=0.668421; cutout_diameter=0.2625; cutout_radius=cutout_diameter/2; result = cq.Workplane('XY').rect(length, width).vertices((1,1)).circle(cutout_radius).cutThruAll().extrude(height); result.val().exportStl('CTP.stl')"
+}

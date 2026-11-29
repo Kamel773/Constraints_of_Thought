@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the rectangular base plate dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.017559 \u2227 height == 0.546823"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the first circular hole near the top left corner.",
+      "constraint": "hole1_center_x == 0.446488\u2227 hole1_center_y == 0.050167 \u2227 hole1_diameter == 0.31003"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the second circular hole along the length of the rectangle.",
+      "constraint": "hole2_center_x == hole1_center_x + hole1_diameter + 0.050167 \u2227 hole2_center_y == hole1_center_y \u2227 hole2_diameter == hole1_diameter"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the third circular hole along the length of the rectangle.",
+      "constraint": "hole3_center_x == hole2_center_x + hole2_diameter + 0.050167 \u2227 hole3_center_y == hole1_center_y \u2227 hole3_diameter == hole1_diameter"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut out the three circular holes from the rectangle.",
+      "constraint": "cut(hole1, rectangle) \u2227 cut(hole2, rectangle) \u2227 cut(hole3, rectangle)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the final part 180 degrees around the Z-axis.",
+      "constraint": "rotation ==180 \u2227 axis == Z"
+    }
+  ]
+}

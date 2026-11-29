@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangular prism has length 1 unit, width 0.75 units, and height 0.75 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Hollow cylinder with a diameter of 0.5 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder is positioned in the center of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 0.0075
+    },
+    {
+      "id": 6,
+      "intent": "Cylinder height equals the height of the rectangle (0.75 units)",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 7,
+      "intent": "Cylinder is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9ef65f4107571314cf6138a108d9826747827ce13a1ca9245b604365fcc078e5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangular prism has length 1 unit, width 0.75 units, and height 0.75 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Hollow cylinder with a diameter of 0.5 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder is positioned in the center of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 0.0075
+    },
+    {
+      "id": 6,
+      "intent": "Cylinder height equals the height of the rectangle (0.75 units)",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 7,
+      "intent": "Cylinder is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

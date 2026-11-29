@@ -1,0 +1,1 @@
+import cadquery as cq; import math; length=0.46077; width=0.75; height=0.048077; open_angle_deg=120; left_cover=cq.Workplane('XY').box(length,width,height,centered=(False,True,False)); right_cover=cq.Workplane('XY').transformed(rotate=(0,0,open_angle_deg)).box(length,width,height,centered=(False,True,False)); result=left_cover.union(right_cover); result.val().exportStl('CoV.stl')

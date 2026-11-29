@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the parallelogram to a height of 0.425326 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.886095,
+        0.354438,
+        0.425326
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create a square-shaped hole through the parallelogram, centrally aligned, with dimensions 0.306589 by 0.25874 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.306589,
+        0.25874
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Ensure the square-shaped hole fully penetrates the extruded parallelogram (through hole)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the square-shaped hole is centrally aligned in the parallelogram",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": 0.01
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a4890859dac3d431a1c90983e3961be116a5d8aa6194b5e0652a90f8f68c5429",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the parallelogram to a height of 0.425326 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.886095,
+        0.354438,
+        0.425326
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Create a square-shaped hole through the parallelogram, centrally aligned, with dimensions 0.306589 by 0.25874 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.306589,
+        0.25874
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Ensure the square-shaped hole fully penetrates the extruded parallelogram (through hole)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the square-shaped hole is centrally aligned in the parallelogram",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": 0.01
+    }
+  ],
+  "lint_rejections": []
+}

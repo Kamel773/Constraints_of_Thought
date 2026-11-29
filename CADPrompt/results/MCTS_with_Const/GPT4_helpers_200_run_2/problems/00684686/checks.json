@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The resulting part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the plate are 0.231564 x 0.028954 x 0.926255 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.231564,
+        0.028954,
+        0.926255
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a rectangular hole through the plate with size 0.12897 x 0.479215 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangular hole's size; hole helpers are for circular holes only"
+    },
+    {
+      "id": 5,
+      "intent": "The smaller rectangle is positioned with a space of 0.005463 units from the bottom of the original rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures offset of a rectangular hole from the part's edge"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0e44c348853aa4d47e03decaab755ddc7d80620931e260f99f982ec3a3afcbe1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The resulting part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the plate are 0.231564 x 0.028954 x 0.926255 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.231564,
+        0.028954,
+        0.926255
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a rectangular hole through the plate with size 0.12897 x 0.479215 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangular hole's size; hole helpers are for circular holes only"
+    },
+    {
+      "id": 5,
+      "intent": "The smaller rectangle is positioned with a space of 0.005463 units from the bottom of the original rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures offset of a rectangular hole from the part's edge"
+    }
+  ],
+  "lint_rejections": []
+}

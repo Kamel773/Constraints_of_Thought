@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a cylinder with a diameter of 0.375 units and a height of 0.691189 units, Step 2: Define the cutting plane that starts at the base of the cylinder, extends up to the top with a length of 0.208765 units along the top, and then angles down to the opposite side at the base, Step 3: Slice the cylinder using the cutting plane to remove approximately one-third of the material, Step 4: Rotate and adjust the final object for proper orientation and positioning",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').cylinder(0.1875, 0.691189); result = result.faces('>Z').workplane().rect(0.208765, 0.375, center=True).extrude(-0.691189); result = result.cut(result.faces('<Z').workplane().rect(0.208765, 0.375, center=True).extrude(0.691189)); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder of radius cylinder_diameter / 2 and height cylinder_height, Cut centered cylinder of radius hole_diameter / 2 at position (0, 0, cylinder_height - hole1_distance_from_top), Cut centered cylinder of radius hole_diameter / 2 at position (0, 0, hole2_distance_from_bottom), Cut centered cylinder of radius hole_diameter / 2 at position (0, 0, hole3_distance_from_bottom), Rotate and translate the final assembly for proper orientation",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().cylinder(0.02262 / 2, 0.75).faces('>Z').hole(0.015476 / 2).faces('<Z').hole(0.015476 / 2, 0.123228).hole(0.015476 / 2, 0.06399); result = result.rotate((0, 0, 0), (0, 0, 1), 90).translate((0, 0, -0.75 / 2)); result.val().exportStl('CTP.stl')"
+}

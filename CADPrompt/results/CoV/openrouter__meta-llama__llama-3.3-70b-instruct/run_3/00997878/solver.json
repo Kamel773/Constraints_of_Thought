@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane by drawing a rectangle with a length of 0.448905 units and a width of 0.75 units, Step 2: Create two symmetrical rectangular holes within the rectangle, each with rounded corners and dimensions of approximately 0.328467 units in length and 0.229927 units in width, Step 3: Position the holes symmetrically about the vertical centerline of the rectangle, with a space of 0.104015 units between them, Step 4: Extrude the sketch to a depth of 0.136861 units to form the 3D cinder block-like object",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.448905, 0.75).extrude(-0.136861); hole = cq.Workplane(\"XY\").rect(0.328467, 0.229927).fillet(0.01); result = result.faces(\"<Z\").workplane().center(0.224, 0.375).place(hole).cutThru().faces(\"<Z\").workplane().center(0.224, -0.375).place(hole).cutThru(); result.val().exportStl(\"CoV.stl\")"
+}

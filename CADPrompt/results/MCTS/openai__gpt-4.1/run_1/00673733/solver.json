@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\ncyl_diameter = 0.249945\ncyl_height = 0.75\nz_offset = 0.125404\n\n# Step 1: Create the base cylinder\ncyl1 = cq.Workplane(\"XY\").circle(cyl_diameter / 2).extrude(cyl_height)\n\n# Step 2: Create the second cylinder, shifted along Z\ncyl2 = (\n    cq.Workplane(\"XY\")\n    .circle(cyl_diameter / 2)\n    .extrude(cyl_height)\n    .translate((0, 0, z_offset))\n)\n\n# Step 3: Subtract the second cylinder from the first to get the crescent\ncrescent = cyl1.cut(cyl2)\n\n# Center the crescent shape by translating it -height/2 in Y (as per spec)\ncrescent = crescent.translate((0, -cyl_height / 2, 0))\n\n# Export to STL\ncrescent.val().exportStl(\"MCTS.stl\")\n"
+}

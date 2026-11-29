@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndiameter = 1.27949\nradius = diameter / 2\nheight = 1  # arbitrary height, can be adjusted as needed\nrectangle_length = 0.787604\nrectangle_width = 0.506095\n\ncylinder = cq.Workplane(\"XY\").circle(radius).extrude(height)\nrectangle = cq.Workplane(\"XY\").rect(rectangle_length, rectangle_width, centered=True)\nresult = cylinder - rectangle\nresult.val().exportStl(\"Const.stl\")"
+}

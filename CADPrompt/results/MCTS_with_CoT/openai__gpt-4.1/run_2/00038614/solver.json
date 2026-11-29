@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nouter_length = 1.5\nouter_width = 1.5\ninside_padding = 0.17649\nheight = 0.00265\ninner_length = outer_length - 2 * inside_padding\ninner_width = outer_width - 2 * inside_padding\nouter_square = cq.Workplane('XY').rect(outer_length, outer_width)\ninner_square = cq.Workplane('XY').rect(inner_length, inner_width)\nframe_profile = outer_square.cut(inner_square)\nframe = frame_profile.extrude(height)\nframe.val().exportStl('MCTS_with_CoT.stl')"
+}

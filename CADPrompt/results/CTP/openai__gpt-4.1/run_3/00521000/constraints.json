@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a ring with outer diameter 1.5 units, height 0.010714 units, and inner diameter (outer_diameter - 0.342858). Add three equally spaced circular holes of diameter 0.105429 units in a triangular formation at a radius of (outer_diameter/2 - (outer_diameter - inner_diameter)/4) from the center. Rotate the object -90 degrees about the Z-axis.",
+  "state_parameters": [
+    "outer_diameter",
+    "height",
+    "inner_diameter",
+    "hole_diameter",
+    "hole_count",
+    "hole_radius",
+    "rotation_angle"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 1.5",
+    "height = 0.010714",
+    "inner_diameter = outer_diameter - 0.342858",
+    "hole_diameter = 0.105429",
+    "hole_count = 3",
+    "hole_radius = (outer_diameter/2) - ((outer_diameter - inner_diameter)/4)",
+    "holes are positioned with centers equally spaced at 120 degree intervals around the origin",
+    "ring axis is aligned with the Z-axis",
+    "object is rotated by -90 degrees about the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

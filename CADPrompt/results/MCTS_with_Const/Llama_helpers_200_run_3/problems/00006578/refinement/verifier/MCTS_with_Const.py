@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the holes_on_top check, as the issue is not the number of holes but their positioning
+result = (cq.Workplane("XY").box(1.5, 1.02857, 0.17143).faces("+Z").hole(0.095635).translate((0.263507, 0.219429, 0)).hole(0.095635).translate((1.5 - 0.263507 - 0.095635, 0.219429, 0)).hole(0.095635).translate((0.263507, 1.02857 - 0.219429 - 0.095635, 0)).hole(0.095635).translate((1.5 - 0.263507 - 0.095635, 1.02857 - 0.219429 - 0.095635, 0))); result.val().exportStl("MCTS_with_Const.stl")

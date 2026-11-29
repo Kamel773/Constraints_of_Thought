@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Define a rectangle with a length of approximately 0.333015 units and a width of approximately 0.908225 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle should be 0.006055 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.006055
+    },
+    {
+      "id": 5,
+      "intent": "Each cutout should have dimensions of 0.090822 units by 0.090822 units and should be as deep as the height of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying the presence, size, and depth of non-circular square cutouts at corners."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "dde422c118ab0b6513816cfdf70b3e150665da4b43de29ad656336d32d244fe2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Define a rectangle with a length of approximately 0.333015 units and a width of approximately 0.908225 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle should be 0.006055 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.006055
+    },
+    {
+      "id": 5,
+      "intent": "Each cutout should have dimensions of 0.090822 units by 0.090822 units and should be as deep as the height of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying the presence, size, and depth of non-circular square cutouts at corners."
+    }
+  ],
+  "lint_rejections": []
+}

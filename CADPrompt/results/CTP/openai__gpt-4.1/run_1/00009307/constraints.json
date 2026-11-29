@@ -1,0 +1,31 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a desk consisting of a rectangular tabletop and two rectangular prism legs positioned under the tabletop according to specified dimensions.",
+  "state_parameters": [
+    "table_length",
+    "table_width",
+    "table_height",
+    "leg_length",
+    "leg_width",
+    "leg_height",
+    "leg_offset"
+  ],
+  "hard_constraints": [
+    "table_length = 1.5",
+    "table_width = 0.32143",
+    "table_height = 0.064286",
+    "leg_length = 0.064286",
+    "leg_width = 0.32143",
+    "leg_height = 0.47129",
+    "leg_offset = table_length/3",
+    "tabletop is a rectangular solid: size = (table_length, table_width, table_height), bottom face at Z=0",
+    "each leg is a rectangular solid: size = (leg_length, leg_width, leg_height)",
+    "left_leg center X position = -table_length/2 + leg_offset",
+    "right_leg center X position = table_length/2 - leg_offset",
+    "both legs: center Y position = 0",
+    "both legs: bottom face at Z=0",
+    "tabletop: bottom face at Z=leg_height"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

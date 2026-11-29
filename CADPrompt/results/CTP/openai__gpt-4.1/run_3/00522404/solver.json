@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width=0.307377 and length=0.307377 centered at (0,0) on X-Z plane; Extrude by 0.012295 along Y-axis to create base; On top face, sketch rectangle of width=0.184426 and length=0.307377 centered at (0,0); Extrude by 0.737705 along Y-axis to create pillar body.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XZ').center(0,0).rect(0.307377,0.307377).extrude(0.012295).faces('>Y').workplane(centerOption='CenterOfMass').rect(0.307377,0.184426).extrude(0.737705); result.val().exportStl('CTP.stl')"
+}

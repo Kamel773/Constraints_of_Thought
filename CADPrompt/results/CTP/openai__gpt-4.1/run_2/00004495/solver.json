@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define outer_radius = outer_diameter / 2 = 0.85714 / 2 = 0.42857; Define inner_radius = inner_diameter / 2 = 0.535714 / 2 = 0.267857; Create a solid cylinder of radius 0.42857 and height 0.75 centered at the origin along Z; Cut a concentric cylinder of radius 0.267857 and height 0.75 from the solid to make it hollow.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.42857).extrude(0.75).cut(cq.Workplane('XY').circle(0.267857).extrude(0.75)); result.val().exportStl('CTP.stl')"
+}

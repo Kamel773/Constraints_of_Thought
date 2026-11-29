@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a rectangle as the base profile for the prism.",
+      "constraint": "length == 1.0 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a 3D rectangular prism.",
+      "constraint": "extrusion_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder to be used as a hollow feature.",
+      "constraint": "cylinder_diameter == 0.5 \u2227 cylinder_height == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the cylinder so its axis is centered on the prism's top face.",
+      "constraint": "center(cylinder_axis, prism_center_xy) \u2227 cylinder_base_on(prism_bottom_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the cylinder from the prism to create a hollow cylindrical hole.",
+      "constraint": "prism == difference(prism, cylinder)"
+    }
+  ]
+}

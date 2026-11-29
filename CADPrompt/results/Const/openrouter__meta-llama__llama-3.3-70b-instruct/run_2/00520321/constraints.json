@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism base with specified dimensions.",
+      "constraint": "length == 1.23418 \u2227 width == 0.617188 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Determine the diameter of the cylinders based on the length of the prism.",
+      "constraint": "cylinder_diameter == 0.380469 \u2227 cylinder_diameter < length"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the spacing between the cylinders including padding.",
+      "constraint": "spacing == (length - 2 * cylinder_diameter) / 2 - 0.118359"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first cylinder at the bottom of the prism, centered and spaced from the edge.",
+      "constraint": "aligned(cylinder1, prism_bottom) \u2227 cylinder1_x == -length / 2 + cylinder_diameter / 2 + spacing"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second cylinder symmetrically to the first one.",
+      "constraint": "aligned(cylinder2, prism_bottom) \u2227 cylinder2_x == length / 2 - cylinder_diameter / 2 - spacing"
+    },
+    {
+      "step_id": 6,
+      "intent": "Define the height of the cylinders.",
+      "constraint": "cylinder_height == 0.140625"
+    },
+    {
+      "step_id": 7,
+      "intent": "Combine the rectangular prism and the two cylinders into a single object.",
+      "constraint": "object == union(prism, cylinder1, cylinder2)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular prism with dimensions of length 0.75 units, width 0.28043 units, and height 0.02045 units on the XY plane, Step 2: Create a smaller rectangular cut-out within this prism with dimensions of length 0.318403 units and width 0.157741 units, Step 3: Position this cut-out such that it is centered along the length of the larger rectangle and offset slightly above the midpoint of its width by 0.021963 units, Step 4: Rotate the entire part by -90 degrees around the x-axis and adjust its position so that it is centered and aligned properly in the 3D space",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").box(0.75, 0.28043, 0.02045); result = result.faces(\"<Z\").workplane().rect(0.318403, 0.157741).extrude(-0.02045, combine=False); result = result.translate((0, 0.021963, 0)); result = result.rotate((1, 0, 0), -90); result.val().exportStl(\"CoV.stl\")"
+}

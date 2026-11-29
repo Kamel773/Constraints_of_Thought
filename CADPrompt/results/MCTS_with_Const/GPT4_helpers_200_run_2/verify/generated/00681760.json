@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular block's length is 0.525 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.525,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a single rectangular feature's length; overall_dims is not permitted since the tiered top makes the total part longer."
+  },
+  {
+    "id": 4,
+    "intent": "The rectangular block's width is 0.75 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.75,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a single rectangular feature's width; overall_dims is not permitted since the tiered top makes the total part wider."
+  },
+  {
+    "id": 5,
+    "intent": "The rectangular block's height is 0.1125 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.1125,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a single rectangular feature's height."
+  },
+  {
+    "id": 6,
+    "intent": "The top tier is an extruded isosceles trapezium with a longer base of 0.525 units, shorter base of 0.3 units, and height 0.1125 units, extruded by 0.75 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.3,
+      0.75
+    ],
+    "measured": [
+      0.5250002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The height of the trapezium matches the height of the rectangle (0.1125 units)",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.1125,
+    "measured": 0.11249999999999999,
+    "suspicious": "",
+    "message": ""
+  }
+]

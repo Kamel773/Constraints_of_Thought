@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for each book 'page' as a rectangular solid.",
+      "constraint": "length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the first rectangle (left page) as a 3D box with the defined dimensions.",
+      "constraint": "box1.shape == box \u2227 box1.length == 0.46077 \u2227 box1.width == 0.75 \u2227 box1.height == 0.048077"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the second rectangle (right page) as a 3D box with the same dimensions.",
+      "constraint": "box2.shape == box \u2227 box2.length == 0.46077 \u2227 box2.width == 0.75 \u2227 box2.height == 0.048077"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align box1 and box2 so that their long edges are adjacent, simulating the book's spine.",
+      "constraint": "adjacent(long_edge(box1), long_edge(box2)) \u2227 contact_area == height \u00d7 width"
+    },
+    {
+      "step_id": 5,
+      "intent": "Rotate box1 and box2 away from each other about their shared edge to form an obtuse angle (open book).",
+      "constraint": "angle_between(box1.base, box2.base) == \u03b8 \u2227 \u03b8 \u2208 (120\u00b0, 160\u00b0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Ensure the only intersection between box1 and box2 is along their shared long edge (the spine); no overlap elsewhere.",
+      "constraint": "intersect(box1, box2) == shared_edge_only"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the entire assembly so the 'spine' lies along the Y-axis and the pages are symmetrically oriented about it.",
+      "constraint": "align(shared_edge, Y_axis) \u2227 symmetric(box1, box2, plane=YZ)"
+    }
+  ]
+}

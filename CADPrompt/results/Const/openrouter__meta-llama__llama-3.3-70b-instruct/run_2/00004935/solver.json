@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndiameter_base = 1.5\nheight_base = 0.114796\nradius_base = diameter_base / 2\nbase_cylinder = cq.Workplane(\"XY\").circle(radius_base).extrude(height_base)\n\ndiameter_top = 1.17857\nheight_top = 0.306123\nradius_top = diameter_top / 2\ntop_cylinder = cq.Workplane(\"XY\").circle(radius_top).extrude(height_top)\n\ntop_cylinder = top_cylinder.translate((0, 0, height_base))\nresult = base_cylinder.union(top_cylinder)\nresult.val().exportStl(\"Const.stl\")"
+}

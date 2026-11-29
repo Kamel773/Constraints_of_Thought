@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered cylinder consisting of a base cylinder with diameter 0.567213 and height 0.5625, topped by a smaller cylinder with diameter 0.266022 and height 0.1875, both centered on the same axis.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "top_diameter",
+    "top_height",
+    "center_point"
+  ],
+  "hard_constraints": [
+    "base_diameter = 0.567213",
+    "base_height = 0.5625",
+    "top_diameter = 0.266022",
+    "top_height = 0.1875",
+    "center_point = (0, 0)",
+    "base_cylinder: circular profile with diameter base_diameter, centered at center_point, extruded by base_height",
+    "top_cylinder: circular profile with diameter top_diameter, centered at center_point, sketched on top face of base_cylinder, extruded by top_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

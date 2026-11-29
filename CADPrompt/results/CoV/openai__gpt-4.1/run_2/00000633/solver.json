@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular block by drawing a rectangle of 0.75 units length and 0.1875 units width on the XY plane and extruding it by 0.00391 units in height. Step 2: Locate the center of the top face (XY plane at the center of the block). Step 3: Cut a circular hole with a diameter of 0.12512 units through the entire height of the block at its center.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.75, 0.1875, 0.00391).faces('>Z').workplane(centerOption='CenterOfMass').hole(0.12512); result.val().exportStl('CoV.stl')"
+}

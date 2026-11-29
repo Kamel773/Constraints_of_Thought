@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid irregular pentagonal prism by extruding an irregular pentagon defined by five vertices and given parameters.",
+  "state_parameters": [
+    "mid_length",
+    "bottom_length",
+    "mid_height",
+    "top_height",
+    "bottom_height",
+    "mid_shift",
+    "bottom_shift",
+    "extrude_length"
+  ],
+  "hard_constraints": [
+    "pentagon_vertex_1 = (0, top_height)",
+    "pentagon_vertex_2 = (-mid_length/2 + mid_shift, 0)",
+    "pentagon_vertex_3 = (-bottom_length/2 + bottom_shift, -bottom_height)",
+    "pentagon_vertex_4 = (bottom_length/2 + bottom_shift, -bottom_height)",
+    "pentagon_vertex_5 = (mid_length/2 + mid_shift, 0)",
+    "pentagon_vertices are ordered sequentially to form a closed, simple polygon",
+    "bottom edge of pentagon defined by segment from pentagon_vertex_3 to pentagon_vertex_4",
+    "pentagon is sketched in the XY plane and centered appropriately",
+    "pentagon sketch is extruded along the Z axis by extrude_length"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

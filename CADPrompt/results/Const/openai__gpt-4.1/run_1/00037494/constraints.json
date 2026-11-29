@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch in the X-Z plane to define the outer profile of the pipe.",
+      "constraint": "plane == XZ \u2227 square.width == 0.23077 \u2227 square.height == 0.23077 \u2227 center == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer square profile along the Y-axis to form the solid pipe body.",
+      "constraint": "extrude.direction == Y \u2227 extrude.length == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a smaller square sketch for the pipe's hollow section, centered on the same X-Z plane.",
+      "constraint": "plane == XZ \u2227 square.width == 0.18462 \u2227 square.height == 0.18462 \u2227 center == origin"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the smaller square negatively along the Y-axis to create the pipe\u2019s internal hole.",
+      "constraint": "extrude.direction == -Y \u2227 extrude.length == 0.75"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align the inner hole with the outer body so the walls are uniform and centered.",
+      "constraint": "aligned(inner_square.center, outer_square.center) \u2227 concentricity == true"
+    }
+  ]
+}

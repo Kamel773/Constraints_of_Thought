@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.1875 \u2227 height == 0.00391"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a centered cylindrical hole along the Z-axis with specified diameter.",
+      "constraint": "hole_diameter == 0.12512 \u2227 hole_center == rectangle_center"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure the cylindrical hole is fully embedded within the rectangular block.",
+      "constraint": "hole_height == rectangle_height \u2227 hole_radius == hole_diameter / 2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply Boolean subtraction to create the final shape with the hole.",
+      "constraint": "final_shape == rectangle - cylinder"
+    }
+  ]
+}

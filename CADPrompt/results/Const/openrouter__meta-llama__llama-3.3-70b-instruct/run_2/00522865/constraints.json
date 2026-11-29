@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.2 \u2227 height == 0.147638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut out a rectangular hollow from the base.",
+      "constraint": "hollow_length == 0.975 \u2227 hollow_width == 0.675 \u2227 hollow_depth == 0.11811 \u2227 aligned(hollow, base) \u2227 centered(hollow, base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a second rectangle on top of the base.",
+      "constraint": "second_length == 1.25274 \u2227 second_width == 0.982742 \u2227 second_height == 0.041339 \u2227 aligned(second, base) \u2227 centered(second, base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a third rectangle on top of the second rectangle with specified position.",
+      "constraint": "third_length == 0.059055 \u2227 third_width == 0.11811 \u2227 third_height == 0.088583 \u2227 distance_from_end(third, second) == 0.390573 \u2227 distance_from_side(third, second) == 0.314204 \u2227 aligned(third, second)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Mirror the third rectangle on the opposite side of the second rectangle.",
+      "constraint": "mirrored_third_length == 0.059055 \u2227 mirrored_third_width == 0.11811 \u2227 mirrored_third_height == 0.088583 \u2227 distance_from_end(mirrored_third, second) == 0.390573 \u2227 distance_from_side(mirrored_third, second) == -0.314204 \u2227 aligned(mirrored_third, second)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire assembly to center the base vertically.",
+      "constraint": "translation_y == -0.073819 \u2227 centered(base, assembly)"
+    }
+  ]
+}

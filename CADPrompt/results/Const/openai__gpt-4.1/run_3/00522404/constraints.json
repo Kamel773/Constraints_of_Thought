@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the square base on the X-Z plane at the origin for stability.",
+      "constraint": "plane == XZ \u2227 center == (0,0,0) \u2227 width == 0.307377 \u2227 depth == 0.307377"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base upward along the Y-axis to create the base thickness.",
+      "constraint": "extrude_direction == +Y \u2227 extrude_distance == 0.012295"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller rectangle centered on the base to serve as the pillar body.",
+      "constraint": "rectangle_center == (0,0,0) \u2227 width == 0.307377 \u2227 depth == 0.184426 \u2227 plane == XZ"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the smaller rectangle so its base coincides with the top face of the extruded base.",
+      "constraint": "rectangle_base_on_face == base_top"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the smaller rectangle significantly along the Y-axis to form the pillar shaft.",
+      "constraint": "extrude_direction == +Y \u2227 extrude_distance == 0.737705"
+    }
+  ]
+}

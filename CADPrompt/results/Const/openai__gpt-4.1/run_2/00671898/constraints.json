@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the total base length and vertical width (height) for the mountain profile as a 2D polyline.",
+      "constraint": "base_length == 0.676776 \u2227 base_width == 0.20312"
+    },
+    {
+      "step_id": 2,
+      "intent": "Specify the positions of all critical points (base corners, peaks, and troughs) along the base for accurate profile construction.",
+      "constraint": "p0 == (0, 0); p1 == (x1, y1); p2 == (x2, y2); p3 == (x3, y3); p4 == (x4, y4); p5 == (x5, y5); p6 == (base_length, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Assign precise x-coordinates for the peaks and troughs by partitioning the base proportionally so the triangles are contiguous and their bases connected.",
+      "constraint": "x0 == 0 \u2227 x1 > x0 \u2227 x2 > x1 \u2227 x3 > x2 \u2227 x4 > x3 \u2227 x5 > x4 \u2227 x6 == base_length \u2227 x1, x3, x5 correspond to peaks \u2227 x2, x4 to troughs"
+    },
+    {
+      "step_id": 4,
+      "intent": "Set y-coordinates for each point: base points at y=0, peaks and troughs at specified heights.",
+      "constraint": "y0 == 0 \u2227 y1 == 0.102138 \u2227 y2 == 0.059507 \u2227 y3 == 0.135891 \u2227 y4 == 0.05773 \u2227 y5 == 0.089704 \u2227 y6 == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Construct the mountain profile as a closed 2D polyline passing through all points in order: left base, first peak, first trough, center peak, second trough, third peak, right base.",
+      "constraint": "profile == polyline([p0, p1, p2, p3, p4, p5, p6]) \u2227 closed(profile)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the closed 2D profile along the Z-axis to create a 3D solid with the given thickness.",
+      "constraint": "extrude(profile, distance=0.75)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire 3D object along the x-axis by -0.349931 units to adjust its position as specified.",
+      "constraint": "translate(object, x=-0.349931, y=0, z=0)"
+    }
+  ]
+}

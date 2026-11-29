@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.525 and width 0.75, Sketch isosceles trapezium with longer base 0.525 and shorter base 0.3, Attach trapezium to rectangle, Extrude sketch to height 0.75, Translate trapezium to center structure",
+  "final_answer": "import cadquery as cq; result = (cq.Workplane('XY').rect(0.525, 0.75).extrude(0.1125).union(cq.Workplane('XY').moveTo(0.1125, 0).lineTo(0.1125 + 0.3 / 2, 0).lineTo(0.1125 + 0.525 / 2, 0.1125).lineTo(0.1125 + 0.3 / 2, 0.1125).close().extrude(0.75))); result.val().exportStl('CTP.stl')"
+}

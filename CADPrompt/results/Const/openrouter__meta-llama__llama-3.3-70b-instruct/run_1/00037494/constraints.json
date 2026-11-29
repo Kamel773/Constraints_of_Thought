@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch in the X-Z plane for the outer rectangle",
+      "constraint": "width == 0.23077 \u2227 height == 0.23077 \u2227 plane == XZ"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square sketch along the Y-axis to form the rectangular pipe",
+      "constraint": "extrusion_length == 0.75 \u2227 direction == Y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the dimensions of the inner square by subtracting twice the inside padding from the outer dimensions",
+      "constraint": "inner_width == 0.23077 - 2 * 0.023077 \u2227 inner_height == 0.23077 - 2 * 0.023077"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a sketch of the inner square centered at the same point as the outer square",
+      "constraint": "inner_width == 0.18462 \u2227 inner_height == 0.18462 \u2227 center == outer_center"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the inner square negatively along the Y-axis to create a hole in the rectangular pipe",
+      "constraint": "inner_extrusion_length == -0.75 \u2227 direction == Y"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED checks as they seem to be correctly implemented in the original code
+result = (cq.Workplane("XY").rect(0.231564, 0.028954).extrude(0.926255) - cq.Workplane("XY").rect(0.12897, 0.479215).translate((0, 0, 0.005463)).extrude(0.926255)).translate((-0.050509, -0.014477, 0.286873)); result.val().exportStl("MCTS_with_Const.stl")

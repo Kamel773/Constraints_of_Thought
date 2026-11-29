@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length prism_length = 0.75, width prism_width = 0.28043, and height prism_height = 0.02045; cut a centered rectangular pocket from the top face with cut_length = 0.318403, cut_width = 0.157741, and position the cut-out so its center is at (0, cut_center_y, prism_height/2), where cut_center_y = 0 + 0.021963; rotate the entire solid by -90 degrees about the x-axis and center the final part at the origin.",
+  "state_parameters": [
+    "prism_length",
+    "prism_width",
+    "prism_height",
+    "cut_length",
+    "cut_width",
+    "cut_center_y"
+  ],
+  "hard_constraints": [
+    "prism_length = 0.75",
+    "prism_width = 0.28043",
+    "prism_height = 0.02045",
+    "cut_length = 0.318403",
+    "cut_width = 0.157741",
+    "cut_depth = prism_height",
+    "prism is centered at (0, 0, 0) before rotation",
+    "cut-out is centered along prism x-axis",
+    "cut_center_y = 0 + 0.021963 (offset above midpoint of prism_width)",
+    "cut-out is cut from the top face of prism",
+    "the solid is rotated -90 degrees about the x-axis after all operations",
+    "final object is centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

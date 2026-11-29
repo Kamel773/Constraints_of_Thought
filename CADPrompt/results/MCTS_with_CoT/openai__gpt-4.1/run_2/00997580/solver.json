@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nbase_length = 1.125\nbase_width = 1.5\nbase_height = 0.06\nslot_length = 0.3825\nslot_width = 0.7575\nslot_depth = 0.03\nresult = (\n    cq.Workplane('XY')\n    .rect(base_length, base_width)\n    .extrude(base_height)\n    .faces('>Z')\n    .workplane(centerOption='CenterOfBoundBox')\n    .rect(slot_length, slot_width)\n    .cutBlind(-slot_depth)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

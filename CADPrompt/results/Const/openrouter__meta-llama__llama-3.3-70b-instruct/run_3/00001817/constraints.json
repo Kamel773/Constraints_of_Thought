@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular table top with specified dimensions.",
+      "constraint": "length == 1.20302 \u2227 width == 0.55872 \u2227 height == 0.020134"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of a single leg.",
+      "constraint": "leg_length == 0.060403 \u2227 leg_width == 0.060403 \u2227 leg_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create four legs based on the defined dimensions.",
+      "constraint": "num_legs == 4 \u2227 \u2200leg \u2208 legs: leg_length == 0.060403 \u2227 leg_width == 0.060403 \u2227 leg_height == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position each leg at the corners of the table top.",
+      "constraint": "\u2200leg \u2208 legs: aligned(leg, table_top_corner) \u2227 linked(leg, table_top_bottom)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the legs are evenly spaced around the table top.",
+      "constraint": "\u2200leg1, leg2 \u2208 legs: leg1 \u2260 leg2 \u2192 spaced_evenly(leg1, leg2, table_top_perimeter)"
+    }
+  ]
+}

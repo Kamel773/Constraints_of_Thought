@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a rectangle centered at the origin with a length of 0.66788 units and a width of 0.75 units in the XY plane.\nrect = cq.Workplane(\"XY\").rect(0.66788, 0.75, centered=True)\n\n# Step 2: Extrude the sketched rectangle to a height of 0.32847 units in the positive Z direction.\nextruded_rect = rect.extrude(0.32847)\n\n# Step 3: Position the extruded rectangle to ensure it remains centered at the origin in the XY plane after extrusion.\n# This step is implicitly handled by CadQuery as it maintains the centering from the sketch.\nresult = extruded_rect\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

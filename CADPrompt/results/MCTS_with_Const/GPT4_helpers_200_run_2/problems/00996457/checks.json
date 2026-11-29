@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The two larger circles must have a diameter of 0.979642 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.979642
+    },
+    {
+      "id": 4,
+      "intent": "The two smaller cutout holes must each have a diameter of 0.639246 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "The two smaller holes must go completely through the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The height of the 3D object must be 0.006808 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.006808
+    },
+    {
+      "id": 7,
+      "intent": "The centers of the circles and holes must be offset by 0.260308 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the distance between centers of circular features."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf2aa5d187acca62f886e08112738ca5f3e477726181d80982f6f9683114194c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The two larger circles must have a diameter of 0.979642 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.979642
+    },
+    {
+      "id": 4,
+      "intent": "The two smaller cutout holes must each have a diameter of 0.639246 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "The two smaller holes must go completely through the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.639246
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The height of the 3D object must be 0.006808 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.006808
+    },
+    {
+      "id": 7,
+      "intent": "The centers of the circles and holes must be offset by 0.260308 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the distance between centers of circular features."
+    }
+  ],
+  "lint_rejections": []
+}

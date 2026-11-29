@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.5 and length 0.433013, Cut four small right-angle triangles from each corner, Extrude to height 0.125, Draw two large regular hexagons of diameter 0.5, Place hexagons symmetrically on opposite ends of octagonal surface, Extrude hexagons outwards by 0.75",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.5, 0.433013).vertices().fillet(0.0625).extrude(0.125); hexagon = cq.Workplane().polygon(6, 0.25).extrude(0.75); result = result.faces('<Z').workplane().split(hexagon, [-0.25, 0, 0]).add(hexagon, [0.25, 0, 0]); result.val().exportStl('CTP.stl')"
+}

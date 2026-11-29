@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism and cut a semi-circular extrusion through the center of one long face",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "semi_circle_diameter",
+    "semi_circle_radius"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.52105",
+    "height = 0.15789",
+    "semi_circle_diameter = (length / 2) + (2 * 0.067116)",
+    "semi_circle_radius = semi_circle_diameter / 2",
+    "rectangular_prism is axis-aligned with its length along the X-axis, width along the Y-axis, and height along the Z-axis, centered at the origin",
+    "semi-circle profile is centered on the midpoint of one long (length x height) face, specifically at (x = -length/2, y = 0, z = 0)",
+    "semi-circle is oriented so its diameter lies along the Z-axis on the (x = -length/2) face",
+    "semi-circle is extruded along the Y-axis by width, cutting through the entire width of the prism",
+    "the cut removes material from the prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

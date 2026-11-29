@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create a workplane on the XY plane at Z=0; Sketch a rectangle centered at (0,0) with length 0.75 (X) and width 0.0075 (Y); Extrude the rectangle symmetrically to a height of 0.075 along Z, resulting in a solid prism centered at the origin with faces aligned to coordinate axes.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.75,0.0075,0.075,center=True); result.val().exportStl('CTP.stl')"
+}

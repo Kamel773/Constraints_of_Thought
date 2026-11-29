@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.440093, Sketch rectangle of height 0.143395, Extrude to depth 0.143395, Sketch two concentric rectangles of outer dimensions 0.440093 and 0.143395 and inner dimensions 0.382387 and 0.721321, Fillet edges with radius 0.017381, Extrude to height 0.131228, Translate to position (0.440093/2 - 0.030417, 0.143395/2 - 0.030417 + 0.001564, 0.143395/2)",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.440093, 0.143395).extrude(0.143395); result = result.faces().filter(lambda f: f.normal().z > 0).workplane().rect(0.440093, 0.143395, forConstruction=True).rect(0.382387, 0.721321).fillet(0.017381).extrude(0.131228); result = result.translate((0.440093/2 - 0.030417, 0.143395/2 - 0.030417 + 0.001564, 0.143395/2)); result.val().exportStl('CTP.stl')"
+}

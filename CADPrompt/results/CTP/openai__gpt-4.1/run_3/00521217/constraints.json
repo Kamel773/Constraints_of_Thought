@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a large cylinder (diameter = 0.059646, height = 0.750036) with a smaller, concentric cylinder (diameter = 0.029823, height = 3.75018) attached to the bottom center of the large cylinder.",
+  "state_parameters": [
+    "large_cyl_diameter",
+    "large_cyl_height",
+    "small_cyl_diameter",
+    "small_cyl_height"
+  ],
+  "hard_constraints": [
+    "large_cyl_diameter = 0.059646",
+    "large_cyl_height = 0.750036",
+    "small_cyl_diameter = large_cyl_diameter / 2",
+    "small_cyl_height = large_cyl_height * 5",
+    "both cylinders are right circular cylinders",
+    "axes of both cylinders are colinear and aligned along the Z axis",
+    "center of base of large cylinder is at (0, 0, 0)",
+    "small cylinder is attached to the bottom face of the large cylinder and extends in the negative Z direction",
+    "both cylinders are fused into a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

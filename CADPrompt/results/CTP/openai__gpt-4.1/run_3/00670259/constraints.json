@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular pipe with external width 0.06 meters, external length 0.06 meters, extrusion height 0.75 meters, and uniform wall thickness of 0.0045 meters.",
+  "state_parameters": [
+    "outer_width",
+    "outer_length",
+    "height",
+    "wall_thickness"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.06",
+    "outer_length = 0.06",
+    "height = 0.75",
+    "wall_thickness = 0.0045",
+    "inner_width = outer_width - 2 * wall_thickness",
+    "inner_length = outer_length - 2 * wall_thickness",
+    "outer_profile is a rectangle of size outer_width x outer_length centered at the origin",
+    "inner_profile is a rectangle of size inner_width x inner_length centered at the origin",
+    "solid is created by extruding the outer_profile by height",
+    "inner cavity is created by extruding the inner_profile by height and subtracting it from the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

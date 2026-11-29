@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Define main parameters in meters\nouter_side = 0.06\npadding = 0.0045\ninner_side = outer_side - 2 * padding\nheight = 0.75\n\n# Step 1: Create outer square\npipe = (\n    cq.Workplane(\"XY\")\n    .rect(outer_side, outer_side)\n    # Step 2: Create concentric inner square (hollow region)\n    .rect(inner_side, inner_side)\n    .extrude(height)\n)\n\n# Step 4: Optional fillet (commented out; enable if smooth edges are desired)\n# fillet_radius = 0.003\n# pipe = pipe.edges('|Z and >X or >Y').fillet(fillet_radius)\n\n# Export the solid\npipe.val().exportStl(\"MCTS_with_CoT.stl\")\n"
+}

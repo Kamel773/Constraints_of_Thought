@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of the rectangle on the XY plane with dimensions 0.75 units in length and 0.5 units in width, Step 2: Extrude the sketch to a height of 0.375 units to form the rectangular 3D object, Step 3: Create a sketch of a semi-circle with a diameter of 0.5357 units on one of the longer sides of the rectangle, ensuring the flat edge of the semi-circle aligns perfectly with the rectangle's surface, Step 4: Negatively extrude the semi-circle to create a cutout in the original rectangular object",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.75, 0.5, 0.375); result = result.faces('>Z').workplane().moveTo(0.375/2, 0).circle(0.5357/2).extrude(-0.375, combine=True); result.val().exportStl('CoV.stl')"
+}

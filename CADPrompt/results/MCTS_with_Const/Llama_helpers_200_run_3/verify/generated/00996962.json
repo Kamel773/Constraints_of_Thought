@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate has a specific width and length",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.37143,
+      1.5
+    ],
+    "measured": [
+      1.3714302,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The rectangular plate has a specific height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.078171,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The slotted groove has a specific length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the length of the groove"
+  },
+  {
+    "id": 7,
+    "intent": "The slotted groove is positioned at a specific distance from the left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the offset of the groove from the left edge"
+  },
+  {
+    "id": 8,
+    "intent": "The slotted groove has a specific width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the width of the groove"
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and height 0.3, Sketch rectangle of width 0.75 and height 0.3, Fill empty space of U-shape, Close open part of U-shape with rectangle of width 0.75, Extrude to height 0.15, Extrude additional elements to height 0.45",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.3).extrude(0.15); result = result.faces('>Z').rect(0.75 + 0.45, 0.3).extrude(0.45 - 0.15); result.val().exportStl('CTP.stl')"
+}

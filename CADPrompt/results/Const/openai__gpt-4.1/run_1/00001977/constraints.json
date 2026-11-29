@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D right triangle profile with specified base and height to match the triangle's dimensions.",
+      "constraint": "triangle.base == 0.20312 \u2227 triangle.height == 0.20312 \u2227 triangle.right_angle_at == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the 2D triangle profile along the Z-axis to create a 3D prism of specified thickness.",
+      "constraint": "extrusion.direction == Z \u2227 extrusion.height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Rotate the resulting 3D object by -90 degrees about the Y-axis to achieve the final orientation.",
+      "constraint": "rotation.axis == Y \u2227 rotation.angle == -90\u00b0"
+    }
+  ]
+}

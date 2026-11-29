@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create base cylinder: circle of radius base_radius = 0.75, extrude to base_height = 0.06; Create top cylinder: circle of radius top_radius = 0.375, extrude upward from z = base_height to top_height = 0.375; Union top cylinder onto base; Sketch rectangle of width rectangle_width = 0.45 (X direction) and length rectangle_length = 0.21 (Y direction) on XY plane; Position rectangle so its left edge is at x = top_radius + rectangle_padding = 0.375 + 0.12 = 0.495, thus rectangle center at x = 0.495 + 0.45/2 = 0.72, y = 0; Extrude rectangle through base_height = 0.06; Cut extruded rectangle from composite solid.",
+  "final_answer": "import cadquery as cq;result = (cq.Workplane('XY').circle(0.75).extrude(0.06).union(cq.Workplane('XY').circle(0.375).extrude(0.375).translate((0,0,0.06))).cut(cq.Workplane('XY').rect(0.45,0.21).translate((0.72,0,0)).extrude(0.06)));result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set outer_diameter = 1.5; Compute outer_radius = outer_diameter / 2 = 0.75; Set height = 0.381001; Set hole_diameter = 0.060198; Compute hole_radius = hole_diameter / 2 = 0.030099; Sketch circle of radius outer_radius at origin in XY plane; Extrude positively along Z by height; On top face, sketch circle of radius hole_radius at origin; Cut hole by extruding negatively through height; Resulting solid is a cylinder of specified dimensions with concentric through-hole.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.75).extrude(0.381001).faces('>Z').workplane().circle(0.030099).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

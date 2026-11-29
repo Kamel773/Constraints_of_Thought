@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: through_hole as the provided diameter is correct for the inner circle which should form the hole when negatively extruded
+result = (cq.Workplane("XY").circle(0.75).extrude(0.381001) - cq.Workplane("XY").circle(0.030099).extrude(0.381001)); result.val().exportStl("MCTS_with_Const.stl")

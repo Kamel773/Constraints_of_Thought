@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the base rectangle to form a thin plate.",
+      "constraint": "length == 0.03547 \u2227 width == 1.27689 \u2227 height == 0.14188"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle along the height to create the solid plate.",
+      "constraint": "extrude(base_rectangle, distance=height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions for the cutout rectangles (holes) to be placed symmetrically.",
+      "constraint": "hole_length == 0.03547 \u2227 hole_width == 0.5677508 \u2227 hole_height == 0.094585"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the y-positions for the two holes such that they are symmetric, spaced by 0.047292 units, and do not touch each other or plate edges.",
+      "constraint": "distance_between_holes == 0.047292 \u2227 hole_y_offset == (width - 2*hole_width - distance_between_holes)/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the first rectangular hole on the plate, offset by hole_y_offset from one edge and centered in x.",
+      "constraint": "center_x1 == length/2 \u2227 center_y1 == hole_y_offset + hole_width/2 \u2227 aligned_z(bottom_of_hole, bottom_of_plate)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the second rectangular hole symmetrically on the opposite side, maintaining the required padding.",
+      "constraint": "center_x2 == length/2 \u2227 center_y2 == width - hole_y_offset - hole_width/2 \u2227 aligned_z(bottom_of_hole, bottom_of_plate)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude both hole rectangles negatively through the plate to create through-holes.",
+      "constraint": "extrude_cut(hole_1, distance=-hole_height) \u2227 extrude_cut(hole_2, distance=-hole_height)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the final part to be centered in x and z, and offset by 0.111555 units in the y-direction.",
+      "constraint": "translate(x=-length/2, y=-width/2+0.111555, z=-height/2)"
+    }
+  ]
+}

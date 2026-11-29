@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle for the pedestal profile at the bottom step.",
+      "constraint": "rect1.length == 0.75 \u2227 rect1.height == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second rectangle (second step) directly above and aligned to the left edge of the base rectangle, with a reduced length.",
+      "constraint": "rect2.length == 0.5 \u2227 rect2.height == 0.5 \u2227 aligned_left(rect2, rect1) \u2227 rect2.bottom == rect1.top"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the third rectangle (top step) above the second, further reducing the length, and align to the left edge.",
+      "constraint": "rect3.length == 0.25 \u2227 rect3.height == 0.5 \u2227 aligned_left(rect3, rect2) \u2227 rect3.bottom == rect2.top"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the three rectangles into a single closed 2D profile for the pedestal side view.",
+      "constraint": "profile == union([rect1, rect2, rect3]) \u2227 closed(profile)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed pedestal profile to give the object thickness.",
+      "constraint": "extrude(profile, distance=0.25)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the extruded pedestal to the desired position in 3D space.",
+      "constraint": "translate(object, x=0.375, y=-0.25, z=-0.020659)"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a 2D sketch of the rectangle with the specified length and width\nrect = cq.Workplane(\"XY\").rect(1.5, 0.004152)\n\n# Extrude the sketch to a height of 0.720946 units to create the 3D rectangular object\nrect = rect.extrude(0.720946)\n\n# Filleting the edges of the rectangular object along its length with a radius of 0.077855 units\nrect = rect.fillet(0.077855, edges=\"<X>\")\n\n# Save the output with .val().exportStl(\"MCTS.stl\")\nrect.val().exportStl(\"MCTS.stl\")"
+}

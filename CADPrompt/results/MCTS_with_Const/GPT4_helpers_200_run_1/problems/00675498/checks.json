@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base is approximately 0.75 units by 0.664347 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangle base that is not the overall part, and the overall_dims helper is only for the whole part."
+    },
+    {
+      "id": 4,
+      "intent": "Trapezoid with height 0.374227 units and bases 0.280836 and 0.562673 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the side lengths or height of a trapezoidal feature."
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the entire sketch to a depth of 0.664347 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the extrusion depth of a non-cylindrical feature, and overall_dims is not allowed since overall Z is not unambiguously the extrusion depth."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "fc44810b63ffe5425b1f84d5ba5636ecd4f17ae334f9d36a6acebd29ec077839",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base is approximately 0.75 units by 0.664347 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangle base that is not the overall part, and the overall_dims helper is only for the whole part."
+    },
+    {
+      "id": 4,
+      "intent": "Trapezoid with height 0.374227 units and bases 0.280836 and 0.562673 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the side lengths or height of a trapezoidal feature."
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the entire sketch to a depth of 0.664347 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the extrusion depth of a non-cylindrical feature, and overall_dims is not allowed since overall Z is not unambiguously the extrusion depth."
+    }
+  ],
+  "lint_rejections": []
+}

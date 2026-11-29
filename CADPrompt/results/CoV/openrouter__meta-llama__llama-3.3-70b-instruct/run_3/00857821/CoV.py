@@ -1,0 +1,1 @@
+import cadquery as cq; diameter = 0.374906; height = 0.1875; result = (cq.Workplane("XY").moveTo(diameter/2, diameter*2 - 0.187124).circle(diameter/2)).add(cq.Workplane("XY").moveTo(0,0).polyline([(0,diameter), ((diameter*.7) + 0.01883 - 0.0001, diameter)]).close()); result = result.extrude(height).translate((0,0,height/2)); result.val().exportStl("CoV.stl");

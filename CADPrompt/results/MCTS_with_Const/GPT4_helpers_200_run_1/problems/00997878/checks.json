@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The CAD object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has an overall length of 0.448905 units and width of 0.75 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.448905,
+        0.75,
+        0.136861
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are two symmetrical rectangular holes with rounded corners, each approximately 0.328467 units in length and 0.229927 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly verify the count, shape, and dimensions of rounded rectangle (slot) holes."
+    },
+    {
+      "id": 5,
+      "intent": "The two holes are symmetrically positioned about the vertical centerline with a space of 0.104015 units between them.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify symmetry or spacing between two slot features."
+    },
+    {
+      "id": 6,
+      "intent": "The block is extruded to a depth of 0.136861 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.136861
+    },
+    {
+      "id": 7,
+      "intent": "The width is approximately twice the height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can directly check the ratio between two of the part's dimensions; width and height are part of overall_dims."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "85bacd8cfbf9af2dca9ca1d0dc580641995953da38f4108f587f859b1aeb0b88",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The CAD object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has an overall length of 0.448905 units and width of 0.75 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.448905,
+        0.75,
+        0.136861
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are two symmetrical rectangular holes with rounded corners, each approximately 0.328467 units in length and 0.229927 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly verify the count, shape, and dimensions of rounded rectangle (slot) holes."
+    },
+    {
+      "id": 5,
+      "intent": "The two holes are symmetrically positioned about the vertical centerline with a space of 0.104015 units between them.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify symmetry or spacing between two slot features."
+    },
+    {
+      "id": 6,
+      "intent": "The block is extruded to a depth of 0.136861 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.136861
+    },
+    {
+      "id": 7,
+      "intent": "The width is approximately twice the height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can directly check the ratio between two of the part's dimensions; width and height are part of overall_dims."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with specified dimensions.",
+      "constraint": "cylinder_height == 0.468766 \u2227 cylinder_diameter == 1.31858"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a rectangular prism with specified dimensions.",
+      "constraint": "prism_length == 1.5 \u2227 prism_width == 0.1875 \u2227 prism_height == 0.075"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangular prism on top of the cylinder.",
+      "constraint": "aligned(prism_center, cylinder_center) \u2227 prism_bottom == cylinder_top"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the cylinder and prism into a single object.",
+      "constraint": "object == union(cylinder, prism)"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular object with specific dimensions and add a small circular hole in the top right corner",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.375",
+    "height = 0.015611",
+    "hole_diameter = 0.09375",
+    "hole_padding = 0.015625",
+    "hole_radius = hole_diameter/2",
+    "hole_center_x = width - hole_padding - hole_radius",
+    "hole_center_y = height - hole_padding - hole_radius",
+    "rectangular base is centered at the origin",
+    "circular hole is centered at (hole_center_x, hole_center_y)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

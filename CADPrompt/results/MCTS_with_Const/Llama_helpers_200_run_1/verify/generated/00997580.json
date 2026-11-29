@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Set the overall dimensions of the part",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.125,
+      1.5,
+      0.06
+    ],
+    "measured": [
+      1.1250002,
+      1.5000002,
+      0.060000200000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a smaller rectangular slot on the top face",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.7575,
+      0.3825
+    ],
+    "measured": [
+      1.1250002,
+      1.5000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Set the depth of the slot",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.03,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part resembling an open book",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Draw two rectangles each with 0.46077 x 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the individual rectangle dimensions when they are joined at an angle"
+    },
+    {
+      "id": 4,
+      "intent": "Extrude each rectangle to 0.048077 units height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the thickness of each angled rectangle separately"
+    },
+    {
+      "id": 5,
+      "intent": "Rectangles connect to form an obtuse angle, sharing only one edge (the spine)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can verify the obtuse angle connection or shared edge"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "46bf306676cda4662df746a402d762e7ea06772a30272f1e52d10bd66d97aac0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part resembling an open book",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Draw two rectangles each with 0.46077 x 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the individual rectangle dimensions when they are joined at an angle"
+    },
+    {
+      "id": 4,
+      "intent": "Extrude each rectangle to 0.048077 units height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the thickness of each angled rectangle separately"
+    },
+    {
+      "id": 5,
+      "intent": "Rectangles connect to form an obtuse angle, sharing only one edge (the spine)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can verify the obtuse angle connection or shared edge"
+    }
+  ],
+  "lint_rejections": []
+}

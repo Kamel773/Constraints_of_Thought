@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylinder with a diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the first cylinder to a height of 0.06 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.06
+    },
+    {
+      "id": 3,
+      "intent": "Create a second cylinder with a diameter of 0.75 units in the middle of the first one",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the second cylinder to a height of 0.375 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.375
+    },
+    {
+      "id": 5,
+      "intent": "Cut off a rectangle with length 0.21 units and width 0.45 units from the first cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly verify a subtracted rectangle with given dimensions and position"
+    },
+    {
+      "id": 6,
+      "intent": "Rectangle is placed with a padding of 0.12 units from the edge of the first cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the placement or padding of a subtracted rectangle relative to the cylinder edge"
+    },
+    {
+      "id": 7,
+      "intent": "The part should be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "43c80c565f2b3998b1a06b17890dbf50e16a29fd0350e9b6e56f8794929417f3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylinder with a diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the first cylinder to a height of 0.06 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.06
+    },
+    {
+      "id": 3,
+      "intent": "Create a second cylinder with a diameter of 0.75 units in the middle of the first one",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the second cylinder to a height of 0.375 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.375
+    },
+    {
+      "id": 5,
+      "intent": "Cut off a rectangle with length 0.21 units and width 0.45 units from the first cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly verify a subtracted rectangle with given dimensions and position"
+    },
+    {
+      "id": 6,
+      "intent": "Rectangle is placed with a padding of 0.12 units from the edge of the first cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the placement or padding of a subtracted rectangle relative to the cylinder edge"
+    },
+    {
+      "id": 7,
+      "intent": "The part should be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

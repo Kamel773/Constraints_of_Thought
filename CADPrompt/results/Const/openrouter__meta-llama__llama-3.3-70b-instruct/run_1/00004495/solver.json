@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a cylinder with the specified outer diameter and height\nouter_cylinder = cq.Workplane(\"XY\").circle(0.85714/2).extrude(0.75)\n\n# Create a cylindrical hole with the specified inner diameter and height\ninner_cylinder = cq.Workplane(\"XY\").circle(0.535714/2).extrude(0.75)\n\n# Subtract the inner cylinder from the outer cylinder to create a hollow cylinder\nhollow_cylinder = outer_cylinder.cut(inner_cylinder)\n\n# Save the hollow cylinder as an STL file\nhollow_cylinder.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D solid by extruding a 2D profile consisting of a square of side length side_length = 0.32592 and a right-angle triangle attached to the top of the square such that both right-angle edges of the triangle have length side_length and one right-angle edge is colinear with the square's top edge, then extrude the combined profile by extrusion_height = 0.023387",
+  "state_parameters": [
+    "side_length",
+    "extrusion_height"
+  ],
+  "hard_constraints": [
+    "side_length = 0.32592",
+    "extrusion_height = 0.023387",
+    "2D profile consists of a square with vertices at (0,0), (side_length,0), (side_length,side_length), (0,side_length)",
+    "A right-angle triangle is attached such that its right-angle vertex coincides with the top-left vertex of the square (0,side_length)",
+    "The right-angle triangle's legs are each of length side_length",
+    "One leg of the triangle is colinear and coincident with the square's top edge from (0,side_length) to (side_length,side_length)",
+    "The other leg of the triangle extends vertically upward from (0,side_length) to (0,side_length+side_length)",
+    "The triangle's third vertex is at (side_length,side_length)",
+    "The triangle's hypotenuse connects (side_length,side_length) and (0,side_length+side_length)",
+    "The 2D profile is a single closed region formed by the union of the square and triangle as described",
+    "The profile is extruded perpendicular to the sketch plane by extrusion_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

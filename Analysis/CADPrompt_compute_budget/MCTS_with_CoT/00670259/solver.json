@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nouter_len = 0.06\nouter_wid = 0.06\nheight = 0.75\npadding = 0.0045\ninner_len = outer_len - 2 * padding\ninner_wid = outer_wid - 2 * padding\nresult = (\n    cq.Workplane('XY')\n    .rect(outer_len, outer_wid)\n    .extrude(height)\n    .faces('>Z')\n    .workplane()\n    .rect(inner_len, inner_wid)\n    .cutBlind(-height)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,182 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single open box part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has a width of 0.440093 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle has a height of 0.143395 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The base is extruded to a depth of 0.143395 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.143395
+    },
+    {
+      "id": 6,
+      "intent": "The inner rectangle of the wall has a width of 0.382387 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.382387,
+      "reason": "No helper for measuring the inner rectangle width of a wall feature."
+    },
+    {
+      "id": 7,
+      "intent": "The inner rectangle of the wall has a length of 0.721321 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.721321,
+      "reason": "No helper for measuring the inner rectangle length of a wall feature."
+    },
+    {
+      "id": 8,
+      "intent": "A fillet or chamfer of 0.017381 units is applied to the inside wall corners.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.017381,
+      "reason": "No helper for verifying chamfer or fillet radius at inside wall corners."
+    },
+    {
+      "id": 9,
+      "intent": "The walls are extruded upwards by 0.131228 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.131228
+    },
+    {
+      "id": 10,
+      "intent": "The final box is translated to the center with coordinates (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        "length/2 - 0.030417",
+        "width/2 - 0.030417 + 0.001564",
+        "height/2"
+      ],
+      "reason": "No helper for verifying the global translation of the part."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "daae200bf6826139baed95352b241a2b2b243db337978cfe63cce6679f7a4e03",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single open box part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has a width of 0.440093 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The base is extruded to a depth of 0.143395 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.143395
+    },
+    {
+      "id": 6,
+      "intent": "The inner rectangle of the wall has a width of 0.382387 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.382387,
+      "reason": "No helper for measuring the inner rectangle width of a wall feature."
+    },
+    {
+      "id": 7,
+      "intent": "The inner rectangle of the wall has a length of 0.721321 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.721321,
+      "reason": "No helper for measuring the inner rectangle length of a wall feature."
+    },
+    {
+      "id": 8,
+      "intent": "A fillet or chamfer of 0.017381 units is applied to the inside wall corners.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.017381,
+      "reason": "No helper for verifying chamfer or fillet radius at inside wall corners."
+    },
+    {
+      "id": 9,
+      "intent": "The walls are extruded upwards by 0.131228 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.131228
+    },
+    {
+      "id": 10,
+      "intent": "The final box is translated to the center with coordinates (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        "length/2 - 0.030417",
+        "width/2 - 0.030417 + 0.001564",
+        "height/2"
+      ],
+      "reason": "No helper for verifying the global translation of the part."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The base rectangle has a height of 0.143395 units.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.440093,
+          0.143395
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

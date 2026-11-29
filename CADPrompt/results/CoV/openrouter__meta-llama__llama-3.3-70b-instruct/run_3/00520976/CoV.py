@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.75, 0.75, 0.25) - cq.Workplane('XY').moveTo(0.75-0.15, 0.75-0.15).box(0.15, 0.15, 0.25); result.val().exportStl('CoV.stl')

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.55872 and length 1.20302, Extrude to height 0.020134, Sketch square of side 0.060403, Extrude to height 0.75, Position four legs at corners of table top, Union table top and four legs",
+  "final_answer": "import cadquery as cq; result = (cq.Workplane('XY').rect(1.20302, 0.55872).extrude(0.020134) + cq.Workplane('XY').rect(0.060403, 0.060403).extrude(0.75).translate((0, 0, -0.75)) + cq.Workplane('XY').rect(0.060403, 0.060403).extrude(0.75).translate((1.20302 - 0.060403, 0, -0.75)) + cq.Workplane('XY').rect(0.060403, 0.060403).extrude(0.75).translate((1.20302 - 0.060403, 0.55872 - 0.060403, -0.75)) + cq.Workplane('XY').rect(0.060403, 0.060403).extrude(0.75).translate((0, 0.55872 - 0.060403, -0.75))); result.val().exportStl('CTP.stl')"
+}

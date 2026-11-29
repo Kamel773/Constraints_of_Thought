@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle sketch as the base with the specified dimensions.",
+      "constraint": "rectangle.width == 0.75 \u2227 rectangle.height == 0.664347"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right trapezoid with the given bases and height.",
+      "constraint": "trapezoid.base1 == 0.280836 \u2227 trapezoid.base2 == 0.562673 \u2227 trapezoid.height == 0.374227 \u2227 trapezoid.right_angle == true"
+    },
+    {
+      "step_id": 3,
+      "intent": "Attach the longer base of the trapezoid to one short edge of the rectangle, aligning them.",
+      "constraint": "aligned(trapezoid.base2, rectangle.short_edge) \u2227 coincident(trapezoid.base2, rectangle.short_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined 2D sketch to form a 3D object.",
+      "constraint": "extrude.depth == 0.664347 \u2227 extrude(profile == union(rectangle, trapezoid))"
+    }
+  ]
+}

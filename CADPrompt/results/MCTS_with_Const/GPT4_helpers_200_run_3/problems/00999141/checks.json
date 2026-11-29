@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The result should be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid should be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The extrusion height of the plate should be 0.011084 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.011084
+    },
+    {
+      "id": 5,
+      "intent": "The bottom edge of the trapezium should have a length of 0.628103 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the length of the bottom edge of a trapezium."
+    },
+    {
+      "id": 6,
+      "intent": "The height of the trapezium (distance from bottom to top edge) should be 0.722001 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the vertical distance between the top and bottom edges of a trapezium face."
+    },
+    {
+      "id": 7,
+      "intent": "The top edge should be horizontally centered and shifted right by 0.009237 units from the center of the bottom edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the horizontal offset between the centers of the top and bottom edges of a trapezium."
+    },
+    {
+      "id": 8,
+      "intent": "The extruded shape should be translated left by 0.018474 units for proper centering.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure the global translation applied to the entire solid."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The top edge of the trapezium should have a length of 0.240157 units.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.240157
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.240157]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "d696cef2ac030b713277a9088361b4a73e14c4fa46dfd6a08b0b733a5d746d56",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The result should be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid should be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The extrusion height of the plate should be 0.011084 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.011084
+    },
+    {
+      "id": 5,
+      "intent": "The bottom edge of the trapezium should have a length of 0.628103 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the length of the bottom edge of a trapezium."
+    },
+    {
+      "id": 6,
+      "intent": "The height of the trapezium (distance from bottom to top edge) should be 0.722001 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the vertical distance between the top and bottom edges of a trapezium face."
+    },
+    {
+      "id": 7,
+      "intent": "The top edge should be horizontally centered and shifted right by 0.009237 units from the center of the bottom edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the horizontal offset between the centers of the top and bottom edges of a trapezium."
+    },
+    {
+      "id": 8,
+      "intent": "The extruded shape should be translated left by 0.018474 units for proper centering.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure the global translation applied to the entire solid."
+    }
+  ],
+  "lint_rejections": []
+}

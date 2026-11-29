@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D object resembling a taut bike chain by extruding a closed shape formed by two tangent circles",
+  "state_parameters": [
+    "large_diameter",
+    "small_diameter",
+    "total_length",
+    "width"
+  ],
+  "hard_constraints": [
+    "large_diameter = 0.485133",
+    "small_diameter = 0.157385",
+    "total_length = 0.993343",
+    "radius_large = large_diameter / 2",
+    "radius_small = small_diameter / 2",
+    "distance_between_circles = total_length - radius_large - radius_small",
+    "two circles are separated by distance_between_circles",
+    "two lines are tangent to both circles",
+    "closed shape is formed by two circles and two tangent lines",
+    "extrude closed shape by width = 0.243343"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

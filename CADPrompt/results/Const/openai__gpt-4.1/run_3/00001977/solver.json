@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define the 2D right triangle profile\n# Right angle at (0, 0), base along X, height along Y\nbase = 0.20312\nheight = 0.20312\ntriangle_pts = [\n    (0, 0),            # Right angle vertex\n    (base, 0),         # Base endpoint\n    (0, height),       # Height endpoint\n]\ntriangle_wire = cq.Workplane(\"XY\").polyline(triangle_pts).close()\n\n# Step 2: Extrude the 2D triangle profile to 3D solid\nextrude_height = 0.75\nsolid = triangle_wire.extrude(extrude_height)\n\n# Step 3: Rotate the solid by -90 deg around the Y axis\nrotated_solid = solid.rotate((0,0,0), (0,1,0), -90)\n\n# Export\nrotated_solid.val().exportStl(\"Const.stl\")"
+}

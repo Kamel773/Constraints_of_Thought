@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder primitive to serve as the main body with specified dimensions.",
+      "constraint": "diameter == 1.5 \u2227 height == 0.6"
+    },
+    {
+      "step_id": 2,
+      "intent": "Shell the top face of the cylinder inward to create a hollow cavity.",
+      "constraint": "shell(face == 'top', direction == 'inward', thickness == 0.075)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Translate the cylinder so that its base is centered at the origin, ensuring correct positioning.",
+      "constraint": "center(base_face, origin)"
+    }
+  ]
+}

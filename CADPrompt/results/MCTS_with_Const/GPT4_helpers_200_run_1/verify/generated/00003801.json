@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "the object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "the object is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "the outer diameter of the cylinder is 1.5 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5,
+      0.93038,
+      0.93038
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "the height of the cylinder is 0.09494 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.09494,
+    "measured": [
+      0.09540642699877583,
+      0.0952293788500807
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "there is a central hole through the cylinder with a diameter of 0.93038 units",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "the central hole is centered on the top face",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.015,
+    "measured": 2.0679529347740464e-15,
+    "suspicious": "",
+    "message": ""
+  }
+]

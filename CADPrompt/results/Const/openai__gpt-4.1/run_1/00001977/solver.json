@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define triangle base and height\nbase = 0.20312\nheight = 0.20312\nextrude_height = 0.75\n\n# Define the 2D right triangle profile in the XY plane, right angle at (0, 0)\ntriangle_points = [\n    (0, 0),             # Right angle corner\n    (base, 0),         # Base corner\n    (0, height),       # Height corner\n    (0, 0)             # Close the triangle\n]\n\nprofile = cq.Workplane(\"XY\").polyline(triangle_points).close()\n\n# Step 2: Extrude the triangle profile along the Z-axis\nsolid = profile.extrude(extrude_height)\n\n# Step 3: Rotate the resulting solid by -90 degrees about the Y axis\nsolid = solid.rotate((0, 0, 0), (0, 1, 0), -90)\n\n# Export as STL\nsolid.val().exportStl(\"Const.stl\")\n"
+}

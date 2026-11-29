@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base rectangle by sketching a rectangle with a length of 0.475652 units and a width of 0.049547 units on the XY plane, centered at the origin. Step 2: Extrude the base rectangle upwards by 0.317101 units to form the first tier. Step 3: Create a second rectangle with the same length (0.475652 units) but a smaller width (0.198188 units), also centered on the XY plane. Step 4: Move the workplane to the top face of the first tier and sketch the second rectangle, centered. Step 5: Extrude the second rectangle upwards by 0.317101 units to form the narrower second tier stacked on top of the base. Step 6: Combine both extrusions into a single object.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.475652, 0.049547).extrude(0.317101).faces('>Z').workplane().rect(0.475652, 0.198188).extrude(0.317101); result.val().exportStl('CoV.stl')"
+}

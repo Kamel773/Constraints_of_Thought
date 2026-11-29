@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "ERROR",
+    "expected": 1,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00986712\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.875, 0.15).extrude(1.5).edges(\"<Z\").fillet(0.05).faces(\"<Z\").holes({\"diameter\": 0.3}, [-0.425071, -0.639071], [0.425071, -0.639071])).val(); result.exportStl(\"MCTS_with_Const.stl\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Workplane' object has no attribute 'holes'. Did you mean: 'hole'?\n"
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "ERROR",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00986712\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.875, 0.15).extrude(1.5).edges(\"<Z\").fillet(0.05).faces(\"<Z\").holes({\"diameter\": 0.3}, [-0.425071, -0.639071], [0.425071, -0.639071])).val(); result.exportStl(\"MCTS_with_Const.stl\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Workplane' object has no attribute 'holes'. Did you mean: 'hole'?\n"
+  },
+  {
+    "id": 3,
+    "intent": "The sketch is extruded to a height of 1.5 units.",
+    "helper": "cylinder_height",
+    "status": "ERROR",
+    "expected": 1.5,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00986712\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.875, 0.15).extrude(1.5).edges(\"<Z\").fillet(0.05).faces(\"<Z\").holes({\"diameter\": 0.3}, [-0.425071, -0.639071], [0.425071, -0.639071])).val(); result.exportStl(\"MCTS_with_Const.stl\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Workplane' object has no attribute 'holes'. Did you mean: 'hole'?\n"
+  },
+  {
+    "id": 4,
+    "intent": "The top face has a length and width based on the original sketch dimensions.",
+    "helper": "top_face_dims",
+    "status": "ERROR",
+    "expected": [
+      0.875,
+      0.15
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00986712\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.875, 0.15).extrude(1.5).edges(\"<Z\").fillet(0.05).faces(\"<Z\").holes({\"diameter\": 0.3}, [-0.425071, -0.639071], [0.425071, -0.639071])).val(); result.exportStl(\"MCTS_with_Const.stl\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Workplane' object has no attribute 'holes'. Did you mean: 'hole'?\n"
+  },
+  {
+    "id": 5,
+    "intent": "There are two holes on top with a diameter of 0.3 units.",
+    "helper": "holes_on_top",
+    "status": "ERROR",
+    "expected": 2,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00986712\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.875, 0.15).extrude(1.5).edges(\"<Z\").fillet(0.05).faces(\"<Z\").holes({\"diameter\": 0.3}, [-0.425071, -0.639071], [0.425071, -0.639071])).val(); result.exportStl(\"MCTS_with_Const.stl\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Workplane' object has no attribute 'holes'. Did you mean: 'hole'?\n"
+  },
+  {
+    "id": 6,
+    "intent": "The holes are positioned close to the rounded corners with an offset based on the given padding.",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00986712\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.875, 0.15).extrude(1.5).edges(\"<Z\").fillet(0.05).faces(\"<Z\").holes({\"diameter\": 0.3}, [-0.425071, -0.639071], [0.425071, -0.639071])).val(); result.exportStl(\"MCTS_with_Const.stl\")\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Workplane' object has no attribute 'holes'. Did you mean: 'hole'?\n"
+  }
+]

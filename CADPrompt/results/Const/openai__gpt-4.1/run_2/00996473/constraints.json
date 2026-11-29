@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with given length, width, and extrude to specified height.",
+      "constraint": "rectangle.length == 1.5 \u2227 rectangle.width == 0.40625 \u2227 rectangle.height == 0.023438"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the cylindrical hole geometry to use for all three holes.",
+      "constraint": "hole.diameter == 0.046875 \u2227 hole.height == rectangle.height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first hole centered along the width near one end using left padding.",
+      "constraint": "hole1.center.x == rectangle.origin.x + left_padding (=0.242188) \u2227 hole1.center.y == rectangle.origin.y + rectangle.width/2 \u2227 hole1.center.z == rectangle.origin.z + rectangle.height/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second hole near the opposite end, offset from the right edge, using right padding and width padding for vertical offset.",
+      "constraint": "hole2.center.x == rectangle.origin.x + rectangle.length - right_padding (=0.242228) \u2227 hole2.center.y == rectangle.origin.y + width_padding (=0.039062) \u2227 hole2.center.z == rectangle.origin.z + rectangle.height/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the third hole symmetrically to the second hole across the width, using side and width padding.",
+      "constraint": "hole3.center.x == rectangle.origin.x + rectangle.length - right_padding (=0.242228) \u2227 hole3.center.y == rectangle.origin.y + rectangle.width - width_padding (=0.40625 - 0.039062) \u2227 hole3.center.z == rectangle.origin.z + rectangle.height/2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract all three cylindrical holes from the base plate.",
+      "constraint": "base_with_holes == difference(rectangle, union(hole1, hole2, hole3))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire part upward so the base lies on Z=0 by moving it up by half its height.",
+      "constraint": "translate_z(base_with_holes, delta_z = rectangle.height/2)"
+    }
+  ]
+}

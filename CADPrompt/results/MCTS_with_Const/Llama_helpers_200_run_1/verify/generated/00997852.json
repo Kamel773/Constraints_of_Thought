@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "The object has one solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is a valid CAD model",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle has the correct dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.153061,
+      0.918367
+    ],
+    "measured": [
+      1.5000002000000003,
+      0.4209187000000002,
+      1.1479592000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top rectangle has the correct dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.841837,
+      1.43878
+    ],
+    "measured": [
+      0.4209187000000002,
+      0.7193902000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The top rectangle is at the correct height above the base",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.229592,
+    "measured": 0.22959200000000002,
+    "suspicious": "",
+    "message": ""
+  }
+]

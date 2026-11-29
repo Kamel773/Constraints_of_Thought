@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane Step 2: Draw a circle with a diameter of 1.5 units and another circle with a diameter of 0.237219 units at the center for the cutout Step 3: Extrude the outer circle to a height of 0.375 units to create the cylinder Step 4: Cut a hole through the center of the cylinder using the inner circle",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(0.75).extrude(0.375) - cq.Workplane(\"XY\").circle(0.1186095).extrude(0.375); result.val().exportStl(\"CoV.stl\")"
+}

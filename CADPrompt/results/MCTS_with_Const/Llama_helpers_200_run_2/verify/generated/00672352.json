@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single rectangular part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle has specific dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.375,
+      0.75,
+      0.015611
+    ],
+    "measured": [
+      0.7500002000000004,
+      0.3750074847968561,
+      0.015618484796856092
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Add a small circular hole",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.09375,
+    "measured": [
+      0.046875,
+      0.046875
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Hole is positioned in the top right corner with padding",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.015625,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.09375; found 0"
+  }
+]

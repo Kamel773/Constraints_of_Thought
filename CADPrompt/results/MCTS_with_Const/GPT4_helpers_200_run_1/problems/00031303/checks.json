@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The semi-circle at the bottom must have a diameter of 0.75 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle must have a length of 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a rectangular segment within a composite sketch."
+    },
+    {
+      "id": 5,
+      "intent": "The rectangle must have a width of 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the width of a rectangular segment within a composite sketch."
+    },
+    {
+      "id": 6,
+      "intent": "The whole tag must be extruded to a height of 0.16071 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071
+    },
+    {
+      "id": 7,
+      "intent": "There must be a circular cutout at the center of the semi-circle.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The cutout must have a diameter of 0.267857 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.267857
+    },
+    {
+      "id": 9,
+      "intent": "The cutout must have a height of 0.16071 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071
+    },
+    {
+      "id": 10,
+      "intent": "The cutout must be centered at the center of the semi-circle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 11,
+      "intent": "The cutout must go through the entire height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0e2a582e1c456e2225e0040fc6f9e85c27295b8cd0f38641999e13b1b2d771f1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The semi-circle at the bottom must have a diameter of 0.75 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle must have a length of 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a rectangular segment within a composite sketch."
+    },
+    {
+      "id": 5,
+      "intent": "The rectangle must have a width of 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the width of a rectangular segment within a composite sketch."
+    },
+    {
+      "id": 6,
+      "intent": "The whole tag must be extruded to a height of 0.16071 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071
+    },
+    {
+      "id": 7,
+      "intent": "There must be a circular cutout at the center of the semi-circle.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The cutout must have a diameter of 0.267857 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.267857
+    },
+    {
+      "id": 10,
+      "intent": "The cutout must be centered at the center of the semi-circle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 11,
+      "intent": "The cutout must go through the entire height of the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 9,
+        "intent": "The cutout must have a height of 0.16071 units.",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.16071
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular base with dimensions 1.5 x 1.2 x 0.147638 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.147638
+      ],
+      "reason": "No helper exists for verifying the dimensions of a non-top, non-overall rectangular base feature."
+    },
+    {
+      "id": 2,
+      "intent": "Cut out a rectangular hollow in the center of the base with dimensions 0.975 x 0.675 x 0.11811 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.975,
+        0.675,
+        0.11811
+      ],
+      "reason": "No helper exists for verifying the size or position of a rectangular cutout/hollow."
+    },
+    {
+      "id": 3,
+      "intent": "Add a centered second rectangle on top of the base with dimensions 1.25274 x 0.982742 x 0.041339 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.25274,
+        0.982742
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Place a third rectangle on top of the second, with dimensions 0.059055 x 0.11811 x 0.088583 units, offset 0.390573 from end and 0.314204 from side",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.059055,
+        0.11811,
+        0.088583,
+        0.390573,
+        0.314204
+      ],
+      "reason": "No helper exists for verifying the precise size and offset of a small block on a non-overall top face."
+    },
+    {
+      "id": 5,
+      "intent": "Mirror the third rectangle across the second rectangle, keeping same distances from edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 2,
+      "reason": "No helper exists for counting or verifying mirrored/prismed features on a non-circular, non-hole basis."
+    },
+    {
+      "id": 6,
+      "intent": "Translate the assembly so the base is centered vertically at its half height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying vertical centering of the base within the assembly."
+    },
+    {
+      "id": 7,
+      "intent": "Ensure the model consists of a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8d44672a9756127bc6cc52a77c735fe8f067dcab0f35af1f300e8a8860008618",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular base with dimensions 1.5 x 1.2 x 0.147638 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.147638
+      ],
+      "reason": "No helper exists for verifying the dimensions of a non-top, non-overall rectangular base feature."
+    },
+    {
+      "id": 2,
+      "intent": "Cut out a rectangular hollow in the center of the base with dimensions 0.975 x 0.675 x 0.11811 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.975,
+        0.675,
+        0.11811
+      ],
+      "reason": "No helper exists for verifying the size or position of a rectangular cutout/hollow."
+    },
+    {
+      "id": 3,
+      "intent": "Add a centered second rectangle on top of the base with dimensions 1.25274 x 0.982742 x 0.041339 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.25274,
+        0.982742
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Place a third rectangle on top of the second, with dimensions 0.059055 x 0.11811 x 0.088583 units, offset 0.390573 from end and 0.314204 from side",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.059055,
+        0.11811,
+        0.088583,
+        0.390573,
+        0.314204
+      ],
+      "reason": "No helper exists for verifying the precise size and offset of a small block on a non-overall top face."
+    },
+    {
+      "id": 5,
+      "intent": "Mirror the third rectangle across the second rectangle, keeping same distances from edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 2,
+      "reason": "No helper exists for counting or verifying mirrored/prismed features on a non-circular, non-hole basis."
+    },
+    {
+      "id": 6,
+      "intent": "Translate the assembly so the base is centered vertically at its half height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying vertical centering of the base within the assembly."
+    },
+    {
+      "id": 7,
+      "intent": "Ensure the model consists of a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

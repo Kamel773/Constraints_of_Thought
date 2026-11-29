@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create circle of diameter 0.95, Extrude to height 0.475, Sketch rectangle of width 0.76 and length 0.7, Extrude rectangle to height 0.2375, Union cylinder and extruded rectangle, Cut centered rectangle from cylinder",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.475).extrude(0.475).union(cq.Workplane('XY').rect(0.76, 0.7).extrude(0.0275).translate((0, 0, 0.475)).extrude(-0.2375)); result.val().exportStl('CTP.stl')"
+}

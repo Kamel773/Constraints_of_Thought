@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square with rounded corners to define the outer boundary of the mold base.",
+      "constraint": "profile.type == 'square' \u2227 profile.length == 1.5 \u2227 profile.width == 1.5 \u2227 profile.corner_fillet_radius == 0.157235 \u2227 profile.center == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rounded square profile to form the solid base of the mold.",
+      "constraint": "extrusion.profile == step_1.profile \u2227 extrusion.height == 0.655147 \u2227 extrusion.direction == 'positive_z'"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the solid, sketch a smaller, similarly rounded square to define the inner cavity.",
+      "constraint": "inner_profile.type == 'square' \u2227 inner_profile.length == 1.44759 \u2227 inner_profile.width == 1.44759 \u2227 inner_profile.corner_fillet_radius == 0.13103 \u2227 inner_profile.center == extrusion.top_face.center"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude (cut) the smaller rounded square profile through the entire height to create the hollow mold cavity.",
+      "constraint": "cut_extrusion.profile == step_3.inner_profile \u2227 cut_extrusion.height == 0.655147 \u2227 cut_extrusion.direction == 'negative_z' \u2227 cut_extrusion.start_face == extrusion.top_face"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center the final object vertically so its base sits at z = -0.655147/2 and its top at z = +0.655147/2.",
+      "constraint": "translation.vector == (0, 0, 0.655147/2)"
+    }
+  ]
+}

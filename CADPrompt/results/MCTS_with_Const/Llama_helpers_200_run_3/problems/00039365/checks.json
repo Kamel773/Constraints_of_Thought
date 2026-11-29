@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the parallelogram to a height of 0.425326 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.425326,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create a square-shaped hole with dimensions 0.306589 units by 0.25874 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a square-shaped hole with specific dimensions"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Align the square centrally within the parallelogram",
+        "helper": "hole_offset_from_top_center",
+        "args": {
+          "diameter": null
+        },
+        "expected": 0.01,
+        "reason": "Assuming a small offset for 'centered', but note: no diameter is given"
+      },
+      "reason": "Diameter must be positive"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "Ensure the hole spans the entire height of the parallelogram",
+        "helper": "through_hole",
+        "args": {
+          "diameter": null
+        },
+        "expected": true,
+        "reason": "Assuming the hole goes through, but no diameter is given"
+      },
+      "reason": "Diameter must be positive"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "a4890859dac3d431a1c90983e3961be116a5d8aa6194b5e0652a90f8f68c5429",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the parallelogram to a height of 0.425326 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.425326,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create a square-shaped hole with dimensions 0.306589 units by 0.25874 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for a square-shaped hole with specific dimensions"
+    }
+  ],
+  "lint_rejections": []
+}

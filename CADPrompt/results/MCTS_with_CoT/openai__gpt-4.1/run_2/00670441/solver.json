@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\nside = 1.00328\nn_sides = 8\nradius = side / (2 * math.sin(math.pi / n_sides))\noctagon = cq.Workplane('XY').polygon(n_sides, 2 * radius)\nsolid = octagon.extrude(0.271665)\nrotated = solid.rotate((0, 0, 0), (0, 0, 1), 22.4)\nrotated = rotated.rotate((0, 0, 0), (1, 0, 0), -90)\ntranslated = rotated.translate((-0.176576, 0, 0.286546))\ntranslated.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

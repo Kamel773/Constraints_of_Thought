@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has a length of 0.21429 units and a width of 0.75 units at the top face",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle has a height of 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.21429,
+        0.21429
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "There are two holes of diameter 0.05371 units on the top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole is 0.048699 units from the nearest rectangle edge to its center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures hole center-offset from rectangle edge; only from center or as a generic offset"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca40b51059e63ac5b2378738b2e55bc67b3ca6475a259023a46f62ca7d3cf048",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has a length of 0.21429 units and a width of 0.75 units at the top face",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle has a height of 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.21429,
+        0.21429
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "There are two holes of diameter 0.05371 units on the top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole is 0.048699 units from the nearest rectangle edge to its center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures hole center-offset from rectangle edge; only from center or as a generic offset"
+    }
+  ],
+  "lint_rejections": []
+}

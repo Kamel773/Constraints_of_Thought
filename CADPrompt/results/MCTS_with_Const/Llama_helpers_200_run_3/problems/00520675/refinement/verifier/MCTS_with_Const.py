@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with check: step_height, the issue seems to be with the checker, not the code. The original code is correct in terms of shelling the top face inward.
+result = cq.Workplane("XY").circle(0.75).extrude(0.6).faces(">Z").shell(0.075).translate((0, 0, -0.3)); result.val().exportStl("MCTS_with_Const.stl")

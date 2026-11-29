@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base is a regular hexagon with side length 1.50001 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for regular polygon or its side length"
+    },
+    {
+      "id": 4,
+      "intent": "The base hexagon is extruded to a height of 0.409382 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.409382
+    },
+    {
+      "id": 5,
+      "intent": "The top feature is a square with side length 0.867904 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.867904,
+        0.867904
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The top square is rotated 45 degrees so none of its edges are parallel to the hexagon",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring rotation or edge orientation between features"
+    },
+    {
+      "id": 7,
+      "intent": "The top square is extruded upwards by 0.272921 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.272921
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "67ecb5054ba11fc49177205c753d6838192295dcca320f39b99091e25064c873",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base is a regular hexagon with side length 1.50001 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for regular polygon or its side length"
+    },
+    {
+      "id": 4,
+      "intent": "The base hexagon is extruded to a height of 0.409382 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.409382
+    },
+    {
+      "id": 5,
+      "intent": "The top feature is a square with side length 0.867904 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.867904,
+        0.867904
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The top square is rotated 45 degrees so none of its edges are parallel to the hexagon",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring rotation or edge orientation between features"
+    },
+    {
+      "id": 7,
+      "intent": "The top square is extruded upwards by 0.272921 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.272921
+    }
+  ],
+  "lint_rejections": []
+}

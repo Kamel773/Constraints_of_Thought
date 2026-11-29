@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length length, width width, and height height, with a circular cutout of diameter cutout_diameter at the top-right corner (quadrant removed), all features extruded to height.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_diameter"
+  ],
+  "hard_constraints": [
+    "length = 0.668421",
+    "width = 0.334211",
+    "height = 0.668421",
+    "cutout_diameter = 0.2625",
+    "cutout_radius = cutout_diameter / 2",
+    "rectangular profile is axis-aligned in XY plane, lower-left corner at (0, 0)",
+    "circular cutout center at (length, width), i.e., the top-right corner of the rectangle",
+    "circle is subtracted from the rectangle such that only the quadrant of the circle inside the rectangle is removed",
+    "entire 2D profile is extruded along the Z axis to height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

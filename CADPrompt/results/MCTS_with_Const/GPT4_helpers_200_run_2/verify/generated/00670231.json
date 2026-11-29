@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle is 0.9 units by 1.5 units on top",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.9,
+      1.5
+    ],
+    "measured": [
+      0.9000002000000005,
+      1.5000002000000006
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The height of the rectangle is 0.75 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.75,
+    "measured": [
+      0.7501400680996327
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There is one circular hole with diameter 0.45 units on top",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The hole is offset by 0.075 units from the rectangle's center towards the left",
+    "helper": "hole_offset_from_top_center",
+    "status": "FAIL",
+    "expected": 0.075,
+    "measured": 0.07500000000000107,
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylindrical object with specified dimensions",
+      "constraint": "height == 0.09494 \u2227 outer_diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the central hole's dimensions",
+      "constraint": "hole_diameter == 0.93038 \u2227 hole_height == 0.09494"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the hole with the cylinder's center",
+      "constraint": "aligned(hole, cylinder) \u2227 centered(hole, cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the central hole through the cylinder",
+      "constraint": "cylinder - hole"
+    }
+  ]
+}

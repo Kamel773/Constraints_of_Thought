@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Define the outer trapezoid dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure trapezoid dimensions directly"
+  },
+  {
+    "id": 4,
+    "intent": "Create a trapezoidal hole with an offset",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure trapezoidal hole dimensions or offset directly"
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the trapezoid to the specified height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.031444,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Check the top face dimensions of the outer trapezoid",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.340821,
+      0.75
+    ],
+    "measured": [
+      0.3408212000000001,
+      0.4685172000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  }
+]

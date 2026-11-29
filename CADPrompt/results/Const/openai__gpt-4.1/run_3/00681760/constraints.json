@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the base of the object.",
+      "constraint": "length == 0.525 \u2227 width == 0.75 \u2227 height == 0.1125"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch an isosceles trapezium with the longer base equal to the rectangle's length (0.525 units), the shorter base 0.3 units, and height 0.1125 units.",
+      "constraint": "trapezium.long_base == 0.525 \u2227 trapezium.short_base == 0.3 \u2227 trapezium.height == 0.1125 \u2227 isosceles(trapezium)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the trapezium sketch so its shorter base is attached to one of the long edges of the rectangle's top face.",
+      "constraint": "attach(trapezium.short_base, rectangle.top_face.long_edge) \u2227 coplanar(trapezium, rectangle.top_face)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Translate the trapezium so that it is centered along the width of the rectangle and properly aligned in 3D space.",
+      "constraint": "center(trapezium, rectangle, axis='width') \u2227 align(trapezium.height_direction, rectangle.height_direction)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the trapezium sketch by the rectangle's width (0.75 units) to form the inverted trapezoidal prism.",
+      "constraint": "extrude(trapezium, distance=0.75, direction=rectangle.width_axis)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the rectangular block and the extruded trapezoidal prism into a single solid, ensuring correct attachment and orientation.",
+      "constraint": "union(rectangle, extruded_trapezium) \u2227 align_bases(rectangle, extruded_trapezium)"
+    }
+  ]
+}

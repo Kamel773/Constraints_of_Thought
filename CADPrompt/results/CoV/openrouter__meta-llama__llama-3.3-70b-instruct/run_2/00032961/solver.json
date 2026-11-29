@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangle with a length of 1.49973 units and a width of 0.16071 units on the XY plane, Step 2: Add semi-circular ends to the rectangle, Step 3: Extrude the shape by 0.05357 units, Step 4: Create two holes with a diameter of 0.080357 units near the center of one of the semi-circular ends",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(1.49973, 0.16071).fillet(0.080357).extrude(0.05357); result = result.faces(\"+Z\").workplane().hole(0.0401785, 0.05); result = result.faces(\"+Z\").workplane().hole(0.0401785, 0.05); result.val().exportStl(\"CoV.stl\")"
+}

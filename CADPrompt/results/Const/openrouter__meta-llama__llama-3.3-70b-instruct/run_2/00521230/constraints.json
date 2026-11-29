@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a long and thin cylinder with specified dimensions",
+      "constraint": "cylinder_diameter == 0.02262 \u2227 cylinder_height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the diameter of the circular holes",
+      "constraint": "hole_diameter == 0.015476"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first hole near the top of the cylinder",
+      "constraint": "hole1_distance_from_top == 0.004167"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second hole near the bottom of the cylinder",
+      "constraint": "hole2_distance_from_bottom == 0.123228"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the third hole near the bottom of the cylinder, closer to the center",
+      "constraint": "hole3_distance_from_bottom == 0.06399"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create three circular holes within the cylinder",
+      "constraint": "num_holes == 3 \u2227 aligned(hole1, cylinder) \u2227 aligned(hole2, cylinder) \u2227 aligned(hole3, cylinder)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate and translate the final assembly for proper orientation",
+      "constraint": "assembly_rotated == true \u2227 assembly_translated == true"
+    }
+  ]
+}

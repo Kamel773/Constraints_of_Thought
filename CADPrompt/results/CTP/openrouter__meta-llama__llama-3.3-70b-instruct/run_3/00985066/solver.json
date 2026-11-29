@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.35 and length 1.175, Sketch two rectangles of width 0.35 and length 0.05, positioned at the ends of the first rectangle, Union the three rectangles, Extrude the union to height 0.025, Sketch two rectangles of width 0.35 and length 0.05, positioned at the ends of the first rectangle, Extrude the two rectangles to height 0.725, Union the two extrusions with the first extrusion",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(1.175, 0.35).union(cq.Workplane().rect(0.05, 0.35).translate((0.5625, 0))).union(cq.Workplane().rect(0.05, 0.35).translate((0.6125, 0))); result = result.extrude(0.025); column1 = cq.Workplane().rect(0.05, 0.35).translate((0.5625, 0)).extrude(0.725); column2 = cq.Workplane().rect(0.05, 0.35).translate((0.6125, 0)).extrude(0.725); result = result.union(column1).union(column2); result.val().exportStl('CTP.stl')"
+}

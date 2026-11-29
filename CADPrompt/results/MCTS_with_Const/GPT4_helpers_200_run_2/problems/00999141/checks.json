@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The trapezium should have a bottom length of 0.628103 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.628103,
+      "reason": "No helper measures the length of a specific edge of a sketch/profile"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the trapezium should be 0.722001 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.722001,
+      "reason": "No helper measures the height between two parallel edges in a trapezium sketch"
+    },
+    {
+      "id": 6,
+      "intent": "The top edge should be horizontally centered and shifted right by 0.009237 units from the center of the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.009237,
+      "reason": "No helper measures the offset between the centers of two parallel edges"
+    },
+    {
+      "id": 7,
+      "intent": "Extrude by 0.011084 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.011084
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The trapezium should have a top length of 0.240157 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.240157,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.240157, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "d696cef2ac030b713277a9088361b4a73e14c4fa46dfd6a08b0b733a5d746d56",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The trapezium should have a bottom length of 0.628103 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.628103,
+      "reason": "No helper measures the length of a specific edge of a sketch/profile"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the trapezium should be 0.722001 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.722001,
+      "reason": "No helper measures the height between two parallel edges in a trapezium sketch"
+    },
+    {
+      "id": 6,
+      "intent": "The top edge should be horizontally centered and shifted right by 0.009237 units from the center of the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.009237,
+      "reason": "No helper measures the offset between the centers of two parallel edges"
+    },
+    {
+      "id": 7,
+      "intent": "Extrude by 0.011084 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.011084
+    }
+  ],
+  "lint_rejections": []
+}

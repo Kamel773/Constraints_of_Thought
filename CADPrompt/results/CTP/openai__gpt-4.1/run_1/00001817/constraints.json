@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a table consisting of a rectangular top and four square legs with specified dimensions and positions.",
+  "state_parameters": [
+    "table_length",
+    "table_width",
+    "table_top_height",
+    "leg_length",
+    "leg_width",
+    "leg_height"
+  ],
+  "hard_constraints": [
+    "table_length = 1.20302",
+    "table_width = 0.55872",
+    "table_top_height = 0.020134",
+    "leg_length = 0.060403",
+    "leg_width = 0.060403",
+    "leg_height = 0.75",
+    "table top is a rectangular solid of dimensions table_length x table_width x table_top_height, centered at (0, 0, table_top_height/2)",
+    "each leg is a rectangular solid of dimensions leg_length x leg_width x leg_height, aligned vertically",
+    "each leg's top face is coplanar and coincident with the bottom face of the table top",
+    "legs are positioned at the four corners under the table top such that each leg's outer faces are flush with the corresponding table top faces",
+    "leg centers are located at (\u00b1(table_length/2 - leg_length/2), \u00b1(table_width/2 - leg_width/2), -leg_height/2)"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

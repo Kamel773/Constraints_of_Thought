@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangular base with specified dimensions.",
+      "constraint": "length == 1.40217 \u2227 width == 0.062517 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Place the second rectangular prism on top of the first, with a slightly smaller width and length.",
+      "constraint": "length == 1.27174 \u2227 width == 0.103421 \u2227 height == 0.75 \u2227 aligned(bottom_face(second_rectangle), top_face(first_rectangle)) \u2227 centered(second_rectangle, first_rectangle, x_axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create an isosceles trapezoidal prism on top of the second rectangle with a base width of 1.33696, a slightly shorter top width, height 0.75, and 72\u00b0 angles.",
+      "constraint": "base_width == 1.33696 \u2227 top_width < base_width \u2227 height == 0.75 \u2227 angle == 72deg \u2227 aligned(bottom_face(trapezoid), top_face(second_rectangle)) \u2227 centered(trapezoid, second_rectangle, x_axis) \u2227 base_width > width(second_rectangle)"
+    }
+  ]
+}

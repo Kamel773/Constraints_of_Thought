@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length len=1, width wid=0.1, height h=1.25, then cut a centered rectangular hole of size hole_len=0.5, hole_wid=0.1, hole_h=0.075, with the hole bottom at a padding hole_pad=0.25 above the base; translate the result for visualization.",
+  "state_parameters": [
+    "len",
+    "wid",
+    "h",
+    "hole_len",
+    "hole_wid",
+    "hole_h",
+    "hole_pad",
+    "trans_x",
+    "trans_y",
+    "trans_z"
+  ],
+  "hard_constraints": [
+    "len = 1",
+    "wid = 0.1",
+    "h = 1.25",
+    "hole_len = 0.5",
+    "hole_wid = wid",
+    "hole_h = 0.075",
+    "hole_pad = 0.25",
+    "prism base rectangle is centered at (0, 0)",
+    "prism extends from z=0 to z=h",
+    "hole rectangle is centered horizontally (x=0, y=0) in the prism",
+    "hole bottom face at z=hole_pad",
+    "hole top face at z=hole_pad+hole_h",
+    "hole fully passes through the width (hole_wid=wid)",
+    "hole cut is a rectangular prism shape",
+    "final object is translated by (trans_x, trans_y, trans_z) where trans_x=0.2, trans_y=0, trans_z=0.1"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

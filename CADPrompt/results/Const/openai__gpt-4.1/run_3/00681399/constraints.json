@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square block as the base of the object.",
+      "constraint": "length == 0.990099 \u2227 width == 0.415842 \u2227 height == 0.990099"
+    },
+    {
+      "step_id": 2,
+      "intent": "Locate the center point on the top face of the square block for further operations.",
+      "constraint": "center(circle, top_face(block))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a circle at the center of the top face to define the hole.",
+      "constraint": "diameter(circle) == 0.471867 \u2227 center(circle) == center(top_face(block))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut a cylindrical hole through the block using the sketched circle.",
+      "constraint": "negative_extrude(circle, direction == -z, depth == height(block))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch an annulus (ring) on the top face, concentric with the hole.",
+      "constraint": "inner_diameter(annulus) == 0.471867 \u2227 outer_diameter(annulus) == 0.517113 \u2227 center(annulus) == center(top_face(block))"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the annulus upwards to form the hollow pipe.",
+      "constraint": "extrude(annulus, direction == +z, height == 0.334158)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire model to be centered and slightly raised as specified.",
+      "constraint": "translate(object, vector == (0, -0.207921, 0.025308))"
+    }
+  ]
+}

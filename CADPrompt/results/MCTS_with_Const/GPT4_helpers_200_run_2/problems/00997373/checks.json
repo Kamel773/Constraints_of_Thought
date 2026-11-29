@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The object is a 3D rectangular object with dimensions 1.5 units in length, 0.016304 units in width, and 1.22283 units in height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.016304,
+        1.22283
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are three cylindrical holes, each with a diameter of 0.130435 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "Each hole is a through hole with diameter 0.130435 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The holes are spaced such that the center of each hole is separated by a distance of 0.195652 units from the next",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures spacing between hole centers"
+    },
+    {
+      "id": 7,
+      "intent": "The first hole is placed 0.433378 units from the left edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures hole center offset from a specific edge"
+    },
+    {
+      "id": 8,
+      "intent": "The holes are centered through the width of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 9,
+      "intent": "The holes are aligned along the height of the rectangle, positioned towards one side",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper confirms alignment of multiple holes along a specific axis and side"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "20899260b50b10a67a8dbeb9588842b23bd087f6b73d003779c392c038e55c9e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The object is a 3D rectangular object with dimensions 1.5 units in length, 0.016304 units in width, and 1.22283 units in height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.016304,
+        1.22283
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are three cylindrical holes, each with a diameter of 0.130435 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "Each hole is a through hole with diameter 0.130435 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The holes are spaced such that the center of each hole is separated by a distance of 0.195652 units from the next",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures spacing between hole centers"
+    },
+    {
+      "id": 7,
+      "intent": "The first hole is placed 0.433378 units from the left edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures hole center offset from a specific edge"
+    },
+    {
+      "id": 8,
+      "intent": "The holes are centered through the width of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 9,
+      "intent": "The holes are aligned along the height of the rectangle, positioned towards one side",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper confirms alignment of multiple holes along a specific axis and side"
+    }
+  ],
+  "lint_rejections": []
+}

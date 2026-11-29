@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a thin rectangular base with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 height == 0.0018 \u2227 width == 0.042"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a square on top of the rectangle with half the width of the rectangle.",
+      "constraint": "square_side_length == 0.021 \u2227 aligned(square_bottom_right, rectangle_top_right) \u2227 aligned(square_bottom_left, rectangle_center_vertical)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add another square above the first square, slightly smaller in size.",
+      "constraint": "smaller_square_side_length == 0.0192 \u2227 aligned(smaller_square_bottom_right, square_top_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the sketch forms a closed shape by connecting the squares and rectangle appropriately.",
+      "constraint": "closed_shape == (rectangle \u222a square \u222a smaller_square) \u2227 connected(rectangle, square) \u2227 connected(square, smaller_square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the front profile to a specified depth to create the 3D object.",
+      "constraint": "extrusion_depth == 0.84 \u2227 extruded_shape == extrude(closed_shape, depth)"
+    }
+  ]
+}

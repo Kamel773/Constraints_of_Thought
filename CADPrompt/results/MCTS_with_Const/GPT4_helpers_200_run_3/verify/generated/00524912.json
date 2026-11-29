@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The larger rectangle is 0.416808 x 0.033235 units in the X-Y plane and extruded to 0.75 units height.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to measure the dimensions and orientation of only one of two joined rectangular prisms."
+  },
+  {
+    "id": 4,
+    "intent": "The smaller rectangle is 0.211685 x 0.065736 units in the Y-Z plane and extruded to 0.411987 units height.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to measure the dimensions and orientation of only one of two joined rectangular prisms."
+  },
+  {
+    "id": 5,
+    "intent": "The overall dimensions must account for both rectangles, each in perpendicular planes, resulting in an X extent of approximately 0.416808 units, Y extent of approximately 0.065736 units, and Z extent of approximately 0.75 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.416808,
+      0.065736,
+      0.75
+    ],
+    "measured": [
+      0.41680820000000013,
+      0.21168520000000013,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The smaller rectangle is connected at one edge to the larger rectangle with a padding of 0.0065309 units from the base.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to measure edge-to-edge connection with a specific offset between two features."
+  },
+  {
+    "id": 7,
+    "intent": "The smaller rectangle's length and width are approximately half that of the larger rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to compare the ratios of two different feature dimensions."
+  }
+]

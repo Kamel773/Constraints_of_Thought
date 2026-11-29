@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a base sketch of a rectangle with the specified dimensions\nresult = (cq.Workplane(\"XY\")\n             .rect(1.5, 0.004152)\n             .extrude(0.720946)\n             .fillet(0.077855, edges=\"<>\"\n             )\n             )\n\n# Save the result to an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

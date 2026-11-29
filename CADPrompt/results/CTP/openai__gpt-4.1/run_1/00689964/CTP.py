@@ -1,0 +1,1 @@
+import cadquery as cq; hex_side_length=0.61859; hex_height=0.214286; shaft_diameter=0.321427; shaft_height=0.75025; result = cq.Workplane('XY').polygon(6,2*hex_side_length/(3**0.5)).extrude(hex_height).faces('>Z').workplane().circle(shaft_diameter/2).extrude(shaft_height); result.val().exportStl('CTP.stl')

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Sketch a rhombus with a length of 0.375 units and a width of 0.11438 units.\nresult = (cq.Workplane(\"XY\")\n             .rect(0.375, 0.11438)\n             .vertices()\n             .fillet(0.01)\n             )\n\n# Extrude the sketched rhombus to a height of 0.75 units.\nresult = result.extrude(0.75)\n\n# Position the extruded rhombus in a standard orientation for further processing or analysis.\nresult = result.translate((0, 0, 0))\n\n# Save the output with .val().exportStl(\"MCTS.stl\")\nresult.val().exportStl(\"MCTS.stl\")"
+}

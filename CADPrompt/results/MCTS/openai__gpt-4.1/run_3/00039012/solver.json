@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Units in inches\nd_inner = 0.70248  # Inner diameter of pipe\nh_pipe = 0.75      # Height of the pipe\nd_outer = 0.825    # Outer diameter of flange\nh_flange = 0.01125 # Thickness of the flange\n\n# 1. Sketch the inner circle (pipe) on the XY plane\npipe = (\n    cq.Workplane(\"XY\")\n    .circle(d_inner/2)\n    .extrude(h_pipe)\n)\n\n# 2. Sketch the outer flange circle, concentric, on the same base as the pipe\nflange = (\n    cq.Workplane(\"XY\")\n    .circle(d_outer/2)\n    .circle(d_inner/2)  # Subtract inner circle for hollow\n    .extrude(h_flange)\n)\n\n# 3. Combine flange and pipe\nresult = flange.union(pipe)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

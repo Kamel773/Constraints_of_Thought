@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a rectangle sketch for the base with specified proportions.",
+      "constraint": "rectangle.width == 0.75 \u2227 rectangle.height == 0.664347 \u2227 rectangle.height \u2248 0.5 * rectangle.width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right trapezoid with given dimensions.",
+      "constraint": "trapezoid.base1 == 0.280836 \u2227 trapezoid.base2 == 0.562673 \u2227 trapezoid.height == 0.374227 \u2227 is_right_trapezoid(trapezoid)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Attach the longer base of the trapezoid to one short end of the rectangle so their edges are coincident.",
+      "constraint": "coincident(trapezoid.base2, rectangle.short_side) \u2227 aligned(trapezoid, rectangle, along='width')"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the rectangle and trapezoid sketches into a single 2D profile.",
+      "constraint": "profile == union(rectangle, trapezoid) \u2227 is_connected(profile)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined 2D profile to a depth matching the rectangle's height to form the 3D tiered object.",
+      "constraint": "extrusion.depth == 0.664347 \u2227 normal(extrusion) == normal(profile)"
+    }
+  ]
+}

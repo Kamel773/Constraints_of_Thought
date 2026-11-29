@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid is a valid CAD object.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The circular hole in the center has a diameter of 0.318396 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.318396,
+    "measured": [
+      0.318396,
+      0.318396
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The circular hole passes all the way through the part.",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The circular hole is centered in the part.",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.01,
+    "measured": 7.546366528592418e-16,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The main rectangle is 0.636792 units in length and 0.56638 units in width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify the exact dimensions of the main rectangle as a sub-feature."
+  },
+  {
+    "id": 7,
+    "intent": "Two smaller rectangles with extended length and specific width are exactly attached at the centers of the longer sides.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify position and dimension of these appended rectangles as sub-features."
+  },
+  {
+    "id": 8,
+    "intent": "The part is extruded to a height of 0.099057 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.099057,
+    "measured": [
+      0.09915616320766818
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

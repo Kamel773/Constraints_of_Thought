@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create an abstract 3D model consisting of an extruded rectangle with two attached extruded squares",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "square_right_size",
+    "square_right_extrusion",
+    "square_left_size",
+    "square_left_extrusion"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.55102",
+    "height = 0.08347",
+    "square_right_size = 0.438776",
+    "square_right_extrusion = 0.280162",
+    "square_left_size = 0.331633",
+    "square_left_extrusion = 0.127551",
+    "square_left_size^2 = 0.25 * square_right_size^2",
+    "square_right_extrusion = 2 * square_left_extrusion",
+    "rectangle centered at origin",
+    "square on right connected to right edge of rectangle",
+    "square on left connected to left edge of rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

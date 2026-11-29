@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.75,0.75,0.00195,combine=False).union(cq.Workplane('XY').transformed(offset=(0.75,0.375,0)).box(0.281257,0.0625,0.00195,combine=False)); result.val().exportStl('CTP.stl')

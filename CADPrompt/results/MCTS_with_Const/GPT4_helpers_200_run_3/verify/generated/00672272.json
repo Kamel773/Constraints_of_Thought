@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "intent": "The model should be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Sketch a long rectangle with length 0.647727 units and width 0.051136 units, extruded to a height of 0.025568 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the base rectangle's dimensions and extrusion height directly; overall_dims cannot be used since the two top features alter the overall size."
+  },
+  {
+    "id": 4,
+    "intent": "Add two small squares with width 0.051136 units and length 0.040483 units, extruded to 0.008523 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the dimensions or heights of rectangular boss features. step_height only applies to the height, but not with multiple features."
+  },
+  {
+    "id": 5,
+    "intent": "Position the squares symmetrically on the center of the rectangle's shorter edges",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the symmetry or positioning of non-circular features on the base."
+  }
+]

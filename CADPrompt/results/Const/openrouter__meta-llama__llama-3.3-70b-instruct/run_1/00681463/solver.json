@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions\nlength = 1.5\nwidth = 0.004152\nheight = 0.720946\nfillet_radius = 0.077855\n\n# Create a rectangular base plate\nresult = (cq.Workplane(\"XY\")\n           .rect(length, width)\n           .extrude(height)\n           )\n\n# Fillet the edges along the length\nresult = result.edges(\"<X\")\nresult = result.fillet(fillet_radius)\n\n# Export the result\nresult.val().exportStl(\"Const.stl\")"
+}

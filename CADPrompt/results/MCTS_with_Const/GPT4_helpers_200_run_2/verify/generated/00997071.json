@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid object.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The main rectangle must have dimensions 0.636792 units in length and 0.56638 units in width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to directly confirm the base rectangle's dimensions when it is merged with other features."
+  },
+  {
+    "id": 4,
+    "intent": "Two smaller rectangles, each 0.636792 + 0.113207*2 units long and 0.141509 units wide, are symmetrically attached to the long sides.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can confirm the presence, dimensions, and symmetry of added side rectangles."
+  },
+  {
+    "id": 5,
+    "intent": "The combined shape is extruded to a height of 0.099057 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.099057,
+    "measured": [
+      0.09915616320766818
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "A circular hole with diameter 0.318396 units is cut through the center.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.318396,
+    "measured": [
+      0.318396,
+      0.318396
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The hole is through the entire part.",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The hole is centered in the part.",
+    "helper": "hole_offset_from_top_center",
+    "status": "FAIL",
+    "expected": 0.01,
+    "measured": 0.014487723044444095,
+    "suspicious": "",
+    "message": ""
+  }
+]

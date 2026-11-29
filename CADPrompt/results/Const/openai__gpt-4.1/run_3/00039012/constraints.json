@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the inner cylindrical pipe body by creating a circle with inner diameter and extruding it to the full pipe height.",
+      "constraint": "circle.diameter == 0.70248 \u2227 extrusion.height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a thin flange at the base by making an outer circle larger than the pipe and extruding it a short distance.",
+      "constraint": "circle.diameter == 0.825 \u2227 extrusion.height == 0.01125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the flange and pipe concentrically at their bases to ensure the pipe sits perfectly on the flange.",
+      "constraint": "concentric(pipe, flange) \u2227 base(pipe) == base(flange)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the flange and pipe body into a single solid using a union operation.",
+      "constraint": "union(pipe, flange)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Hollow out the pipe by cutting a cylinder with the inner diameter through the combined solid.",
+      "constraint": "cut(cylinder.diameter == 0.70248 \u2227 cylinder.height >= 0.75, solid)"
+    }
+  ]
+}

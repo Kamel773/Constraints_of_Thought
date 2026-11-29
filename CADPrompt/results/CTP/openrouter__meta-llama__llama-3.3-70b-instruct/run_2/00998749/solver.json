@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.440093 and height 0.143395, Extrude to depth 0.143395, Sketch two concentric rectangles with outer dimensions 0.440093x0.143395 and inner dimensions 0.382387x0.721321, Add rounded edge to inside corners with radius 0.017381, Extrude upwards by 0.131228, Translate to center with coordinates (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2)",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.440093, 0.143395).extrude(0.143395); result = result.faces('>>').rect(0.440093, 0.143395).rect(0.382387, 0.721321).fillet(0.017381); result = result.extrude(0.131228); result = result.translate((0.721321/2 - 0.030417, 0.440093/2 - 0.030417 + 0.001564, 0.143395/2)); result.val().exportStl('CTP.stl')"
+}

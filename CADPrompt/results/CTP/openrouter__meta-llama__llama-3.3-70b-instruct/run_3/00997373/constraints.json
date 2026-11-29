@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D rectangular object with specified dimensions and three cylindrical holes",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_spacing",
+    "first_hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.016304",
+    "height = 1.22283",
+    "hole_diameter = 0.130435",
+    "hole_radius = hole_diameter / 2",
+    "hole_spacing = 0.195652",
+    "first_hole_offset = 0.433378",
+    "three cylindrical holes are aligned along the height of the rectangle",
+    "holes are positioned towards one side of the rectangle",
+    "holes are spaced such that the center of each hole is separated by hole_spacing",
+    "first hole is placed first_hole_offset units from the left edge of the rectangle",
+    "holes are centered through the width of the rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

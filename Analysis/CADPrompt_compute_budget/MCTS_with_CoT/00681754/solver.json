@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Sketch the rectangle on the XY plane\nlength = 1.09115\nwidth = 1.5\nheight = 0.361568\ncyl_dia = 0.427203\ncyl_height = 0.271176\nresult = (\n    cq.Workplane('XY')\n    .rect(length, width)\n    .extrude(height)\n)\n# Step 2: On the top face, sketch and extrude the cylinder\nresult = (\n    result.faces('>Z')\n    .workplane(centerOption='CenterOfBoundBox')\n    .circle(cyl_dia / 2)\n    .extrude(cyl_height)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

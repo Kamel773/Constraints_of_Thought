@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long rectangular solid with two small square prisms symmetrically positioned on the centers of its short edges.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "square_length",
+    "square_width",
+    "square_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.647727",
+    "rect_width = 0.051136",
+    "rect_height = 0.025568",
+    "square_length = rect_length / 16",
+    "square_width = rect_width",
+    "square_height = rect_height / 3",
+    "main_rectangle_profile: rectangle of rect_length x rect_width, centered at origin in XY plane",
+    "main_rectangle: extrude main_rectangle_profile by rect_height in +Z direction",
+    "square1_profile: rectangle of square_length x square_width, centered at (-(rect_length/2), 0) in XY plane",
+    "square2_profile: rectangle of square_length x square_width, centered at (+(rect_length/2), 0) in XY plane",
+    "square1: extrude square1_profile by square_height in +Z direction",
+    "square2: extrude square2_profile by square_height in +Z direction",
+    "result: union of main_rectangle, square1, and square2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

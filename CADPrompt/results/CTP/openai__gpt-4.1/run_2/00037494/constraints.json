@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular pipe by extruding a square of size width x width (width = 0.23077) by height (height = 0.75) along the Y-axis, then subtracting a centered inner square hole with inner_width = width - 2 * padding (padding = 0.023077) extruded the full height in the negative Y direction.",
+  "state_parameters": [
+    "width",
+    "height",
+    "padding",
+    "inner_width"
+  ],
+  "hard_constraints": [
+    "width = 0.23077",
+    "height = 0.75",
+    "padding = 0.023077",
+    "inner_width = width - 2 * padding",
+    "outer square profile is centered at the origin in the X-Z plane",
+    "extrude outer square by height along +Y axis",
+    "inner square profile is centered at the origin in the X-Z plane",
+    "extrude inner square by height along -Y axis",
+    "subtract the inner extrusion from the outer to create a hollow pipe"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

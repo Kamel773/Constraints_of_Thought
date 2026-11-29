@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at (0,0) with width=0.75 and height=0.5; Sketch square cutout with size=0.25 centered at x=0, with top edge at y=0.25 and bottom edge at y=0; Subtract square cutout from rectangle; Extrude resulting profile in z-direction by 0.25 to create solid.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75,0.5).cut(cq.Workplane('XY').rect(0.25,0.25).translate((0,0.125,0))); result = result.extrude(0.25); result.val().exportStl('CTP.stl')"
+}

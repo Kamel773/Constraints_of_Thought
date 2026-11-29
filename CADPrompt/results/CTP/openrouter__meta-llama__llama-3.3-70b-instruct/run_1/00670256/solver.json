@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.1875 and length 0.1875, Subtract internal rectangle of width 0.1875 - 2*0.014063 and length 0.1875 - 2*0.014063, Extrude to height 0.75, Rotate 90 degrees around x-axis",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.1875, 0.1875).extrude(0.75).faces('>Z').fillet(0.014063); result = result.faces('<Z').fillet(0.014063); result = result.rotate((1,0,0), (0,0,0), 90); result.val().exportStl('CTP.stl')"
+}

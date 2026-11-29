@@ -1,0 +1,1 @@
+import cadquery as cq; length=1.5; width=1.2; height=0.15; big_dia=0.675; small_dia=0.1968; edge_offset=0.033; small_hole_offset_x=length/2 - edge_offset - small_dia/2; result = cq.Workplane('XY').box(length, width, height).faces('>Z').workplane().hole(big_dia).pushPoints([(-small_hole_offset_x, 0), (small_hole_offset_x, 0)]).hole(small_dia); result.val().exportStl('CoV.stl')

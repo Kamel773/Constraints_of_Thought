@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the top_face_dims check, the model already matches the request
+result = cq.Workplane("XY").moveTo(-0.15, -0.09375).lineTo(0.15, -0.09375).lineTo(0.1125, 0.09375).lineTo(-0.1125, 0.09375).close().extrude(0.75); result.val().exportStl("MCTS_with_Const.stl")

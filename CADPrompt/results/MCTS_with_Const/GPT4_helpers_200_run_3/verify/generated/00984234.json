@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the 3D object is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Sketch a rectangle of 0.982759 x 0.124138 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.982759,
+      0.124138
+    ],
+    "measured": [
+      0.09310320000000027,
+      0.12413820000000023
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Cut out two rectangles from the bottom left and right corners, each 0.444828 in length and 0.124138 in width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying two specifically sized rectangular cutouts at the corners"
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the sketch by 0.827586 units",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.827586,
+    "measured": 8.88891251858151,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Translate the final object to center it in width and adjust its height by 0.077586 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying translation or centering of the object"
+  }
+]

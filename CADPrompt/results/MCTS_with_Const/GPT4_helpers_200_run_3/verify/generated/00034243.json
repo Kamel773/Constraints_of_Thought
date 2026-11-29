@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a cylinder with a diameter of 1.5 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Cylinder has an extrusion height of 0.1 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.1,
+    "measured": [
+      1.5003498657202385
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create four cylindrical holes, each with a diameter of 0.1124 units",
+    "helper": "holes_on_top",
+    "status": "UNVERIFIED",
+    "expected": 4,
+    "measured": null,
+    "suspicious": "",
+    "message": "No planar +Z face; top-face convention is not applicable"
+  },
+  {
+    "id": 4,
+    "intent": "Each hole is offset from the center by half the main cylinder's radius minus half the hole's diameter minus a padding of 0.041187 units",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.75,
+    "measured": null,
+    "suspicious": "",
+    "message": "No planar +Z face; top-face convention is not applicable"
+  },
+  {
+    "id": 5,
+    "intent": "Rotate the configuration by 45 degrees to align holes diagonally relative to the main cylinder's axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to detect the rotational orientation of a hole pattern"
+  },
+  {
+    "id": 6,
+    "intent": "Rotate the part 90 degrees around the Y-axis and center it in the 3D space",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to check overall part orientation or global position"
+  },
+  {
+    "id": 7,
+    "intent": "The final part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The solid is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

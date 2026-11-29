@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid for the three-step pedestal",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Base level rectangle has dimensions 0.75 units length and 0.5 units width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the dimensions of the base feature of a stepped pedestal"
+    },
+    {
+      "id": 4,
+      "intent": "Second step rectangle has dimensions 0.5 units length (0.75-0.25) and 0.5 units width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the dimensions of the middle step feature"
+    },
+    {
+      "id": 5,
+      "intent": "Third step rectangle has dimensions 0.25 units length (0.75-0.25*2) and 0.5 units width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Extrude the profile by 0.25 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.25,
+      "reason": "The height (z) to base length (x=1.0) ratio is 0.25/1.0=0.25"
+    },
+    {
+      "id": 7,
+      "intent": "Translate the object to (0.375, -0.25, -0.020659)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure absolute translation or position of the part"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "1d0196d186b773d31a4a8626f698814b7f013f3d4528b02559820c4da26fee05",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid for the three-step pedestal",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Base level rectangle has dimensions 0.75 units length and 0.5 units width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the dimensions of the base feature of a stepped pedestal"
+    },
+    {
+      "id": 4,
+      "intent": "Second step rectangle has dimensions 0.5 units length (0.75-0.25) and 0.5 units width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the dimensions of the middle step feature"
+    },
+    {
+      "id": 5,
+      "intent": "Third step rectangle has dimensions 0.25 units length (0.75-0.25*2) and 0.5 units width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Extrude the profile by 0.25 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.25,
+      "reason": "The height (z) to base length (x=1.0) ratio is 0.25/1.0=0.25"
+    },
+    {
+      "id": 7,
+      "intent": "Translate the object to (0.375, -0.25, -0.020659)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure absolute translation or position of the part"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate must have overall dimensions of length 1.5 units, width 1.37143 units, and height 0.078171 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.37143,
+      0.078171
+    ],
+    "measured": [
+      1.5000002000000003,
+      1.3714302000000003,
+      0.07817120000000034
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The slotted groove must be a slot 0.085714 units wide, spanning the full height (0.078171 units) of the plate, and positioned starting 0.685714 units from the left edge.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for measuring the precise position, width, and height of a rectangular slot/groove relative to the part's edges."
+  }
+]

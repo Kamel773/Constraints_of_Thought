@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular base with the specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.75 \u2227 height == 0.00195"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the smaller rectangle with its specified dimensions.",
+      "constraint": "length == 0.281257 \u2227 width == 0.0625 \u2227 height == 0.00195"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the smaller rectangle so that its left edge is flush with the right edge of the base rectangle.",
+      "constraint": "left(small_rectangle) == right(base_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the bottom edge of the smaller rectangle halfway up the height of the base rectangle, so it starts at the midpoint of the right edge.",
+      "constraint": "bottom(small_rectangle) == center_y(base_rectangle) - (width_small_rectangle/2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure both rectangles are coplanar and share the same top surface.",
+      "constraint": "top(base_rectangle) == top(small_rectangle)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Fuse the two rectangles into a single solid object.",
+      "constraint": "solid == union(base_rectangle, small_rectangle)"
+    }
+  ]
+}

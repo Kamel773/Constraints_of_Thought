@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a square with dimensions 1.5 units by 1.5 units extruded to 0.023438 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.046876
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001,
+      0.04687620000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a top square reduced by a margin of 0.05625 units on each side (i.e., 1.3875 x 1.3875 units)",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.3875,
+      1.3875
+    ],
+    "measured": [
+      1.3875002,
+      1.3875002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Both squares are extruded by 0.023438 units (the step height of the top feature)",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.023438,
+    "measured": 0.023438,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

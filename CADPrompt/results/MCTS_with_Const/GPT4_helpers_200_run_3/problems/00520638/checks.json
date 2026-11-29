@@ -1,0 +1,214 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part after all operations.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base box has a length of 1.10769 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.10769,
+      "reason": "No helper measures individual block length after further features are added."
+    },
+    {
+      "id": 4,
+      "intent": "The base box has a width of 0.474725 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.474725,
+      "reason": "No helper measures individual block width after further features are added."
+    },
+    {
+      "id": 5,
+      "intent": "The base box has a height of 0.18989 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.18989,
+      "reason": "No helper measures individual block height after further features are added."
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder on top has a diameter of approximately half the base length.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.10769,
+      "reason": "The cylinder's diameter is specified as half the base length (0.553845), but no specific helper to verify its position or protrusion."
+    },
+    {
+      "id": 7,
+      "intent": "The cylinder on top has a height equal to the base width.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.474725
+    },
+    {
+      "id": 8,
+      "intent": "The connector box on top of the cylinder has the same diameter as the cylinder and half the height of the cylinder.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.553845,
+        0.553845
+      ]
+    },
+    {
+      "id": 9,
+      "intent": "The connector box is centrally aligned on top of the cylinder.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for alignment between two features."
+    },
+    {
+      "id": 10,
+      "intent": "The inner cylinder subtracted has a diameter of 0.194358 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.194358
+    },
+    {
+      "id": 11,
+      "intent": "The inner box subtracted has dimensions equal to the inner cylinder diameter and cuts through the center of the cylinder and connector.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.194358,
+      "reason": "No helper for verifying subtractive feature shape or position beyond holes."
+    },
+    {
+      "id": 12,
+      "intent": "The arm is shaped as a polyline defined by given points and extruded along the width of the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for complex extruded polyline or for checking path-based features."
+    },
+    {
+      "id": 13,
+      "intent": "The whole assembly is rotated and translated to align and position it as required.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for overall part orientation or specific positioning."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0093f6f398a9c211ce7ecde1bc0d98fbb81f4f01211a6faa24ebe3e411f54fc7",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part after all operations.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base box has a length of 1.10769 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.10769,
+      "reason": "No helper measures individual block length after further features are added."
+    },
+    {
+      "id": 4,
+      "intent": "The base box has a width of 0.474725 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.474725,
+      "reason": "No helper measures individual block width after further features are added."
+    },
+    {
+      "id": 5,
+      "intent": "The base box has a height of 0.18989 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.18989,
+      "reason": "No helper measures individual block height after further features are added."
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder on top has a diameter of approximately half the base length.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.10769,
+      "reason": "The cylinder's diameter is specified as half the base length (0.553845), but no specific helper to verify its position or protrusion."
+    },
+    {
+      "id": 7,
+      "intent": "The cylinder on top has a height equal to the base width.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.474725
+    },
+    {
+      "id": 8,
+      "intent": "The connector box on top of the cylinder has the same diameter as the cylinder and half the height of the cylinder.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.553845,
+        0.553845
+      ]
+    },
+    {
+      "id": 9,
+      "intent": "The connector box is centrally aligned on top of the cylinder.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for alignment between two features."
+    },
+    {
+      "id": 10,
+      "intent": "The inner cylinder subtracted has a diameter of 0.194358 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.194358
+    },
+    {
+      "id": 11,
+      "intent": "The inner box subtracted has dimensions equal to the inner cylinder diameter and cuts through the center of the cylinder and connector.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.194358,
+      "reason": "No helper for verifying subtractive feature shape or position beyond holes."
+    },
+    {
+      "id": 12,
+      "intent": "The arm is shaped as a polyline defined by given points and extruded along the width of the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for complex extruded polyline or for checking path-based features."
+    },
+    {
+      "id": 13,
+      "intent": "The whole assembly is rotated and translated to align and position it as required.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for overall part orientation or specific positioning."
+    }
+  ],
+  "lint_rejections": []
+}

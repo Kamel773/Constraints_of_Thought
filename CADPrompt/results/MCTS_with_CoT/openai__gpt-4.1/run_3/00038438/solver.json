@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Rhombus parameters\nlength = 0.375  # distance between opposite vertices (major axis)\nwidth = 0.11438  # distance between other pair of opposite vertices (minor axis)\nheight = 0.75  # extrusion height\n\n# Calculate rhombus vertices centered at origin\nl2 = length / 2\nw2 = width / 2\nvertices = [\n    (0, l2),      # Top vertex\n    (w2, 0),      # Right vertex\n    (0, -l2),     # Bottom vertex\n    (-w2, 0)      # Left vertex\n]\n\nresult = (\n    cq.Workplane(\"XY\")\n    .polyline(vertices + [vertices[0]])\n    .close()\n    .extrude(height)\n)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

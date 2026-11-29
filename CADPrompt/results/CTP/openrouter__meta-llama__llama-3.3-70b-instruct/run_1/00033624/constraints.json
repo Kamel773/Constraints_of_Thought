@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with a length of 0.21429 units, a width of 0.75 units, and a height of 0.21429 units, and extrude it, then create two cylindrical holes with a diameter of 0.05371 units",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "hole_depth",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 0.21429",
+    "width = 0.75",
+    "height = 0.21429",
+    "diameter = 0.05371",
+    "hole_depth = height",
+    "padding = 0.048699",
+    "cylindrical holes are centered at (length/2 - padding, width/2, height/2) and (length/2 + padding, width/2, height/2)",
+    "radius = diameter/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the trapezium for the sketch: base, top, and height as specified.",
+      "constraint": "base_length == 0.3 \u2227 top_length == 0.225 \u2227 trapezium_height == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center the trapezium sketch on the XY plane so its centroid is at (0,0).",
+      "constraint": "centroid(trapezium) == (0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Orient the trapezium sketch so that the base is parallel to the X axis and at the bottom.",
+      "constraint": "base_edge_of_trapezium \u27c2 Y_axis \u2227 base_edge_at_y == -trapezium_height/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the centered and oriented trapezium sketch along the Z axis to create a prism of the specified length.",
+      "constraint": "extrude_direction == Z_axis \u2227 extrusion_distance == 0.75"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the 'cylinder_height' check as the extrusion height is correctly set to 0.271665 units in the original code.
+result = (cq.Workplane('XY').polygon(8, 1.00328).extrude(0.271665).rotateAboutCenter((0, 0, 1), 22.4).rotateAboutCenter((1, 0, 0), -90).translate((-0.176576, 0, 0.286546))); result.val().exportStl("MCTS_with_Const.stl")

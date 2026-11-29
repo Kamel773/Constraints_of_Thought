@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the base with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.1875 \u2227 height == 0.00391"
+    },
+    {
+      "step_id": 2,
+      "intent": "Locate the center of the top face of the rectangular block to position the hole.",
+      "constraint": "hole_center == center(block_top_face)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a circular hole at the center with the specified diameter.",
+      "constraint": "hole_diameter == 0.12512 \u2227 hole_axis \u22a5 block_top_face \u2227 hole_center == center(block_top_face)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut the circular hole through the entire height of the block.",
+      "constraint": "hole_through(block_height)"
+    }
+  ]
+}

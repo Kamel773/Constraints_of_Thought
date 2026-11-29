@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base hexagon with specified side length and extrude to its height.",
+      "constraint": "polygon(sides=6, side_length=1.15342) \u2227 extrude(height=0.249723)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second, smaller hexagon on top of the first, rotated so its vertices do not align with the base hexagon.",
+      "constraint": "polygon(sides=6, side_length=0.865066) \u2227 rotate(angle=10\u00b0, axis='Z') \u2227 place(on_top_of=step_1) \u2227 extrude(height=0.199778)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a third, even smaller hexagon on top of the second, with a distinct rotational offset from both previous hexagons.",
+      "constraint": "polygon(sides=6, side_length=0.576711) \u2227 rotate(angle=25\u00b0, axis='Z') \u2227 place(on_top_of=step_2) \u2227 extrude(height=0.099889)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a triangle on top of the third hexagon, with effective radius 0.228054 units, and a unique rotation so its vertices do not align with any hexagon vertices below.",
+      "constraint": "polygon(sides=3, circumscribed_radius=0.228054) \u2227 rotate(angle=18\u00b0, axis='Z') \u2227 place(on_top_of=step_3) \u2227 extrude(height=0.079911)"
+    }
+  ]
+}

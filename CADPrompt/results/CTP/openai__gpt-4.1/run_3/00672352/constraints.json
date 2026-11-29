@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 0.75, width 0.375, and height 0.015611, featuring a through hole of diameter 0.09375 in the top right corner, offset 0.015625 from the top and right edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.375",
+    "height = 0.015611",
+    "hole_diameter = 0.09375",
+    "hole_offset = 0.015625",
+    "rectangular base profile is centered at the origin in the XY plane",
+    "solid is extruded in the positive Z direction by height",
+    "hole center is located at (length/2 - hole_offset, width/2 - hole_offset) in the XY plane",
+    "hole axis is parallel to the Z axis",
+    "hole passes completely through the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

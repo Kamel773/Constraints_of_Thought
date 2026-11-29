@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch rectangle on XY plane with corners at (0,0), (0.875,0), (0.875,0.15), (0,0.15); 2. Apply fillet of radius 0.25 to corners at (0,0) and (0.875,0); 3. Extrude sketch along Z by 1.5; 4. On face at z=0, position two holes at (hole_offset, hole_offset) and (0.875 - hole_offset, hole_offset) where hole_offset = -0.639071; 5. Drill two holes of diameter 0.3 (radius 0.15) through the entire height (1.5) normal to the z=0 face.",
+  "final_answer": "import cadquery as cq; length=0.875; width=0.15; height=1.5; fillet_radius=0.25; hole_diameter=0.3; hole_radius=hole_diameter/2; hole_offset=-0.639071; result=cq.Workplane('XY').rect(length,width).vertices(lambda v: (v.X==0 and v.Y==0) or (v.X==length and v.Y==0)).fillet(fillet_radius).extrude(height).faces('>Z or <Z').end().faces('<Z').workplane().pushPoints([(hole_offset,hole_offset),(length-hole_offset,hole_offset)]).hole(hole_diameter); result.val().exportStl('CTP.stl')"
+}

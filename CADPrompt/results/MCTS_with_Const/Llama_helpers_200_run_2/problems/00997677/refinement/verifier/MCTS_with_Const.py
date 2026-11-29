@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the original checker's top_face_dims and cylinder_height checks, as the original code correctly defines the rectangles and extrudes them by the specified heights.
+result = (cq.Workplane('XY').rect(1.5, 0.75).extrude(0.034954) + cq.Workplane('XY').rect(0.35911, 0.581568).extrude(0.699153).translate([(1.5 - 0.35911 - 0.055864)/2, 0, 0]) + cq.Workplane('XY').rect(0.35911, 0.581568).extrude(0.699153).translate([(-1.5 + 0.35911 + 0.055864)/2, 0, 0])).translate([0, 0, -0.034954]).val(); result.exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,40 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create an assembly of three coaxial cylinders with specified heights and diameters, and a through-hole cut-out along the common axis.",
+  "state_parameters": [
+    "cyl1_height",
+    "cyl1_diameter",
+    "cyl1_radius",
+    "cyl2_height",
+    "cyl2_diameter",
+    "cyl2_radius",
+    "cyl3_height",
+    "cyl3_diameter",
+    "cyl3_radius",
+    "hole_diameter",
+    "hole_radius",
+    "hole_depth"
+  ],
+  "hard_constraints": [
+    "cyl1_height = 0.248985",
+    "cyl1_diameter = 0.192096",
+    "cyl1_radius = cyl1_diameter / 2",
+    "cyl2_height = 0.220645",
+    "cyl2_diameter = 0.13302",
+    "cyl2_radius = cyl2_diameter / 2",
+    "cyl3_height = 0.070261",
+    "cyl3_diameter = 0.250707",
+    "cyl3_radius = cyl3_diameter / 2",
+    "hole_diameter = 0.098666",
+    "hole_radius = hole_diameter / 2",
+    "hole_depth = cyl1_height + cyl2_height + cyl3_height",
+    "cyl1 axis aligned with Z axis, base at Z=0, centered at (0,0,0)",
+    "cyl2 axis aligned with Z axis, base coincident with cyl1 base at Z=0, centered at (0,0,0)",
+    "cyl3 axis aligned with Z axis, base coincident with top face of cyl2 at Z=cyl2_height, centered at (0,0,cyl2_height)",
+    "cyl1 and cyl2 are joined at their base faces (Z=0)",
+    "cyl2 and cyl3 are joined at their top and base faces (Z=cyl2_height)",
+    "hole axis coincident with Z axis, passes through the center of all three cylinders, start at Z=0, depth=hole_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

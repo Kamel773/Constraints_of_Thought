@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular plate as the base solid with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.017559 \u2227 height == 0.546823"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the diameter for the circular holes.",
+      "constraint": "hole_diameter == 0.301003"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first hole near the top left corner, ensuring its center is 0.446488 units from the left edge (X) and 0.050167 units from the top edge (Y).",
+      "constraint": "center(hole1).x == -0.75 + 0.446488 \u2227 center(hole1).y == +0.2734115 - 0.050167"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the centers of all holes along the length (X-axis) of the rectangle.",
+      "constraint": "center(hole2).y == center(hole1).y \u2227 center(hole3).y == center(hole1).y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Place the second and third holes, spacing each apart by the hole diameter plus 0.050167 units along X.",
+      "constraint": "center(hole2).x == center(hole1).x + hole_diameter + 0.050167 \u2227 center(hole3).x == center(hole2).x + hole_diameter + 0.050167"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut the three holes through the plate at the specified positions.",
+      "constraint": "cut(cylinder(hole1, diameter=hole_diameter, height=plate_thickness), through_all) \u2227 cut(cylinder(hole2, diameter=hole_diameter, height=plate_thickness), through_all) \u2227 cut(cylinder(hole3, diameter=hole_diameter, height=plate_thickness), through_all)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the entire part 180 degrees about the Z-axis for final orientation.",
+      "constraint": "rotate(object, axis=Z, angle=180\u00b0)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define len=1.5, wid=0.52105, hgt=0.15789, offset=0.067116; Compute d=(len/2)+2*offset=1.701232, r=d/2=0.850616; Create a rectangular prism box of size (len, wid, hgt), centered at the origin; On the left long face (x=-len/2), sketch a semi-circle of radius r centered at (x=-len/2, y=0, z=0), with the flat side aligned vertically in the height direction; Extrude the semi-circular profile along the width axis by wid, fully through the prism, to create a semi-cylindrical slot; Cut the extruded semi-cylinder from the original prism.",
+  "final_answer": "import cadquery as cq; len=1.5; wid=0.52105; hgt=0.15789; offset=0.067116; d=(len/2)+2*offset; r=d/2; result = cq.Workplane('XY').box(len,wid,hgt,center=True).cut(cq.Workplane('YZ').center(-len/2,0).moveTo(0,0).radiusArc((r,0),r).lineTo(-r,0).close().extrude(wid, both=True)); result.val().exportStl('CTP.stl')"
+}

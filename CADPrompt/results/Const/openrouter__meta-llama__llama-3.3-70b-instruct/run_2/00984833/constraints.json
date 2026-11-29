@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of the first rectangle with specified dimensions.",
+      "constraint": "length == 0.475652 \u2227 width == 0.049547"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the first rectangle to the specified height.",
+      "constraint": "height == 0.317101"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of the second rectangle with the same length and a smaller width.",
+      "constraint": "length == 0.475652 \u2227 width == 0.198188"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the second rectangle at the same position as the first rectangle.",
+      "constraint": "aligned(rect2, rect1) \u2227 centered(rect2, rect1)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the second rectangle to the same height as the first rectangle.",
+      "constraint": "height == 0.317101"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the two rectangles to form the final tiered object.",
+      "constraint": "BooleanUnion(rect1, rect2)"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D object is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a rectangle of 0.982759 x 0.124138 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.982759,
+        0.124138
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Cut out two rectangles from the bottom left and right corners, each 0.444828 in length and 0.124138 in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying two specifically sized rectangular cutouts at the corners"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the sketch by 0.827586 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.827586
+    },
+    {
+      "id": 6,
+      "intent": "Translate the final object to center it in width and adjust its height by 0.077586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying translation or centering of the object"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "804b03f22cc78c3fa96069d7df41df3bbb008fd5d8ecc168f896614c504b3b15",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D object is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a rectangle of 0.982759 x 0.124138 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.982759,
+        0.124138
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Cut out two rectangles from the bottom left and right corners, each 0.444828 in length and 0.124138 in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying two specifically sized rectangular cutouts at the corners"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the sketch by 0.827586 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.827586
+    },
+    {
+      "id": 6,
+      "intent": "Translate the final object to center it in width and adjust its height by 0.077586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying translation or centering of the object"
+    }
+  ],
+  "lint_rejections": []
+}

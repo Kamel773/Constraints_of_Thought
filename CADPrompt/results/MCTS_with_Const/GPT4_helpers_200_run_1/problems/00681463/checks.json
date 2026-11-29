@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single rectangular solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD body.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has dimensions: length 1.5, width 0.004152, height 0.720946 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.004152,
+        0.720946
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Edges along the length are filleted with radius about 0.077855 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.077855,
+      "reason": "No helper is available to check the fillet radius of specific edges; none of the helpers measure edge fillet radius."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0b2428656a68f63f1c53136166f2d36fb9e8834b60762f9dfd9e4dae995eacf6",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single rectangular solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD body.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has dimensions: length 1.5, width 0.004152, height 0.720946 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.004152,
+        0.720946
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Edges along the length are filleted with radius about 0.077855 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.077855,
+      "reason": "No helper is available to check the fillet radius of specific edges; none of the helpers measure edge fillet radius."
+    }
+  ],
+  "lint_rejections": []
+}

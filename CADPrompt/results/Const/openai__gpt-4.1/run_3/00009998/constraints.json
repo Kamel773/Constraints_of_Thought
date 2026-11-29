@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an extruded rectangular base matching the specified proportions.",
+      "constraint": "length == 0.333333 \u2227 width == 0.066667 \u2227 height == 0.083333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the base plate so that its bottom face is at z == 0 for easy alignment.",
+      "constraint": "base_bottom_z == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder with a radius equal to one third of the rectangle's width, as specified.",
+      "constraint": "cylinder_radius == width / 3 \u2227 cylinder_radius == 0.022222 \u2227 cylinder_height == 0.666667"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place the cylinder vertically so that its base aligns with the top surface of the rectangle, protruding upwards.",
+      "constraint": "cylinder_base_z == base_top_z \u2227 cylinder_axis == (0,0,1)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the cylinder near one of the shorter (width) edges of the rectangle, very close but not overlapping, centered along the rectangle's length.",
+      "constraint": "cylinder_center_x == length / 2 \u2227 abs(cylinder_center_y - (width - cylinder_radius)) <= \u03b5 \u2227 \u03b5 \u226a width"
+    }
+  ]
+}

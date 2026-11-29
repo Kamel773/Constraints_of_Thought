@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder as the base solid for the object.",
+      "constraint": "diameter == 1.5 \u2227 height == 0.375"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a small central cylindrical cutout to create a hole through the main cylinder.",
+      "constraint": "cutout_diameter == 0.237219 \u2227 cutout_height >= 0.375"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the axis of the cutout with the axis of the main cylinder to ensure centrality.",
+      "constraint": "center_axis(cutout) == center_axis(main_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the cutout cylinder from the main cylinder to create the final solid with central hole.",
+      "constraint": "final_object == difference(main_cylinder, cutout)"
+    }
+  ]
+}

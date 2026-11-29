@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The pipe has an overall length of 0.06 meters, width of 0.06 meters, and extrusion height of 0.75 meters.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.06,
+        0.06,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The inner pipe walls are offset by 0.0045 meters from the outer walls on all sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly check wall/padding thickness or inner offset for a rectangular pipe."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2416d5c78106580076e63726bd849554fb61a9916b2b875178930a7affa855a8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The pipe has an overall length of 0.06 meters, width of 0.06 meters, and extrusion height of 0.75 meters.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.06,
+        0.06,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The inner pipe walls are offset by 0.0045 meters from the outer walls on all sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly check wall/padding thickness or inner offset for a rectangular pipe."
+    }
+  ],
+  "lint_rejections": []
+}

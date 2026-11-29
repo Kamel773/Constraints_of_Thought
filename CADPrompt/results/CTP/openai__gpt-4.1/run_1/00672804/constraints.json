@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square prism with width 1.5, length 1.5, height 0.1125, and a central through hole of diameter 0.15",
+  "state_parameters": [
+    "width",
+    "length",
+    "height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "width = 1.5",
+    "length = 1.5",
+    "height = 0.1125",
+    "hole_diameter = 0.15",
+    "square profile is centered at the origin on the XY-plane",
+    "square profile side length = width = length",
+    "prism is extruded along positive Z direction by height",
+    "hole is a cylinder with diameter = hole_diameter",
+    "hole axis is along Z and passes through the center of the square",
+    "hole is a through hole (depth = height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

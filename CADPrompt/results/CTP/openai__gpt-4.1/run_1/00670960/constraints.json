@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a thin rectangular plate with dimensions length and width, and attach a slim isosceles trapezium to the center-right of the shorter edge, then extrude the combined profile by thickness.",
+  "state_parameters": [
+    "length",
+    "width",
+    "trapezium_base",
+    "trapezium_side_length",
+    "trapezium_base_angle",
+    "trapezium_offset",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.605769",
+    "thickness = 0.018035",
+    "trapezium_base = 0.375",
+    "trapezium_side_length = 0.028846",
+    "trapezium_base_angle = 45",
+    "trapezium is isosceles with sides of length trapezium_side_length and base angles trapezium_base_angle",
+    "trapezium attached such that its base coincides with the shorter edge (width) of the rectangle",
+    "the center of the trapezium is offset to the right from the center of the rectangle's shorter edge by trapezium_offset > 0 (small positive value, e.g., 0.01)",
+    "the rectangle and trapezium are coplanar in the XY plane, with the rectangle centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

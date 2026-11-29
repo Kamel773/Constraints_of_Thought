@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder as the main body with the specified diameter.",
+      "constraint": "cylinder.diameter == 1.27949 \u2227 cylinder.height == h \u2227 h > 0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a rectangular prism that will be used to cut a slot (empty rectangle) through the cylinder's center.",
+      "constraint": "rectangle.length == 0.787604 \u2227 rectangle.width == 0.506095 \u2227 rectangle.height >= cylinder.height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the rectangular prism so its center coincides with the cylinder's axis.",
+      "constraint": "center(rectangle) == center(cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the rectangle from the cylinder to create the empty slot.",
+      "constraint": "final_object == cylinder - rectangle"
+    }
+  ]
+}

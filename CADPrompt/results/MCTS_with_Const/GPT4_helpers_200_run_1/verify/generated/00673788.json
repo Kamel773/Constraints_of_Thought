@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall size of the part must be 1.5 by 1.5 units in X and Y, and 0.09375 units in Z",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.09375
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001,
+      0.09375020000000023
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A right triangle must be cut from the bottom-right corner with legs 1.125 units along the bottom and 1.3125 units along the right edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly measures the size and precise location of a triangular cutout at a specific corner."
+  }
+]

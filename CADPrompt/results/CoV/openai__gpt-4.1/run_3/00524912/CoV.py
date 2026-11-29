@@ -1,0 +1,1 @@
+import cadquery as cq; door = cq.Workplane('XY').box(0.416808, 0.033235, 0.75, centered=(True, True, False)); hinge = cq.Workplane('YZ').box(0.211685, 0.065736, 0.411987, centered=(True, True, False)); hinge = hinge.translate((0.416808/2 + 0.211685/2, 0, 0.0065309)); result = door.union(hinge); result.val().exportStl('CoV.stl')

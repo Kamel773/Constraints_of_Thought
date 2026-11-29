@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block is 0.5 units long, 0.5 units wide, and 0.633333 units high.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.5,
+        0.5,
+        0.633333
+      ],
+      "reason": "No helper measures the dimensions of a specific block feature; overall_dims applies only when the request gives the total size."
+    },
+    {
+      "id": 4,
+      "intent": "A cylinder on top has a diameter of 0.316667 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.316667
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder on top has a height of 0.116667 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.116667
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder is centered on the top surface of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.316667
+      },
+      "expected": 0.005,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "A cavity is hollowed from the bottom of the rectangle with a length of 0.411666 units, width of 0.411666 units, and depth of 0.533333 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.411666,
+        0.411666,
+        0.533333
+      ],
+      "reason": "No helper measures the dimensions of a rectangular cavity feature."
+    },
+    {
+      "id": 8,
+      "intent": "The bottom of the cavity is recessed 0.05 units above the rectangle's bottom surface.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.05,
+      "reason": "No helper measures the offset or thickness of a specific feature's bottom above the part's base."
+    },
+    {
+      "id": 9,
+      "intent": "The block's base is aligned with the ground plane after translation.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the alignment of a specific face with the ground plane."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6fff61527a27e65623556e705be49bd34dfb2aceea9140fda4cfbc0f6eb23504",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block is 0.5 units long, 0.5 units wide, and 0.633333 units high.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.5,
+        0.5,
+        0.633333
+      ],
+      "reason": "No helper measures the dimensions of a specific block feature; overall_dims applies only when the request gives the total size."
+    },
+    {
+      "id": 4,
+      "intent": "A cylinder on top has a diameter of 0.316667 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.316667
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder on top has a height of 0.116667 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.116667
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder is centered on the top surface of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.316667
+      },
+      "expected": 0.005,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "A cavity is hollowed from the bottom of the rectangle with a length of 0.411666 units, width of 0.411666 units, and depth of 0.533333 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.411666,
+        0.411666,
+        0.533333
+      ],
+      "reason": "No helper measures the dimensions of a rectangular cavity feature."
+    },
+    {
+      "id": 8,
+      "intent": "The bottom of the cavity is recessed 0.05 units above the rectangle's bottom surface.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.05,
+      "reason": "No helper measures the offset or thickness of a specific feature's bottom above the part's base."
+    },
+    {
+      "id": 9,
+      "intent": "The block's base is aligned with the ground plane after translation.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the alignment of a specific face with the ground plane."
+    }
+  ],
+  "lint_rejections": []
+}

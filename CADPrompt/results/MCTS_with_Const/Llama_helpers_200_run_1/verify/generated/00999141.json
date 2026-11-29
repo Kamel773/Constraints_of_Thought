@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "intent": "The plate is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The plate is a valid CAD object.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The bottom edge of the trapezium has a length of 0.628103 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the length of the bottom edge of the trapezium."
+  },
+  {
+    "id": 4,
+    "intent": "The top edge of the trapezium has a length of 0.240157 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.240157,
+      0.722001
+    ],
+    "measured": [
+      0.7220012000000001,
+      0.7389447000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The height of the trapezium is 0.722001 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the height of the trapezium, but we can use the height of the extruded shape instead."
+  },
+  {
+    "id": 6,
+    "intent": "The plate is extruded by 0.011084 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.011084,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The top edge is horizontally centered and shifted slightly to the right by 0.009237 units from the center of the bottom edge.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the offset of the top edge from the center of the bottom edge."
+  },
+  {
+    "id": 8,
+    "intent": "The extruded shape is translated slightly to the left by 0.018474 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the translation of the extruded shape."
+  }
+]

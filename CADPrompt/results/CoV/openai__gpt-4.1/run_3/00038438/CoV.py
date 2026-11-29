@@ -1,0 +1,1 @@
+import cadquery as cq; rhombus_pts = [(-0.375/2,0),(0,0.11438/2),(0.375/2,0),(0,-0.11438/2)]; result = cq.Workplane('XY').polyline(rhombus_pts).close().extrude(0.75); result.val().exportStl('CoV.stl')

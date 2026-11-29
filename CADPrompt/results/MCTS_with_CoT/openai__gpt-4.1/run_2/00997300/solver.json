@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nresult = (\n    cq.Workplane(\"XY\")\n    .circle(1.5 / 2).extrude(0.375)\n    .faces(\"<Z\").workplane(centerOption=\"CenterOfMass\")\n    .hole(0.1875)\n    .faces(\"<Z\").workplane(centerOption=\"CenterOfMass\")\n    .polarArray(0.24375, 0, 360, 3)\n    .hole(0.1125)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

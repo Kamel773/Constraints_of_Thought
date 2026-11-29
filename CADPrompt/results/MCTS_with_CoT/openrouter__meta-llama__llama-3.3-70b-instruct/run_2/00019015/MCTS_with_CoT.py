@@ -1,0 +1,1 @@
+import cadquery as cq; cylinder = cq.Workplane('XY').cylinder(0.468766, 0.65929); rect_prism = cq.Workplane('XY').rect(1.5, 0.1875).extrude(0.075); combined = cylinder.union(rect_prism.translate((0, 0, 0.468766))); combined.val().exportStl("MCTS_with_CoT.stl")

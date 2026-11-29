@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 2932,
+  "completion_tokens": 926,
+  "total_tokens": 3858,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "verifier",
+  "baseline_sha256": "d9b34e8353fc8e864e034667890fdb33751cd720713837317a95157c22601893",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "e73ddd518655cef12641763a9ca018cf69af8d487100455e926c6177f931e8e0",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "d9b34e8353fc8e864e034667890fdb33751cd720713837317a95157c22601893"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00997681\\refinement\\verifier\\MCTS_with_Const.py\", line 16, in <module>\n    wire = wire.vertices('((X == 0 and Y == 0) or (X == {0} and Y == 0))'.format(length)).fillet(fillet_radius)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 824, in vertices\n    return self._selectObjects(\"Vertices\", selector, tag)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 776, in _selectObjects\n    return self.newObject(self._filter(toReturn, selector))\n                          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 783, in _filter\n    selectorObj = StringSyntaxSelector(selector)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\selectors.py\", line 881, in __init__\n    parse_result = _expression_grammar.parse_string(selectorString, parse_all=True)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\pyparsing\\core.py\", line 1318, in parse_string\n    raise exc.with_traceback(None)\npyparsing.exceptions.ParseException: Expected ')', found '='  (at char 4), (line:1, col:5)\n"
+}

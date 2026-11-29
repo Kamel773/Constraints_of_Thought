@@ -1,0 +1,158 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular base with specific dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.147638
+      ],
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Cut out a rectangular hollow in the center of the base",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits for measuring the hollow's dimensions and position"
+    },
+    {
+      "id": 3,
+      "intent": "Add a second rectangle on top of the base",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.25274,
+        0.982742
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Add a third rectangle on top of the second rectangle",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.059055,
+        0.11811
+      ],
+      "reason": "This check is for the top face of the third rectangle, but we can't verify its position with the available helpers"
+    },
+    {
+      "id": 5,
+      "intent": "Mirror the third rectangle on the opposite side of the second rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits for measuring the mirroring of the third rectangle"
+    },
+    {
+      "id": 6,
+      "intent": "Translate the entire assembly so that the base is centered vertically at its half height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits for measuring the vertical translation of the assembly"
+    },
+    {
+      "id": 7,
+      "intent": "Verify that the assembly is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "Verify that the assembly is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8d44672a9756127bc6cc52a77c735fe8f067dcab0f35af1f300e8a8860008618",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular base with specific dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.2,
+        0.147638
+      ],
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Cut out a rectangular hollow in the center of the base",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits for measuring the hollow's dimensions and position"
+    },
+    {
+      "id": 3,
+      "intent": "Add a second rectangle on top of the base",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.25274,
+        0.982742
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Add a third rectangle on top of the second rectangle",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.059055,
+        0.11811
+      ],
+      "reason": "This check is for the top face of the third rectangle, but we can't verify its position with the available helpers"
+    },
+    {
+      "id": 5,
+      "intent": "Mirror the third rectangle on the opposite side of the second rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits for measuring the mirroring of the third rectangle"
+    },
+    {
+      "id": 6,
+      "intent": "Translate the entire assembly so that the base is centered vertically at its half height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper fits for measuring the vertical translation of the assembly"
+    },
+    {
+      "id": 7,
+      "intent": "Verify that the assembly is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "Verify that the assembly is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

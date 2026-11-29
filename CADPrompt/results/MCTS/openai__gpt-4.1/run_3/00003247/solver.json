@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch the rectangle on the XY plane, centered on the origin\nlength = 0.3    # along X\nwidth = 0.7     # along Y\nheight = 0.3    # along Z\n\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width, centered=True)\n    .extrude(height)\n)\n\n# The prism is already centered at the origin with its base on the XY plane\n# Export to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

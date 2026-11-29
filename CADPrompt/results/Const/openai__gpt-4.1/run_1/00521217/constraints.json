@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large cylinder as the main body with specified diameter and height.",
+      "constraint": "cylinder1.diameter == 0.059646 \u2227 cylinder1.height == 0.750036"
+    },
+    {
+      "step_id": 2,
+      "intent": "Orient the cylinder so that its base is on the XY plane for further operations.",
+      "constraint": "base(cylinder1) \u2286 XY_plane"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a smaller cylinder with half the diameter and five times the height of the large cylinder.",
+      "constraint": "cylinder2.diameter == cylinder1.diameter / 2 \u2227 cylinder2.height == 5 * cylinder1.height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the smaller cylinder concentrically on the bottom face of the large cylinder.",
+      "constraint": "center_axis(cylinder2) == center_axis(cylinder1) \u2227 base(cylinder2) == bottom_face(cylinder1)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Fuse the two cylinders into a single solid object.",
+      "constraint": "solid == union(cylinder1, cylinder2)"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.5\nwidth = 0.004152\nheight = 0.720946\nfillet_radius = 0.077855\nwp = cq.Workplane('XY')\nbox = wp.rect(length, width).extrude(height)\n# Find the four vertical edges along the length (parallel to Z, at X=+/-length/2)\ndef is_lengthwise_vertical_edge(edge):\n    v = edge.startPoint().sub(edge.endPoint())\n    is_vertical = abs(v.x) < 1e-6 and abs(v.y) < 1e-6 and abs(v.z) > 1e-6\n    spx = edge.startPoint().x\n    return is_vertical and (abs(spx - length/2) < 1e-6 or abs(spx + length/2) < 1e-6)\nlengthwise_vertical_edges = [e for e in box.edges() if is_lengthwise_vertical_edge(e)]\nresult = box.edges(lambda e: e in lengthwise_vertical_edges).fillet(fillet_radius)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

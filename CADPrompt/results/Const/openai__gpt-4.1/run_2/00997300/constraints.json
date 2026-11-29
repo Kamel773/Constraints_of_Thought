@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main solid cylinder to serve as the base body of the object.",
+      "constraint": "cylinder.diameter == 1.5 \u2227 cylinder.height == 0.375"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a central through-hole for the cylinder.",
+      "constraint": "hole1.diameter == 0.1875 \u2227 hole1.axis == cylinder.axis \u2227 hole1.center == cylinder.center \u2227 hole1.through == True"
+    },
+    {
+      "step_id": 3,
+      "intent": "Arrange three smaller holes in an equilateral triangular pattern around the center, each offset by 0.24375 units from the central axis.",
+      "constraint": "\u2200i\u2208{1,2,3}: hole_i.diameter == 0.1125 \u2227 hole_i.center.distance(cylinder.center) == 0.24375 \u2227 angle_between(hole_i.center, hole_{i+1}.center) == 120\u00b0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut the central and three peripheral triangular holes through the cylinder.",
+      "constraint": "subtract({hole1, hole_1, hole_2, hole_3}, cylinder)"
+    }
+  ]
+}

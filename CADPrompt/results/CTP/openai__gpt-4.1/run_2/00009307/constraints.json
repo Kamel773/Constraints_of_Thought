@@ -1,0 +1,27 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a simple desk consisting of a tabletop and two legs with specified dimensions and positions.",
+  "state_parameters": [
+    "table_length",
+    "table_width",
+    "table_height",
+    "leg_length",
+    "leg_width",
+    "leg_height"
+  ],
+  "hard_constraints": [
+    "table_length = 1.5",
+    "table_width = 0.32143",
+    "table_height = 0.064286",
+    "leg_length = 0.064286",
+    "leg_width = 0.32143",
+    "leg_height = 0.47129",
+    "tabletop is a box with dimensions table_length x table_width x table_height, positioned so its bottom face is at z = leg_height",
+    "left_leg is a box with dimensions leg_length x leg_width x leg_height, positioned so its bottom face is at z = 0 and its center along x is at x = table_length/3 - table_length/2",
+    "right_leg is a box with dimensions leg_length x leg_width x leg_height, positioned so its bottom face is at z = 0 and its center along x is at x = table_length/2 - table_length/3",
+    "all parts are aligned along the y-axis so that the legs and tabletop have the same y-center",
+    "all parts share the same width (along y), equal to table_width"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

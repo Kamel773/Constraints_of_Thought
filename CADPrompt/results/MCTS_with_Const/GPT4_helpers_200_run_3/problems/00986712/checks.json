@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangle sketch with a length of 0.875 units and a width of 0.15 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.875,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the sketch to a height of 1.5 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 5,
+      "intent": "Create two small, evenly-spaced circular holes with a diameter of 0.3 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole should have a diameter of 0.3 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.3
+    },
+    {
+      "id": 7,
+      "intent": "The holes must be through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "Round two corners of the same long edge of the rectangle with a fillet radius of 0.25 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the fillet radius or which corners are filleted."
+    },
+    {
+      "id": 9,
+      "intent": "The holes are positioned close to the rounded corners and are offset by -0.639071 units from the length and height edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures custom placement or padding/offset of hole positions relative to corners."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca633543bbd52fedc1ed805223f4db4403a4d6e84a5c7500bee214f60e6b820b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangle sketch with a length of 0.875 units and a width of 0.15 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.875,
+        0.15
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the sketch to a height of 1.5 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 5,
+      "intent": "Create two small, evenly-spaced circular holes with a diameter of 0.3 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole should have a diameter of 0.3 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.3
+    },
+    {
+      "id": 7,
+      "intent": "The holes must be through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "Round two corners of the same long edge of the rectangle with a fillet radius of 0.25 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the fillet radius or which corners are filleted."
+    },
+    {
+      "id": 9,
+      "intent": "The holes are positioned close to the rounded corners and are offset by -0.639071 units from the length and height edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures custom placement or padding/offset of hole positions relative to corners."
+    }
+  ],
+  "lint_rejections": []
+}

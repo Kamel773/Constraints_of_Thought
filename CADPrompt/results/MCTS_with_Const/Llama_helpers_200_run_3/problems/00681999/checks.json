@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Check the top face dimensions of the large rectangle",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Check the depth of the final 3D object",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Check the size of the square cutout",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "cutout"
+        },
+        "expected": [
+          0.25,
+          0.25
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "7f238f8156439a16d87741a547f8eb70be2915adb782d2d93f4fb7e83a572c57",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Check the top face dimensions of the large rectangle",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Check the depth of the final 3D object",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

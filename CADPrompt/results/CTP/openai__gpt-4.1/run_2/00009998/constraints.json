@@ -1,0 +1,28 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular solid and attach a protruding cylinder on one side near the edge.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "cyl_radius",
+    "cyl_height",
+    "cyl_offset_x",
+    "cyl_offset_y"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.333333",
+    "rect_width = 0.066667",
+    "rect_height = 0.083333",
+    "rect_length = 5 * rect_width",
+    "cyl_radius = 0.022222",
+    "cyl_radius = rect_width / 3",
+    "cyl_height = 0.666667",
+    "cylinder axis is perpendicular to rectangle top face",
+    "cylinder base is tangent to or offset by a negligible distance from one long edge of the rectangle (x = -rect_length/2 + cyl_radius)",
+    "cylinder base center y-position = 0 (centered along width)",
+    "cylinder base is coincident with the top surface of the rectangle (z = rect_height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

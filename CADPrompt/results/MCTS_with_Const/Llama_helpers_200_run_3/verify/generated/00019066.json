@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The length of the rectangle is 0.345 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "The request describes the dimensions of the rectangle, but there is no helper for the length of a rectangle. The top_face_dims helper only returns the dimensions of the top face, which may not be the same as the rectangle's dimensions."
+  },
+  {
+    "id": 4,
+    "intent": "The width of the rectangle is 0.0024 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "The request describes the dimensions of the rectangle, but there is no helper for the width of a rectangle. The top_face_dims helper only returns the dimensions of the top face, which may not be the same as the rectangle's dimensions."
+  },
+  {
+    "id": 5,
+    "intent": "The length of the rectangle is approximately 1.5 times the width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to check the ratio of the length to the width of the rectangle. The aspect_ratio helper can be used to check the ratio of two dimensions, but it requires the dimensions to be specified in the request, and the request only implies the ratio."
+  },
+  {
+    "id": 6,
+    "intent": "The rod has dimensions 0.00375 units by 0.75 units by 0.0075 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to check the dimensions of the rod. The top_face_dims helper only returns the dimensions of the top face, which may not be the same as the rod's dimensions."
+  },
+  {
+    "id": 7,
+    "intent": "The height of the rod is 3 times the length of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to check the ratio of the height of the rod to the length of the rectangle. The aspect_ratio helper can be used to check the ratio of two dimensions, but it requires the dimensions to be specified in the request, and the request only implies the ratio."
+  },
+  {
+    "id": 8,
+    "intent": "The height of the rod is 0.0075 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.0075,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

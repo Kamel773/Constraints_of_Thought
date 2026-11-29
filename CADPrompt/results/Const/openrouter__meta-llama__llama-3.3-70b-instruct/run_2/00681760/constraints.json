@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.525 \u2227 width == 0.75 \u2227 height == 0.1125"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define an isosceles trapezium sketch with specified base lengths and height.",
+      "constraint": "longer_base == 0.525 \u2227 shorter_base == 0.3 \u2227 trapezium_height == 0.1125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Attach the smaller base of the trapezium to one of the longer edges of the rectangle.",
+      "constraint": "aligned(trapezium, rectangle) \u2227 attached(trapezium_smaller_base, rectangle_longer_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined sketch of the rectangle and trapezium by the width of the rectangle.",
+      "constraint": "extrusion_depth == 0.75"
+    },
+    {
+      "step_id": 5,
+      "intent": "Adjust the position of the trapezium to ensure proper alignment and centering.",
+      "constraint": "centered(trapezium, rectangle) \u2227 oriented(trapezium, rectangle)"
+    }
+  ]
+}

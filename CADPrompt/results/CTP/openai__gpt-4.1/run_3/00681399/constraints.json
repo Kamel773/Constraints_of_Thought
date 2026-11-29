@@ -1,0 +1,40 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow pipe protruding from the center of a rectangular block, with precise block, hole, annulus, and pipe dimensions, then translate the assembly.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "hole_diameter",
+    "hole_radius",
+    "pipe_inner_diameter",
+    "pipe_inner_radius",
+    "pipe_outer_diameter",
+    "pipe_outer_radius",
+    "pipe_height",
+    "translation_x",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "block_length = 0.990099",
+    "block_width = 0.415842",
+    "block_height = 0.990099",
+    "hole_diameter = 0.471867",
+    "hole_radius = hole_diameter / 2",
+    "pipe_inner_diameter = hole_diameter",
+    "pipe_inner_radius = pipe_inner_diameter / 2",
+    "pipe_outer_diameter = 0.517113",
+    "pipe_outer_radius = pipe_outer_diameter / 2",
+    "pipe_height = 0.334158",
+    "block is a rectangular prism with given dimensions, centered at the origin before translation",
+    "circular hole is centered on the top face of the block",
+    "hole passes completely through the block (negative extrusion of at least block_height)",
+    "annulus is sketched on the top face, inner radius = hole_radius, outer radius = pipe_outer_radius",
+    "annulus is concentric with the hole",
+    "annulus is extruded upwards by pipe_height to form the hollow pipe",
+    "final assembly is translated by (translation_x = 0, translation_y = -0.207921, translation_z = 0.025308)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

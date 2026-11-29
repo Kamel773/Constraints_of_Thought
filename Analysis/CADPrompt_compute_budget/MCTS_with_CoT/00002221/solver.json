@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Dimensions\nlength = 0.0625\nwidth = 0.75\nheight = 0.0034\n# First rectangle (floor)\nfloor = cq.Workplane('XY').rect(length, width).extrude(height)\n# Second rectangle (wall), to be placed perpendicular and flush at the long edge\n# Place its bottom edge at the rightmost long edge of the first rectangle, and rotate 90 deg around X\nwall = (\n    cq.Workplane('XY')\n    .rect(length, width)\n    .extrude(height)\n    .rotate((0, 0, 0), (1, 0, 0), 90)\n    .translate((0, width/2 + height/2, height/2))\n)\n# The first rectangle is at Z=0, centered; the wall is now at X=0, Y=+width/2+height/2, and runs vertically.\n# Union them\ntag = floor.union(wall)\ntag.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

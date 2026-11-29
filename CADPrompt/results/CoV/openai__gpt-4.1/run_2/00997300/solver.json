@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the main solid by drawing a circle with diameter 1.5 units on the XY plane and extruding it upwards by 0.375 units. Step 2: Add a central hole by cutting a cylinder with diameter 0.1875 units through the center of the main solid along the Z axis. Step 3: Arrange three equally spaced smaller holes (diameter 0.1125 units) in a triangular formation around the center by positioning them on a circle of radius 0.24375 units centered at the origin, and cut these holes through the entire thickness of the solid along the Z axis.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.5/2).extrude(0.375).faces('>Z').workplane().hole(0.1875).pushPoints([(0.24375,0),(0.24375*-0.5,0.24375*0.8660254),(0.24375*-0.5,0.24375*-0.8660254)]).hole(0.1125); result.val().exportStl('CoV.stl')"
+}

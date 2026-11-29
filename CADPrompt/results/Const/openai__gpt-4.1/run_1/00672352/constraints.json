@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle in the XY plane to form the base profile.",
+      "constraint": "length == 0.75 \u2227 width == 0.375"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to create a 3D plate of specified thickness.",
+      "constraint": "height == 0.015611"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the center position of the circular hole with respect to the top right corner, offset by padding values.",
+      "constraint": "hole_center.x == (0.75/2 - 0.015625 - 0.09375/2) \u2227 hole_center.y == (0.375/2 - 0.015625 - 0.09375/2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a through hole of specified diameter at the calculated center position.",
+      "constraint": "hole_diameter == 0.09375 \u2227 hole_axis == plate_normal \u2227 hole_through == True"
+    }
+  ]
+}

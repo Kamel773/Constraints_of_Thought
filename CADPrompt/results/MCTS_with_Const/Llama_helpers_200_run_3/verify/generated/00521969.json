@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid CAD model",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face has a length of 0.74999 units and a width of 0.73843 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.74999,
+      0.73843
+    ],
+    "measured": [
+      0.6624302000000002,
+      0.6739902000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The part has a height of 0.11078 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.11078,
+    "measured": [
+      0.03480308977908862,
+      0.03802308977908857,
+      0.03802308977908857,
+      0.034803089779088595,
+      0.03802308977908857,
+      0.03802308977908857,
+      0.034803089779088595,
+      0.03802308977908857,
+      0.03802308977908857,
+      0.03802308977908857,
+      0.03802308977908857,
+      0.034803089779088595
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The edges have a fillet of 0.038 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure fillet radius directly"
+  }
+]

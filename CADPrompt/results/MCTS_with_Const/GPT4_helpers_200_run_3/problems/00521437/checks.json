@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The original extruded rectangle must have overall dimensions of approximately 0.03547 units in length, 1.27689 units in width, and 0.14188 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two symmetric rectangular holes of 0.03547 x 0.5677508 units must be present on the plate.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 2,
+      "reason": "No helper exists for counting or measuring rectangular holes on a flat face."
+    },
+    {
+      "id": 5,
+      "intent": "The two holes must be separated by a padding of approximately 0.047292 units, not touching each other or the edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.047292,
+      "reason": "No helper exists for measuring rectangular hole-to-hole or hole-to-edge spacing."
+    },
+    {
+      "id": 6,
+      "intent": "The part should be translated so that it is centered with an offset of 0.111555 units in the y-direction and centered in z.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.111555,
+      "reason": "No helper exists for verifying net translation or center offset of the solid."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4435b06aa52c9904644d0904a01e73ed44d874674b14f2311efd145abfa91c01",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The original extruded rectangle must have overall dimensions of approximately 0.03547 units in length, 1.27689 units in width, and 0.14188 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two symmetric rectangular holes of 0.03547 x 0.5677508 units must be present on the plate.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 2,
+      "reason": "No helper exists for counting or measuring rectangular holes on a flat face."
+    },
+    {
+      "id": 5,
+      "intent": "The two holes must be separated by a padding of approximately 0.047292 units, not touching each other or the edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.047292,
+      "reason": "No helper exists for measuring rectangular hole-to-hole or hole-to-edge spacing."
+    },
+    {
+      "id": 6,
+      "intent": "The part should be translated so that it is centered with an offset of 0.111555 units in the y-direction and centered in z.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.111555,
+      "reason": "No helper exists for verifying net translation or center offset of the solid."
+    }
+  ],
+  "lint_rejections": []
+}

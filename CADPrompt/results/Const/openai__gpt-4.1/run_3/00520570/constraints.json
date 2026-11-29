@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the bottom base edge of the isosceles trapezoid to set the lower width.",
+      "constraint": "bottom_base.length == 0.767871"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the top base edge of the trapezoid to set the upper width.",
+      "constraint": "top_base.length == 1.04978"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the vertical height (distance between bases) of the trapezoid.",
+      "constraint": "trapezoid.height == 0.576632"
+    },
+    {
+      "step_id": 4,
+      "intent": "Constrain the non-parallel sides to be equal in length for isosceles property.",
+      "constraint": "side_left.length == side_right.length"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the trapezoidal face to give the 3D object its specified length.",
+      "constraint": "extrusion.depth == 0.012814"
+    },
+    {
+      "step_id": 6,
+      "intent": "Center the solid at the origin for symmetry.",
+      "constraint": "centroid(trapezoid_solid) == (0,0,0)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Apply rotation to orient the object as required.",
+      "constraint": "rotated(trapezoid_solid, axis, angle)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the object according to any additional adjustment specifications.",
+      "constraint": "translated(trapezoid_solid, translation_vector)"
+    }
+  ]
+}

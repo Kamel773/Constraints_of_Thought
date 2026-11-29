@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "The object must be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid shape",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face after cuts must have a width of 0.093103 units and a length of 0.124138 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.093103,
+      0.124138
+    ],
+    "measured": [
+      0.09310320000000027,
+      0.12413820000000023
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There is a step down from the top face to the lower base of 0.444828 units in length",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.444828,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "The overall height (Z) of the part is 0.827586 units",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.982759,
+      0.124138,
+      0.827586
+    ],
+    "measured": [
+      0.09310320000000027,
+      0.12413820000000023,
+      0.8275862000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The object is translated to be centered in width and adjusted in height by 0.077586 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check translation/positioning relative to the origin"
+  }
+]

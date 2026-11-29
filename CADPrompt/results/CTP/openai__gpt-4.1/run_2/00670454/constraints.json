@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 1.125, width 1.5, height 0.039474, and two through holes of diameter 0.059211 each positioned at the left side, inset 0.108553 from the left edge and 0.098684 from the top and bottom edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_inset_length",
+    "hole_inset_width"
+  ],
+  "hard_constraints": [
+    "length = 1.125",
+    "width = 1.5",
+    "height = 0.039474",
+    "hole_diameter = 0.059211",
+    "hole_radius = hole_diameter / 2",
+    "hole_inset_length = 0.108553",
+    "hole_inset_width = 0.098684",
+    "rectangular profile base is centered at (0,0)",
+    "solid is extruded in the positive z direction from the rectangle's plane",
+    "first hole center at (-(length/2) + hole_inset_length, (width/2) - hole_inset_width) on the rectangle's top-left",
+    "second hole center at (-(length/2) + hole_inset_length, -(width/2) + hole_inset_width) on the rectangle's bottom-left",
+    "both holes are through all (height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; outer_length = 1.5; outer_width = 1.5; inside_padding = 0.17649; extrusion_height = 0.00265; result = (cq.Workplane("XY").rect(outer_length, outer_width).extrude(extrusion_height) - cq.Workplane("XY").rect(outer_length - 2 * inside_padding, outer_width - 2 * inside_padding).extrude(extrusion_height)); result.val().exportStl("MCTS_with_CoT.stl")

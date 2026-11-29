@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.08869 and width 0.870954, Fillet top edges with radius 0.217746, Extrude to height0.108869, Cut centered cylinder of radius0.195965/2 at (0.228625, 0.870954/2 - 0.228625 -0.217746)",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(18869, 0.870954).fillet(0.217746, True, True, False, False).extrude(0.108869).cut(cq.Workplane().circle(0.195965/2).extrude(0.108869, Both).translate((0.228625, 0.870954/2 - 0.228625 - 0.217746, 0))); result.val().exportStl(\"CTP.stl\")"
+}

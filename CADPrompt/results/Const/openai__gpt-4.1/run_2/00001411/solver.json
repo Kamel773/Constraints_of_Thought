@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Define parameters\nradius = 0.014425\nheight = 1.5\n\n# Create a vertically oriented cylinder along the Z axis\nresult = cq.Workplane(\"XY\").circle(radius).extrude(height)\n\n# Export the result as STL\nresult.val().exportStl(\"Const.stl\")"
+}

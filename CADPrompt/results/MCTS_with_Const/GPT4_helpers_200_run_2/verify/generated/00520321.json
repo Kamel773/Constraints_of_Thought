@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a rectangular prism with length 1.23418 units, width 0.617188 units, and height 0.75 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.23418,
+      0.617188,
+      0.75
+    ],
+    "measured": [
+      1.2341802000000002,
+      0.6171882,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create two short cylinders, each with a diameter of 0.380469 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.380469,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each cylinder has a height of 0.140625 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.140625,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Cylinders are spaced apart by a padding of 0.118359 units from the lengthwise edges of the prism",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.118359,
+      0.118359
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the offset of cylindrical features from the lengthwise edges"
+  }
+]

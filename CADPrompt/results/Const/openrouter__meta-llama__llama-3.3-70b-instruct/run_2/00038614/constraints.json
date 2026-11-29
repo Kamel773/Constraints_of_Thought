@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer dimensions of the square-shaped frame.",
+      "constraint": "outer_length == 1.5 \u2227 outer_width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner dimensions based on the given inside padding.",
+      "constraint": "inner_length == outer_length - 2 * 0.17649 \u2227 inner_width == outer_width - 2 * 0.17649"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular base plate with the calculated inner dimensions.",
+      "constraint": "base_width == inner_width \u2227 base_length == inner_length"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the base plate to the specified height to form the frame.",
+      "constraint": "extrusion_height == 0.00265"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the outer frame by adding the padding to the base plate.",
+      "constraint": "frame_width == outer_width \u2227 frame_length == outer_length \u2227 frame_height == extrusion_height"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; \nbase = cq.Workplane('XY').rect(0.75, 0.75).extrude(0.00195); \nsecond_rect = cq.Workplane('XY').rect(0.281257, 0.0625).translate((0.75, 0, 0.000975)); \nresult = base.union(second_rect); \nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

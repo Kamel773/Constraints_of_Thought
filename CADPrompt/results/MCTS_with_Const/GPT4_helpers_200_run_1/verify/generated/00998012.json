@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular base block with length 0.9375, width 1.5, and height 0.375 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.9375,
+      1.5,
+      0.375
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for checking the dimensions of only the base block; overall_dims would include the L-shaped feature."
+  },
+  {
+    "id": 2,
+    "intent": "Add an L-shaped block on top, with arms 0.234375 x 0.328125 units and 0.9375 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.234375,
+      0.328125,
+      0.9375
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for checking the dimensions or presence of an L-shaped feature."
+  },
+  {
+    "id": 3,
+    "intent": "Align the L-shaped feature with one corner of the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for checking alignment or position of a non-circular, non-hole feature."
+  },
+  {
+    "id": 4,
+    "intent": "Translate the structure vertically by half the height of the base block to center it",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.1875,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for checking the part's origin or translation."
+  },
+  {
+    "id": 5,
+    "intent": "Ensure a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

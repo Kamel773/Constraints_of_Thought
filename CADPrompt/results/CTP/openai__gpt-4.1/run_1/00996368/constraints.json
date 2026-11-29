@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a sketch composed of a rectangle and an attached semi-hexagonal section.",
+  "state_parameters": [
+    "rect_width",
+    "rect_height",
+    "hex_length",
+    "hex_max_width",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "rect_width = 0.399631",
+    "rect_height = 0.091591",
+    "rectangle base edge lies on y = 0, from (0,0) to (rect_width,0)",
+    "semi-hexagonal section is attached along the base edge of the rectangle from x = 0 to x = hex_length",
+    "hex_length = (2/3) * rect_width",
+    "semi-hexagonal section projects outward in the negative y direction from the rectangle base",
+    "semi-hexagonal section has a maximum width (apex to base) of hex_max_width = 0.188808",
+    "semi-hexagonal section is a regular hexagon cut in half along its long axis, attached such that its base coincides with the rectangle edge from x = 0 to x = hex_length",
+    "the combined 2D profile (rectangle + semi-hexagonal section) is extruded perpendicular to the sketch plane by extrude_height = 0.133054",
+    "resulting solid is a single contiguous body"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

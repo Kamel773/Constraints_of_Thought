@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define outer rectangle profile dimensions (meters)\nouter_width = 0.06\nouter_length = 0.06\n\n# Step 2: Calculate inner rectangle profile with uniform padding\npadding = 0.0045\ninner_width = outer_width - 2 * padding\ninner_length = outer_length - 2 * padding\n\n# Step 3: Create hollow rectangular cross-section (pipe profile)\n# Start a 2D workplane\npipe_profile = (\n    cq.Workplane(\"XY\")\n    .rect(outer_width, outer_length)\n    .rect(inner_width, inner_length)\n    .cutThruAll()\n)\n\n# Step 4: Extrude to form the pipe body\nextrusion_height = 0.75\npipe = pipe_profile.extrude(extrusion_height)\n\n# Export as STL\npipe.val().exportStl(\"Const.stl\")\n"
+}

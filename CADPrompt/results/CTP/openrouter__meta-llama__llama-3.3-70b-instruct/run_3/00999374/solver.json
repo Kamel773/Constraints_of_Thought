@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch irregular rhombus using points [(-0.215997, -0.071707), (0.283196/2 - 0.086266, -0.571139/2 + 0.128415), (0.283196/2 + 0.154673, 0.571139/2 - 0.103869), (0.283196/3 - 0.094331, 0.571139 - 0.45031)], Extrude to height 0.493701, Create rectangular prism of dimensions 0.1323 by 0.78659 by 0.203642, Rotate prism by -41.7 degrees around Z-axis, Translate prism to position (0.223543, -0.361526, 0.301748), Attach prism to center of one of extruded edges on rhombus",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(-0.215997, -0.071707), (0.283196/2 - 0.086266, -0.571139/2 + 0.128415), (0.283196/2 + 0.154673, 0.571139/2 - 0.103869), (0.283196/3 - 0.094331, 0.571139 - 0.45031)]).close().extrude(0.493701); prism = cq.Workplane('XY').rect(0.1323, 0.78659).extrude(0.203642).rotate((0,0,1), -41.7).translate((0.223543, -0.361526, 0.301748)); result = result.union(prism); result.val().exportStl('CTP.stl')"
+}

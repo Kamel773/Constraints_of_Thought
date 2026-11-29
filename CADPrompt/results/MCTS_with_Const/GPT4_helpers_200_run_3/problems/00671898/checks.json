@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The profile must have a base width of 0.676776 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.676776,
+      "reason": "No helper measures the width of a non-rectangular profile at the base."
+    },
+    {
+      "id": 4,
+      "intent": "The profile must have a height corresponding to the tallest peak at 0.135891 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.135891,
+      "reason": "No helper measures the vertical height of a non-rectangular profile."
+    },
+    {
+      "id": 5,
+      "intent": "The model must be extruded by 0.75 units in depth.",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.676776,
+        0.75,
+        0.135891
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The model must be translated by -0.349931 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": -0.349931,
+      "reason": "No helper checks the absolute translation of the model's position."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a5819d8648d3b47dfc41ead9cacabb43bf09059058f5d70bc495be7f66163a27",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The profile must have a base width of 0.676776 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.676776,
+      "reason": "No helper measures the width of a non-rectangular profile at the base."
+    },
+    {
+      "id": 4,
+      "intent": "The profile must have a height corresponding to the tallest peak at 0.135891 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.135891,
+      "reason": "No helper measures the vertical height of a non-rectangular profile."
+    },
+    {
+      "id": 5,
+      "intent": "The model must be extruded by 0.75 units in depth.",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.676776,
+        0.75,
+        0.135891
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The model must be translated by -0.349931 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": -0.349931,
+      "reason": "No helper checks the absolute translation of the model's position."
+    }
+  ],
+  "lint_rejections": []
+}

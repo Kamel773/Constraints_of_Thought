@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the primary dimensional parameters for the object: height and diameter.",
+      "constraint": "height == 0.75 \u2227 diameter == 0.419231"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate radius from the diameter for use in circle sketches.",
+      "constraint": "radius == diameter / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D sketch consisting of two circles, both with the calculated radius.",
+      "constraint": "\u2200c \u2208 {circle1, circle2}: radius(c) == radius"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the center of the first circle at (-0.09259, -0.022198) in the sketch plane.",
+      "constraint": "center(circle1) == (-0.09259, -0.022198)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the center of the second circle at (0.082574, 0.01872) in the sketch plane.",
+      "constraint": "center(circle2) == (0.082574, 0.01872)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine both circles in the sketch using a union operation to form a single profile.",
+      "constraint": "profile == union(circle1, circle2)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the combined 2D profile along the Z axis to the specified height.",
+      "constraint": "extrude(profile, height)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Position the resulting solid so that the centers of both circles are at Z == height/2.",
+      "constraint": "\u2200c \u2208 {circle1, circle2}: center_z(c) == height/2"
+    }
+  ]
+}

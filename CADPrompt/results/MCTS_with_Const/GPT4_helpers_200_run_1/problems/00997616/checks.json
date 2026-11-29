@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D plate part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base has width approximately 1.30586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.30586,
+      "reason": "No helper exists to directly measure the width of a rectangular feature within a composite shape"
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle base has height approximately 0.616516 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.616516,
+      "reason": "No helper exists to directly measure the height of a rectangular feature within a composite shape"
+    },
+    {
+      "id": 5,
+      "intent": "Isosceles triangle on top extends to make total height approximately 1.25576 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.30586,
+        1.25576,
+        0.023051
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Small triangles cut from bottom corners have base about 0.019678 units and height about 0.101205 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.019678,
+        0.101205
+      ],
+      "reason": "No helper exists to specifically measure the size of small triangular cutouts"
+    },
+    {
+      "id": 7,
+      "intent": "Extrude the sketch upwards by 0.023051 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.023051
+    },
+    {
+      "id": 8,
+      "intent": "Rotate by -90 degrees around Z and translate to (0.605354, -0.75, 0)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.605354,
+        -0.75,
+        0
+      ],
+      "reason": "No helper exists to verify rotation and translation of the part in global coordinates"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "1800c654e05e8ed8070b3996fcbc3dd3169e66780031beb68616b57fba4135a1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D plate part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle base has width approximately 1.30586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.30586,
+      "reason": "No helper exists to directly measure the width of a rectangular feature within a composite shape"
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle base has height approximately 0.616516 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.616516,
+      "reason": "No helper exists to directly measure the height of a rectangular feature within a composite shape"
+    },
+    {
+      "id": 5,
+      "intent": "Isosceles triangle on top extends to make total height approximately 1.25576 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.30586,
+        1.25576,
+        0.023051
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Small triangles cut from bottom corners have base about 0.019678 units and height about 0.101205 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.019678,
+        0.101205
+      ],
+      "reason": "No helper exists to specifically measure the size of small triangular cutouts"
+    },
+    {
+      "id": 7,
+      "intent": "Extrude the sketch upwards by 0.023051 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.023051
+    },
+    {
+      "id": 8,
+      "intent": "Rotate by -90 degrees around Z and translate to (0.605354, -0.75, 0)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.605354,
+        -0.75,
+        0
+      ],
+      "reason": "No helper exists to verify rotation and translation of the part in global coordinates"
+    }
+  ],
+  "lint_rejections": []
+}

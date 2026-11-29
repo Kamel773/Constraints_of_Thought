@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Define triangle vertices: origin (0,0), base (1.04094,0), height (0,0.465517)\ntriangle = (\n    cq.Workplane(\"XY\")\n    .polyline([(0,0), (1.04094,0), (0,0.465517), (0,0)])\n    .close()\n)\n# Extrude the triangle to form a prism\nresult = triangle.extrude(0.75)\n# Export the solid as STL\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

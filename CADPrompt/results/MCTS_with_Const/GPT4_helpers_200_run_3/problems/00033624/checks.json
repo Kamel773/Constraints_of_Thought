@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a long rectangle with length 0.21429, width 0.75, and height 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the rectangle",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "Create two cylindrical holes each with diameter 0.05371 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Position the holes with 0.048699 units padding from the rectangle's edge to the hole center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the offset of hole centers from the rectangle's edge"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca40b51059e63ac5b2378738b2e55bc67b3ca6475a259023a46f62ca7d3cf048",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a long rectangle with length 0.21429, width 0.75, and height 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the rectangle",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "Create two cylindrical holes each with diameter 0.05371 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Position the holes with 0.048699 units padding from the rectangle's edge to the hole center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the offset of hole centers from the rectangle's edge"
+    }
+  ],
+  "lint_rejections": []
+}

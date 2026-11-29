@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').circle(0.42857).extrude(0.75).cut(cq.Workplane('XY').circle(0.267857).extrude(0.75)); result.val().exportStl('CTP.stl')

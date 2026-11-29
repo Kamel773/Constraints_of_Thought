@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a square of side length width=0.75 and height=0.25 along Z, then subtracting a smaller square cutout of side length cutout_size=0.15 with its top-right corner coincident with the top-right corner of the main square, negatively extruded by cutout_depth=0.5.",
+  "state_parameters": [
+    "width",
+    "height",
+    "cutout_size",
+    "cutout_depth"
+  ],
+  "hard_constraints": [
+    "Main square sketch lies in the X-Y plane with side length width = 0.75",
+    "Main square is centered at the origin (0, 0) in X-Y",
+    "Main square is extruded along positive Z by height = 0.25",
+    "Cutout square sketch lies in the X-Y plane at elevation Z = height",
+    "Cutout square has side length cutout_size = 0.15",
+    "Cutout square is positioned so its top-right corner is coincident with the top-right corner of the main square: lower-left corner of cutout at (width/2 - cutout_size, width/2 - cutout_size)",
+    "Cutout square is negatively extruded along -Z by cutout_depth = 0.5",
+    "Resulting solid is the main extrusion minus the cutout"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

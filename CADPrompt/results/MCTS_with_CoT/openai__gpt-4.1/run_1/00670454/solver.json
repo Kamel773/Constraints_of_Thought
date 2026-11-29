@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.125\nwidth = 1.5\nheight = 0.039474\nhole_dia = 0.059211\ninset_length = 0.108553\ninset_width = 0.098684\nresult = cq.Workplane('XY').rect(length, width).extrude(height)\nhole_y_top = (width / 2) - inset_width\nhole_y_bottom = -(width / 2) + inset_width\nhole_x = -(length / 2) + inset_length\nresult = result.faces('>Z').workplane()\nresult = result.pushPoints([(hole_x, hole_y_top), (hole_x, hole_y_bottom)]).hole(hole_dia)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

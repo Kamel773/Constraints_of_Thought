@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base is a rectangle 1.5 units by 0.75 units extruded 0.034954 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.75
+    ],
+    "measured": [
+      0.5815682000000001,
+      1.3882722
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Two smaller rectangles, each 0.35911 units by 0.581568 units, are placed symmetrically at each end of the base with 0.055864 units margin from the edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly checks for two features placed with a specified margin and symmetry on the base; placement and count of the columns cannot be validated by available helpers."
+  },
+  {
+    "id": 5,
+    "intent": "Each column is extruded 0.699153 units above the base",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.699153,
+    "measured": 0.664199,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Assembly is translated so column bases align with bottom of base rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly checks for alignment of the base of columns with the bottom of the base rectangle after translation."
+  }
+]

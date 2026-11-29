@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism to serve as the base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.02857 \u2227 height == 0.17143"
+    },
+    {
+      "step_id": 2,
+      "intent": "Select the top face of the prism to place the holes.",
+      "constraint": "face == top(base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the hole diameter to match specification.",
+      "constraint": "hole_diameter == 0.095635"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first hole inset from the front-left corner by specified offsets.",
+      "constraint": "hole1.center.x == -length/2 + 0.263507 \u2227 hole1.center.y == -width/2 + 0.219429"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second hole inset from the front-right corner by specified offsets.",
+      "constraint": "hole2.center.x == length/2 - 0.263507 \u2227 hole2.center.y == -width/2 + 0.219429"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the third hole inset from the back-left corner by specified offsets.",
+      "constraint": "hole3.center.x == -length/2 + 0.263507 \u2227 hole3.center.y == width/2 - 0.219429"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the fourth hole inset from the back-right corner by specified offsets.",
+      "constraint": "hole4.center.x == length/2 - 0.263507 \u2227 hole4.center.y == width/2 - 0.219429"
+    },
+    {
+      "step_id": 8,
+      "intent": "Cut all four holes through the base plate from the top face.",
+      "constraint": "\u2200hole \u2208 {hole1, hole2, hole3, hole4}: through_all(base, hole)"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "The CAD model is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate has a length and width",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.37143,
+      0.078171
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.3714302,
+      0.07817120000000022
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The slotted groove is positioned from the left edge of the plate",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the exact position of the groove from the left edge of the plate"
+  },
+  {
+    "id": 5,
+    "intent": "The slotted groove has a length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the length of the groove"
+  },
+  {
+    "id": 6,
+    "intent": "The rectangular plate has a height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.078171,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

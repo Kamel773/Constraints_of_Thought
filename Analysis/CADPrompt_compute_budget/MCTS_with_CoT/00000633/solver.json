@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.75\nwidth = 0.1875\nheight = 0.00391\nhole_diameter = 0.12512\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n    .faces(\">Z\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .hole(hole_diameter)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

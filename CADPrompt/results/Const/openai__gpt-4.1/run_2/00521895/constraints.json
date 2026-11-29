@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a rectangle for the base face with specified dimensions.",
+      "constraint": "length == 1.0 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle upward to create a prism of specified height.",
+      "constraint": "extrude(prism, height == 0.75)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder with diameter 0.5 units and height matching the prism.",
+      "constraint": "cylinder_diameter == 0.5 \u2227 cylinder_height == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the cylinder at the center of the rectangular prism.",
+      "constraint": "center(cylinder) == center(prism)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Make the cylinder hollow by using it as a cut feature through the prism.",
+      "constraint": "subtract(prism, cylinder)"
+    }
+  ]
+}

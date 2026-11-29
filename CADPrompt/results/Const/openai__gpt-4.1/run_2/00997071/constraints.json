@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangular body as the core of the puzzle piece.",
+      "constraint": "length == 0.636792 \u2227 width == 0.56638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a side tab rectangle that extends beyond the main body for the puzzle interlock.",
+      "constraint": "tab_length == 0.636792 + 2*0.113207 \u2227 tab_width == 0.141509"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position one tab symmetrically centered along one long edge of the main rectangle, flush with its edge.",
+      "constraint": "center_x(tab) == center_x(main_rectangle) \u2227 align_y(tab.edge, main_rectangle.long_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second tab symmetrically centered along the opposite long edge, mirroring the first tab.",
+      "constraint": "center_x(tab2) == center_x(main_rectangle) \u2227 align_y(tab2.edge, main_rectangle.opposite_long_edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Union the main rectangle with both tabs to form the 2D puzzle piece outline.",
+      "constraint": "outline == union(main_rectangle, tab1, tab2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the combined 2D outline to give the puzzle piece its thickness.",
+      "constraint": "extrude_height == 0.099057"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create a circular hole at the center of the extruded object for interlocking or design.",
+      "constraint": "hole_diameter == 0.318396 \u2227 center(hole) == center(extruded_object) \u2227 hole_through_all == True"
+    }
+  ]
+}

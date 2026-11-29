@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.75 and width 0.28043, Extrude to height 0.02045, Sketch rectangle of length 0.318403 and width 0.157741, Position cut-out centered along length and offset above width midpoint by 0.021963, Cut out smaller rectangle, Rotate entire part by -90 degrees around x-axis",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.75, 0.28043).extrude(0.02045).faces('.z').workplane().rect(0.318403, 0.157741).center((0.75/2, 0.28043/2 + 0.021963)).cutThruAll(); result = result.rotate((1,0,0), -90); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create base rectangle\nbase = cq.Workplane('XY').rect(0.75, 0.75)\n# Step 2: Extrude base rectangle\nbase = base.extrude(0.00195)\n# Step 3: Create second rectangle and extrude, positioning it correctly\n# Calculate y position: base height is 0.75, small rectangle height is 0.0625\n# Start halfway up: y = (0.75 - 0.0625)/2 = 0.34375\nsmall_rect = cq.Workplane('XY').workplane(offset=0)\nsmall_rect = small_rect.moveTo(0.75 + 0.281257/2, 0.34375 + 0.0625/2).rect(0.281257, 0.0625).extrude(0.00195)\n# Combine the two solids\nresult = base.union(small_rect)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

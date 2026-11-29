@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define length=l=1.49973, width=w=0.16071, thickness=t=0.05357, hole_diameter=hd=0.080357; Compute semicircle_radius=w/2=0.080355; Sketch profile: start with workplane at (0,0); draw rectangle of size (l, w) centered at origin; at each end (x=\u00b1l/2, y=0), add a semicircle of radius semicircle_radius, centered at (\u00b1l/2, 0); Extrude profile along Z by thickness t; For each end (x=\u00b1l/2, y=0), cut a cylinder of diameter hd through the plate normal to Z, centered at (\u00b1l/2, 0, t/2);",
+  "final_answer": "import cadquery as cq; l=1.49973; w=0.16071; t=0.05357; hd=0.080357; r=w/2; result = cq.Workplane('XY').center(0,0).rect(l,w).vertices().eachpoint(lambda pt: cq.Workplane('XY').center(pt.x,pt.y).circle(r).val(), combine=True).union().extrude(t).faces('>Z').workplane(centerOption='CenterOfMass'); result = result.faces('>Z or <Z').workplane().pushPoints([(-l/2,0),(l/2,0)]).hole(hd); result.val().exportStl('CTP.stl')"
+}

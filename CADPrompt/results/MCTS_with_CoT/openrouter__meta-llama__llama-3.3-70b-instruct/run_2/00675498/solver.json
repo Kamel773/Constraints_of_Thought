@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a sketch of a rectangle with dimensions approximately 0.75 units by 0.664347 units.\nrect = cq.Workplane('XY').rect(0.75, 0.664347)\n# Create a sketch of a right trapezoid with a height of 0.374227 units and bases of 0.280836 units and 0.562673 units.\ntrapezoid = (cq.Workplane('XY')\n             .moveTo(0, 0)\n             .line(0.562673, 0)\n             .line(0, 0.374227)\n             .line(-0.281837, 0)\n             .close())\n# Attach the longer base of the trapezoid to one end of the rectangle.\ncombined = rect.union(trapezoid)\n# Extrude the entire sketch to a depth of 0.664347 units to form a tiered, rectangular object.\nresult = combined.extrude(0.664347)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

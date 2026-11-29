@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set diameter=1.5; Compute radius=diameter/2=0.75; Set height=0.6; Set shell_thickness=0.075; Create cylinder of radius=0.75, height=0.6, centered at (0,0,0) with base at z=0; Select top face (+Z); Shell selected face inward by shell_thickness=0.075; Assign resulting solid to variable 'result'; Export result as STL 'CTP.stl'",
+  "final_answer": "import cadquery as cq; diameter=1.5; radius=diameter/2; height=0.6; shell_thickness=0.075; result=cq.Workplane('XY').circle(radius).extrude(height).faces('>Z').shell(-shell_thickness); result.val().exportStl('CTP.stl')"
+}

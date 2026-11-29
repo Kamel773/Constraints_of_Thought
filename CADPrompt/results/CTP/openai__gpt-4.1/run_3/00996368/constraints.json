@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a 2D sketch consisting of a rectangle and an attached semi-hexagonal section as specified.",
+  "state_parameters": [
+    "rect_width",
+    "rect_height",
+    "semihex_length",
+    "semihex_max_width",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "rect_width = 0.399631",
+    "rect_height = 0.091591",
+    "rectangle is positioned such that its lower left corner is at (0, 0)",
+    "semihex_length = (2/3) * rect_width",
+    "semihex_max_width = 0.188808",
+    "semihexagonal section is attached along the lower (longer) edge of the rectangle, starting at the left edge (x=0, y=0)",
+    "semihexagonal section extends from x=0 to x=semihex_length along the rectangle's lower edge",
+    "semihexagonal section is formed by drawing three straight segments: from (0,0) to (semihex_length/2, -semihex_max_width), to (semihex_length,0), creating a symmetric 'V' shape below the rectangle",
+    "the rectangle and semihexagonal section share the edge from (0,0) to (semihex_length,0)",
+    "the combined 2D profile is a single closed loop",
+    "extrude_depth = 0.133054",
+    "the combined sketch is extruded perpendicular to the sketch plane by extrude_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

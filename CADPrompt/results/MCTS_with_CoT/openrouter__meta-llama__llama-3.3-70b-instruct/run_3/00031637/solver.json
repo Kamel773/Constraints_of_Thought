@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Define the original dimensions\nlength = 1.05964\nwidth = 0.56859\nheight = 0.26362\n# Calculate the cut-out dimensions based on the specified proportions\n-cut_out_length = length / 4\n-cut_out_height = height * 3 / 4\ncut_out_length = 0.2649\n-cut_out_length = length / 4\n-cut_out_height = height * 3 / 4\ncut_out_height = 0.197718\n# Create the original rectangular prism\nresult = (cq.Workplane('XY').rect(length, width).extrude(height))\n# Cut out the smaller rectangular prism from the right side\nresult = result.faces('>X').workplane().rect(cut_out_length, width).cutBlind(cut_out_height)\n# Export the final solid as an STL file\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

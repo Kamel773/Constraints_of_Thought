@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a two-tiered rectangular solid with base dimensions length x width x height, a smaller upper tier of same length and reduced width extruded above one end, and a through-hole of specified diameter centered in the upper tier; align the overall geometric center at the origin.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "upper_length",
+    "upper_width",
+    "upper_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "base_length = 0.5",
+    "base_width = 0.75",
+    "base_height = 0.15",
+    "upper_length = 0.5",
+    "upper_width = 0.35",
+    "upper_height = 0.15",
+    "hole_diameter = 0.2",
+    "base rectangular prism: length = base_length, width = base_width, height = base_height",
+    "upper rectangular prism: length = upper_length, width = upper_width, height = upper_height",
+    "upper prism is positioned on top of base prism, aligned at one end along base_width",
+    "upper prism shares the same x and y position along length as the base, but is offset along width so that one of its width faces is flush with one width face of the base",
+    "hole is a cylinder with diameter = hole_diameter and height >= (base_height + upper_height)",
+    "hole axis is normal to the top face, passes through the geometric center of the upper prism (in x and y of upper tier)",
+    "hole cuts through both upper and base prisms",
+    "entire model is translated so that its geometric center coincides with the origin (0, 0, 0)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

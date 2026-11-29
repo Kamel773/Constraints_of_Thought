@@ -1,0 +1,1 @@
+import cadquery as cq; base=0.75; triangle_height=0.75; thickness=0.03; tri_pts=[(0,0,0),(0,0,triangle_height),(base,0,0)]; result=cq.Workplane('ZX').polyline([(p[0],p[2]) for p in tri_pts]).close().extrude(thickness, both=True); result.val().exportStl('CTP.stl')

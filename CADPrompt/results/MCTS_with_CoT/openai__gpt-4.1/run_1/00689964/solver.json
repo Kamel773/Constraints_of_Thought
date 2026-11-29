@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n# Hexagon parameters\nhex_side = 0.61859\nhex_extrude = 0.214286\n# Circle (shaft) parameters\ncircle_diameter = 0.321427\nshaft_extrude = 0.75025\n# Calculate hexagon radius (distance from center to vertex)\nhex_radius = hex_side / (2 * math.sin(math.pi / 6))\n# Draw hexagonal head\nhex_head = cq.Workplane(\"XY\").polygon(6, 2 * hex_radius).extrude(hex_extrude)\n# Draw shaft on top of head\nshaft = (\n    hex_head.faces(\">Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .circle(circle_diameter / 2)\n    .extrude(shaft_extrude)\n)\n# Export the final result\nshaft.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

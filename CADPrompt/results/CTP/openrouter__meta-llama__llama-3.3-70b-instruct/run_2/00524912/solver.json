@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.033235 and length 0.416808, Extrude to height 0.75, Sketch rectangle of width 0.065736 and length 0.211685, Extrude to height 0.411987, Rotate smaller rectangle 90 degrees around Z-axis, Translate smaller rectangle to position (0, 0.0166175 + 0.0065309, 0), Combine larger rectangle and translated smaller rectangle",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.416808, 0.033235).extrude(0.75).union(cq.Workplane('YZ').rect(0.065736, 0.211685).extrude(0.411987).rotate((0,0,1), 90).translate((0, 0.0166175 + 0.0065309, 0))); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch circle of radius = diameter/2 = 0.75 centered at (0,0); Extrude circle upward by height = 0.6; Identify top face (largest face with normal in +Z direction); Shell inward from this top face by shell_thickness = 0.075; Translate solid by (0,0,-height/2) so that its base is centered at (0,0,0); Export as STL.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.75).extrude(0.6).faces('+Z').shell(-0.075).translate((0,0,-0.3)); result.val().exportStl('CTP.stl')"
+}

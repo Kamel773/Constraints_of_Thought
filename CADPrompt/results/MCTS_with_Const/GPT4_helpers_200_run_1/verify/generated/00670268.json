@@ -1,0 +1,147 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single cylindrical 3D object (single part)",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The main cylinder has a diameter of 0.470339 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.470339,
+    "measured": [
+      0.470339,
+      0.470339,
+      0.470339,
+      0.470339,
+      0.152542,
+      0.152542,
+      0.152542,
+      0.152542,
+      0.075981,
+      0.075981
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The main cylinder has a height of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.47048399900682114,
+      0.1525896127992315,
+      0.07600481626239616
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The second cylinder has a diameter of 0.152542 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.152542,
+    "measured": [
+      0.470339,
+      0.470339,
+      0.470339,
+      0.470339,
+      0.152542,
+      0.152542,
+      0.152542,
+      0.152542,
+      0.075981,
+      0.075981
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The second cylinder has a height of 0.082627 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.082627,
+    "measured": [
+      0.47048399900682114,
+      0.1525896127992315,
+      0.07600481626239616
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The third cylinder is concentric with the second and has a diameter of 0.075981 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.075981,
+    "measured": [
+      0.470339,
+      0.470339,
+      0.470339,
+      0.470339,
+      0.152542,
+      0.152542,
+      0.152542,
+      0.152542,
+      0.075981,
+      0.075981
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The third cylinder has a height of 0.190678 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.190678,
+    "measured": [
+      0.47048399900682114,
+      0.1525896127992315,
+      0.07600481626239616
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The second and third cylinders are positioned with a padding of 0.247881 units from the edge of the first cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for verifying the offset of a boss feature from the cylinder's edge"
+  },
+  {
+    "id": 10,
+    "intent": "Rotate the entire assembly by -90 degrees around the Y-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for verifying overall part orientation or rotation"
+  }
+]

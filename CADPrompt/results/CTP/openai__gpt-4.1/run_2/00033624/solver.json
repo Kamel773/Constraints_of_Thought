@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=l=0.21429, width=w=0.75, height=h=0.21429, hole_diameter=hd=0.05371, hole_radius=hr=hd/2=0.026855, hole_padding=hp=0.048699. Step 1: Create a rectangle of width=w and length=l centered at origin in XY plane. Step 2: Extrude rectangle symmetrically to height=h along Z (thickness). Step 3: Locate first hole center at x=-(l/2-hp), y=0 (centered on width), z arbitrary. Step 4: Cut a through-hole cylinder of radius=hr, height=h+1 (to ensure through), axis along Z, centered at first location. Step 5: Repeat for second hole at x=+(l/2-hp), y=0. Output as solid in 'result', export STL.",
+  "final_answer": "import cadquery as cq; l=0.21429; w=0.75; h=0.21429; hd=0.05371; hr=hd/2; hp=0.048699; result=cq.Workplane('XY').rect(w,l,center=True).extrude(h, both=True).faces('>Z').workplane(centerOption='CenterOfMass').pushPoints([(-(l/2-hp),0),(l/2-hp,0)]).hole(hd,h+1); result.val().exportStl('CTP.stl')"
+}

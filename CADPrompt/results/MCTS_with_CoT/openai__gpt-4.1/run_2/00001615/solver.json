@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\ncyl_height = 1.5\ncyl_diam = 0.6\ncyl_radius = cyl_diam / 2\ncut_length = 0.235\ncut_width = cyl_diam\ncut_height = 0.292\n\ncylinder = cq.Workplane(\"XY\").circle(cyl_radius).extrude(cyl_height)\n\ncut_prism = (\n    cq.Workplane(\"XY\")\n    .center(0, 0)\n    .box(cut_length, cut_width, cut_height, combine=False)\n    .translate((0, 0, cyl_height - cut_height / 2))\n)\n\nresult = cylinder.cut(cut_prism)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

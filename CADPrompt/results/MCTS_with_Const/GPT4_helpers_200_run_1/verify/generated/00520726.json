@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "Model is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Model is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangular block has length 0.5 units and width 0.5 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.5,
+      0.5
+    ],
+    "measured": [
+      0.31656877419665264,
+      0.3166672000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Cylinder on top has diameter 0.316667 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.316667,
+    "measured": [
+      0.316667,
+      0.316667
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Cylinder on top has height 0.116667 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.116667,
+    "measured": [
+      0.11676562580334748
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Cylinder on top is centered on the top surface",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.005,
+    "measured": 7.506236660691218e-16,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Cavity in bottom has length 0.411666 units and width 0.411666 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.411666,
+      0.411666
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the size of a cavity or pocket on the bottom face"
+  },
+  {
+    "id": 8,
+    "intent": "Cavity in bottom has depth 0.533333 units, recessed 0.05 units from the bottom",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.533333,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the depth of a bottom cavity or its offset from the bottom"
+  },
+  {
+    "id": 9,
+    "intent": "Base of the rectangle aligns with the ground plane",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly measures base alignment with ground plane"
+  }
+]

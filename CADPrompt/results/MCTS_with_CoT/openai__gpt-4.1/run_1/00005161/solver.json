@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create the first (base) cylinder\nd1 = 0.38527\nh1 = 0.256849\nbase_cyl = cq.Workplane(\"XY\").circle(d1/2).extrude(h1)\n# Step 2: Create the second cylinder, base centered and coincident with the first cylinder's base\nd2 = 0.256849\nh2 = 0.493151\nsecond_cyl = cq.Workplane(\"XY\").circle(d2/2).extrude(h2)\n# Step 3: Fuse the two cylinders\ntotal = base_cyl.union(second_cyl)\ntotal.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

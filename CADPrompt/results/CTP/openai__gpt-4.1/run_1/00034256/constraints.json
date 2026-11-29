@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped clamping bracket with a base and closed top, using specified dimensions.",
+  "state_parameters": [
+    "base_length",
+    "u_width",
+    "wall_thickness",
+    "close_rect_extra_width",
+    "base_height",
+    "total_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "u_width = 0.3",
+    "wall_thickness = (base_length - u_width) / 2",
+    "close_rect_extra_width = 0.45",
+    "base_height = 0.15",
+    "total_height = 0.45",
+    "U-shape: Two parallel vertical segments (height = total_height - base_height), spaced u_width apart, joined by a horizontal base segment (length = base_length)",
+    "U-shape walls have wall_thickness",
+    "The space inside the U is filled (no hollow)",
+    "The open end of the U is closed by a rectangle of width = u_width + close_rect_extra_width, aligned with the outer edges of the U walls, and thickness = wall_thickness, positioned at the top of the U",
+    "The entire profile is extruded in the third dimension (depth) by wall_thickness",
+    "Object is symmetric about the Y axis, centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

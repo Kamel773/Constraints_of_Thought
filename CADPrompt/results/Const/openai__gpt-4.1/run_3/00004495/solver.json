@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nheight = 0.75\nouter_diameter = 0.85714\ninner_diameter = 0.535714\nouter_radius = outer_diameter / 2\ninner_radius = inner_diameter / 2\n\n# Step 1: Create the outer cylinder\nouter_cylinder = cq.Workplane(\"XY\").circle(outer_radius).extrude(height)\n\n# Step 2: Create the inner (hole) cylinder (coaxial)\ninner_cylinder = cq.Workplane(\"XY\").circle(inner_radius).extrude(height)\n\n# Step 3: Subtract the inner cylinder from the outer to make the hollow body\nhollow_cylinder = outer_cylinder.cut(inner_cylinder)\n\n# Export the result\nhollow_cylinder.val().exportStl(\"Const.stl\")"
+}

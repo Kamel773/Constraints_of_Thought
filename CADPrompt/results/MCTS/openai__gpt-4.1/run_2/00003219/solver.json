@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create a circle with a radius of 0.27226 units on the XY plane\nresult = (\n    cq.Workplane(\"XY\")\n    .circle(0.27226)\n    # Step 2: Extrude the sketched circle upward by 1.23718 units to form the cylinder\n    .extrude(1.23718)\n)\n\n# (Step 3: Verification would be done separately, so only modeling code is required)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

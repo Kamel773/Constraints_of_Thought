@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with solid_count, top_face_dims, cylinder_height, circle_diameter, overall_dims checks
+result = (cq.Workplane('XY').box(0.5, 0.5, 0.633333) - cq.Workplane('XY').workplane(-0.05).box(0.411666, 0.411666, 0.583333).translate((0.044167, 0.044167, 0))) + cq.Workplane('XY').workplane(0.633333 - 0.116667 / 2).cylinder(0.158333, 0.116667).translate((0.091667, 0.091667, 0)); result = result.translate((0, 0, -0.633333)); result.val().exportStl("MCTS_with_Const.stl")

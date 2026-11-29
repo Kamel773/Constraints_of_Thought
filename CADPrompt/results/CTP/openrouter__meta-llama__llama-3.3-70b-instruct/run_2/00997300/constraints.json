@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with radius 0.75 and height 0.375, central hole diameter 0.1875, and three smaller holes diameter 0.1125 in triangular formation",
+  "state_parameters": [
+    "cylinder_radius",
+    "cylinder_height",
+    "central_hole_diameter",
+    "smaller_hole_diameter",
+    "smaller_hole_offset"
+  ],
+  "hard_constraints": [
+    "cylinder_radius = 1.5/2",
+    "cylinder_height = 0.375",
+    "central_hole_diameter = 0.1875",
+    "smaller_hole_diameter = 0.1125",
+    "smaller_hole_offset = 0.24375",
+    "cylinder centered at the origin",
+    "central hole centered at the origin",
+    "smaller holes arranged in equilateral triangle around central hole",
+    "smaller holes offset from center by smaller_hole_offset towards outer edge"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

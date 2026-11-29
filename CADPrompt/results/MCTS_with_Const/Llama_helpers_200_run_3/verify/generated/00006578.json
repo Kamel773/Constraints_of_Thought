@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single rectangular prism part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Set the overall dimensions of the rectangular prism",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.02857,
+      0.17143
+    ],
+    "measured": [
+      1.5000002000000003,
+      1.0285702000000003,
+      0.17145992507935195
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create four small holes on the top face",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 4,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Set the diameter of the holes",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.095635,
+    "measured": [
+      0.095635,
+      0.095635
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Position the holes close to the corners with specified inset",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the position of the holes relative to the corners and edges"
+  },
+  {
+    "id": 7,
+    "intent": "Ensure the holes are on the top face",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the vertical position of the holes"
+  }
+]

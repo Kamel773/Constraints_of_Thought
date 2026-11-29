@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The object must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall length of the trapezoid must be 0.75 units, the width 0.340821 units, and the extrusion height 0.031444 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.340821,
+      0.031444
+    ],
+    "measured": [
+      0.5143542000000001,
+      0.34082120000000005,
+      0.03144420000000009
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The shape must have a trapezoidal hole offset by 0.047166 units from the edges of the original trapezoid.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper supports measuring the offset and shape of a non-circular trapezoidal hole."
+  }
+]

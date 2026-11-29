@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular object with a length of 0.75 units, a width of 0.375 units, and be extruded to a height of 0.015611 units, then add a small circular hole in the top right corner",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.375",
+    "height = 0.015611",
+    "hole_diameter = 0.09375",
+    "hole_padding = 0.015625",
+    "hole_radius = hole_diameter/2",
+    "hole_center_x = length - hole_padding - hole_radius",
+    "hole_center_y = width - hole_padding - hole_radius",
+    "rectangle is extruded along the z-axis",
+    "circular hole is centered at (hole_center_x, hole_center_y) on the top face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

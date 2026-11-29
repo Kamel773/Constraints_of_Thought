@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create the base rectangular prism\nbase_length = 1.5\nbase_width = 0.153061\nbase_height = 0.918367\n\nbase = (\n    cq.Workplane(\"XY\")\n    .rect(base_length, base_width, centered=True)\n    .extrude(base_height)\n)\n\n# Step 2: On top of the base, sketch a smaller rectangle centered on the base's top face\nsmall_length = 1.43878\nsmall_width = 0.841837\nsmall_extrude = 0.229592\n\ntop_face_center = base.faces(\"+Z\")\n\ntop_tier = (\n    top_face_center\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(small_length, small_width, centered=True)\n    .extrude(small_extrude)\n)\n\n# Combine base and top tier\nresult = base.union(top_tier)\n\n# Export as STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

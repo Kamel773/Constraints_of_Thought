@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square solid of length 1.5, width 1.5, and height 0.0255, with a centered rectangular hole of length 0.12, width 0.24, and height 0.0255",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "outer_height",
+    "hole_length",
+    "hole_width",
+    "hole_height"
+  ],
+  "hard_constraints": [
+    "outer_length = 1.5",
+    "outer_width = 1.5",
+    "outer_height = 0.0255",
+    "hole_length = 0.12",
+    "hole_width = 0.24",
+    "hole_height = outer_height",
+    "outer solid is a rectangular prism centered at the origin",
+    "hole is a rectangular prism centered at the origin",
+    "hole is subtracted from the outer solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

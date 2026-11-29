@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a square base with dimensions 0.307377 units by 0.307377 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.307377,
+      0.307377
+    ],
+    "measured": [
+      0.1844262,
+      0.3073772
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the square base by 0.012295 units along the Y-axis",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.012295,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Create a smaller rectangle with width approximately 0.184426 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.307377,
+      0.184426
+    ],
+    "measured": [
+      0.1844262,
+      0.3073772
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Extrude the smaller rectangle by 0.737705 units along the Y-axis",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.737705,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The smaller rectangle is centered at the same location as the square",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the centering of the smaller rectangle"
+  }
+]

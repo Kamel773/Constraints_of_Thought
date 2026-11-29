@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The U-shaped base must have a base length of 0.75 units and a width of 0.3 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying 2D sketch base dimensions of a U-shape."
+    },
+    {
+      "id": 4,
+      "intent": "The U-shaped bracket must have a base thickness (height) of 0.15 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15
+    },
+    {
+      "id": 5,
+      "intent": "The closed rectangle on top must be wider than the U by 0.45 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the width of a specific top feature relative to base."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The maximum Z height of the part must be 0.45 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.45
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.45]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "9198c295832077fc7f6c77ecfd53036154678af4c32df801978dbc0ef6486260",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The U-shaped base must have a base length of 0.75 units and a width of 0.3 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying 2D sketch base dimensions of a U-shape."
+    },
+    {
+      "id": 4,
+      "intent": "The U-shaped bracket must have a base thickness (height) of 0.15 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15
+    },
+    {
+      "id": 5,
+      "intent": "The closed rectangle on top must be wider than the U by 0.45 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the width of a specific top feature relative to base."
+    }
+  ],
+  "lint_rejections": []
+}

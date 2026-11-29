@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder to serve as the long, thin body.",
+      "constraint": "cylinder(diameter == 0.02262 \u2227 height == 0.75 \u2227 axis == Z)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the first hole's position near the top edge of the cylinder.",
+      "constraint": "hole1(diameter == 0.015476 \u2227 axis == X \u2227 center.z == 0.75 - 0.004167)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the second hole's position near the bottom edge, closer to the center.",
+      "constraint": "hole2(diameter == 0.015476 \u2227 axis == X \u2227 center.z == 0.06399)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the third hole's position near the bottom edge, further out than hole2.",
+      "constraint": "hole3(diameter == 0.015476 \u2227 axis == X \u2227 center.z == 0.123228)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align all holes so that their axes are perpendicular to the cylinder axis and pass through its center in X direction.",
+      "constraint": "\u2200i \u2208 {1,2,3}: aligned(axis(holei), axis(X)) \u2227 center.x == 0 \u2227 center.y == 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract all three holes from the main cylinder using Boolean cut.",
+      "constraint": "final_shape == cylinder - (hole1 \u222a hole2 \u222a hole3)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate and translate the final assembly for proper orientation as required.",
+      "constraint": "rotated(final_shape, axis == Y, angle == 90\u00b0) \u2227 translated(final_shape, \u0394x == 0, \u0394y == 0, \u0394z == 0)"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a rectangle of length length and width width by thickness, then add a rectangular rod at one corner with width rod_width, depth rod_depth, and height rod_height, oriented vertically upwards, where rod_height = 3 * length.",
+  "state_parameters": [
+    "length",
+    "width",
+    "thickness",
+    "rod_width",
+    "rod_depth",
+    "rod_height"
+  ],
+  "hard_constraints": [
+    "length = 0.345",
+    "width = 0.0024",
+    "length = 1.5 * width",
+    "thickness is marginal (e.g., thickness << length, thickness << width)",
+    "rod_width = 0.00375",
+    "rod_depth = 0.0075",
+    "rod_height = 0.75",
+    "rod_height = 3 * length",
+    "rod placed at one rectangle corner, rod length oriented perpendicular to rectangle face, pointing upwards"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

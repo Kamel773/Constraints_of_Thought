@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the rectangular prism\nlength = 0.59437\nwidth = 0.44577\nheight = 0.37148\n\n# Create a rectangular prism using the defined dimensions\nrectangular_prism = (cq.Workplane(\"XY\")\n                     .rect(length, width)\n                     .extrude(height))\n\n# Verify the rectangular prism's dimensions\nassert rectangular_prism.val().Length == length\nassert rectangular_prism.val().Width == width\nassert rectangular_prism.val().Height == height\n\n# Export the rectangular prism as an STL file\nrectangular_prism.val().exportStl(\"Const.stl\")"
+}

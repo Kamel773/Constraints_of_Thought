@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The ring has a height of 0.010714 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.010714,
+    "measured": [
+      0.017606426998775872,
+      0.011073860561211691,
+      0.006458969230835974
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The ring has an outer diameter of 1.5 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5,
+      1.157142,
+      0.105429,
+      1.157142,
+      0.105429
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The ring has an inner diameter calculated by subtracting 0.342858 units from the outer diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.157142,
+    "measured": [
+      1.5,
+      1.5,
+      1.157142,
+      0.105429,
+      1.157142,
+      0.105429
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The ring has three small circular holes within it",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 3,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Each hole has a diameter of 0.105429 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.105429,
+    "measured": [
+      1.5,
+      1.5,
+      1.157142,
+      0.105429,
+      1.157142,
+      0.105429
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The holes are positioned in a triangular formation and are equidistant from each other",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to check the formation and distance between holes"
+  },
+  {
+    "id": 9,
+    "intent": "The centers of the holes are located at a radius of (outer diameter/2 - (outer diameter - inner diameter)/4) from the center of the ring",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.62857,
+    "measured": 2.8039800139168173e-16,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 10,
+    "intent": "The final object is rotated by -90 degrees around the Z-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to check the rotation of the object"
+  }
+]

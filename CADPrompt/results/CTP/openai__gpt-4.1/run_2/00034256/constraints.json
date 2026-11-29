@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid U-shaped clamping bracket with a base and side walls, where the U has a base length of base_length = 0.75, a width of u_width = 0.3, the open end of the U is closed with a rectangle of width close_width = u_width + 0.45, the base thickness is base_height = 0.15, and the total height of the bracket is bracket_height = 0.45.",
+  "state_parameters": [
+    "base_length",
+    "u_width",
+    "close_width",
+    "base_height",
+    "bracket_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "u_width = 0.3",
+    "close_width = u_width + 0.45",
+    "base_height = 0.15",
+    "bracket_height = 0.45",
+    "U-shape is drawn in the XY plane with the base along the X axis and open along +Y",
+    "U-shape has two parallel side walls of thickness wall_thickness, where wall_thickness = (base_length - u_width) / 2",
+    "Base and side walls are filled to form a solid U",
+    "The open end (top) of the U is closed by a rectangle (close_width x wall_thickness) flush with the tips of the U's side walls",
+    "The base portion (entire U except the top closure) is extruded to base_height in +Z",
+    "The closure rectangle is extruded from the top of the base to a total height of bracket_height in +Z"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

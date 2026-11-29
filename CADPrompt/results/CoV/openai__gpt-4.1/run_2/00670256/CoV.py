@@ -1,0 +1,1 @@
+import cadquery as cq; outer_w = 0.1875; outer_l = 0.1875; h = 0.75; pad = 0.014063; inner_w = outer_w - 2*pad; inner_l = outer_l - 2*pad; result = cq.Workplane('XY').box(outer_w, outer_l, h).faces('>Z').workplane(centerOption='CenterOfMass').rect(inner_w, inner_l).cutBlind(-h).rotate((0,0,0),(1,0,0),90); result.val().exportStl('CoV.stl')

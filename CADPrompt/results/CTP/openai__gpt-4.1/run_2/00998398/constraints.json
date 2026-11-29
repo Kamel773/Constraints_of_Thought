@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an irregular 3D pentagonal prism by extruding a pentagon defined by five given points in the XY plane.",
+  "state_parameters": [
+    "extrude_length",
+    "mid_length",
+    "bottom_length",
+    "mid_height",
+    "top_height",
+    "bottom_height",
+    "mid_shift",
+    "bottom_shift"
+  ],
+  "hard_constraints": [
+    "pentagon_vertices = [(0, top_height), (-mid_length/2 + mid_shift, 0), (-bottom_length/2 + bottom_shift, -bottom_height), (bottom_length/2 + bottom_shift, -bottom_height), (mid_length/2 + mid_shift, 0)]",
+    "bottom_edge = distance between (-bottom_length/2 + bottom_shift, -bottom_height) and (bottom_length/2 + bottom_shift, -bottom_height)",
+    "extrude direction = Z axis",
+    "extrude distance = extrude_length",
+    "all parameters as specified: extrude_length = 0.75, mid_length = 0.234841, bottom_length = 0.11742, mid_height = 0.280088, top_height = 0.204477, bottom_height = 0.279461, mid_shift = 0.004644, bottom_shift = 0.002349",
+    "pentagon profile is sketched in the XY plane with top vertex at positive Y"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

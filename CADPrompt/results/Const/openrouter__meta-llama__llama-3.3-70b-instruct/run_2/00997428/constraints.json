@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a circle for the outer cylinder with a specified diameter",
+      "constraint": "diameter_outer_cylinder == 0.503822"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer circle vertically to form the outer cylinder",
+      "constraint": "height_outer_cylinder == 0.75 \u2227 aligned(vertical, outer_cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller circle for the inner cylinder with a specified diameter",
+      "constraint": "diameter_inner_cylinder == 0.426316 \u2227 concentric(outer_cylinder, inner_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the inner circle downwards to create a hollow space",
+      "constraint": "height_inner_cylinder == -0.710526 \u2227 aligned(vertical, inner_cylinder) \u2227 inner_cylinder \u2286 outer_cylinder"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a horizontal cylindrical rod with specified dimensions",
+      "constraint": "diameter_rod == 0.05921 \u2227 length_rod == 0.631579"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the rod through the cylinder with a specified margin from the top edge",
+      "constraint": "aligned(horizontal, rod) \u2227 distance(top_edge_outer_cylinder, rod) == 0.049342 \u2227 rod \u2229 outer_cylinder \u2260 \u2205"
+    }
+  ]
+}

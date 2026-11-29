@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base and height of the triangular rack",
+      "constraint": "base_length == 0.037173 \u2227 height == 0.759401"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a right-angled triangle sketch with the given base and height",
+      "constraint": "triangle(base_length, height) \u2227 right_angled(triangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Hollow the triangle sketch to create an empty shape",
+      "constraint": "hollow(triangle) \u2227 wall_thickness == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the hollow triangle sketch to a specified thickness",
+      "constraint": "extrude(hollow_triangle, 0.015931) \u2227 thickness == 0.015931"
+    },
+    {
+      "step_id": 5,
+      "intent": "Verify the height of the triangle is more than twice its base",
+      "constraint": "height > 2 * base_length"
+    }
+  ]
+}

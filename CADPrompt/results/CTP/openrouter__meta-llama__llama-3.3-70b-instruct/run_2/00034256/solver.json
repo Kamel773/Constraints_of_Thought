@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and height 0.3, Sketch rectangle of width 0.75 and height 0.3, Cut centered rectangle of width 0.75 and height 0.3, Extrude to height 0.15, Sketch rectangle of width 0.75 + 0.45 and height 0.3, Cut centered rectangle of width 0.75 + 0.45 and height 0.3, Extrude to height 0.45, Union of base and additional elements",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.3).extrude(0.15).union(cq.Workplane('XY').rect(0.75 + 0.45, 0.3).extrude(0.45)); result.val().exportStl('CTP.stl')"
+}

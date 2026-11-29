@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Top profile is a square with small rectangles on both sides",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for the complex top profile with rectangles"
+  },
+  {
+    "id": 4,
+    "intent": "Square dimensions are 1.1056 units by 1.22951 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.1056,
+      1.22951
+    ],
+    "measured": [
+      0.3688522,
+      1.7634201999999999
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each small rectangle has a length of 1.76342 units and a width of 0.368852 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for the dimensions of the small rectangles"
+  },
+  {
+    "id": 6,
+    "intent": "The height of each small rectangle is twice its width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for the height of the small rectangles"
+  },
+  {
+    "id": 7,
+    "intent": "The sketch is extruded to a depth of 0.122951 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.122951,
+    "measured": [
+      0.1000604362607593,
+      0.10006043626075933,
+      0.10006043626075933,
+      0.1000604362607593
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

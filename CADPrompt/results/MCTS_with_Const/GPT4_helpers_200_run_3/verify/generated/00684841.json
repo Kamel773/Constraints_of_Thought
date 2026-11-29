@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single, valid solid from the described curved, extruded sector.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a single, valid solid from the described curved, extruded sector.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The sector sketches must have a radius of 0.18 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.36,
+    "measured": [
+      0.36000000000000004,
+      0.36000000000000004,
+      0.3540000000000001,
+      0.3540000000000001,
+      0.36000000000000004,
+      0.36000000000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The extrusion path is defined by a rectangle of dimensions 0.0075 by 0.750037 units, centered at (-0.00375, 0) on the XY plane.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the size or position of an extrusion path rectangle."
+  },
+  {
+    "id": 5,
+    "intent": "The final object must be translated to (0.180047, -0.375015, 0) and rotated 180 degrees around the Z-axis.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the absolute position or orientation of the whole part."
+  }
+]

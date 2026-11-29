@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch an equilateral triangle pointing downwards with each side measuring 0.929516 units.",
+      "constraint": "triangle.type == equilateral \u2227 triangle.side_length == 0.929516 \u2227 triangle.orientation == downwards"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the triangle so that its bottom corner (vertex) is at the origin (0, 0).",
+      "constraint": "triangle.vertex_bottom == (0, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a semicircle with diameter 0.619677 units, centered at the bottom corner of the triangle, and oriented so that the flat face is aligned with the triangle's base.",
+      "constraint": "semicircle.diameter == 0.619677 \u2227 semicircle.center == triangle.vertex_bottom \u2227 semicircle.flat_face_aligned_with == triangle.base"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the semicircle from the triangle sketch to create a cutout at the bottom corner.",
+      "constraint": "triangle_sketch == triangle - semicircle"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting 2D sketch to a height of 0.3 units to create the final 3D object.",
+      "constraint": "extrude(sketch=triangle_sketch, height=0.3)"
+    }
+  ]
+}

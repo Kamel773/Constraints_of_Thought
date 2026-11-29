@@ -1,0 +1,1 @@
+import cadquery as cq; import numpy as np; result = (cq.Workplane("XY").polygon(6, 1.50001).extrude(0.409382)).union(cq.Workplane("XY").rect(0.867904, 0.867904).center(0, 0).rotate((0, 0, 0), (0, 0, 1), np.pi / 4).extrude(0.409382)); result.val().exportStl("MCTS_with_Const.stl")

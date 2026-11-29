@@ -1,0 +1,1 @@
+import cadquery as cq; pts = [cq.Vector(0,0), cq.Vector(0.024896, 0), cq.Vector(0, 0.752339)]; wp = cq.Workplane('XY'); horizontal_section = wp.moveTo(-0.024896/2, 0).lineTo(0.024896/2, 0); vertical_section = wp.spline(pts); l_shape = horizontal_section.add(vertical_section); result = l_shape.close().extrude(0.018672); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,146 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The square has dimensions 1.5 by 1.5 units before extrusion",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the square to a height of 0.09375 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.09375,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Cut out a right triangle from the bottom-right corner of the square",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure the dimensions of a cut-out triangle"
+    },
+    {
+      "id": 6,
+      "intent": "One side of the triangle measures 1.125 units along the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure the length of a specific edge of a cut-out feature"
+    },
+    {
+      "id": 7,
+      "intent": "The other side of the triangle measures 1.3125 units along the right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure the length of a specific edge of a cut-out feature"
+    },
+    {
+      "id": 8,
+      "intent": "The triangle's right angle is at the bottom-right corner of the square",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly verify the position and orientation of a cut-out feature"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "44821b7bde36d67fad0e165fdd9ded001b92712d90624411c7c51548ed3d5b76",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The square has dimensions 1.5 by 1.5 units before extrusion",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the square to a height of 0.09375 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.09375,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Cut out a right triangle from the bottom-right corner of the square",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure the dimensions of a cut-out triangle"
+    },
+    {
+      "id": 6,
+      "intent": "One side of the triangle measures 1.125 units along the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure the length of a specific edge of a cut-out feature"
+    },
+    {
+      "id": 7,
+      "intent": "The other side of the triangle measures 1.3125 units along the right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure the length of a specific edge of a cut-out feature"
+    },
+    {
+      "id": 8,
+      "intent": "The triangle's right angle is at the bottom-right corner of the square",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly verify the position and orientation of a cut-out feature"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a circle to define the base profile of the cylinder.",
+      "constraint": "diameter == 0.95"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle vertically to form a cylinder with specified height.",
+      "constraint": "extrude_height == 0.475"
+    },
+    {
+      "step_id": 3,
+      "intent": "Select the top face of the cylinder to serve as the sketching plane for the rectangle.",
+      "constraint": "plane == top_face(cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw a rectangle centered on the cylinder's top face to define the profile of the protruding feature.",
+      "constraint": "centered(rectangle, cylinder_top_face) \u2227 width == 0.76 \u2227 length == 0.7"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rectangle vertically to create the rectangular protrusion with the desired height.",
+      "constraint": "extrude_height == 0.2375"
+    }
+  ]
+}

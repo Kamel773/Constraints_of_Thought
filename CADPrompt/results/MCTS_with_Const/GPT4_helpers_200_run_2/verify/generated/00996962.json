@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model must be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall dimensions of the rectangular plate must be 1.5 units by approximately 1.37143 units by 0.078171 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.37143,
+      0.078171
+    ],
+    "measured": [
+      1.5000002000000003,
+      1.3714302000000003,
+      0.07817120000000034
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A slotted groove spans the full height (0.078171 units) of the plate.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.078171,
+    "measured": 0.0390855,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The groove is located such that its left edge is 0.685714 units from the left edge of the plate.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the offset between the slot edge and the plate edge."
+  }
+]

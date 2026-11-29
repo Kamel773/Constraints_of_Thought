@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangle with length 0.21429 units, width 0.75 units, and height 0.21429 units, and extrude it, then create two cylindrical holes with diameter 0.05371 units",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 0.21429",
+    "width = 0.75",
+    "height = 0.21429",
+    "diameter = 0.05371",
+    "padding = 0.048699",
+    "radius = diameter/2",
+    "hole1_center_x = length/2 - padding - radius",
+    "hole1_center_y = width/2",
+    "hole1_center_z = height/2",
+    "hole2_center_x = -(length/2 - padding - radius)",
+    "hole2_center_y = width/2",
+    "hole2_center_z = height/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first cylinder as the central body with specified height and diameter.",
+      "constraint": "cylinder1.height == 0.248985 \u2227 cylinder1.diameter == 0.192096"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second, narrower cylinder with specified height and diameter.",
+      "constraint": "cylinder2.height == 0.220645 \u2227 cylinder2.diameter == 0.13302"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align and attach the second cylinder concentrically to the base of the first cylinder.",
+      "constraint": "center_axis(cylinder2) == center_axis(cylinder1) \u2227 bottom_face(cylinder2) == bottom_face(cylinder1)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the third, wider and shorter cylinder with specified height and diameter.",
+      "constraint": "cylinder3.height == 0.070261 \u2227 cylinder3.diameter == 0.250707"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align and attach the third cylinder concentrically to the top of the second cylinder.",
+      "constraint": "center_axis(cylinder3) == center_axis(cylinder2) \u2227 bottom_face(cylinder3) == top_face(cylinder2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a central circular cut-out extending through the entire assembly, with specified height and diameter.",
+      "constraint": "cutout.height == (cylinder1.height + cylinder2.height + cylinder3.height) \u2227 cutout.diameter == 0.098666 \u2227 center_axis(cutout) == center_axis(cylinder1)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the central cut-out from the union of all cylinders to form the final object.",
+      "constraint": "final_object == (cylinder1 \u222a cylinder2 \u222a cylinder3) \\ cutout"
+    }
+  ]
+}

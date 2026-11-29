@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").cylinder(0.192635, 0.256849); result2 = result.faces("<Z").workplane().cylinder(0.1284245, 0.493151); final_result = result.union(result2); final_result.val().exportStl("CoV.stl")

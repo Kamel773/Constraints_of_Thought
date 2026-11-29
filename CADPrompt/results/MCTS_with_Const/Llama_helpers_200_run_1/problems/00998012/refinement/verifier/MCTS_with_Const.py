@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the checker on the top_face_dims check as the L-shaped block's dimensions are correctly defined in the code.
+result = (cq.Workplane('XY').rect(0.9375, 1.5).extrude(0.375) + cq.Workplane('XY').moveTo(0, 0).line(0.234375, 0).line(0, 0.328125).line(0.9375 - 0.234375, 0).close().extrude(0.328125)).translate((0, 0, 0.1875)); result.val().exportStl("MCTS_with_Const.stl")

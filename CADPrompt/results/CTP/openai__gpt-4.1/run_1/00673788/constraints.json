@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square prism with width 1.5, length 1.5, and height 0.09375, then subtract a right triangle from the bottom-right corner with legs along the bottom and right edges measuring 1.125 and 1.3125 units respectively.",
+  "state_parameters": [
+    "square_width",
+    "square_length",
+    "prism_height",
+    "triangle_leg_bottom",
+    "triangle_leg_right"
+  ],
+  "hard_constraints": [
+    "square_width = 1.5",
+    "square_length = 1.5",
+    "prism_height = 0.09375",
+    "triangle_leg_bottom = 1.125",
+    "triangle_leg_right = 1.3125",
+    "square base lies in XY plane, bottom-left at (0,0,0)",
+    "right triangle cutout has its right angle at (square_width, 0, 0)",
+    "triangle legs are aligned with positive X (bottom edge) and positive Y (right edge)",
+    "triangle vertices: (square_width, 0, 0), (square_width - triangle_leg_bottom, 0, 0), (square_width, triangle_leg_right, 0)",
+    "triangle is extruded through full prism_height and cut from the square prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

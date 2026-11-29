@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a large square with dimensions 1.5 by 1.5 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.09375
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001,
+      0.09375020000000023
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Cut out a right triangle from the bottom-right corner of the square with legs 1.125 and 1.3125 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures or verifies the presence or size of a cut corner or triangle feature."
+  },
+  {
+    "id": 4,
+    "intent": "Ensure the cut aligns precisely with the square's bottom-right corner",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can check the precise placement or alignment of a triangular cut at a corner."
+  },
+  {
+    "id": 5,
+    "intent": "Create a single valid solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

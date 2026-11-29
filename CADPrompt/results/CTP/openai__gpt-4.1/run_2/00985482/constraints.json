@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid extruded trapezoid with base length length = 0.75, width = 0.340821, right margin = 0.16366, left margin = 0.117823, and height = 0.031444, and a concentric trapezoidal hole offset by offset = 0.047166 from all edges, cut through the full height.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "right_margin",
+    "left_margin",
+    "offset"
+  ],
+  "hard_constraints": [
+    "main_trapezoid_base_length = length = 0.75",
+    "main_trapezoid_width = width = 0.340821",
+    "main_trapezoid_right_margin = right_margin = 0.16366",
+    "main_trapezoid_left_margin = left_margin = 0.117823",
+    "extrusion_height = height = 0.031444",
+    "main_trapezoid_profile is defined in the XY plane with bottom edge from (0,0) to (length,0), left edge from (0,0) to (left_margin,width), right edge from (length,0) to (length - right_margin, width), and top edge from (left_margin,width) to (length - right_margin, width)",
+    "hole_trapezoid_profile is an offset of main_trapezoid_profile inward by offset = 0.047166 on all sides",
+    "hole is cut through the entire extrusion_height",
+    "profiles are centered such that the bottom edge lies along y=0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

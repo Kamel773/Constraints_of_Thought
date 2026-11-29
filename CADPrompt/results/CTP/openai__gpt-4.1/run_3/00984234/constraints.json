@@ -1,0 +1,31 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with two rectangular cutouts at the bottom corners, then extrude and translate to specified dimensions and position.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "cutout_length",
+    "cutout_width",
+    "extrude_height",
+    "translate_x",
+    "translate_y",
+    "translate_z"
+  ],
+  "hard_constraints": [
+    "main_length = 0.982759",
+    "main_width = 0.124138",
+    "cutout_length = 0.444828",
+    "cutout_width = main_width",
+    "extrude_height = 0.827586",
+    "The base sketch is a rectangle of size main_length x main_width, aligned with its lower left corner at (0, 0)",
+    "Remove a rectangle of size cutout_length x cutout_width from the bottom left corner, starting at (0, 0)",
+    "Remove a rectangle of size cutout_length x cutout_width from the bottom right corner, starting at (main_length - cutout_length, 0)",
+    "Extrude the resulting 2D profile by extrude_height along the positive Z axis",
+    "translate_x = -main_length / 2",
+    "translate_y = -main_width / 2",
+    "translate_z = 0.077586",
+    "Translate the solid by (translate_x, translate_y, translate_z)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

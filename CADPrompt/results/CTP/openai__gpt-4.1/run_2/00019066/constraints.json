@@ -1,0 +1,25 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular solid with length, width, and thickness, then attach a small rectangular rod at one corner, oriented perpendicular to the base, with specified dimensions and relative proportions.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_thickness",
+    "rod_width",
+    "rod_depth",
+    "rod_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.345",
+    "rect_width = 0.0024",
+    "rect_length = 1.5 * rect_width",
+    "rect_thickness marginally > 0 (e.g., rect_thickness = 0.001)",
+    "rod_width = 0.00375",
+    "rod_depth = 0.0075",
+    "rod_height = 0.75",
+    "rod_height = 3 * rect_length",
+    "rod is positioned at one corner of the rectangle, standing perpendicular to the rectangle's face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

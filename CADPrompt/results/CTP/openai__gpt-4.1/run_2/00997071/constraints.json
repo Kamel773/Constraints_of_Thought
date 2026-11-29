@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid puzzle-piece-like object consisting of a main rectangle with two attached rectangles on its longer sides and a central circular hole, all with specified dimensions.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "tab_length",
+    "tab_width",
+    "extrude_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "main_length = 0.636792",
+    "main_width = 0.56638",
+    "tab_length = main_length + 2 * 0.113207",
+    "tab_width = 0.141509",
+    "extrude_height = 0.099057",
+    "hole_diameter = 0.318396",
+    "main rectangle is centered at (0, 0) in the XY plane",
+    "each tab rectangle is centered horizontally on the long edge of the main rectangle, with its long side parallel to the main rectangle's long side",
+    "one tab rectangle is centered at (0, +main_width/2 + tab_width/2), the other at (0, -main_width/2 - tab_width/2)",
+    "all rectangles are coplanar in the XY plane and joined into a single profile before extrusion",
+    "profile is extruded along the Z axis by extrude_height",
+    "a through hole of diameter hole_diameter is centered at (0, 0) and passes through the entire extruded solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

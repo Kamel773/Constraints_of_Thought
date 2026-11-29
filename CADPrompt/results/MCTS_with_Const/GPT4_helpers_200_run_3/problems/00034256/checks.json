@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped base has length 0.75 units and width 0.3 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the main base feature's width and length independently from the overall part."
+    },
+    {
+      "id": 4,
+      "intent": "Fill in the empty space of the U-shape, walls aligned to base dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures wall placement or filled internal space relative to a U profile."
+    },
+    {
+      "id": 5,
+      "intent": "Rectangle closes the open part of the U and is wider than the U by 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the width of a specific top rectangle or the offset beyond the U width."
+    },
+    {
+      "id": 6,
+      "intent": "Base is extruded to a height of 0.15 units, with additional elements up to 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures multiple step heights or the height of the base feature specifically as distinct from the total part height."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 7,
+        "intent": "Max height of the part is 0.45 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.45
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.45]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "9198c295832077fc7f6c77ecfd53036154678af4c32df801978dbc0ef6486260",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped base has length 0.75 units and width 0.3 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure the main base feature's width and length independently from the overall part."
+    },
+    {
+      "id": 4,
+      "intent": "Fill in the empty space of the U-shape, walls aligned to base dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures wall placement or filled internal space relative to a U profile."
+    },
+    {
+      "id": 5,
+      "intent": "Rectangle closes the open part of the U and is wider than the U by 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the width of a specific top rectangle or the offset beyond the U width."
+    },
+    {
+      "id": 6,
+      "intent": "Base is extruded to a height of 0.15 units, with additional elements up to 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures multiple step heights or the height of the base feature specifically as distinct from the total part height."
+    }
+  ],
+  "lint_rejections": []
+}

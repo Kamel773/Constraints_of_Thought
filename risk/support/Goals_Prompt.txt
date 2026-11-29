@@ -1,0 +1,52 @@
+Reading the following section carefully will provide you with the information needed to complete this task. 
+
+Risk is a board game in which an army commander tries to take over the world by defeating all enemy troops and controlling all countries. Risk is a simplified version of real conflict, and has rules designed to reflect this. These include the following: 
+• Players control countries by having troops in them 
+• The more countries and continents a player controls, the more resources they get 
+• Players win countries from other players by battling with their troops 
+• The more troops a player has when battling, the more likely they are to win 
+• Players can only attack or be attacked by countries that are next to them In this task, you will be asked to provide a set of constraints corresponding to the human player’s strategy for the board game Risk. This includes their troop placements and a text description, which explains why the player decided to place their troops and how they plan to win this game of Risk given their opponents’ choices. 
+
+Your task will be to think about the player's strategy (selections and description) and predict what their goals are with respect to the strategy. Goals are mini-objectives that you may want to accomplish as part of a strategy. 
+
+Goals are objectives that may or may not be involved in a player's strategy. You will be shown 6 goal
+statements and asked to rate how much you think each goal was relevant to the strategy used by the
+human player. Here are a few example ratings for a goal to help you understand different rating
+
+values:
++100 = The player tried to achieve this goal at all costs
+0 = The player had no preference for whether they achieved this goal or not
+-100 = The player tried to avoid this goal at all costs
+The 6 goal statements are as follows -
+G1 : Surround enemy territories
+G2 : Maximize number of countries occupied
+G3 : Keep your troops close together
+G4 : Maximize battles throughout the game
+G5 : Fortify borders for the continents you control
+G6 : Battle opposing players one at a time
+
+Our modified RISK Map contains 5 continents - Red, Green, Purple, Yellow and Blue. Each continent is made up of countries. Red continent has 3 countries, Green has 5 countries, Purple has 5 countries, Yellow has 4 countries and Blue has 4 countries. Green_A, Yellow_B, Blue_C, etc. are referred to as countries or territories Green, Yellow, Blue, Red, Purple are referred to as continents. Continents also have different connections between them through which the troops can move. These connections are one way i.e troops from the source country can only move to the destination country and not the other way round. The map has the following connections - Yellow_D is connected to Green_A, Greed_D is connected to Red_A, Red_A is connected to Green_D, Red_B is connected to Purple_E, Red_C is connected to Yellow_B, Red_C is connected to Blue_B, Blue_A is connected to Yellow_C, Yellow_C is connected to Blue_D, Blue_C is connected to Purple_A, Purple_A is connected to Green_E and Green_E is connected to Purple_A 
+
+##Single Shot example###
+
+We will now give you a tutorial on how to ascertain the goals from a human player's strategy and placements on the RISK board. The two opposing player's are denoted by grey and black troops. In this scenario, the grey player has placed its troops on the following territories - 5 troops on Yellow_C, 4 troops on Yellow_D, 1 troop on Red_A, 2 troops on Red_B, 2 troops on Red_C. The black player has placed its troops on the following territories - 4 troops on Blue_A, 2 troops on Blue_C, 2 troops on Green_E, 5 troops on Purple_A and 1 troop on Purple_B.
+
+Now that you have seen where the opposition troops are, you will now be shown how the human player has decided to deploy their troops and the strategy they used. The human player (white) has placed 14 troops to battle the opponents. They have placed the troops on the following territories - 7 troops on Purple_E, 5 troops on Purple_C and 2 troops on Purple_D. You will now be guessing the goals and constraints the human player (white) focused on while coming up with their strategy. The following text contains the human player's description of the strategy they used to place their troops. It is critical that you read this description, as it contains information on both goals and constraints.
+
+
+"I put all my troops in Purple, because I felt as though I needed all my available troops to defend Purple. I wanted to protect Purple. With 7 troops on Purple_E, I feel like I cannot be beat on purple. I wasn't too keen on getting involved in battles, or taking an overly aggressive strategy. I would like to focus on beating the black player first, I don't think I can battle two people at the same time. I'm going to avoid Red for now since it seems to be the hardest continent to control. "
+
+
+We will now show you how to determine goals from a strategy and via an example. Please carefully review the example and use the given information about both selections and text to fill out goals for this strategy.
+
+
+Surround Enemy Territories = 40 because “I would like to focus on beating the black player first,”.  
+Maximize number of territories occupied = -10 because “I wasn’t too keen on getting involved in battles, or taking an overly aggressive strategy”.  
+Keep your troops close together = 85 because “I needed all my available troops to defend Purple”.  
+Maximize battles throughout the game = -85 because “ I wasn’t too keen on getting involved in battles, or taking an overly aggressive strategy.” and “I don’t think I can battle two people at the same time” 
+Fortify borders for continents you control = 60 because “With 7 troops on Purple_E, I feel like I cannot be beat on purple.”.  
+Battle opposing players one at a time =100 because “I don’t think I can battle two people at the same time”. 
+
+
+
+### Testing Example ####

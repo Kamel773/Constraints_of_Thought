@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.062517 and length 1.40217, Extrude to height 0.75, Sketch rectangle of width 0.103421 and length 1.27174, Extrude to height 0.75, Position second rectangle on top of first rectangle, Sketch isosceles trapezoid with base width 1.33696 and top width 1.31696, Extrude to height 0.75, Position trapezoid on top of second rectangle, Cut trapezoid from solid",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(1.40217, 0.062517).extrude(0.75).union(cq.Workplane(\"XY\").rect(1.27174, 0.103421).extrude(0.75).translate((0, 0, 0.75))); result = result.union(cq.Workplane(\"XY\").trap(1.33696, 1.31696, 72).extrude(0.75).translate((0, 0, 1.5))); result.val().exportStl(\"CTP.stl\")"
+}

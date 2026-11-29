@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch isosceles trapezium with base angle of 70 degrees, Sketch trapezium with bottom length of 0.628103 units and top length of 0.240157 units, Position top edge horizontally centered and shifted 0.009237 units to the right, Extrude sketch to height of 0.722001 units and then to depth of 0.011084 units, Translate extruded shape 0.018474 units to the left",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').moveTo(-0.314051, 0).lineTo(0.314051, 0).lineTo(0.129078 + 0.009237, 0.722001).lineTo(-0.129078 + 0.009237, 0.722001).close().extrude(0.011084); result = result.translate((0.018474, 0, 0)); result.val().exportStl('CTP.stl')"
+}

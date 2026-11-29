@@ -1,0 +1,10 @@
+import cadquery as cq
+result = cq.Workplane("XY").rect(0.5, 0.433013).extrude(0.125)
+result = result.faces("<Z").fillet(0.05)
+result = result.faces(">Z").fillet(0.05)
+hexagon = cq.Workplane("XY").polygon(6,0.25)
+result = result.faces("<Z").workplane().center(0, 0).union(hexagon.translate((-0.25,0.2165065, 0)))
+result = result.faces(">Z").workplane().center(0, 0).union(hexagon.translate((-0.25, 0.2165065, 0)))
+result = result.faces("<Z").workplane().split(hexagon).extrude(0.75)
+result = result.faces(">Z").workplane().split(hexagon).extrude(0.75)
+result.val().exportStl("CoV.stl")

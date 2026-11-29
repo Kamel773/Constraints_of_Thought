@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; cylinder1 = cq.Workplane(\"XY\").circle(0.249945 / 2).extrude(0.75); cylinder2 = cylinder1.translate((0, 0, 0.125404)); crescent = cylinder1.cut(cylinder2); result = crescent.translate((0, -0.75 / 2, 0)); result.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

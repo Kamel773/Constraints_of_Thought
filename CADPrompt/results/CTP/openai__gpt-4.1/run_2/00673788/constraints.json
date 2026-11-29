@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square prism and remove a right triangle from its bottom-right corner",
+  "state_parameters": [
+    "square_width",
+    "square_height",
+    "extrude_height",
+    "triangle_base",
+    "triangle_height"
+  ],
+  "hard_constraints": [
+    "square_width = 1.5",
+    "square_height = 1.5",
+    "extrude_height = 0.09375",
+    "triangle_base = 1.125",
+    "triangle_height = 1.3125",
+    "square profile is a rectangle of size square_width by square_height with its lower-left corner at (0,0)",
+    "right triangle to be cut has its right angle at (square_width, 0)",
+    "triangle sides of length triangle_base along the bottom edge and triangle_height along the right edge",
+    "triangle vertices: (square_width, 0), (square_width - triangle_base, 0), (square_width, triangle_height)",
+    "the triangle is subtracted from the square before extrusion"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

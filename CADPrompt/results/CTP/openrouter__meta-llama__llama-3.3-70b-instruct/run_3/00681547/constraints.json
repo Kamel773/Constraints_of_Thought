@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an irregular hexagonal tile by sketching a rectangle and cutting off top corners, then extrude the sketch",
+  "state_parameters": [
+    "length",
+    "width",
+    "cut_width",
+    "top_edge_length",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "length = 0.043025",
+    "width = 0.985934",
+    "cut_width = (width - 0.563939) / 2",
+    "top_edge_length = length - 1.19693",
+    "extrude_height = 1.39258",
+    "the rectangular sketch is centered at the origin",
+    "the cuts are made symmetrically at the top corners of the rectangle",
+    "the resulting hexagonal sketch is extruded upwards"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "irregular_hexagonal_tile"
+}

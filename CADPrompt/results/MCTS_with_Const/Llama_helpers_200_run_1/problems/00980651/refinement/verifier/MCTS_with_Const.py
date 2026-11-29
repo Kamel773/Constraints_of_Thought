@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the checker on the cylinder diameter check: circle_diameter
+result = (cq.Workplane('XY').polygon(6, 1.47802).extrude(0.5) + cq.Workplane('XY').circle(0.6).extrude(0.25).translate((0, 0, 0.5 - 0.25 / 2))); result.val().exportStl("MCTS_with_Const.stl")

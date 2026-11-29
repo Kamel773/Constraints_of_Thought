@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a regular octagonal prism with edge length edge_len extruded to height prism_height, then rotate 22.4 degrees about the Z-axis, then -90 degrees about the X-axis, and translate by (trans_x, trans_y, trans_z).",
+  "state_parameters": [
+    "edge_len",
+    "prism_height",
+    "rot_z_deg",
+    "rot_x_deg",
+    "trans_x",
+    "trans_y",
+    "trans_z"
+  ],
+  "hard_constraints": [
+    "edge_len = 1.00328",
+    "prism_height = 0.271665",
+    "profile is a regular octagon with all sides = edge_len",
+    "extrude profile normal to plane by prism_height",
+    "rotate solid 22.4 degrees about Z-axis passing through the centroid",
+    "rotate solid -90 degrees about X-axis passing through the centroid",
+    "translate solid by vector (trans_x, trans_y, trans_z)",
+    "trans_x = -0.176576",
+    "trans_y = 0",
+    "trans_z = 0.286546"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

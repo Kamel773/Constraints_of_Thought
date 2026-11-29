@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a regular hexagon (6 sides) with a side length of 1.47802 units on the XY plane, centered at the origin. Step 2: Extrude the hexagon sketch upwards by 0.5 units to form the base solid. Step 3: On the top face of the hexagonal prism, sketch a circle with a diameter of 1.2 units, centered at the origin. Step 4: Extrude the circle upwards by 0.25 units to create a cylinder on top of the hexagonal base. Step 5: Combine the hexagonal prism and the cylinder into a single solid. Step 6: Export the final solid to an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; import math; side_len=1.47802; hex_radius=side_len/(2*math.sin(math.pi/6)); hex_height=0.5; cyl_dia=1.2; cyl_height=0.25; result=cq.Workplane('XY').polygon(6,2*hex_radius).extrude(hex_height).faces('>Z').workplane().circle(cyl_dia/2).extrude(cyl_height); result.val().exportStl('CoV.stl')"
+}

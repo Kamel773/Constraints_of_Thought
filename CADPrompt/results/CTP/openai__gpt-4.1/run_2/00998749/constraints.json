@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an open box with a rectangular base and four walls, including rounded inner corners, with precise translation.",
+  "state_parameters": [
+    "base_width",
+    "base_length",
+    "base_height",
+    "wall_outer_width",
+    "wall_outer_length",
+    "wall_inner_width",
+    "wall_inner_length",
+    "wall_height",
+    "corner_radius",
+    "translate_x",
+    "translate_y",
+    "translate_z"
+  ],
+  "hard_constraints": [
+    "base_width = 0.440093",
+    "base_length = 0.143395",
+    "base_height = 0.143395",
+    "wall_outer_width = base_width",
+    "wall_outer_length = base_length",
+    "wall_inner_width = 0.382387",
+    "wall_inner_length = 0.721321",
+    "wall_height = 0.131228",
+    "corner_radius = 0.017381",
+    "wall profile is formed by subtracting inner rectangle (wall_inner_width x wall_inner_length, centered) from outer rectangle (wall_outer_width x wall_outer_length, centered) with inside corners filleted with corner_radius",
+    "base is extruded from rectangle (base_width x base_length) by base_height",
+    "walls are extruded from the top face of the base by wall_height",
+    "final solid is translated by (translate_x, translate_y, translate_z) where translate_x = wall_outer_length/2 - 0.030417, translate_y = wall_outer_width/2 - 0.030417 + 0.001564, translate_z = (base_height + wall_height)/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

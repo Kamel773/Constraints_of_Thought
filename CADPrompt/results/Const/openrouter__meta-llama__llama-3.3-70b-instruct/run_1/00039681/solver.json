@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the parameters\nsmaller_hole_diameter = 0.332143\nlarger_hole_diameter = 0.728571\nfirst_half_height = 0.242143\nsecond_half_height = 0.321568\ntotal_height = 0.56371\n\n# Create a new CAD query object\npipe = cq.Workplane('XY').circle(smaller_hole_diameter / 2).extrude(first_half_height)\n\n# Create the second half of the pipe\nsecond_half = (cq.Workplane('XY')\n                  .circle(larger_hole_diameter / 2)\n                  .extrude(second_half_height)\n                  .translate((0, 0, first_half_height)))\n\n# Combine the two halves\nresult = pipe.union(second_half)\n\n# Export the result as an STL file\nresult.val().exportStl('Const.stl')"
+}

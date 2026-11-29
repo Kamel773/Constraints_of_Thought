@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall rectangular plate must have dimensions 1.5 units (length), 1.37143 units (width), and 0.078171 units (height).",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.37143,
+        0.078171
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The slotted groove must be a rectangular cutout with a length of 0.085714 units and height of 0.078171 units (through the plate).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.085714,
+        0.078171
+      ],
+      "reason": "No helper specifically measures the dimensions of a non-circular, non-cylindrical groove or slot."
+    },
+    {
+      "id": 5,
+      "intent": "The groove must be positioned so that its left edge is 0.685714 units from the left edge of the plate.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.685714,
+      "reason": "No helper measures the offset of a non-circular slot from the part edge."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7c08564816497d9f7814ce579b8b81d28818a7ec1654136259c8d0e3f29b5a0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall rectangular plate must have dimensions 1.5 units (length), 1.37143 units (width), and 0.078171 units (height).",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.37143,
+        0.078171
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The slotted groove must be a rectangular cutout with a length of 0.085714 units and height of 0.078171 units (through the plate).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.085714,
+        0.078171
+      ],
+      "reason": "No helper specifically measures the dimensions of a non-circular, non-cylindrical groove or slot."
+    },
+    {
+      "id": 5,
+      "intent": "The groove must be positioned so that its left edge is 0.685714 units from the left edge of the plate.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.685714,
+      "reason": "No helper measures the offset of a non-circular slot from the part edge."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,174 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a large cylinder with a diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 4,
+      "intent": "Create a large cylinder with a height of 0.375 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.375
+    },
+    {
+      "id": 5,
+      "intent": "Create a central hole through the cylinder with a diameter of 0.1875 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1875
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the central hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1875
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 7,
+      "intent": "Ensure the central hole goes all the way through",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1875
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "Add three smaller holes, each with a diameter of 0.1125 units, on top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1125
+      },
+      "expected": 3
+    },
+    {
+      "id": 9,
+      "intent": "Ensure the three smaller holes are offset from the center by 0.24375 units",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1125
+      },
+      "expected": 0.24375
+    },
+    {
+      "id": 10,
+      "intent": "Ensure the three smaller holes go all the way through",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1125
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8270860421721d9558a2f799a94afcd6928a8a39fcec7578c42becc3901a33e8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a large cylinder with a diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 4,
+      "intent": "Create a large cylinder with a height of 0.375 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.375
+    },
+    {
+      "id": 5,
+      "intent": "Create a central hole through the cylinder with a diameter of 0.1875 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1875
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the central hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1875
+      },
+      "expected": 0.015
+    },
+    {
+      "id": 7,
+      "intent": "Ensure the central hole goes all the way through",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1875
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "Add three smaller holes, each with a diameter of 0.1125 units, on top",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1125
+      },
+      "expected": 3
+    },
+    {
+      "id": 9,
+      "intent": "Ensure the three smaller holes are offset from the center by 0.24375 units",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1125
+      },
+      "expected": 0.24375
+    },
+    {
+      "id": 10,
+      "intent": "Ensure the three smaller holes go all the way through",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.1125
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane at XY to establish the base of the pedestal, Step 2: Draw the base rectangle with dimensions 0.75 units in length, 0.658737 units in width, Step 3: Draw the second step rectangle with dimensions 0.347368 units in length, 0.658737 units in width, Step 4: Connect the two rectangles to form the side profile of the pedestal, Step 5: Extrude the profile to create the 3D model of the two-step pedestal",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.658737).extrude(0.284211); result = result.faces('>Z').workplane().rect(0.347368, 0.658737).extrude(0.135789); result.val().exportStl('CoV.stl')"
+}

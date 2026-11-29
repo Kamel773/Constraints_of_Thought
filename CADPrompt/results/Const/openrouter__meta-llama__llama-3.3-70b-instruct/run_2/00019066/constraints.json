@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified dimensions.",
+      "constraint": "length == 0.345 \u2227 width == 0.0024 \u2227 length \u2248 1.5 * width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle marginally to create a 3D shape.",
+      "constraint": "exists(extrusion) \u2227 height(extrusion) == 0.0075"
+    },
+    {
+      "step_id": 3,
+      "intent": "Determine the dimensions of the small rectangular rod.",
+      "constraint": "rod_length == 0.00375 \u2227 rod_width == 0.75 \u2227 rod_height == 3 * 0.345"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the small rectangular rod at one corner of the rectangle.",
+      "constraint": "aligned(rod, rectangle) \u2227 positioned(rod, corner) \u2227 dimensions(rod) == (0.00375, 0.75, 0.0075)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the rectangular base and the small rod to form the final 3D object.",
+      "constraint": "exists(combination) \u2227 combination == union(rectangle, rod)"
+    }
+  ]
+}

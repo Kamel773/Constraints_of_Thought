@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length L = 0.75, width W = 0.28043, height H = 0.02045, then cut a centered rectangular pocket of length l_cut = 0.318403, width w_cut = 0.157741 through the full height, positioned at x = 0 (center in length), y = y_offset = 0.021963 above the width midpoint, rotate the result by -90 degrees about the x-axis, and align so the object is centered in 3D space.",
+  "state_parameters": [
+    "L",
+    "W",
+    "H",
+    "l_cut",
+    "w_cut",
+    "y_offset"
+  ],
+  "hard_constraints": [
+    "L = 0.75",
+    "W = 0.28043",
+    "H = 0.02045",
+    "l_cut = 0.318403",
+    "w_cut = 0.157741",
+    "y_offset = 0.021963",
+    "main prism: rectangular block, centered at origin",
+    "cut-out: rectangular prism of size l_cut x w_cut x H, centered along length (x = 0), centered along width at y = y_offset relative to main prism's center",
+    "cut-out passes fully through height (H) of main prism",
+    "after cut, rotate entire part -90 degrees about x-axis through the origin",
+    "after rotation, part is centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

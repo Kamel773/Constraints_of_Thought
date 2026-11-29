@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Set rectangle width to 0.75 units and height to 0.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Set extrusion depth (thickness) to 0.25 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.25
+    },
+    {
+      "id": 5,
+      "intent": "Create a square cutout 0.25 units on each side",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.25,
+      "reason": "No helper exists to verify a square cutout of specific size in a block"
+    },
+    {
+      "id": 6,
+      "intent": "Align the square cutout\u2019s top edge with the center of the rectangle\u2019s top edge, extending downward to the rectangle\u2019s center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check position and alignment of a square cutout relative to the rectangle\u2019s edges"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "7f238f8156439a16d87741a547f8eb70be2915adb782d2d93f4fb7e83a572c57",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Set rectangle width to 0.75 units and height to 0.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Set extrusion depth (thickness) to 0.25 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.25
+    },
+    {
+      "id": 5,
+      "intent": "Create a square cutout 0.25 units on each side",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.25,
+      "reason": "No helper exists to verify a square cutout of specific size in a block"
+    },
+    {
+      "id": 6,
+      "intent": "Align the square cutout\u2019s top edge with the center of the rectangle\u2019s top edge, extending downward to the rectangle\u2019s center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check position and alignment of a square cutout relative to the rectangle\u2019s edges"
+    }
+  ],
+  "lint_rejections": []
+}

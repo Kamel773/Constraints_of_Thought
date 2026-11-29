@@ -1,0 +1,36 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a shovel excavator body by extruding a planar sketch of an irregular rhombus specified by 4 points, then attach a rectangular prism rotated and translated to a specific position so that it connects to the center of one extruded rhombus edge.",
+  "state_parameters": [
+    "rhombus_p0",
+    "rhombus_p1",
+    "rhombus_p2",
+    "rhombus_p3",
+    "extrude_height",
+    "prism_width",
+    "prism_length",
+    "prism_height",
+    "prism_rotation_angle_deg",
+    "prism_translation"
+  ],
+  "hard_constraints": [
+    "rhombus_p0 = (-0.215997, -0.071707)",
+    "rhombus_p1 = (0.283196/2 - 0.086266, -0.571139/2 + 0.128415)",
+    "rhombus_p2 = (0.283196/2 + 0.154673, 0.571139/2 - 0.103869)",
+    "rhombus_p3 = (0.283196/3 - 0.094331, 0.571139 - 0.45031)",
+    "main_body_profile = polygon([rhombus_p0, rhombus_p1, rhombus_p2, rhombus_p3])",
+    "extrude_height = 0.493701",
+    "main_body = extrude(main_body_profile, extrude_height)",
+    "prism_width = 0.1323",
+    "prism_length = 0.78659",
+    "prism_height = 0.203642",
+    "prism = box(prism_width, prism_length, prism_height)",
+    "prism_rotation_angle_deg = -41.7",
+    "prism = rotate(prism, axis=Z, angle_deg=prism_rotation_angle_deg)",
+    "prism_translation = (0.223543, -0.361526, 0.301748)",
+    "prism = translate(prism, prism_translation)",
+    "attach prism to the center of one extruded edge of the main_body"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

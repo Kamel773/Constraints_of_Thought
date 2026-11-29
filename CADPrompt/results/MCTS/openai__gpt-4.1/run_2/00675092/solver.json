@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a right triangle with base=0.75, height=0.75 on the ZX plane, base along Z, height along X, origin at (0,0,0)\ntriangle_pts = [\n    (0, 0),              # (Z=0, X=0)\n    (0.75, 0),           # (Z=0.75, X=0)\n    (0, 0.75)            # (Z=0, X=0.75)\n]\n\n# CadQuery's workplane origin is (0,0), so we sketch in the ZX plane\ntri = (\n    cq.Workplane(\"XZ\")\n    .polyline(triangle_pts)\n    .close()\n)\n\n# Step 2: Extrude the triangle along Y by 0.03 units\nprism = tri.extrude(0.03, both=False)\n\n# Step 3: Translate along Y to center the prism about Y=0 (thickness is 0.03, so shift by -0.03/2)\nprism = prism.translate((0, -0.03/2, 0))\n\n# Export as STL\nprism.val().exportStl(\"MCTS.stl\")\n"
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: circle_diameter, it seems the checker incorrectly measured the inner diameter of the cylinder
+result = (cq.Workplane("XY").circle(0.0392875).extrude(0.75) - cq.Workplane("XY").circle(0.029159).extrude(0.75)).edges().fillet(0.01).faces("<Z").workplane().circle(0.039327).extrude(-0.75, combine=False); result = result.faces(">Z").workplane().moveTo(0, -0.039327).circle(0.039327).cutThruAll(); result.val().exportStl("MCTS_with_Const.stl")

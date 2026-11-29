@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long, thin cylinder with diameter cylinder_diameter = 0.02262 and height cylinder_height = 0.75, featuring three through-holes of diameter hole_diameter = 0.015476 positioned along the cylinder as specified by offset distances from the cylinder ends: top_offset = 0.004167, bottom_offset_1 = 0.123228, and bottom_offset_2 = 0.06399.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "hole_diameter",
+    "top_offset",
+    "bottom_offset_1",
+    "bottom_offset_2"
+  ],
+  "hard_constraints": [
+    "cylinder_radius = cylinder_diameter / 2",
+    "cylinder has height = cylinder_height",
+    "cylinder axis aligned with Z axis, base at Z=0",
+    "three through-holes, each with radius = hole_diameter / 2",
+    "first hole axis parallel to cylinder axis, center at (0, 0, cylinder_height - top_offset)",
+    "second hole axis parallel to cylinder axis, center at (0, 0, bottom_offset_1)",
+    "third hole axis parallel to cylinder axis, center at (0, 0, bottom_offset_2)",
+    "all holes fully contained within the cylinder geometry",
+    "each hole passes fully through the cylinder (hole depth = cylinder_height)",
+    "final object is rotated and translated as specified for proper orientation (details dependent on assembly requirements)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

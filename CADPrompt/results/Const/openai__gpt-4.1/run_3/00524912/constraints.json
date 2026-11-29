@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the larger rectangle (the door) as a box in the X-Y plane.",
+      "constraint": "length == 0.416808 \u2227 width == 0.033235 \u2227 height == 0.75 \u2227 plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center the larger rectangle at the origin for reference.",
+      "constraint": "center(large_rectangle) == (0, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the smaller rectangle (the hinge) as a box in the Y-Z plane.",
+      "constraint": "length == 0.211685 \u2227 width == 0.065736 \u2227 height == 0.411987 \u2227 plane == YZ"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the smaller rectangle 90 degrees around the Z-axis so its plane matches the Y-Z orientation, as required.",
+      "constraint": "rotated_z(small_rectangle, 90\u00b0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align the center of the smaller rectangle with the center of the larger rectangle in the Y and Z axes to ensure both are centered.",
+      "constraint": "center(small_rectangle).y == center(large_rectangle).y \u2227 center(small_rectangle).z == center(large_rectangle).z"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the smaller rectangle along the X-axis so that its edge is connected to the longer edge of the larger rectangle, with a padding of 0.0065309 units from the base of the larger rectangle.",
+      "constraint": "min_x(small_rectangle) == min_x(large_rectangle) + 0.033235/2 - 0.065736/2 + 0.0065309"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure the smaller rectangle's length and width are approximately half those of the larger rectangle for proportionality.",
+      "constraint": "abs(0.211685 / 0.416808 - 0.5) < 0.1 \u2227 abs(0.065736 / 0.033235 - 2.0) < 0.1"
+    }
+  ]
+}

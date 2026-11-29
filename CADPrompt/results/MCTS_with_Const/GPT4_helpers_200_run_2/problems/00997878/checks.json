@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the block is a rectangle with length 0.448905 and width 0.75 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.448905,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The part is extruded to a height of 0.136861 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.136861
+    },
+    {
+      "id": 5,
+      "intent": "There are two symmetrical rectangular holes with rounded corners, each approximately 0.328467 by 0.229927 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper supports counting or measuring non-circular, non-cylindrical holes with rounded corners."
+    },
+    {
+      "id": 6,
+      "intent": "The holes are spaced 0.104015 units apart, symmetrically about the vertical centerline.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper supports measuring the offset or spacing between two arbitrary holes."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "85bacd8cfbf9af2dca9ca1d0dc580641995953da38f4108f587f859b1aeb0b88",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the block is a rectangle with length 0.448905 and width 0.75 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.448905,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The part is extruded to a height of 0.136861 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.136861
+    },
+    {
+      "id": 5,
+      "intent": "There are two symmetrical rectangular holes with rounded corners, each approximately 0.328467 by 0.229927 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper supports counting or measuring non-circular, non-cylindrical holes with rounded corners."
+    },
+    {
+      "id": 6,
+      "intent": "The holes are spaced 0.104015 units apart, symmetrically about the vertical centerline.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper supports measuring the offset or spacing between two arbitrary holes."
+    }
+  ],
+  "lint_rejections": []
+}

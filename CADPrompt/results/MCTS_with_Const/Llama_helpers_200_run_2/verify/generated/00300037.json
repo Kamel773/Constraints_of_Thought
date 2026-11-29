@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The U-shaped object has a length of 0.75 units and a width of 0.199115 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.199115
+    ],
+    "measured": [
+      0.3119472000000003,
+      0.8130532000000004
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The U-shaped object is extruded 0.165929 units along the Z-axis",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.165929,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Two square sketches are created with dimensions of 0.126106 units by 0.225664 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the dimensions of the square sketches directly"
+  }
+]

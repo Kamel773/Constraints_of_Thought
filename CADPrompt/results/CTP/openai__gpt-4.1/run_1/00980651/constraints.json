@@ -1,0 +1,25 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a hexagonal prism with 6 sides and side length hex_side = 1.47802, extruded to hex_height = 0.5, then place a cylinder with diameter cyl_diameter = 1.2 and height cyl_height = 0.25 on top of the hexagon, such that the cylinder is centered and its height equals half the hexagon's height",
+  "state_parameters": [
+    "hex_side",
+    "hex_height",
+    "cyl_diameter",
+    "cyl_radius",
+    "cyl_height"
+  ],
+  "hard_constraints": [
+    "hex_side = 1.47802",
+    "hex_height = 0.5",
+    "hexagon is regular with 6 sides",
+    "hexagonal prism base is centered at the origin in the XY plane",
+    "cyl_diameter = 1.2",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_height = hex_height / 2",
+    "cylinder is placed on top face of hexagonal prism",
+    "cylinder axis is aligned with Z axis and centered at origin (same as hexagon)",
+    "cylinder base coincides with top face of hexagonal prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

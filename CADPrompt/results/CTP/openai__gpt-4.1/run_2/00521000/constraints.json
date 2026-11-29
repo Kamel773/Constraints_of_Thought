@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a ring with height h = 0.010714 units, outer diameter d_outer = 1.5 units, inner diameter d_inner = d_outer - 0.342858 units, and three through-holes of diameter d_hole = 0.105429 units positioned in an equilateral triangle at radius r_hole = d_outer/2 - (d_outer - d_inner)/4 from the center. Rotate the final solid by -90 degrees about the Z-axis.",
+  "state_parameters": [
+    "h",
+    "d_outer",
+    "d_inner",
+    "d_hole",
+    "r_hole"
+  ],
+  "hard_constraints": [
+    "h = 0.010714",
+    "d_outer = 1.5",
+    "d_inner = d_outer - 0.342858",
+    "d_hole = 0.105429",
+    "r_hole = d_outer/2 - (d_outer - d_inner)/4",
+    "ring is a solid with circular cross-section centered at the origin in XY plane",
+    "three holes are through the full height h",
+    "hole centers are at angles 0, 120, and 240 degrees about Z-axis from the origin",
+    "hole centers lie at distance r_hole from the origin in XY plane",
+    "final object is rotated by -90 degrees around Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

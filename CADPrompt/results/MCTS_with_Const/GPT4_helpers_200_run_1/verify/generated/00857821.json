@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "intent": "The heart-shaped object must be a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD body",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The heart shape must include a circle with diameter 0.374906 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.374906,
+    "measured": [
+      0.374906,
+      0.374906
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The final solid must have a height of 0.1875 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.1875,
+    "measured": [
+      0.18761672753280217
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The combined 2D heart shape must include a polygon defined by points (0,0), (0,diameter), and ((diameter*.7)+0.01883-0.0001, diameter)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks inclusion or position of arbitrary custom polygons in a profile"
+  }
+]

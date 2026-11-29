@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define height = 0.75; Define diameter = 0.419231; Compute radius = diameter / 2; Define first circle center at (x1, y1) = (-0.09259, -0.022198); Define second circle center at (x2, y2) = (0.082574, 0.01872); Start 2D sketch on XY plane at z=0; Draw first circle of radius at (x1, y1); Draw second circle of radius at (x2, y2); Combine both circles into a single 2D profile via union; Extrude resulting 2D profile along the positive Z axis by height = 0.75 to create solid.",
+  "final_answer": "import cadquery as cq;height=0.75;diameter=0.419231;radius=diameter/2;circle1_center=(-0.09259,-0.022198);circle2_center=(0.082574,0.01872);result=cq.Workplane('XY').moveTo(*circle1_center).circle(radius).moveTo(circle2_center[0]-circle1_center[0],circle2_center[1]-circle1_center[1]).circle(radius).extrude(height);result.val().exportStl('CTP.stl')"
+}

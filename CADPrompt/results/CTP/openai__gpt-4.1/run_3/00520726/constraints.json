@@ -1,0 +1,36 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular block with specified dimensions, add a centered cylinder on top, hollow out a centered cavity from the bottom, and translate the result so the base aligns with the ground plane.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "cyl_diameter",
+    "cyl_radius",
+    "cyl_height",
+    "cavity_length",
+    "cavity_width",
+    "cavity_depth",
+    "cavity_recess"
+  ],
+  "hard_constraints": [
+    "block_length = 0.5",
+    "block_width = 0.5",
+    "block_height = 0.633333",
+    "cyl_diameter = 0.316667",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_height = 0.116667",
+    "cavity_length = 0.411666",
+    "cavity_width = 0.411666",
+    "cavity_depth = 0.533333",
+    "cavity_recess = 0.05",
+    "rectangular block is centered at the origin in X and Y",
+    "cylinder is placed on top face of block and centered in X and Y",
+    "cavity is cut from bottom face of block, centered in X and Y",
+    "cavity top face is recessed upward from block bottom by cavity_recess",
+    "cavity bottom face is cavity_depth above cavity top face",
+    "after all operations, model is translated so that the lowest point of the rectangular block is at Z = 0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

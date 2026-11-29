@@ -1,0 +1,3 @@
+{
+  "code": "\nfrom cadquery import cq\n\n# Step 1: Import the necessary CADQuery library and initialize the workspace.\nimport cadquery as cq\n\n# Step 2: Create a cylinder with the specified diameter and height.\nd = 1.5  # diameter\nh = 0.440903  # height\ncylinder = cq.Workplane(\"XY\").circle(d / 2).extrude(h)\n\n# Step 3: Orient the cylinder such that its axis is aligned with the X-axis.\n# Since we are using the X-axis as the extrusion direction, no further orientation is needed.\n\n# Step 4: Generate the CAD object using the defined constraints.\ncad_object = cylinder\n\ncad_object.val().exportStl(\"Const.stl\")\n"
+}

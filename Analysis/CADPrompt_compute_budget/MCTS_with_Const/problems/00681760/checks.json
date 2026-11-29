@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part combining the rectangular block and inverted trapezoidal prism.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have dimensions 0.525 units (length) x 0.75 units (width) x 0.1125 units (height).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.525,
+        0.75,
+        0.1125
+      ],
+      "reason": "No helper is available to directly measure just the base block's dimensions without including the tier above."
+    },
+    {
+      "id": 4,
+      "intent": "The inverted trapezoidal prism must have a longer base of 0.525 units, a shorter base of 0.3 units, and a height of 0.1125 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.525,
+        0.3,
+        0.1125
+      ],
+      "reason": "No helper is available to directly measure the dimensions of the trapezoidal prism feature."
+    },
+    {
+      "id": 5,
+      "intent": "The entire model must be extruded by the rectangle's width (0.75 units) along Y.",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.525,
+        0.75,
+        0.225
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "e4a9c475bac879497e91f1954f958b0cc09826136a498c2dff951c6d1c0262b9",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part combining the rectangular block and inverted trapezoidal prism.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have dimensions 0.525 units (length) x 0.75 units (width) x 0.1125 units (height).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.525,
+        0.75,
+        0.1125
+      ],
+      "reason": "No helper is available to directly measure just the base block's dimensions without including the tier above."
+    },
+    {
+      "id": 4,
+      "intent": "The inverted trapezoidal prism must have a longer base of 0.525 units, a shorter base of 0.3 units, and a height of 0.1125 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.525,
+        0.3,
+        0.1125
+      ],
+      "reason": "No helper is available to directly measure the dimensions of the trapezoidal prism feature."
+    },
+    {
+      "id": 5,
+      "intent": "The entire model must be extruded by the rectangle's width (0.75 units) along Y.",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.525,
+        0.75,
+        0.225
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

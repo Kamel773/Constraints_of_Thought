@@ -1,0 +1,172 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Start with an extruded rectangle with a length of 1.5 units and a width of 0.55102 units, and an extrusion height of 0.08347 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.55102
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Start with an extruded rectangle with a length of 1.5 units and a width of 0.55102 units, and an extrusion height of 0.08347 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.08347
+    },
+    {
+      "id": 3,
+      "intent": "The square on the right should have dimensions of 0.438776 units by 0.438776 units and an extrusion height of 0.280162 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.438776,
+        0.438776
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The square on the left should have dimensions of 0.331633 units by 0.331633 units and an extrusion height of 0.127551 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.331633,
+        0.331633
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Ensure that the surface area of the square on the left is 75% smaller than the square on the right.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly compares the areas of two different faces."
+    },
+    {
+      "id": 6,
+      "intent": "The larger square on the right is also extruded by twice the amount of the smaller square on the left.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.280162
+    },
+    {
+      "id": 7,
+      "intent": "The smaller square on the left is extruded 0.127551 units above the base rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.127551
+    },
+    {
+      "id": 8,
+      "intent": "Make sure the two squares are connected to the left and right edges of the rectangle, respectively.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures adjacency or attachment of features to edges."
+    },
+    {
+      "id": 9,
+      "intent": "single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9029b7d82c1c7bdb75c1385cc59d756f4e8a34fab089883bdeee6adbef5ce7e3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Start with an extruded rectangle with a length of 1.5 units and a width of 0.55102 units, and an extrusion height of 0.08347 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.55102
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Start with an extruded rectangle with a length of 1.5 units and a width of 0.55102 units, and an extrusion height of 0.08347 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.08347
+    },
+    {
+      "id": 3,
+      "intent": "The square on the right should have dimensions of 0.438776 units by 0.438776 units and an extrusion height of 0.280162 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.438776,
+        0.438776
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The square on the left should have dimensions of 0.331633 units by 0.331633 units and an extrusion height of 0.127551 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.331633,
+        0.331633
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Ensure that the surface area of the square on the left is 75% smaller than the square on the right.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly compares the areas of two different faces."
+    },
+    {
+      "id": 6,
+      "intent": "The larger square on the right is also extruded by twice the amount of the smaller square on the left.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.280162
+    },
+    {
+      "id": 7,
+      "intent": "The smaller square on the left is extruded 0.127551 units above the base rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.127551
+    },
+    {
+      "id": 8,
+      "intent": "Make sure the two squares are connected to the left and right edges of the rectangle, respectively.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures adjacency or attachment of features to edges."
+    },
+    {
+      "id": 9,
+      "intent": "single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

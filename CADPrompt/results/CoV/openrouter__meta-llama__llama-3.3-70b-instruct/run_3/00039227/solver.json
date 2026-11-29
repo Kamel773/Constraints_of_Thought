@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane, Step 2: Create a cylinder with a diameter of 1.27949 units, Step 3: Create a rectangle in the center of the cylinder with a length of 0.787604 units and a width of 0.506095 units, Step 4: Cut the rectangle from the cylinder",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(1.27949/2).extrude(1); rect = cq.Workplane(\"XY\").rect(0.787604,0.506095).cutThruAll(result); result = result.cut(rect); result.val().exportStl(\"CoV.stl\")"
+}

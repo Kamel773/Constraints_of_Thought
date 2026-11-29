@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Object is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Top face is a rectangle with length 0.448905 units and width 0.75 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.448905,
+      0.75
+    ],
+    "measured": [
+      0.44890520000000006,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Block is extruded to a depth of 0.136861 units",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.136861,
+    "measured": 0.304959472011545,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are two rectangular holes, each about 0.328467 x 0.229927 units, symmetrically positioned with a gap of 0.104015 units between them",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check for two rectangular holes with specific dimensions and spacing"
+  }
+]

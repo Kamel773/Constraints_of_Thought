@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a crescent-shaped solid by subtracting two coaxial cylinders of equal diameter and width, with the second cylinder translated along the Z-axis, and center the result by translating it in the negative Y direction by half the width.",
+  "state_parameters": [
+    "width",
+    "diameter",
+    "radius",
+    "z_offset"
+  ],
+  "hard_constraints": [
+    "width = 0.75",
+    "diameter = 0.249945",
+    "radius = diameter / 2",
+    "z_offset = 0.125404",
+    "Cylinder1: circular profile of radius at origin, extruded along Z by width",
+    "Cylinder2: same circular profile and extrusion, translated along Z by z_offset",
+    "crescent = Cylinder1 minus Cylinder2",
+    "Final shape translated along Y by -width/2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "crescent"
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is a valid CAD model",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular prism has the correct overall dimensions",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.61135,
+      0.36026,
+      0.33843
+    ],
+    "measured": [
+      0.6113502,
+      0.36026020000000003,
+      0.3384302
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face of the prism has the correct dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.61135,
+      0.36026
+    ],
+    "measured": [
+      0.36026020000000003,
+      0.6113502
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  }
+]

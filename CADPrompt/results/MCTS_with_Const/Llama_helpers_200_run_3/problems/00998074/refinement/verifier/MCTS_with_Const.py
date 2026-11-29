@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the FAIL check for the circular hole diameter, as my original code correctly specified the diameter of the hole.
+result = (cq.Workplane('XY').circle(0.358436 / 2).extrude(0.029536).union(cq.Workplane('XY').rect(0.192347, 0.592709).translate((0, -0.358436 / 2 + 0.02193)).extrude(7 * 0.592709)).cut(cq.Workplane('XY').circle(0.052367 / 2).translate((0.048552, 0.592709 / 2 - 0.052367 / 2 - 7 * 0.592709 + 0.048552 + 7 * 0.592709 - 0.592709 / 2 - 0.048552)).extrude(7 * 0.592709))).val().exportStl("MCTS_with_Const.stl")

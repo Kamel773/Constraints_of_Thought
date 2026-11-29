@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "the part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "create a right triangle with base length of 1.04094 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04094,
+        0.465517
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "extrude this shape by 0.75 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.75
+    },
+    {
+      "id": 5,
+      "intent": "create a right triangle with height of 0.465517 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04094,
+        0.465517
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cacf14fa374a5225052188b476997dc8cb80aa87d8bfcc0b8d11997c066a2ea1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "the part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "create a right triangle with base length of 1.04094 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04094,
+        0.465517
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "extrude this shape by 0.75 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.75
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "create a right triangle with height of 0.465517 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          1.04094,
+          0.465517
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

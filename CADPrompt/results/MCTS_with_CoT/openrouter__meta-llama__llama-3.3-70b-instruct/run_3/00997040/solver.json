@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Define the dimensions\nlength = 0.75\nheight = 0.0018\nsquare_side_length_1 = 0.021\nsquare_side_length_2 = 0.0192\ndepth = 20 * length\n# Create a new workplane\nwp = cq.Workplane('XY')\n# Sketch the thin rectangle\nrect = wp.rect(length, height)\n# Sketch the first square\nsquare_1 = wp.move(0, height).rect(square_side_length_1, square_side_length_1)\n# Sketch the second square\nsquare_2 = wp.move(0, height + square_side_length_1).rect(square_side_length_2, square_side_length_2)\n# Combine the sketches and extrude\nresult = wp.add(rect).add(square_1).add(square_2).extrude(depth)\n# Export the final solid\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

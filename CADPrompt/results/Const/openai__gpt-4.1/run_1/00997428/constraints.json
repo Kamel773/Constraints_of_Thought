@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the base circle for the outer cylinder to define the bucket's outer profile.",
+      "constraint": "circle(diameter == 0.503822) at (origin)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base circle vertically to form the outer cylindrical shell of the bucket.",
+      "constraint": "extrude(circle, height == 0.75, direction == +Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch an inner circle concentric with the base, to define the hollow region inside the bucket.",
+      "constraint": "circle(diameter == 0.426316) at (origin), concentric(circle, outer_circle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the inner circle downwards to hollow out most (but not all) of the cylinder, leaving the bottom intact.",
+      "constraint": "extrude(circle, height == -0.710526, direction == -Z, start_plane == top_face_of_outer_cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner (hollow) extrusion from the outer cylinder to create a bucket shape.",
+      "constraint": "boolean_difference(outer_cylinder, inner_cylinder)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a horizontal rod (cylinder) for the bucket handle with specified diameter and length.",
+      "constraint": "cylinder(diameter == 0.05921, height == 0.631579, axis == X)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the rod horizontally so that it passes through both sides of the bucket, near the top edge, with a margin from the top.",
+      "constraint": "center(rod).z == top_face_of_bucket.z - 0.049342 \u2227 center(rod).y == 0 \u2227 center(rod).x == 0"
+    }
+  ]
+}

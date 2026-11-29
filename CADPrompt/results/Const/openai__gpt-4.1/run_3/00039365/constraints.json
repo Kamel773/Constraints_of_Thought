@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a parallelogram using the specified four points to define the profile in the XY plane.",
+      "constraint": "vertices == [(0.6147, 0), (1.500795, 0), (0.886095, 0.354438), (0, 0.354438)] \u2227 coplanar(vertices)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the parallelogram profile to create a 3D solid of the specified height.",
+      "constraint": "extrude(profile, direction == +Z, distance == 0.425326)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define a square with dimensions 0.306589 units by 0.25874 units to be used as a cutting profile.",
+      "constraint": "square.width == 0.306589 \u2227 square.height == 0.25874"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the square centrally within the top face of the extruded parallelogram.",
+      "constraint": "center(square) == center(parallelogram.top_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude (cut) the square profile downward through the entire height of the parallelogram to form a hole.",
+      "constraint": "cut(square, direction == -Z, depth == 0.425326 \u2227 through_all == True)"
+    }
+  ]
+}

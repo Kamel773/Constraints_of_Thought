@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define variables: length = 0.46077, width = 0.75, height = 0.048077, spine_angle = 210. Sketch rectangle of size length x width on XY plane centered at origin. Extrude rectangle by height along Z to create BookPage1. For BookPage2, create another rectangle of same size, extrude by height. Position BookPage2 so it shares the edge at y = -width/2, z = 0 with BookPage1. Rotate BookPage2 about the spine edge (along the X axis at y = -width/2, z = 0) by (spine_angle - 180) = 30 degrees. Combine BookPage1 and BookPage2 into a compound.",
+  "final_answer": "import cadquery as cq; length=0.46077; width=0.75; height=0.048077; spine_angle=210; bp1=cq.Workplane('XY').rect(length,width).extrude(height); bp2=cq.Workplane('XY').rect(length,width).extrude(height).translate((0,-width,0)).rotate((0,0,0),(1,0,0),spine_angle-180); result=bp1.union(bp2); result.val().exportStl('CTP.stl')"
+}

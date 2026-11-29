@@ -1,0 +1,1 @@
+import cadquery as cq; hexagon = cq.Workplane('XY').polygon(6, 1.50001).extrude(0.409382); square = cq.Workplane('XY').rect(0.867904, 0.867904).translate([0, 0, 0]).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 45).extrude(0.272921); result = hexagon.union(square); result.val().exportStl("MCTS_with_Const.stl")

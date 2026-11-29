@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base cylinder to establish the full solid volume before slicing.",
+      "constraint": "diameter == 0.375 \u2227 height == 0.691189 \u2227 axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the angled cutting plane that will remove approximately one-third of the cylinder material, starting at the base edge, passing through a point along the top edge 0.208765 units from the starting point, and returning to the opposite base edge.",
+      "constraint": "cutting_plane passes through: (A) base perimeter point at \u03b8=0, z=0; (B) top perimeter point at \u03b8=0, z=height; (C) top perimeter point at \u03b8=arc where arc length from (B) == 0.208765, z=height; (D) base perimeter point at \u03b8=\u03c0, z=0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Slice the cylinder using the defined cutting plane, keeping the larger portion (approximately two-thirds of the original volume).",
+      "constraint": "result == intersection(cylinder, halfspace(cutting_plane, keep_major_portion))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the sliced object for correct orientation as required for the final positioning.",
+      "constraint": "rotate(object, axis=Y, angle==specified_final_orientation)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate or adjust the position of the final object to ensure proper placement in the coordinate system.",
+      "constraint": "translate(object, vector==desired_final_position)"
+    }
+  ]
+}

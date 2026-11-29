@@ -1,0 +1,3 @@
+{
+  "code": "\nfrom cadquery import cq\n\n# Create a circular sketch for the thermometer's base\ncylinder = cq.Workplane('XY').circle(0.15 / 2).extrude(0.0375)\n\n# Create a rectangular sketch for the thermometer's extension\nrectangle = (\n    cq.Workplane('XY')\n    .rect(0.691425, 0.093715)\n    .extrude(0.02625)\n    .translate((0, 0, 0.0375 - 0.02625))\n)\n\n# Position the rectangle to extend from the circle\nassembly = cylinder.union(rectangle)\n\n# Rotate the entire assembly for proper orientation\nresult = assembly.rotate((1, 0, 0), (0, 0, 0), 90)\n\n# Export the result as an STL file\nresult.val().exportStl('Const.stl')\n   "
+}

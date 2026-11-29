@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism as the base plate with the specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.2 \u2227 height == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the origin at the center of the top face for symmetric feature placement.",
+      "constraint": "origin == center_of_top_face(base_prism)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a large circular hole at the center of the rectangle.",
+      "constraint": "circle1.center == origin \u2227 circle1.diameter == 0.675"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the large central hole through the entire height of the base.",
+      "constraint": "extrude(circle1, direction == -Z, distance == 0.15)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Determine the X-positions for the two smaller holes, each 0.033 units from the left and right edges.",
+      "constraint": "small_hole_offset == (length / 2) - 0.033"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create the left small hole with diameter 0.1968 units at the calculated left position, centered vertically.",
+      "constraint": "circle2.center == (-small_hole_offset, 0) \u2227 circle2.diameter == 0.1968"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create the right small hole with diameter 0.1968 units at the calculated right position, centered vertically.",
+      "constraint": "circle3.center == (small_hole_offset, 0) \u2227 circle3.diameter == 0.1968"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the two smaller holes through the entire height of the base.",
+      "constraint": "extrude([circle2, circle3], direction == -Z, distance == 0.15)"
+    }
+  ]
+}

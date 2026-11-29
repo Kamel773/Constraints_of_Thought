@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The object is a 3D rectangular object with dimensions 1.5 units in length, 0.016304 units in width, and 1.22283 units in height",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.016304,
+      1.22283
+    ],
+    "measured": [
+      1.5000002000000008,
+      0.016344741545723664,
+      1.2228302000000009
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There are three cylindrical holes, each with a diameter of 0.130435 units",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 3,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each hole is a through hole with diameter 0.130435 units",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The holes are spaced such that the center of each hole is separated by a distance of 0.195652 units from the next",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures spacing between hole centers"
+  },
+  {
+    "id": 7,
+    "intent": "The first hole is placed 0.433378 units from the left edge of the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures hole center offset from a specific edge"
+  },
+  {
+    "id": 8,
+    "intent": "The holes are centered through the width of the rectangle",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.130435; found 0"
+  },
+  {
+    "id": 9,
+    "intent": "The holes are aligned along the height of the rectangle, positioned towards one side",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper confirms alignment of multiple holes along a specific axis and side"
+  }
+]

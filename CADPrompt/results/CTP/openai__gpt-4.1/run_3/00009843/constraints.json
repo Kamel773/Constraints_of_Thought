@@ -1,0 +1,36 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a three-part 3D solid consisting of: (1) a rectangular prism of length L1=1.40217, width W1=0.062517, height H=0.75; (2) a second rectangular prism on top of the first with length L2=1.27174, width W2=0.103421, height H=0.75, centered such that W2 < W1 and L2 < L1; (3) an isosceles trapezoidal prism on top of the second, with base width B3=1.33696, top width T3=B3-delta (delta > 0, small), height H3=0.75, angle between base and side edge = 72 degrees, and base centered relative to underlying rectangles, with B3 > L2.",
+  "state_parameters": [
+    "L1",
+    "W1",
+    "L2",
+    "W2",
+    "H",
+    "B3",
+    "T3",
+    "delta",
+    "H3",
+    "angle"
+  ],
+  "hard_constraints": [
+    "L1 = 1.40217",
+    "W1 = 0.062517",
+    "H = 0.75",
+    "L2 = 1.27174",
+    "W2 = 0.103421",
+    "L2 < L1",
+    "W2 < W1",
+    "Second rectangle is centered on top face of first rectangle",
+    "B3 = 1.33696",
+    "T3 = B3 - delta",
+    "delta > 0 and small",
+    "H3 = 0.75",
+    "angle = 72",
+    "Trapezoid is isosceles and vertically oriented",
+    "Trapezoidal prism is centered on top face of second rectangle",
+    "B3 > L2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object is a valid CAD design",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base block has the specified dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.9375,
+      1.5,
+      0.375
+    ],
+    "measured": [
+      1.0546877,
+      2.0859377,
+      0.37500019999999995
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The L-shaped block on top has the correct top face dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.234375,
+      0.9375
+    ],
+    "measured": [
+      1.0546877,
+      2.0859377
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The L-shaped block is at the correct height above the base",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.375,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 6,
+    "intent": "The entire structure is centered vertically",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to check vertical centering directly, as it depends on the absolute positioning of the structure, which is not easily measurable with the given helpers."
+  }
+]

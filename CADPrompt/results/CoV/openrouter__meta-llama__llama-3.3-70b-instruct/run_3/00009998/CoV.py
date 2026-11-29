@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.333333, 0.066667, 0.083333); cylinder = cq.Workplane('XY').circle(0.022222).extrude(0.666667); result = result.union(cylinder.translate((0.333333/2-0.022222-0.001, -0.066667/2+0.022222+0.001, 0.083333))); result.val().exportStl('CoV.stl');

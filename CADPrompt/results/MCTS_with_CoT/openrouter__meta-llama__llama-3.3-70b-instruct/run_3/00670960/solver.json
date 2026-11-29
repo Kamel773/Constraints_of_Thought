@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; import math; result = cq.Workplane('XY').rect(0.75, 0.605769).tag('rect'); trapezium = (cq.Workplane('XY').moveTo(0.028846 / 2, -0.375 / 2).lineTo(0.028846 / 2 + 0.375, -0.375 / 2).lineTo(0.028846 / 2 + 0.375 - 0.028846, 0.375 / 2).close().tag('trapezium')); combined = result.union(trapezium); final = combined.extrude(0.018035); final.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a parallelogram defined by four points, and cut a centrally aligned square hole through its entire height.",
+  "state_parameters": [
+    "parallelogram_points",
+    "parallelogram_height",
+    "square_width",
+    "square_height"
+  ],
+  "hard_constraints": [
+    "parallelogram_points = [(0.6147, 0), (1.500795, 0), (0.886095, 0.354438), (0, 0.354438)]",
+    "parallelogram is defined in the XY plane",
+    "parallelogram is extruded along +Z by parallelogram_height",
+    "parallelogram_height = 0.425326",
+    "square_width = 0.306589",
+    "square_height = 0.25874",
+    "square is drawn inside the parallelogram on the base (XY) face",
+    "square is centrally aligned within the parallelogram: square center coincides with parallelogram centroid",
+    "square is negatively extruded along -Z by parallelogram_height to cut a hole",
+    "cut square hole passes completely through the parallelogram"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

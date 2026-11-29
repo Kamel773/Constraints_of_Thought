@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define the circle profile\nradius = 0.75\ncircle_sketch = cq.Workplane('XY').circle(radius)\n\n# Step 2: Extrude the circle to create the solid\nextrude_height = 0.20923\nsolid = circle_sketch.extrude(extrude_height)\n\n# Export the solid as STL\nsolid.val().exportStl(\"Const.stl\")\n"
+}

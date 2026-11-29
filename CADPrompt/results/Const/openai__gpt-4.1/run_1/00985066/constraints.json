@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for the upright columns and the horizontal section for the U-shaped sketch.",
+      "constraint": "upright_length == 0.05 \u2227 upright_width == 0.35 \u2227 horizontal_length == 1.175 \u2227 horizontal_width == 0.35"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the left upright rectangle at the left end of the horizontal section to form one leg of the U.",
+      "constraint": "left_upright: Rectangle(length == upright_length, width == upright_width) \u2227 left_upright.left_edge == horizontal_section.left_edge \u2227 left_upright.bottom_edge == horizontal_section.bottom_edge"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the right upright rectangle at the right end of the horizontal section to form the other leg of the U.",
+      "constraint": "right_upright: Rectangle(length == upright_length, width == upright_width) \u2227 right_upright.right_edge == horizontal_section.right_edge \u2227 right_upright.bottom_edge == horizontal_section.bottom_edge"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch the horizontal section connecting the two upright columns at their tops.",
+      "constraint": "horizontal_section: Rectangle(length == horizontal_length, width == horizontal_width) \u2227 horizontal_section.bottom_edge == max(left_upright.top_edge, right_upright.top_edge) \u2227 horizontal_section.center_x == (left_upright.center_x + right_upright.center_x)/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the left upright column to the height specified for the column.",
+      "constraint": "extrude(left_upright, height == 0.725)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the right upright column to the height specified for the column.",
+      "constraint": "extrude(right_upright, height == 0.725)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the horizontal section to the specified thickness to form the tabletop connecting the two columns.",
+      "constraint": "extrude(horizontal_section, height == 0.025)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Align the bottom of the horizontal section with the top of the uprights so the U shape is continuous.",
+      "constraint": "horizontal_section.bottom_face == max(left_upright.top_face, right_upright.top_face)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Fuse the extruded pieces to create a single solid resembling an upside-down table.",
+      "constraint": "fuse(left_upright, right_upright, horizontal_section)"
+    }
+  ]
+}

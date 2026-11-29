@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D solid by sketching a closed profile consisting of a thin rectangle, a square on top of it, and a slightly smaller square above the first, then extruding the profile.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "square1_side",
+    "square2_side",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.75",
+    "rect_width = 0.042",
+    "rect_height = 0.0018",
+    "square1_side = 0.021",
+    "square2_side = 0.0192",
+    "extrude_depth = 0.84",
+    "rectangle_bottom_left = (0, 0)",
+    "rectangle_top_right = (rect_length, rect_height)",
+    "square1_bottom_right = (rect_length, rect_height)",
+    "square1_bottom_left_x = rect_length/2",
+    "square1_bottom_left_y = rect_height",
+    "square1_top_left = (square1_bottom_left_x, rect_height + square1_side)",
+    "square1_top_right = (rect_length, rect_height + square1_side)",
+    "square2_bottom_right = (rect_length, rect_height + square1_side)",
+    "square2_bottom_left = (rect_length - square2_side, rect_height + square1_side)",
+    "square2_top_left = (rect_length - square2_side, rect_height + square1_side + square2_side)",
+    "square2_top_right = (rect_length, rect_height + square1_side + square2_side)",
+    "profile is a single closed wire",
+    "extrusion is normal to the profile plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

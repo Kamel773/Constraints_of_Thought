@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the main body of the bracket as a rectangle to form the long vertical part of the L.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.height == 0.3"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a top extension rectangle to the right edge of the main body to form the short horizontal part of the L.",
+      "constraint": "extension.width == 0.15 \u2227 extension.height == 0.015 \u2227 aligned(extension.left, main_body.right) \u2227 aligned(extension.bottom, main_body.top)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Combine the main body and top extension sketches into a single L-shaped profile.",
+      "constraint": "L_shape == union(main_body, extension)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the L-shaped sketch to form the 3D bracket with the required thickness.",
+      "constraint": "extrusion.depth == 0.015 \u2227 extrusion.profile == L_shape"
+    }
+  ]
+}

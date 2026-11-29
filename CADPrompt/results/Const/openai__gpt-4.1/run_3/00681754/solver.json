@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 1.09115\nwidth = 1.5\nblock_height = 0.361568\ncyl_diameter = 0.427203\ncyl_height = 0.271176\n\n# Step 1 & 2: Create the base block\nblock = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(block_height)\n)\n\n# Step 3: Select the top face for cylinder placement\n# The top face is the face with the largest Z value\n\ntop_face = block.faces(\"+Z\").workplane(centerOption=\"CenterOfBoundBox\")\n\n# Step 4 & 5: Draw and extrude the cylinder on the top face\nresult = (\n    top_face\n    .circle(cyl_diameter / 2)\n    .extrude(cyl_height)\n)\n\n# The result variable now holds the combined solid\n# Export the solid to STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

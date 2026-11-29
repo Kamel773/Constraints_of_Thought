@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped base has length 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper checks the length of a specific base feature"
+    },
+    {
+      "id": 4,
+      "intent": "U-shaped base has width 0.3 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.3,
+      "reason": "No helper checks the width of a specific base feature"
+    },
+    {
+      "id": 5,
+      "intent": "Open part of U is closed with a rectangle wider than U's width by 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper checks width of an added rectangle over a specific feature"
+    },
+    {
+      "id": 6,
+      "intent": "Base has a thickness of 0.15 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.15,
+      "reason": "No helper checks base thickness; cylinder_height is for cylinders only"
+    },
+    {
+      "id": 7,
+      "intent": "Additional elements extend up to a height of 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.45,
+      "reason": "No helper checks maximum height of secondary features; overall_dims would be for the whole part, but the overall height may not be exactly 0.45 if base and extensions do not align"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9198c295832077fc7f6c77ecfd53036154678af4c32df801978dbc0ef6486260",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped base has length 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper checks the length of a specific base feature"
+    },
+    {
+      "id": 4,
+      "intent": "U-shaped base has width 0.3 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.3,
+      "reason": "No helper checks the width of a specific base feature"
+    },
+    {
+      "id": 5,
+      "intent": "Open part of U is closed with a rectangle wider than U's width by 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper checks width of an added rectangle over a specific feature"
+    },
+    {
+      "id": 6,
+      "intent": "Base has a thickness of 0.15 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.15,
+      "reason": "No helper checks base thickness; cylinder_height is for cylinders only"
+    },
+    {
+      "id": 7,
+      "intent": "Additional elements extend up to a height of 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.45,
+      "reason": "No helper checks maximum height of secondary features; overall_dims would be for the whole part, but the overall height may not be exactly 0.45 if base and extensions do not align"
+    }
+  ],
+  "lint_rejections": []
+}

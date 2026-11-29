@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions\nbase_width = 0.75\nbase_height = 0.75\nthickness = 0.03\n\n# Create a right triangular base in the ZX plane\ntriangle = cq.Workplane('ZX').moveTo(0, 0).lineTo(base_width, 0).lineTo(0, base_height).close()\n\n# Extrude the triangular base to a specified thickness\nprism = triangle.extrude(thickness, combine=True)\n\n# Center the triangular prism along the Y-axis\nprism = prism.translate((0, -thickness/2, 0))\n\n# Generate the CAD object using CADQuery with specified dimensions and orientation\nresult = prism.val()\n\n# Export the result as an STL file\nresult.exportStl(\"Const.stl\")"
+}

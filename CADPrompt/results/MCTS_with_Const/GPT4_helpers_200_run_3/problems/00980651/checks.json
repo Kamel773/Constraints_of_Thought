@@ -1,0 +1,145 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Hexagon has 6 sides and a side length of 1.47802 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 6,
+      "reason": "No helper checks polygon side count or side length"
+    },
+    {
+      "id": 2,
+      "intent": "Hexagon is extruded to a height of 0.5 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.5,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder has a diameter of 1.2 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.2,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder has a height of 0.25 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Cylinder is placed on top of the hexagon",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.5,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Cylinder is extruded to half the height of the hexagon",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There is exactly one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9ae7b953d22c1e323e176f4183e5ef114da7329e85c0f70cc9da101bf81ad119",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Hexagon has 6 sides and a side length of 1.47802 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 6,
+      "reason": "No helper checks polygon side count or side length"
+    },
+    {
+      "id": 2,
+      "intent": "Hexagon is extruded to a height of 0.5 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.5,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder has a diameter of 1.2 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.2,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder has a height of 0.25 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There is exactly one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Cylinder is placed on top of the hexagon",
+        "helper": "step_height",
+        "args": {},
+        "expected": 0.5,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "Cylinder is extruded to half the height of the hexagon",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.25,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

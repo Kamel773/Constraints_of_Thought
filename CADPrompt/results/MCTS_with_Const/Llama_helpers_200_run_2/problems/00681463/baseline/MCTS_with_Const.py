@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").rect(1.5, 0.004152).extrude(0.720946); result = result.fillet(0.077855); edges1 = result.edges("<-X"); edges2 = result.edges("<X>"); result = edges1.fillet(0.077855) | edges2.fillet(0.077855); result.val().exportStl("MCTS_with_Const.stl")

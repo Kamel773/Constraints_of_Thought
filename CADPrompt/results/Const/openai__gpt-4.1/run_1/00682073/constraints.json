@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the primary rectangular block for the base of the U-shape.",
+      "constraint": "length == 0.75 \u2227 width == 0.5 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a secondary rectangle for the cutout that forms the gap of the U-shape.",
+      "constraint": "rect2.length == 0.25 \u2227 rect2.height == 0.5"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cutout rectangle centered horizontally and aligned to the top face of the main block.",
+      "constraint": "center_x(rect2) == center_x(main_block) \u2227 align_top(rect2, main_block)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the secondary rectangle negatively by 0.25 units to create the U-shaped cutout.",
+      "constraint": "extrude(rect2, direction == -z, depth == 0.25)"
+    }
+  ]
+}

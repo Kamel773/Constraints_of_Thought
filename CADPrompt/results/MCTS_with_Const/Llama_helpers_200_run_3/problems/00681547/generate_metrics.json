@@ -1,0 +1,15 @@
+{
+  "prompt_tokens": 2934,
+  "completion_tokens": 586,
+  "total_tokens": 3520,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "stage": "generate",
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+  "max_workers": 20,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00681547\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(0.043025, 0.985934).extrude(1.39258)); cuts = ((0.985934 - 0.563939) / 2); top_edge = (1.39258 - 1.19693); result = (cq.Workplane(\"XY\").rect(0.043025, 0.985934).cut((cq.Workplane(\"XY\").rect(cuts, top_edge).extrude(1.39258))).fillet(0.1)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 3396, in cut\n    solidRef = self.findSolid(searchStack=True, searchParents=True)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 747, in findSolid\n    raise ValueError(\n        \"Cannot find a solid {}in the parent chain\".format(message)\n    )\nValueError: Cannot find a solid on the stack or in the parent chain\n",
+  "wall_clock_time": 48.029369100011536
+}

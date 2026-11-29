@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch a regular hexagon centered at the origin in the XY plane with side length 0.61859; Extrude the hexagon along the positive Z axis by 0.214286 units to form the hex head; On the top face of the hex head, sketch a circle centered at the origin with diameter 0.321427; Extrude this circle along the positive Z axis by 0.75025 units to form the screw shaft; The shaft and hex head share the same central axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polygon(6, 2*0.61859/(3**0.5)).extrude(0.214286).faces('>Z').workplane().circle(0.321427/2).extrude(0.75025); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create base cylinder by extruding circle of radius diameter_base/2 to height height_base, create top cylinder by extruding circle of radius diameter_top/2 to height height_top, position top cylinder on top of base cylinder by translating vertically by height_base, combine two cylinders into single solid",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(1.5/2).extrude(0.114796).union(cq.Workplane(\"XY\").circle(1.17857/2).extrude(0.306123).translate((0, 0, 0.114796))); result.val().exportStl(\"CTP.stl\")"
+}

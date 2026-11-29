@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a rectangular base plate with specified dimensions.\nresult = (cq.Workplane(\"XY\").rect(1.5, 1.5).extrude(0.0255))\n\n# Create a smaller empty rectangle in the center of the square.\nsmall_rect = (cq.Workplane(\"XY\").rect(0.12, 0.24).extrude(0.0255))\n\n# Position the smaller rectangle at the center of the larger square.\nsmall_rect = small_rect.translate((0.5 * (1.5 - 0.12), 0.5 * (1.5 - 0.24), 0))\n\n# Perform a subtractive Boolean operation to create the empty rectangle.\nresult = result.cut(small_rect)\n\n# Export the result as an STL file.\nresult.val().exportStl(\"Const.stl\")"
+}

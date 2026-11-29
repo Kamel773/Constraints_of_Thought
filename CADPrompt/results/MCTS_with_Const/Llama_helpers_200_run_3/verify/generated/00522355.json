@@ -1,0 +1,95 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a large hollow cylinder with a height of 0.75 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.7155500692685366,
+      28.05299391843681,
+      0.7155393099926768,
+      0.017474069268536462
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The outer diameter of the cylinder is 0.533654 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.533654,
+    "measured": [
+      0.533654,
+      0.533654,
+      90144.0,
+      0.499038,
+      90144.0,
+      0.499038,
+      0.533654,
+      0.533654
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The wall thickness of the cylinder is 0.017308 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to measure wall thickness directly"
+  },
+  {
+    "id": 6,
+    "intent": "Create a tiny hollow circle in the middle of the bottom circle with a diameter of 0.090144 units.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.090144,
+    "measured": [
+      0.533654,
+      0.533654,
+      90144.0,
+      0.499038,
+      90144.0,
+      0.499038,
+      0.533654,
+      0.533654
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The tiny hollow circle has a depth of 0.034616 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to measure the depth of a hole"
+  }
+]

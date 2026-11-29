@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single open box part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle has a width of 0.440093 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.440093,
+      0.143395
+    ],
+    "measured": [
+      0.4400932000000003,
+      0.7213212000000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The base is extruded to a depth of 0.143395 units.",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.143395,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 6,
+    "intent": "The inner rectangle of the wall has a width of 0.382387 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.382387,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring the inner rectangle width of a wall feature."
+  },
+  {
+    "id": 7,
+    "intent": "The inner rectangle of the wall has a length of 0.721321 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.721321,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring the inner rectangle length of a wall feature."
+  },
+  {
+    "id": 8,
+    "intent": "A fillet or chamfer of 0.017381 units is applied to the inside wall corners.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.017381,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying chamfer or fillet radius at inside wall corners."
+  },
+  {
+    "id": 9,
+    "intent": "The walls are extruded upwards by 0.131228 units.",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.131228,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 10,
+    "intent": "The final box is translated to the center with coordinates (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2).",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      "length/2 - 0.030417",
+      "width/2 - 0.030417 + 0.001564",
+      "height/2"
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying the global translation of the part."
+  }
+]

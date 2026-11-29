@@ -1,0 +1,1 @@
+import cadquery as cq; import numpy as np; pts = [cq.Vector(0, 0), cq.Vector(0.024896, 0), cq.Vector(0.024896, 0.376169), cq.Vector(0, 0.752339)]; result = cq.Workplane('XY').moveTo(0, 0).line(0.024896, 0).spline(pts).line(0, -0.752339).close(); result = result.extrude(0.018672); result.val().exportStl("MCTS_with_CoT.stl")

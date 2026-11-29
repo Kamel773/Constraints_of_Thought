@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Upright columns have a width of 0.35 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.35,
+        0.05
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Horizontal section has a length of 1.175 meters and a width of 0.35 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.175,
+        0.35
+      ],
+      "reason": "Note: This check is for the horizontal section's dimensions. However, since the request doesn't specify which face is the 'top', this check assumes the 'top' face is the horizontal section. If that's not the case, the check should be adjusted accordingly."
+    },
+    {
+      "id": 5,
+      "intent": "Columns have a height of 0.725 meters",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.725,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Horizontal section has a height of 0.025 meters",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.025,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "dd77bcc25345c71ee5a76829ee9170aedc7ffe8b8ee7589251d28fe1b5e32be5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Upright columns have a width of 0.35 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.35,
+        0.05
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Horizontal section has a length of 1.175 meters and a width of 0.35 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.175,
+        0.35
+      ],
+      "reason": "Note: This check is for the horizontal section's dimensions. However, since the request doesn't specify which face is the 'top', this check assumes the 'top' face is the horizontal section. If that's not the case, the check should be adjusted accordingly."
+    },
+    {
+      "id": 5,
+      "intent": "Columns have a height of 0.725 meters",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.725,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Horizontal section has a height of 0.025 meters",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.025,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

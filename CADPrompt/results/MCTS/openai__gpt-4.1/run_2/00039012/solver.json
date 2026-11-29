@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions in inches\ndia_inner = 0.70248  # Inner diameter of pipe\nheight_pipe = 0.75   # Height of pipe\ndia_outer = 0.825    # Outer diameter of flange\nheight_flange = 0.01125  # Height of flange (very thin)\n\n# 1. Create the thin flange at the base\ntown = (\n    cq.Workplane('XY')\n    .circle(dia_outer / 2)\n    .circle(dia_inner / 2)\n    .extrude(height_flange)\n)\n\n# 2. Create the main pipe body (hollow cylinder), positioned on top of the flange\ntown = (\n    town\n    .faces('>Z').workplane()\n    .circle(dia_inner / 2)\n    .extrude(height_pipe)\n)\n\n# Export the result as STL\ntown.val().exportStl(\"MCTS.stl\")\n"
+}

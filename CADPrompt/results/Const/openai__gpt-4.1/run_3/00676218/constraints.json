@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the base square with specified dimensions for the lower plate.",
+      "constraint": "square.width == 1.5 \u2227 square.length == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base square to form a 3D plate of specified height.",
+      "constraint": "extrusion.height == 0.023438 \u2227 extrusion.profile == square"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller square for the upper plate, reducing each side by twice the margin to keep it centered.",
+      "constraint": "small_square.width == 1.5 - 2*0.05625 \u2227 small_square.length == 1.5 - 2*0.05625 \u2227 center(small_square, square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the smaller square by the same height and stack it on top of the base plate.",
+      "constraint": "small_extrusion.height == 0.023438 \u2227 align_bottom(small_extrusion, top_face(extrusion))"
+    }
+  ]
+}

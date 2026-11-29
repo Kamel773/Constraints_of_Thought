@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base circle must have a diameter of 0.358436 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.358436
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle must have a width of 0.592709 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.592709,
+        0.192347
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The rectangle must have a height approximately 7 times its width",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 7
+    },
+    {
+      "id": 6,
+      "intent": "There must be a small circular hole with diameter 0.052367 units near the top edge of the rectangle",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.052367
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The whole model must be extruded to a depth of 0.029536 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.029536
+    },
+    {
+      "id": 8,
+      "intent": "The rectangle must overlap the base circle by 0.02193 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the amount by which two features overlap"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c6051514317ff44d832f0fec28ae7076b622d2d2d3cc590c0f721a0913dfa247",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base circle must have a diameter of 0.358436 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.358436
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle must have a width of 0.592709 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.592709,
+        0.192347
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The rectangle must have a height approximately 7 times its width",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 7
+    },
+    {
+      "id": 6,
+      "intent": "There must be a small circular hole with diameter 0.052367 units near the top edge of the rectangle",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.052367
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The whole model must be extruded to a depth of 0.029536 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.029536
+    },
+    {
+      "id": 8,
+      "intent": "The rectangle must overlap the base circle by 0.02193 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the amount by which two features overlap"
+    }
+  ],
+  "lint_rejections": []
+}

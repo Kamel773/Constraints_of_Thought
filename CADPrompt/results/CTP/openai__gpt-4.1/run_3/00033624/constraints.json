@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length, width width, height height, and two through holes of diameter hole_diameter positioned along the length at a padding distance pad from each end.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "pad"
+  ],
+  "hard_constraints": [
+    "length = 0.21429",
+    "width = 0.75",
+    "height = 0.21429",
+    "hole_diameter = 0.05371",
+    "pad = 0.048699",
+    "solid is a rectangle extruded along height",
+    "rectangular base is centered at the origin in XY plane",
+    "two holes are cylinders of diameter hole_diameter and pass through the entire height",
+    "hole centers are positioned at (-(length/2) + pad, 0, 0) and ((length/2) - pad, 0, 0)",
+    "hole axes are parallel to height direction"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

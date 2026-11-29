@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single rectangular solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle has a length of 1.125 units and width of 1.5 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.125,
+      1.5
+    ],
+    "measured": [
+      1.1250002000000003,
+      1.5000002000000003
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The rectangle is extruded to a height of 0.039474 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.039474,
+    "measured": [
+      0.03949260384454988,
+      0.03949260384454988
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are two holes of diameter 0.059211 units on the left side",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 2,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each hole has a diameter of 0.059211 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.059211,
+    "measured": [
+      0.059211,
+      0.059211,
+      0.059211,
+      0.059211
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Each hole is inset from the left edge by 0.108553 units in length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a hole's offset from a side edge specifically; only offset from top center is available."
+  },
+  {
+    "id": 8,
+    "intent": "Each hole is inset from the top/bottom edge by 0.098684 units in width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a hole's offset from the top or bottom edge specifically; only offset from top center is available."
+  },
+  {
+    "id": 9,
+    "intent": "Each hole is a through hole",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

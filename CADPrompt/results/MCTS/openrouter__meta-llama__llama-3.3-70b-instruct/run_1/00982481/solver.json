@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a circle with a diameter of 0.681818 units to create the base of the cylinder.\nresult = cq.Workplane(\"XY\").circle(0.340909, forConstruction=False)\n\n# Step 2: Extrude the sketched circle to a height of 0.681818 units to form the initial cylindrical shape.\nresult = result.extrude(0.681818)\n\n# Step 3: Sketch a circle with a diameter of 1.5 units near the top of the existing cylinder.\nresult = result.faces(\"<Z\").workplane().circle(0.75, forConstruction=False)\n\n# Step 4: Extrude the larger circle to a height of 0.252273 units to form the additional cylindrical segment.\nresult = result.extrude(0.252273)\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

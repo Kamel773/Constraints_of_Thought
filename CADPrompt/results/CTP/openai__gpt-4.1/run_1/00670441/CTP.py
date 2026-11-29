@@ -1,0 +1,1 @@
+import cadquery as cq; from math import cos, radians; s=1.00328; n=8; r=s/(2*cos(3.141592653589793/n)); result = cq.Workplane('XY').polygon(n, 2*r).extrude(0.271665).rotate((0,0,0),(0,0,1),22.4).rotate((0,0,0),(1,0,0),-90).translate((-0.176576,0,0.286546)); result.val().exportStl('CTP.stl')

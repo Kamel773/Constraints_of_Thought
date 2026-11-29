@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid consisting of a base cylinder with diameter base_diameter = 1.5 and height base_height = 0.06, add a second cylinder with diameter top_diameter = 0.75 and height top_height = 0.375 centered on the base, and subtract a rectangular cutout with length cutout_length = 0.21 and width cutout_width = 0.45 positioned on the right side of the second cylinder with padding cutout_padding = 0.12 from the edge of the base cylinder.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "top_diameter",
+    "top_height",
+    "cutout_length",
+    "cutout_width",
+    "cutout_padding"
+  ],
+  "hard_constraints": [
+    "base_radius = base_diameter / 2 = 0.75",
+    "base_height = 0.06",
+    "top_radius = top_diameter / 2 = 0.375",
+    "top_height = 0.375",
+    "base cylinder axis aligned with Z, centered at (0,0,0), bottom at Z=0",
+    "top cylinder axis aligned with Z, centered at (0,0,base_height), bottom at Z=base_height",
+    "cutout rectangle has length = cutout_length = 0.21 (along X), width = cutout_width = 0.45 (along Y)",
+    "cutout rectangle is extruded downwards at least base_height (or more), starting at Z=0",
+    "cutout rectangle is placed such that its left edge is at x = top_radius + cutout_padding",
+    "cutout rectangle is centered in Y (y=0)",
+    "cutout rectangle is entirely within the base cylinder's diameter",
+    "the final shape is (base cylinder + top cylinder) minus the rectangular cutout"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

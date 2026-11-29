@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the tag's main face.",
+      "constraint": "length == 1.08869 \u2227 width == 0.870954"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply a fillet to round the two top corners for aesthetics and usability.",
+      "constraint": "fillet_radius == 0.217746 \u2227 fillet_edges == top_left \u2228 top_right"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the 2D profile to give the tag thickness.",
+      "constraint": "extrude_height == 0.108869"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a circular cutout for attaching the tag, positioned below the top edge and offset from the left.",
+      "constraint": "cutout_diameter == 0.195965 \u2227 cutout_center_y == width - (cutout_diameter/2) \u2227 cutout_center_x == 0.228625 + (cutout_diameter/2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the circular cutout from the extruded body to finalize the tag.",
+      "constraint": "subtract(hole, body) \u2227 aligned(hole, top_face)"
+    }
+  ]
+}

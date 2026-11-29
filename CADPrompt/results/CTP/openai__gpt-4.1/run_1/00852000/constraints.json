@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollowed square prism with outer length and width of 0.830095 units, extruded to 0.1703531 units, with a centered inner cutout square of 0.676879 units per side and depth 0.105467 units, a centered bottom circular boss of diameter 0.327945 units extruded to 0.105467 units, and four top circular bosses each of diameter 0.25606 units and height 0.094448 units, symmetrically positioned near the corners on the top face.",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "outer_height",
+    "inner_length",
+    "inner_width",
+    "inner_depth",
+    "center_circle_diameter",
+    "center_circle_height",
+    "corner_circle_diameter",
+    "corner_circle_height"
+  ],
+  "hard_constraints": [
+    "outer_length = 0.830095",
+    "outer_width = 0.830095",
+    "outer_height = 0.1703531",
+    "inner_length = 0.676879",
+    "inner_width = 0.676879",
+    "inner_depth = 0.105467",
+    "center_circle_diameter = 0.327945",
+    "center_circle_radius = center_circle_diameter / 2",
+    "center_circle_height = 0.105467",
+    "corner_circle_diameter = 0.25606",
+    "corner_circle_radius = corner_circle_diameter / 2",
+    "corner_circle_height = 0.094448",
+    "square outer profile centered at the origin",
+    "inner square cutout centered at the origin and cut from top face, depth = inner_depth",
+    "centered circular boss on bottom face, diameter = center_circle_diameter, height = center_circle_height",
+    "four circular bosses on top face, each diameter = corner_circle_diameter, height = corner_circle_height",
+    "corner circles centered at positions (+/-((outer_length/2)-(corner_circle_radius)), +/-((outer_width/2)-(corner_circle_radius))) on the top face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

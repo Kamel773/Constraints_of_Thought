@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a 3D crescent by subtracting two cylinders of diameter 0.249945.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.249945,
+    "measured": [
+      0.249945,
+      0.249945
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Cylinders have a width (height) of 0.75 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.12548188740480612
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Translate the second cylinder by 0.125404 units along Z before subtraction.",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.125404,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 4,
+    "intent": "Translate final shape by half the width (0.375) in negative Y to center it.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures translation in Y or overall position relative to origin."
+  },
+  {
+    "id": 5,
+    "intent": "Resulting object is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The resulting solid is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

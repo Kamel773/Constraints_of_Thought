@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a U-shaped sketch with specified base and width dimensions.",
+      "constraint": "base_length == 0.75 \u2227 width == 0.3 \u2227 U_shape"
+    },
+    {
+      "step_id": 2,
+      "intent": "Fill in the empty space of the U-shape, aligning walls with base dimensions.",
+      "constraint": "filled_U_shape \u2227 aligned(walls, base_dimensions)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Close the open part of the U-shape with a wider rectangle.",
+      "constraint": "rectangle_width == width + 0.45 \u2227 aligned(rectangle, U_shape)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the sketch to form a 3D object with a base height of 0.15 units.",
+      "constraint": "base_height == 0.15 \u2227 extruded_U_shape"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add additional elements extending up to 0.45 units to resemble a U-shaped clamping bracket.",
+      "constraint": "additional_height == 0.45 - 0.15 \u2227 extended_U_shape"
+    }
+  ]
+}

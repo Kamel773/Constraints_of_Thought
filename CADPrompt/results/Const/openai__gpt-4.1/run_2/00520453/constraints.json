@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D base of the object as an isosceles triangle with given base length and height.",
+      "constraint": "triangle.type == isosceles \u2227 triangle.base == 0.95149 \u2227 triangle.height == 0.15482"
+    },
+    {
+      "step_id": 2,
+      "intent": "Orient the base of the isosceles triangle along the X axis with the triangle centered at the origin for symmetry.",
+      "constraint": "triangle.base.aligned == X_axis \u2227 centroid(triangle) == (0,0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the 2D triangle shape along the Z axis to make a 3D solid of specified thickness.",
+      "constraint": "extrude.direction == Z_axis \u2227 extrude.distance == 0.11183"
+    }
+  ]
+}

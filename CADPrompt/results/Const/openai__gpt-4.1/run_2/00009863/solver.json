@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nlength = 1.5\nwidth = 0.83721\nheight = 0.07849\n\n# Create the rectangular prism with the specified dimensions\n# The box is centered at the origin by default in CQ, so to place its base on XY and center it on the origin,\n# we move it up by half the height.\nprism = (\n    cq.Workplane(\"XY\")\n    .box(length, width, height)\n    .translate((0, 0, height / 2))\n)\n\n# Export as STL\nprism.val().exportStl(\"Const.stl\")"
+}

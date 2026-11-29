@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with outer diameter 0.07812, inner diameter 0.046741, and height 0.75, centered vertically via Z translation.",
+  "state_parameters": [
+    "outer_diameter",
+    "inner_diameter",
+    "height"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.07812",
+    "inner_diameter = 0.046741",
+    "height = 0.75",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "cylinder is a solid of revolution about the Z axis",
+    "cylinder axis is aligned with the Z axis",
+    "hollow region is concentric and coaxial with outer cylinder",
+    "cylinder is translated along Z by height / 2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

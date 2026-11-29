@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder to form the base.",
+      "constraint": "cylinder.height == 0.468766 \u2227 cylinder.diameter == 1.31858"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a rectangular prism to serve as the top feature.",
+      "constraint": "prism.length == 1.5 \u2227 prism.width == 0.1875 \u2227 prism.height == 0.075"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangular prism horizontally so its length is along the X-axis and width along Y-axis.",
+      "constraint": "prism.orientation == horizontal \u2227 prism.length // X-axis \u2227 prism.width // Y-axis"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the center of the rectangular prism directly above the center of the cylinder.",
+      "constraint": "center(prism).x == center(cylinder).x \u2227 center(prism).y == center(cylinder).y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Place the prism such that its bottom face sits flush with the top face of the cylinder.",
+      "constraint": "prism.bottom_z == cylinder.top_z"
+    }
+  ]
+}

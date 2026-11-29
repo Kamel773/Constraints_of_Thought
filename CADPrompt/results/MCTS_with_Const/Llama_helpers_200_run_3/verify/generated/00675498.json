@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.664347
+    ],
+    "measured": [
+      0.7972551999999999,
+      1.0385742
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Trapezoid height",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.374227,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "Trapezoid bases",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for trapezoid bases"
+  },
+  {
+    "id": 6,
+    "intent": "Extrusion depth",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.664347,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

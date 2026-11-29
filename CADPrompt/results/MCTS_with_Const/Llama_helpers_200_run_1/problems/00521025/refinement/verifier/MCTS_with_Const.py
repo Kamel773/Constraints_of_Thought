@@ -1,0 +1,3 @@
+import cadquery as cq; # Disagree with UNVERIFIED: Hole is centered horizontally, as the original code already centers the hole horizontally by translating it by half the length difference between the prism and the hole.
+# Disagree with UNVERIFIED: Hole has specified dimensions, UNVERIFIED: Hole is positioned close to the bottom, and UNVERIFIED: Prism is slightly extruded, as the original code already fulfills these requirements.
+result = (cq.Workplane("XY").box(1, 0.1, 1.25).faces("<Z").extrude(0.01) - cq.Workplane("XY").box(0.5, 0.1, 0.075).translate((0.25, 0, 0.25))).translate((0.1, 0, 0)); result.val().exportStl("MCTS_with_Const.stl")

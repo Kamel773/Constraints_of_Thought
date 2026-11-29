@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylinder with a height of 0.6 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.6
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder has a diameter of approximately 1.498046 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.498046
+    },
+    {
+      "id": 3,
+      "intent": "Create a circular hole through the center with diameter approximately 0.748126 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.748126
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The hole extends through the entire height of the cylinder",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.748126
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "Attach a small rectangular channel to the outer edge of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying the presence, shape, or location of a rectangular channel feature attached to a curved edge"
+    },
+    {
+      "id": 6,
+      "intent": "solid_count is 1",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "055743087af8f02c6bb73c28271161320efbf75b43ac4ee0b255e29a97f13ef8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylinder with a height of 0.6 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.6
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder has a diameter of approximately 1.498046 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.498046
+    },
+    {
+      "id": 3,
+      "intent": "Create a circular hole through the center with diameter approximately 0.748126 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.748126
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The hole extends through the entire height of the cylinder",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.748126
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "Attach a small rectangular channel to the outer edge of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying the presence, shape, or location of a rectangular channel feature attached to a curved edge"
+    },
+    {
+      "id": 6,
+      "intent": "solid_count is 1",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

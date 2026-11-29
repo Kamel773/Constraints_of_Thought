@@ -1,0 +1,35 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "Create a square with each side measuring 0.25 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.25
+      ],
+      "Step": "Create a 2D square sketch with each side measuring 0.25 units on the XY plane.",
+      "Reason": "This action establishes the required base profile for the square with precise side lengths, directly fulfilling the intent and constraint."
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the square to a length of 0.5 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.5,
+      "Step": "Extrude the square sketch perpendicular to the XY plane by 0.5 units to form a solid.",
+      "Reason": "This action fulfills the intent by extending the square to the specified length of 0.5 units, ensuring the resulting shape meets the dimensional constraint."
+    },
+    {
+      "id": 3,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Ensure the resulting extruded solid forms a single continuous part without separate bodies.",
+      "Reason": "This action verifies the model consists of a single solid part as required by the intent and constraint, ensuring geometric validity and completeness after the extrusion step."
+    }
+  ],
+  "checks_sha256": "c12deba0f1c6b0d80918150f7f1c25b426da39deebf790e3cb8c6dee3313206e"
+}

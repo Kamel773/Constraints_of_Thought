@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define a rectangle in the XY plane, centered at the origin\nlength = 0.66788\nwidth = 0.75\nbase_profile = cq.Workplane('XY').center(0, 0).rect(length, width)\n\n# Step 2: Extrude the rectangle perpendicular to the XY plane to create a 3D solid\nextrusion_height = 0.32847\nsolid = base_profile.extrude(extrusion_height)\n\n# Export the solid to an STL file\nsolid.val().exportStl(\"Const.stl\")"
+}

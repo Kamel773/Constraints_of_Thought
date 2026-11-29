@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.46077; width=0.75; height=0.048077; spine_angle=210; bp1=cq.Workplane('XY').rect(length,width).extrude(height); bp2=cq.Workplane('XY').rect(length,width).extrude(height).translate((0,-width,0)).rotate((0,0,0),(1,0,0),spine_angle-180); result=bp1.union(bp2); result.val().exportStl('CTP.stl')

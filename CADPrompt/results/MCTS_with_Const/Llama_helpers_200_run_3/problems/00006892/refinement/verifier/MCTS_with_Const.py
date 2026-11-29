@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the solid_count check, the model should be a single solid after the subtraction
+result = (cq.Workplane("XY").rect(1.5, 0.52105).extrude(0.15789) - cq.Workplane("XY").moveTo(0.75, 0).circle(0.850616).extrude(0.15789)); result.val().exportStl("MCTS_with_Const.stl")

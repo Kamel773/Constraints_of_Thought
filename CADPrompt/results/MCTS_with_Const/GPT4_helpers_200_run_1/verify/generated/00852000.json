@@ -1,0 +1,131 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 4,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The square base is 0.830095 units by 0.830095 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.830095,
+      0.830095
+    ],
+    "measured": [
+      0.25598061194312915,
+      0.25606020000000007
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The height of the square block is 0.1703531 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.830095,
+      0.830095,
+      0.1703531
+    ],
+    "measured": [
+      0.8300952000000011,
+      1.0971127000000007,
+      0.6537030596328067
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The square base is hollowed out by cutting a centered, smaller square (0.676879 x 0.676879) to a depth of 0.105467 units.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.1703531,
+    "measured": 0.09444799999999998,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "A circle with diameter 0.327945 units is centered at the bottom and extruded to a height of 0.105467 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.327945,
+    "measured": [
+      0.25606,
+      0.25606,
+      0.327945,
+      0.25606,
+      0.25606,
+      0.327945,
+      0.25606,
+      0.25606,
+      0.25606,
+      0.25606,
+      0.25606,
+      0.25606
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "A circle at the bottom is extruded to a height of 0.105467 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.105467,
+    "measured": [
+      0.09452768566283404,
+      0.10556913120874235,
+      0.09452778805687118,
+      0.09452778805687106,
+      0.09452778805687101
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "There are four circles on the top, each with diameter 0.25606 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 4,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "Each of the four circles on top is extruded to a height of 0.094448 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.094448,
+    "measured": [
+      0.09452768566283404,
+      0.10556913120874235,
+      0.09452778805687118,
+      0.09452778805687106,
+      0.09452778805687101
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

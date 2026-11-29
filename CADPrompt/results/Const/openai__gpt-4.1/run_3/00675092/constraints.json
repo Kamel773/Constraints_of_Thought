@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a right triangle with base 0.75 units and height 0.75 units in the ZX plane to set the profile.",
+      "constraint": "triangle.base == 0.75 \u2227 triangle.height == 0.75 \u2227 plane == ZX"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the triangle along the Y-axis to form a prism with a thickness of 0.03 units.",
+      "constraint": "extrusion.direction == Y \u2227 extrusion.length == 0.03"
+    },
+    {
+      "step_id": 3,
+      "intent": "Translate the prism along the Y-axis so it is centered at Y=0.",
+      "constraint": "center_of_mass(prism).y == 0"
+    }
+  ]
+}

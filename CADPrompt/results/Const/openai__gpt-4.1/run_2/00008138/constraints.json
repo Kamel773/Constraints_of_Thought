@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder to define the outer boundary of the object.",
+      "constraint": "diameter == 0.07812 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a concentric inner cylinder to define the hollow region.",
+      "constraint": "diameter == 0.046741 \u2227 height == 0.75 \u2227 concentric(inner_cylinder, outer_cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to form a hollow cylinder.",
+      "constraint": "hollow_cylinder == difference(outer_cylinder, inner_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Translate the hollow cylinder along the Z-axis so it is centered vertically.",
+      "constraint": "center_z(hollow_cylinder) == 0 \u2227 translate_z(hollow_cylinder, 0.75 / 2)"
+    }
+  ]
+}

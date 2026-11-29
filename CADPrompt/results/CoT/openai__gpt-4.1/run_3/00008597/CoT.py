@@ -1,0 +1,10 @@
+import cadquery as cq
+
+# 1. Create a square with length and width 1.5 units
+square = cq.Workplane('XY').rect(1.5, 1.5)
+
+# 2. Extrude the square to a height of 0.75 units
+solid = square.extrude(0.75)
+
+# 3. Export the result to an STL file
+solid.val().exportStl('CoT.stl')

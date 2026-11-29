@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified length, width, and height.",
+      "constraint": "square.length == 0.830095 \u2227 square.width == 0.830095 \u2227 square.height == 0.1703531"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the inside by cutting a centered smaller square pocket into the top face, without removing the top.",
+      "constraint": "cutout.shape == square \u2227 cutout.length == 0.676879 \u2227 cutout.width == 0.676879 \u2227 cutout.depth == 0.105467 \u2227 centered(cutout, square) \u2227 cutout.face == top(square)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small circular feature at the bottom center of the base, extruded to specified height.",
+      "constraint": "circle.diameter == 0.327945 \u2227 circle.height == 0.105467 \u2227 centered(circle, square.base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create four smaller circles, each with given diameter and height, positioned symmetrically near the square's corners on the top face.",
+      "constraint": "\u2200i \u2208 {1,2,3,4} : circle_i.diameter == 0.25606 \u2227 circle_i.height == 0.094448 \u2227 on_top_face(circle_i, square) \u2227 symmetric(circle_i, square.corners) \u2227 near(circle_i, square.corners) \u2227 extrude_direction(circle_i) == +Z"
+    }
+  ]
+}

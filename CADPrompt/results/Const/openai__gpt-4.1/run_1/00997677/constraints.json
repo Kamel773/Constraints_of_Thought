@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw the main base as a rectangle to serve as the tabletop.",
+      "constraint": "length == 1.5 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to give it thickness.",
+      "constraint": "extrusion_height == 0.034954"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the size of each column by drawing a smaller rectangle.",
+      "constraint": "column_length == 0.35911 \u2227 column_width == 0.581568"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first column rectangle symmetrically at one end of the base, with a margin from the edge.",
+      "constraint": "distance(column1_edge, base_edge) == 0.055864 \u2227 centered_along_width(column1, base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second column rectangle symmetrically at the opposite end of the base, also with a margin.",
+      "constraint": "distance(column2_edge, opposite_base_edge) == 0.055864 \u2227 centered_along_width(column2, base)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both column rectangles upward to form the table legs.",
+      "constraint": "column_extrusion_height == 0.699153"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the assembly so that the bottom of the columns and the bottom of the base are aligned on the same plane.",
+      "constraint": "min_z(base) == min_z(columns)"
+    }
+  ]
+}

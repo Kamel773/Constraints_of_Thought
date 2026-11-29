@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle base has dimensions length 0.25 units and width 0.75 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.25,
+      0.75
+    ],
+    "measured": [
+      0.2500002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Rectangle base has height 0.02 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.02,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "Each cylinder has diameter 0.07 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.07,
+    "measured": [
+      0.07,
+      0.07,
+      0.07,
+      0.07
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each cylinder has height 0.04 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.04,
+    "measured": [
+      0.04002195725994292,
+      0.040021957259942904
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

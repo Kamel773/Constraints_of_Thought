@@ -1,0 +1,116 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The square has dimensions 1.3125 inches by 1.3125 inches.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.3125,
+      1.3125
+    ],
+    "measured": [
+      0.9996893820008169,
+      1.0000002000000006
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The square is extruded to a height of 0.0625 inches.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.0625,
+    "measured": [
+      0.6878946338151806,
+      0.06251519671673139,
+      0.687791591874235
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are four holes, each with a diameter of 0.05 inches.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 4,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each hole is positioned near a corner of the square.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.65625,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.05; found 0"
+  },
+  {
+    "id": 7,
+    "intent": "The cylinder has an outer diameter of 1 inch and an inner diameter of 0.9375 inches.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the outer and inner diameter of the cylinder"
+  },
+  {
+    "id": 8,
+    "intent": "The cylinder is extruded to a height of 0.6875 inches.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.6875,
+    "measured": [
+      0.6878946338151806,
+      0.06251519671673139,
+      0.687791591874235
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The cylinder intersects the square in the middle and extends through it.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the position and intersection of the cylinder with the square"
+  },
+  {
+    "id": 10,
+    "intent": "The entire assembly is translated slightly in the Z-axis by approximately 0.03125 inches.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the translation of the assembly"
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The trapezoid has a length of 0.75 units and a width of 0.340821 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the dimensions of a trapezoid."
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoid has an extrusion height of 0.031444 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.031444,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The trapezoid has a right margin of 0.16366 units and a left margin of 0.117823 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the margins of a trapezoid."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezoidal hole is offset from the edges of the original trapezoid by 0.047166 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the offset of a trapezoidal hole from the edges of the original trapezoid."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 7,
+        "intent": "The trapezoidal hole is extruded through the trapezoid.",
+        "helper": "through_hole",
+        "args": {
+          "diameter": null
+        },
+        "expected": true,
+        "reason": "This check assumes the hole is equivalent to a cylindrical hole for the purpose of being through, despite being trapezoidal."
+      },
+      "reason": "Diameter must be positive"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "142b38e49eff739eeead09342a9a10126dcd1d8c140bcc24f598df0cddc607e2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The trapezoid has a length of 0.75 units and a width of 0.340821 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the dimensions of a trapezoid."
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoid has an extrusion height of 0.031444 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.031444,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The trapezoid has a right margin of 0.16366 units and a left margin of 0.117823 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the margins of a trapezoid."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezoidal hole is offset from the edges of the original trapezoid by 0.047166 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the offset of a trapezoidal hole from the edges of the original trapezoid."
+    }
+  ],
+  "lint_rejections": []
+}

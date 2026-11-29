@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a solid cylinder as the base, aligned on the XY plane, with a diameter of 1.27949 units and an arbitrary height (e.g., 1 unit). Step 2: On the top face of the cylinder, center a rectangle with a length of 0.787604 units and a width of 0.506095 units. Step 3: Cut (pocket) the rectangle all the way through the cylinder to create an empty rectangular slot in the center.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.27949/2).extrude(1).faces('>Z').workplane().rect(0.787604,0.506095).cutThruAll(); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with height h, outer diameter D_outer, wall thickness t, closed at the bottom with a solid disk, and with a concentric hollow hole of diameter D_hole and depth hole_depth at the bottom center.",
+  "state_parameters": [
+    "h",
+    "D_outer",
+    "t",
+    "D_hole",
+    "hole_depth"
+  ],
+  "hard_constraints": [
+    "h = 0.75",
+    "D_outer = 0.533654",
+    "t = 0.017308",
+    "D_hole = 0.090144",
+    "hole_depth = 0.034616",
+    "outer_cylinder: height = h, outer_diameter = D_outer, axis = Z, centered at origin",
+    "inner_cylinder: height = h, inner_diameter = D_outer - 2*t, axis = Z, centered at origin, subtract from outer_cylinder",
+    "bottom_face: disk at z=0, diameter = D_outer - 2*t, fills inner hollow",
+    "bottom_hole: cylinder at z=0, diameter = D_hole, depth = hole_depth, axis = Z, centered at origin, subtract from bottom_face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

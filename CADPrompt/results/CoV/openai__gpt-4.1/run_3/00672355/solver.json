@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base cylinder by drawing a circle with a diameter of 0.95 units on the XY plane and extruding it vertically by 0.475 units. Step 2: On the top face of the cylinder (the face at Z = 0.475), center a rectangle with a width of 0.76 units (about 4/5th the diameter) and a length of 0.7 units. Step 3: Extrude this rectangle upwards by 0.2375 units (approximately half the cylinder height) to form a thin rectangular feature atop the cylinder. Step 4: Combine both features into a single solid as the final result.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.95/2).extrude(0.475).faces('>Z').workplane().rect(0.76, 0.7).extrude(0.2375); result.val().exportStl('CoV.stl')"
+}

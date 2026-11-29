@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define all input parameters for the pentagon and extrusion to ensure consistent geometry.",
+      "constraint": "extrude_length == 0.75 \u2227 mid_length == 0.234841 \u2227 bottom_length == 0.11742 \u2227 mid_height == 0.280088 \u2227 top_height == 0.204477 \u2227 bottom_height == 0.279461 \u2227 mid_shift == 0.004644 \u2227 bottom_shift == 0.002349"
+    },
+    {
+      "step_id": 2,
+      "intent": "Compute the 2D coordinates of the five irregular pentagon vertices based on the specified parameters.",
+      "constraint": "pentagon_vertices == [ (0, top_height), (-mid_length/2 + mid_shift, 0), (-bottom_length/2 + bottom_shift, -bottom_height), (bottom_length/2 + bottom_shift, -bottom_height), (mid_length/2 + mid_shift, 0) ]"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the irregular pentagon in the XY plane using the computed vertices, forming a closed profile.",
+      "constraint": "polygon(vertices == pentagon_vertices) \u2227 closed(polygon)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Verify that the bottom edge of the pentagon is the shortest by ensuring the distance between its bottom left and bottom right vertices is less than all other edge lengths.",
+      "constraint": "distance(bottom_left, bottom_right) < distance(v_i, v_{i+1}) \u2200 i \u2260 bottom_edge"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the pentagon sketch along the Z axis by the specified length to create the 3D prism.",
+      "constraint": "extrude(profile == pentagon, height == extrude_length, direction == +Z)"
+    }
+  ]
+}

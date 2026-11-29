@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D sketch of an isosceles trapezium on the XY plane, centered at the origin, with a bottom base of 0.3 units, a top base of 0.225 units, and a height of 0.1875 units. Step 2: Define the four vertices of the trapezium so that it is centered along both X and Y axes. Step 3: Draw the closed polyline connecting these points to form the trapezium. Step 4: Extrude the 2D sketch along the Z axis by 0.75 units to create the 3D trapezoidal prism. Step 5: Export the resulting solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; trapezium_points = [(-0.3/2, -0.1875/2), (0.3/2, -0.1875/2), (0.225/2, 0.1875/2), (-0.225/2, 0.1875/2)]; result = cq.Workplane('XY').polyline(trapezium_points).close().extrude(0.75); result.val().exportStl('CoV.stl')"
+}

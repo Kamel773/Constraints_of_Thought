@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Plate dimensions",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.16102,
+      0.0729,
+      1.5
+    ],
+    "measured": [
+      1.1610202000000012,
+      0.0729115291606627,
+      1.5000228583213224
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Diameter of holes",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.072899,
+    "measured": [
+      0.072899,
+      0.072899
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Holes are through holes",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Left hole offset from left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring offset from edge"
+  },
+  {
+    "id": 7,
+    "intent": "Right hole offset from right edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring offset from edge"
+  },
+  {
+    "id": 8,
+    "intent": "Holes offset from top",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.595655,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.072899; found 0"
+  }
+]

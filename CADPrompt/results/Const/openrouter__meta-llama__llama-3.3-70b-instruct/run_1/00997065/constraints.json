@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the top profile of the object as a square with specified dimensions.",
+      "constraint": "length == 1.1056 \u2227 width == 1.22951"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add two small rectangles to the left and right edges of the square.",
+      "constraint": "rectangle_length == 1.76342 \u2227 rectangle_width == 0.368852 \u2227 rectangle_height == 2 * rectangle_width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Center the rectangles along the horizontal centerline of the square.",
+      "constraint": "aligned(rectangle_center, square_center) \u2227 rectangle_x_position == \u00b1(square_width / 2 - rectangle_width / 2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the sketch is closed and can be extruded.",
+      "constraint": "closed_sketch \u2227 no_gaps \u2227 no_overlaps"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the entire sketch to a specified depth to form the final 3D object.",
+      "constraint": "extrusion_depth == 0.122951"
+    }
+  ]
+}

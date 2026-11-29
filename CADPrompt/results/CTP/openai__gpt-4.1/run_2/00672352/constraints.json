@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length = 0.75, width width = 0.375, height height = 0.015611, and a through hole of diameter hole_diameter = 0.09375 positioned padding = 0.015625 from the top and right edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.375",
+    "height = 0.015611",
+    "hole_diameter = 0.09375",
+    "padding = 0.015625",
+    "rectangular base profile is centered at the origin in the XY plane",
+    "rectangular base spans from x = -length/2 to x = +length/2, y = -width/2 to y = +width/2",
+    "extrusion is along +Z by height",
+    "hole center is at (x = +length/2 - padding - hole_diameter/2, y = +width/2 - padding - hole_diameter/2) on the top face",
+    "hole is normal to the top face and passes completely through the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.05964 and width 0.56859, Extrude to height 0.26362, Sketch rectangle of length 0.2649 and width 0.56859, Extrude to height 0.197425, Cut centered rectangle of length 0.2649 and width 0.56859 and height 0.197425 from (1.05964 - 0.13245, 0, 0.13181)",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.05964, 0.56859).extrude(0.26362).faces('>X').rect(0.2649, 0.56859).extrude(-0.197425).val(); result.exportStl('CTP.stl')"
+}

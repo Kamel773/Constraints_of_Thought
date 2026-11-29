@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.5\nwidth = 0.017559\nheight = 0.546823\nhole_dia = 0.301003\nhole_spacing = hole_dia + 0.050167\nfirst_hole_x = 0.446488\nfirst_hole_y = 0.050167\nwp = cq.Workplane('XY')\nplate = wp.rect(length, width).extrude(height)\nhole_centers = []\nfor i in range(3):\n    x = -length/2 + first_hole_x + i * hole_spacing\n    y = width/2 - first_hole_y\n    hole_centers.append((x, y))\nplate = plate.faces('>Z').workplane().pushPoints(hole_centers).hole(hole_dia)\nplate = plate.rotate((0,0,0), (0,0,1), 180)\nplate.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

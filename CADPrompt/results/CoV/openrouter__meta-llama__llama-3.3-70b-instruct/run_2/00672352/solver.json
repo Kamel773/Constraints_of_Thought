@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane for the rectangle with length 0.75 units and width 0.375 units, Step 2: Extrude the sketch to a height of 015611 units to form the rectangular solid, Step 3: Create a circular hole with a diameter of 0.09375 units, Step 4: Position the hole in the top right corner with a padding of 0.015625 units from both the right and top edges of the rectangle, Step 5: Cut the hole from the rectangular solid",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").box(0.75, 0.375, 0.015611); result = result.faces(\">Z\").workplane().hole(0.09375/2, 0.015625, 0.015625); result.val().exportStl(\"CoV.stl\")"
+}

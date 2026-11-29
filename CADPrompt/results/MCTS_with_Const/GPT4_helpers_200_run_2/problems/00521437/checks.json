@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with dimensions of approximately 0.03547 units in length, 1.27689 units in width, and 0.14188 units in height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Sketch two symmetric rectangles, each with dimensions of 0.03547 units in length, 0.5677508 units in width, and 0.094585 units in height, on the plate",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.03547,
+        0.5677508,
+        0.094585
+      ],
+      "reason": "No helper exists to measure the count and dimensions of arbitrary rectangular cutouts"
+    },
+    {
+      "id": 3,
+      "intent": "The two holes are spaced apart by a padding of approximately 0.047292 units and do not touch each other or any edge of the original rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.047292,
+      "reason": "No helper to measure spacing between arbitrary holes or to check clearance to edges"
+    },
+    {
+      "id": 4,
+      "intent": "Translate the final part so that it is centered with an offset of 0.111555 units in the y-direction and centered in the z-direction based on the height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.111555,
+      "reason": "No helper to measure translation or offset relative to global axes"
+    },
+    {
+      "id": 5,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4435b06aa52c9904644d0904a01e73ed44d874674b14f2311efd145abfa91c01",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with dimensions of approximately 0.03547 units in length, 1.27689 units in width, and 0.14188 units in height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Sketch two symmetric rectangles, each with dimensions of 0.03547 units in length, 0.5677508 units in width, and 0.094585 units in height, on the plate",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.03547,
+        0.5677508,
+        0.094585
+      ],
+      "reason": "No helper exists to measure the count and dimensions of arbitrary rectangular cutouts"
+    },
+    {
+      "id": 3,
+      "intent": "The two holes are spaced apart by a padding of approximately 0.047292 units and do not touch each other or any edge of the original rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.047292,
+      "reason": "No helper to measure spacing between arbitrary holes or to check clearance to edges"
+    },
+    {
+      "id": 4,
+      "intent": "Translate the final part so that it is centered with an offset of 0.111555 units in the y-direction and centered in the z-direction based on the height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.111555,
+      "reason": "No helper to measure translation or offset relative to global axes"
+    },
+    {
+      "id": 5,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

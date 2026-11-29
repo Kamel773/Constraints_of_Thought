@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a cylinder with specified dimensions\nresult = (cq.Workplane(\"XY\").circle(0.75).extrude(0.48649))\n\n# Step 2: Define a central circular cutout\n-cutout = (cq.Workplane(\"XY\").circle(0.243243243243244 / 2).extrude(0.48649))\n\n# Step 3 & 4: Align the cutout with the cylinder's Z-axis and perform a subtraction operation to create the cutout\nresult = result.cut(cq.Workplane(\"XY\").circle(0.243243243243244 / 2).extrude(0.48649))\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

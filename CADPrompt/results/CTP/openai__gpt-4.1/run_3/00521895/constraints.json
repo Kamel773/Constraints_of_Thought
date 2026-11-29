@@ -1,0 +1,27 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular prism with length = 1, width = 0.75, height = 0.75, then subtract a concentric hollow cylinder of diameter = 0.5, height = 0.75, positioned at the center of the top face and fully penetrating the prism",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cylinder_diameter",
+    "cylinder_height"
+  ],
+  "hard_constraints": [
+    "length = 1",
+    "width = 0.75",
+    "height = 0.75",
+    "cylinder_diameter = 0.5",
+    "cylinder_radius = cylinder_diameter / 2",
+    "cylinder_height = height",
+    "rectangular prism base is centered at (0, 0) in XY plane",
+    "rectangular prism extruded along Z from z = 0 to z = height",
+    "cylinder axis aligned with Z axis",
+    "cylinder center coincident with prism center (0, 0)",
+    "cylinder extruded from z = 0 to z = height",
+    "cylinder is hollow (removes material from the prism, not added)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

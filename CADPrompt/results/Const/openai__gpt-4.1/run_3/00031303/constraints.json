@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle for the tag to set the main body outline.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a semi-circle to the bottom of the rectangle to form a U-shaped profile.",
+      "constraint": "semicircle.diameter == 0.75 \u2227 semicircle.center.x == rectangle.center.x \u2227 semicircle.center.y == rectangle.bottom"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a closed outline by merging the rectangle and the semi-circle, forming a filled U-shape.",
+      "constraint": "outline == union(rectangle, semicircle) \u2227 closed(outline)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the U-shaped sketch to give the tag thickness.",
+      "constraint": "extrude.height == 0.16071 \u2227 extrude.profile == outline"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a circular cutout at the center of the semi-circle for the tag hole.",
+      "constraint": "cutout.diameter == 0.75 / 4 == 0.1875 \u2227 cutout.center == semicircle.center \u2227 cutout.extrude.height == 0.16071"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the cutout from the extruded body to form the final tag shape.",
+      "constraint": "final_object == extruded_body - cutout"
+    }
+  ]
+}

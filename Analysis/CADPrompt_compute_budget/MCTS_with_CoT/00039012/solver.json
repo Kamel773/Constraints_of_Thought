@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create the main pipe body (outer cylinder for the flange)\npipe_outer = cq.Workplane(\"XY\").circle(0.825/2).extrude(0.01125)\n# Step 2: Add the pipe wall (inner cylinder above the flange)\npipe_body = cq.Workplane(\"XY\").circle(0.70248/2).extrude(0.75)\npipe = pipe_outer.union(pipe_body)\n# Step 3: Hollow out the pipe\npipe = pipe.cut(\n    cq.Workplane(\"XY\").circle(0.70248/2).extrude(0.75)\n)\npipe.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

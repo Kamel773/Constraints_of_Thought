@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.0024, length 0.345, Extrude to height 0.0024, Sketch rectangle of width 0.75, length 0.00375, Extrude to height 1.035, Union rectangle and rod, Position rod at one corner of rectangle, pointing upwards",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.0024, 0.345).extrude(0.0024).union(cq.Workplane().rect(0.75, 0.00375).extrude(1.035).translate((0, 0, 0.0024))); result.val().exportStl(\"CTP.stl\")"
+}

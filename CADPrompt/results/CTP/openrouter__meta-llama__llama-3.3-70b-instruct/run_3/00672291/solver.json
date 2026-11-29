@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and height 0.3, Sketch rectangle of width 0.15 and height 0.015, Union rectangles to form L shape, Extrude L shape to height 0.015",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.3).union(cq.Workplane('XY').rect(0.15, 0.015).translate((0, 0.3 - 0.015))).extrude(0.015); result.val().exportStl('CTP.stl')"
+}

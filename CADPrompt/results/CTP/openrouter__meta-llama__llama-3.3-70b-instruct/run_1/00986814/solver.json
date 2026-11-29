@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and length 0.25, Extrude to height 0.02, Sketch two circles of diameter 0.07 on one side of rectangle, spaced evenly, Extrude circles to height 0.04, Combine rectangle and cylinders into single solid",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.25).extrude(0.02).faces('>Z').workplane().center(0.25/2 - 0.07/2, 0).circle(0.07/2).extrude(0.04).faces('>Z').workplane().center(0.25/2 + 0.07/2, 0).circle(0.07/2).extrude(0.04); result.val().exportStl('CTP.stl')"
+}

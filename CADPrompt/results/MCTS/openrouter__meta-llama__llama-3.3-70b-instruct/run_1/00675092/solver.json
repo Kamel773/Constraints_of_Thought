@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a right triangle in the ZX plane with a base of 0.75 units and a height of 0.75 units.\ntriangle = cq.Workplane(\"ZX\").moveTo(0, 0).lineTo(0.75, 0).lineTo(0, 0.75).close()\n\n# Step 2: Extrude the triangular sketch to a thickness of 0.03 units along the Y-axis to form the prism.\nprism = triangle.extrude(offset=cq.Vector(0, 0.03, 0))\n\n# Step 3: Translate the resulting prism along the Y-axis to center it.\nresult = prism.translate((0, -0.015, 0))\n\n# Save the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

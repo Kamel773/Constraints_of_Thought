@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Construct a cylinder with a diameter of 0.249945 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.249945,
+    "measured": [
+      1.5,
+      1.5
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Construct a cylinder with a width of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.12543892699877626
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Translate the second cylinder by 0.125404 units along the Z-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to measure the translation of a feature"
+  },
+  {
+    "id": 6,
+    "intent": "Subtract the second cylinder from the first to form a crescent shape",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to measure the subtraction of two cylinders"
+  },
+  {
+    "id": 7,
+    "intent": "Translate the resulting shape by half the width in the negative Y direction",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to measure the translation of the resulting shape"
+  }
+]

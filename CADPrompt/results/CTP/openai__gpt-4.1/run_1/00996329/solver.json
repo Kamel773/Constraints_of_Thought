@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: width=w=0.333333, height=h=0.083333, length=l=0.75-h=0.666667; On XY plane at origin, sketch first rectangle (vertical leg) at (0,0) with size h x l (width=h along X, height=l along Y); Sketch second rectangle (horizontal leg) at (0,0) with size w x h (width=w along X, height=h along Y); Union of both rectangles forms 'L' profile; Extrude the profile along Z by width=w=0.333333 to create 3D bracket solid.",
+  "final_answer": "import cadquery as cq; w=0.333333; h=0.083333; l=0.75-h; result=cq.Workplane('XY').rect(h,l).union(cq.Workplane('XY').rect(w,h)).extrude(w); result.val().exportStl('CTP.stl')"
+}

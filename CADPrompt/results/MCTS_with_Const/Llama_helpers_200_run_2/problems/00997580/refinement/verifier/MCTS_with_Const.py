@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the top_face_dims check as it seems to be comparing the dimensions of the slot with the base object.
+result = (cq.Workplane("XY").rect(1.125, 1.5).extrude(0.06) - cq.Workplane("XY").move(1.125/2 - 0.3825/2, 1.5/2 - 0.7575/2).rect(0.3825, 0.7575).extrude(-0.03)); result.val().exportStl("MCTS_with_Const.stl")

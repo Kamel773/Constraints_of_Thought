@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D right triangle profile with base 0.75 and height 0.75 in the ZX plane.",
+      "constraint": "triangle.base == 0.75 \u2227 triangle.height == 0.75 \u2227 plane == ZX"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the triangle profile by 0.03 units along the Y-axis to create the prism.",
+      "constraint": "extrusion.direction == Y \u2227 extrusion.length == 0.03"
+    },
+    {
+      "step_id": 3,
+      "intent": "Translate the prism along the Y-axis so that it is centered (symmetrical) with respect to the Y-axis.",
+      "constraint": "center_of_mass.Y == 0"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a three-part solid comprised of two stacked rectangular prisms and a vertically-oriented isosceles trapezoidal prism on top, with precise dimensions and alignment.",
+  "state_parameters": [
+    "rect1_length",
+    "rect1_width",
+    "rect1_height",
+    "rect2_length",
+    "rect2_width",
+    "rect2_height",
+    "trap_base_width",
+    "trap_top_width",
+    "trap_height",
+    "trap_angle"
+  ],
+  "hard_constraints": [
+    "rect1_length = 1.40217",
+    "rect1_width = 0.062517",
+    "rect1_height = 0.75",
+    "rect2_length = 1.27174",
+    "rect2_width = 0.103421",
+    "rect2_height = 0.75",
+    "rect2_length < rect1_length",
+    "rect2_width > rect1_width",
+    "rect2 is centered on top face of rect1",
+    "trap_base_width = 1.33696",
+    "trap_top_width < trap_base_width",
+    "trap_top_width > rect2_length",
+    "trap_height = 0.75",
+    "trap_angle = 72",
+    "trapezoid is vertically oriented and centered on top of rect2",
+    "trapezoid's base (trap_base_width) is parallel to and aligned with rect2_length",
+    "trapezoid's base is on top of rect2, width slightly longer than rect2_length"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

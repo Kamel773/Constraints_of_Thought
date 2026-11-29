@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a rectangle with dimensions 0.982759 units in length and 0.124138 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.982759,
+        0.124138
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Cut out two small rectangles from the bottom left and right corners, each 0.444828 units in length and same width as main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check for presence and dimensions of specific cutouts at corners"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude sketch by 0.827586 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.827586
+    },
+    {
+      "id": 6,
+      "intent": "Translate object to center it with respect to its width and adjust height by 0.077586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify translation/positioning of the whole part in space"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "804b03f22cc78c3fa96069d7df41df3bbb008fd5d8ecc168f896614c504b3b15",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a rectangle with dimensions 0.982759 units in length and 0.124138 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.982759,
+        0.124138
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Cut out two small rectangles from the bottom left and right corners, each 0.444828 units in length and same width as main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check for presence and dimensions of specific cutouts at corners"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude sketch by 0.827586 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.827586
+    },
+    {
+      "id": 6,
+      "intent": "Translate object to center it with respect to its width and adjust height by 0.077586 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify translation/positioning of the whole part in space"
+    }
+  ],
+  "lint_rejections": []
+}

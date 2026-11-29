@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create base rectangle (0.75w x 0.5h)\nbase = cq.Workplane(\"XY\").rect(0.75, 0.5)\n# Step 2: Create square cutout (0.25 x 0.25), aligned at top center\ncutout_center_x = 0  # center\ncutout_center_y = 0.5/2 - 0.25/2  # (top edge y) - half cutout height\ncutout = cq.Workplane(\"XY\").center(cutout_center_x, cutout_center_y).rect(0.25, 0.25)\nprofile = base.cut(cutout)\n# Step 3: Extrude profile to 0.25 units\nresult = profile.extrude(0.25)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nd_outer = 0.07812  # Outer diameter\nr_outer = d_outer / 2\n\nd_inner = 0.046741  # Inner diameter\nr_inner = d_inner / 2\n\nheight = 0.75\nz_translate = height / 2\n\n# 1. Sketch two concentric circles\nhollow_cyl = (\n    cq.Workplane(\"XY\")\n    .circle(r_outer)\n    .circle(r_inner)\n    # 2. Extrude the region between the circles\n    .extrude(height)\n    # 3. Translate the cylinder along Z by half the height\n    .translate((0, 0, z_translate))\n)\n\nhollow_cyl.val().exportStl(\"MCTS.stl\")\n"
+}

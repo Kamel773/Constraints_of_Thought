@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a rectangle with dimensions 0.043025 units in length and 0.985934 units in width.\nresult = cq.Workplane(\"XY\").rect(0.043025, 0.985934)\n\n# Step 2: Cut off the top two corners of the rectangle to form an irregular hexagon by removing right-angled triangles with specified dimensions.\ntop_edge_length = 0.985934 - 1.19693\nwidth_cut = (0.985934 - 0.563939) / 2\nresult = result.vertices(\"<>X`).fillet(top_edge_length)\nresult = result.vertices(\"<>Y`).fillet(width_cut)\n\n# Step 3: Extrude the irregular hexagonal sketch by 1.39258 units to form the 3D tile.\nresult = result.extrude(1.39258)\n\n# Save the output with .val().exportStl(\"MCTS.stl\")\nresult.val().exportStl(\"MCTS.stl\")"
+}

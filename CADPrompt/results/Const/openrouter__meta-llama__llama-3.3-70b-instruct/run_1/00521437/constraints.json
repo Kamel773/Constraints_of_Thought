@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.03547 \u2227 width == 1.27689 \u2227 height == 0.14188"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a thin plate.",
+      "constraint": "extrude(rectangle, height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch two symmetric rectangles for the holes.",
+      "constraint": "hole_length == 0.03547 \u2227 hole_width == 0.5677508 \u2227 hole_height == 0.094585"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the holes symmetrically with a specified padding.",
+      "constraint": "hole1_x == -0.5 * (width - 2 * hole_width - padding) \u2227 hole2_x == 0.5 * (width - 2 * hole_width - padding) \u2227 padding == 0.047292"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the holes negatively to create rectangular cutouts.",
+      "constraint": "cutout(hole1) \u2227 cutout(hole2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the final part to the specified offset and centering.",
+      "constraint": "translate(part, (0, 0.111555, -0.5 * height))"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid is a valid CAD object",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base block is 0.75 units long, 0.5 units wide, and 0.75 units tall",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.5,
+      0.75
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.5000002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cutout removes a slot with a length of 0.25 units and a width of 0.5 units, positioned in the middle of the top face, aligned with the top edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the dimensions and position of a cutout feature on the top face"
+  }
+]

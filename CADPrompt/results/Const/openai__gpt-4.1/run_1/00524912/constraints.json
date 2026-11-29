@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the larger rectangle (door) in the X-Y plane with specified dimensions and extrude to height.",
+      "constraint": "rect1.length == 0.416808 \u2227 rect1.width == 0.033235 \u2227 rect1.height == 0.75 \u2227 rect1.plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the center of the larger rectangle (door) at the origin for reference.",
+      "constraint": "center(rect1) == (0, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the smaller rectangle (hinge) with specified dimensions and extrude to height.",
+      "constraint": "rect2.length == 0.211685 \u2227 rect2.width == 0.065736 \u2227 rect2.height == 0.411987"
+    },
+    {
+      "step_id": 4,
+      "intent": "Orient the smaller rectangle in the Y-Z plane by rotating 90 degrees about the Z-axis.",
+      "constraint": "rect2.plane == YZ \u2227 rotate(rect2, axis=Z, angle=90\u00b0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Center the smaller rectangle (hinge) at the same point as the larger rectangle (door).",
+      "constraint": "center(rect2) == center(rect1)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the smaller rectangle along the X-axis so its edge connects to the edge of the larger rectangle, with a vertical padding from the base.",
+      "constraint": "minX(rect2) == maxX(rect1) \u2227 base_padding(rect2, rect1) == 0.0065309"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure the smaller rectangle's length and width are approximately half those of the larger rectangle.",
+      "constraint": "abs(rect2.length - 0.5 * rect1.length) < 0.01 \u2227 abs(rect2.width - 0.5 * rect1.width) < 0.05"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").polygon(6, 0.61859).extrude(0.214286).faces("<Z").wire().toPending().union(cq.Workplane("XY").circle(0.1607135).extrude(0.75025))).val(); result.exportStl("MCTS_with_CoT.stl")

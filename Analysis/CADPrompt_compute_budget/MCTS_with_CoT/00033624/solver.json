@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nlength = 0.21429\nwidth = 0.75\nheight = 0.21429\nhole_dia = 0.05371\nedge_padding = 0.048699\n\n# Create the base rectangle and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n)\n\n# Calculate hole center positions along X (length)\nhole_x1 = -length / 2 + edge_padding\nhole_x2 = length / 2 - edge_padding\n# The Y (width) position is centered\nhole_y = 0\n\n# Add the two cylindrical holes\nresult = (\n    result\n    .faces(\">Z\")\n    .workplane()\n    .pushPoints([(hole_x1, hole_y), (hole_x2, hole_y)])\n    .hole(hole_dia)\n)\n\n# Export the final solid\nresult.val().exportStl(\"MCTS_with_CoT.stl\")\n"
+}

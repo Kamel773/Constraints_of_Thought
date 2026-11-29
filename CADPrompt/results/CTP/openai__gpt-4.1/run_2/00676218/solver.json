@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define base_side=1.5; Define top_margin=0.05625; Define prism_height=0.023438; Compute lower_square_side=base_side=1.5; Compute upper_square_side=base_side-2*top_margin=1.5-0.1125=1.3875; Sketch rectangle of size lower_square_side centered at origin on XY plane; Extrude rectangle by prism_height along +Z; On top face (at Z=prism_height), sketch rectangle of size upper_square_side centered at origin; Extrude this rectangle by prism_height along +Z; Combine both extrusions into one solid.",
+  "final_answer": "import cadquery as cq; base_side=1.5; top_margin=0.05625; prism_height=0.023438; lower_square_side=base_side; upper_square_side=base_side-2*top_margin; result=cq.Workplane('XY').rect(lower_square_side,lower_square_side).extrude(prism_height).faces('>Z').workplane().rect(upper_square_side,upper_square_side).extrude(prism_height); result.val().exportStl('CTP.stl')"
+}

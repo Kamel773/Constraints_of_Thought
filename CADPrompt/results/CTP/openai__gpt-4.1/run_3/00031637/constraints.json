@@ -1,0 +1,17 @@
+{
+  "task_type": "modify_shape",
+  "intent": "Create a rectangular prism with length = 1.05964, width = 0.56859, height = 0.26362, then cut a rectangular prism from the right side with length = length/4, width = width, height = 3*height/4",
+  "state_parameters": [
+    "length",
+    "width",
+    "height"
+  ],
+  "hard_constraints": [
+    "main_prism: box with length = 1.05964, width = 0.56859, height = 0.26362, positioned so its bottom-left-front corner is at (0,0,0)",
+    "cutout_prism: box with length = length/4, width = width, height = 3*height/4",
+    "cutout_prism positioned so its bottom-left-front corner is at (length - length/4, 0, 0)",
+    "boolean difference: result = main_prism minus cutout_prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

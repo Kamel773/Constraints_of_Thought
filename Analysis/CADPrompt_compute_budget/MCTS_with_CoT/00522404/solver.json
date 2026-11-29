@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nbase_length = 0.307377\nbase_width = 0.307377\nbase_height = 0.012295\npillar_length = 0.307377\npillar_width = 0.184426\npillar_height = 0.737705\n\n# Create square base on XZ (\"XZ\" plane in CadQuery is \"XZ\")\nbase = (\n    cq.Workplane(\"XZ\")\n    .center(0, 0)\n    .rect(base_length, base_width)\n    .extrude(base_height, both=False, combine=True)\n)\n\n# Sketch rectangle for main pillar body, centered on top of the base\npillar = (\n    base.faces(\">Y\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .center(0, 0)\n    .rect(pillar_length, pillar_width)\n    .extrude(pillar_height, both=False, combine=True)\n)\n\npillar.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

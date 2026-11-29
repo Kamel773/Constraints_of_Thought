@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create a rectangle sketch with length 1 unit and width 0.75 units on the XY plane\nresult = cq.Workplane('XY').rect(1, 0.75)\n# Step 2: Extrude the rectangle sketch to a height of 0.75 units\nresult = result.extrude(0.75)\n# Step 3: Create a circle with a diameter of 0.5 units centered on the top face of the rectangular prism\nresult = result.faces('>Z').workplane().circle(0.25).cutThruAll()\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

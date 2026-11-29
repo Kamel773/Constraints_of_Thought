@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a closed polyline in the X-Y plane using the given sequence of points to sketch the 'h' bench profile.",
+      "constraint": "polyline.points == [(-0.05430806, 0.05735744), (-0.05430806, -0.05851911), (-0.04704762, -0.05851911), (-0.0383351, -0.00217813), (0.00232334, -0.00217813), (0.0116167, -0.06200412), (0.01742505, -0.06200412), (0.01452087, 0.01030982), (-0.02875133, 0.01030982), (-0.0450147, 0.05735744), (-0.05430806, 0.05735744)] \u2227 polyline.closed == True \u2227 sketch.plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the closed sketch along the Z-axis to form a 3D solid representing the bench's basic shape.",
+      "constraint": "extrude.direction == Z \u2227 extrude.distance == 0.1016"
+    },
+    {
+      "step_id": 3,
+      "intent": "Scale the entire 3D object uniformly to match the required bench size.",
+      "constraint": "scale.factor == 7.38186180173805"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the scaled object by -90 degrees around the X-axis to orient it upright.",
+      "constraint": "rotate.axis == X \u2227 rotate.angle == -90"
+    },
+    {
+      "step_id": 5,
+      "intent": "Rotate the object by -90 degrees around the Z-axis to finalize its position.",
+      "constraint": "rotate.axis == Z \u2227 rotate.angle == -90"
+    }
+  ]
+}

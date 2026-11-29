@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the solid_count check, the request asks for a rectangle and a cylinder, which are two separate solids.
+result = (cq.Workplane("XY").rect(0.333333, 0.066667).extrude(0.083333) + cq.Workplane("XY").circle(0.022222).extrude(0.666667).translate((0.333333 - 0.022222 - 0.001, 0, 0.083333))); result.val().exportStl("MCTS_with_Const.stl")

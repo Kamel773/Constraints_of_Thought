@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width rect_width=0.0024 and length rect_length=0.345; Extrude rectangle to rect_thickness=0.001 to form base; Sketch rod rectangle of width rod_width=0.00375 and depth rod_depth=0.0075 at corner (0.345-0.00375, -0.0024/2, 0.001); Extrude rod rectangle upward by rod_height=0.75, perpendicular to base;",
+  "final_answer": "import cadquery as cq; rect_length=0.345; rect_width=0.0024; rect_thickness=0.001; rod_width=0.00375; rod_depth=0.0075; rod_height=0.75; result = cq.Workplane('XY').rect(rect_length,rect_width).extrude(rect_thickness).union(cq.Workplane('XY').transformed(offset=(rect_length-rod_width/2, -rect_width/2+rod_depth/2, rect_thickness)).rect(rod_width,rod_depth).extrude(rod_height)); result.val().exportStl('CTP.stl')"
+}

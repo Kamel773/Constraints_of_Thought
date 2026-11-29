@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular prism (box) on the XY plane with dimensions 1.5 units in length (X), 1.2 units in width (Y), and 0.15 units in height (Z), centered at the origin. Step 2: On the top face (XY plane at Z=+0.075), create a large central circular hole with a diameter of 0.675 units, centered at (0, 0). Step 3: Calculate the X positions for the two smaller holes by offsetting 0.033 units from each end of the rectangle in the X direction; place the left hole at X = -0.75 + 0.033 = -0.717, and the right hole at X = +0.75 - 0.033 = +0.717, both at Y = 0. Step 4: Cut two smaller circular holes (diameter 0.1968 units) at these positions through the entire height of the prism. Step 5: Export the resulting solid to 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(1.5, 1.2, 0.15).faces('>Z').workplane().hole(0.675).pushPoints([(-0.717,0),(0.717,0)]).hole(0.1968); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,40 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D solid of an isosceles triangle (base 1.19143, height 0.85714), with bottom corners rounded (inner radius 0.094286, outer diameter 0.214604), top vertex cut-off by a flat at y=0.85714, small holes (diameter 0.094286) near all three corners, extruded to thickness 0.085714, with a rectangular cut at the top flat and a cylindrical hole near the base center, and then rotated and translated to final position.",
+  "state_parameters": [
+    "base_length",
+    "triangle_height",
+    "corner_inner_radius",
+    "corner_outer_diameter",
+    "corner_hole_diameter",
+    "extrude_thickness",
+    "top_flat_height",
+    "top_cut_rect_width",
+    "top_cut_rect_height",
+    "base_center_hole_diameter",
+    "base_center_hole_offset",
+    "rotation",
+    "translation"
+  ],
+  "hard_constraints": [
+    "base_length = 1.19143",
+    "triangle_height = 0.85714",
+    "corner_inner_radius = 0.094286",
+    "corner_outer_diameter = 0.214604",
+    "corner_outer_radius = corner_outer_diameter / 2",
+    "corner_hole_diameter = 0.094286",
+    "corner_hole_radius = corner_hole_diameter / 2",
+    "extrude_thickness = 0.085714",
+    "isosceles triangle base lies on y=0, centered at x=0",
+    "triangle vertices at (-base_length/2, 0), (base_length/2, 0), (0, triangle_height)",
+    "edges at (-base_length/2, 0) and (base_length/2, 0) are rounded with fillets: inner radius = corner_inner_radius, outer radius = corner_outer_radius",
+    "top vertex (0, triangle_height) is cut off with a horizontal line at y=top_flat_height, where top_flat_height = 0.85714",
+    "small holes (diameter = corner_hole_diameter) centered near each (rounded) corner; hole centers maintain symmetry and are at a fixed offset from each original vertex before rounding",
+    "extrude profile (after holes/cutouts) by extrude_thickness in +Z",
+    "cut a rectangle from the top flat edge; rectangle width and height specified by top_cut_rect_width, top_cut_rect_height, positioned symmetrically about x=0, flush with y=top_flat_height",
+    "cut a through-cylinder (diameter = base_center_hole_diameter) at the midpoint of the base (x=0, y=base_center_hole_offset), with base_center_hole_offset measured from y=0 toward interior",
+    "final solid is rotated and translated as specified by rotation and translation"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

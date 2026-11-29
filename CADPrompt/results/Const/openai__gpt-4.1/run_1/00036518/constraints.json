@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder as the base solid for the sliced object.",
+      "constraint": "cylinder.diameter == 0.375 \u2227 cylinder.height == 0.691189 \u2227 cylinder.axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define a cutting plane to slice the cylinder, starting at one side of the base, passing through the cylinder, and exiting at a point on the top perimeter 0.208765 units along the top circumference from the start.",
+      "constraint": "cutting_plane.contains(base_perimeter_point_0) \u2227 cutting_plane.contains(top_perimeter_point_0.208765) \u2227 cutting_plane.intersects(cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Use the cutting plane to remove approximately one-third of the cylinder material, leaving the larger remaining portion.",
+      "constraint": "result == cylinder \u2229 halfspace(cutting_plane, keep_larger_portion)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the resulting sliced cylinder to achieve the desired orientation for proper positioning.",
+      "constraint": "result_rotated == rotate(result, axis=X, angle=desired_angle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate or reposition the object if necessary to center it or match coordinate origin conventions.",
+      "constraint": "final_result == translate(result_rotated, to=target_origin)"
+    }
+  ]
+}

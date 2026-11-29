@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square mold with outer square of side 1.5, fillet radius 0.157235, height 0.655147, hollowed by inner square of side 1.44759, fillet radius 0.13103, hollow depth 0.655147, all centered at origin and translated vertically by half the height.",
+  "state_parameters": [
+    "outer_side",
+    "outer_fillet_radius",
+    "height",
+    "inner_side",
+    "inner_fillet_radius",
+    "hollow_depth"
+  ],
+  "hard_constraints": [
+    "outer_side = 1.5",
+    "outer_fillet_radius = 0.157235",
+    "height = 0.655147",
+    "inner_side = 1.44759",
+    "inner_fillet_radius = 0.13103",
+    "hollow_depth = 0.655147",
+    "outer square profile is centered at (0,0)",
+    "outer square corners are filleted with radius outer_fillet_radius",
+    "extrude outer profile by height in +Z",
+    "on top face, inner square profile is centered at (0,0)",
+    "inner square corners are filleted with radius inner_fillet_radius",
+    "negatively extrude inner profile by hollow_depth",
+    "final solid is translated along Z by height / 2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

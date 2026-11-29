@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single complex 3D object as described",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "Draw a square inside the extruded parallelogram with dimensions 0.306589 units by 0.25874 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.306589,
+        0.25874
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Negatively extrude the square to create a square-shaped hole going through the entire height of the parallelogram",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the square hole is centrally aligned within the parallelogram",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": 0.01
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "Extrude the parallelogram sketch to a height of 0.425326 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.425326
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.425326]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "a4890859dac3d431a1c90983e3961be116a5d8aa6194b5e0652a90f8f68c5429",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single complex 3D object as described",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "Draw a square inside the extruded parallelogram with dimensions 0.306589 units by 0.25874 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.306589,
+        0.25874
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Negatively extrude the square to create a square-shaped hole going through the entire height of the parallelogram",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Ensure the square hole is centrally aligned within the parallelogram",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.25874
+      },
+      "expected": 0.01
+    }
+  ],
+  "lint_rejections": []
+}

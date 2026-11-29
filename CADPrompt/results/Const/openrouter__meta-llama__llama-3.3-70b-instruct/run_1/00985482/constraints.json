@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the outer trapezoid",
+      "constraint": "length == 0.75 \u2227 width == 0.340821 \u2227 height == 0.031444 \u2227 right_margin == 0.16366 \u2227 left_margin == 0.117823"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the outer trapezoid shape",
+      "constraint": "sketch_type == trapezoid \u2227 dimensions == [length, width, height, right_margin, left_margin]"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the outer trapezoid sketch to form the solid",
+      "constraint": "extrude_height == height \u2227 extrude_type == solid"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the dimensions of the inner trapezoidal hole",
+      "constraint": "hole_length == length - 2*0.047166 \u2227 hole_width == width - 2*0.047166 \u2227 hole_height == height \u2227 hole_right_margin == right_margin - 0.047166 \u2227 hole_left_margin == left_margin - 0.047166"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch the inner trapezoidal hole",
+      "constraint": "hole_sketch_type == trapezoid \u2227 hole_dimensions == [hole_length, hole_width, hole_height, hole_right_margin, hole_left_margin]"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the inner trapezoidal hole through the outer trapezoid",
+      "constraint": "hole_extrude_height == height \u2227 hole_extrude_type == cut"
+    },
+    {
+      "step_id": 7,
+      "intent": "Combine the outer trapezoid and the inner trapezoidal hole to form the final 3D object",
+      "constraint": "boolean_operation == union \u2227 operands == [outer_trapezoid, inner_trapezoidal_hole]"
+    }
+  ]
+}

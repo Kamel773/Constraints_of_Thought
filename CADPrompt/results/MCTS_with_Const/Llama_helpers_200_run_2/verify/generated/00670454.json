@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face has specific dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.125
+    ],
+    "measured": [
+      1.1250002000000001,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The object has a specific height",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.039474,
+    "measured": [
+      0.03949260384454973
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Two holes are present on the left side of the rectangle",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The holes have a specific diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.059211,
+    "measured": [
+      0.059211,
+      0.059211
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The holes are positioned at the top and bottom of the object",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the position of the holes relative to the top and bottom of the object"
+  },
+  {
+    "id": 8,
+    "intent": "The holes are inset from the edges by specific distances",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the inset distances of the holes from the edges"
+  }
+]

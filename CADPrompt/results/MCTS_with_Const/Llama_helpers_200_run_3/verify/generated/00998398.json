@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D pentagonal prism",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the pentagon to a certain height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The bottom edge of the pentagon has a certain length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the length of a specific edge of a pentagon"
+  },
+  {
+    "id": 5,
+    "intent": "The pentagon is defined by specific vertices",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to verify the coordinates of specific vertices"
+  },
+  {
+    "id": 6,
+    "intent": "The height of the prism is almost two times the height of the pentagon",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the height of the pentagon and compare it to the prism height"
+  }
+]

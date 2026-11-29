@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the prism has a length of 0.910569 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.910569,
+        0.589754
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoidal base has a length of 1.49593 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of the bottom face of a trapezoidal prism"
+    },
+    {
+      "id": 5,
+      "intent": "The trapezoid has a height of 0.382114 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a trapezoidal face"
+    },
+    {
+      "id": 6,
+      "intent": "The prism has a width (extrusion) of 0.589754 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.910569,
+        0.589754
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "The trapezoid face is centered and shifted by 0.026423 units along the x-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks position or offset of the face relative to the origin"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "94079609ef864a92e6e41b47ce3498c75fe1e03435bc41ea6551912b092c1e75",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the prism has a length of 0.910569 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.910569,
+        0.589754
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoidal base has a length of 1.49593 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of the bottom face of a trapezoidal prism"
+    },
+    {
+      "id": 5,
+      "intent": "The trapezoid has a height of 0.382114 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a trapezoidal face"
+    },
+    {
+      "id": 7,
+      "intent": "The trapezoid face is centered and shifted by 0.026423 units along the x-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks position or offset of the face relative to the origin"
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The prism has a width (extrusion) of 0.589754 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.910569,
+          0.589754
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED checks for base length and height as the original code already correctly sets these lengths
+result = cq.Workplane("XY").lineTo(1.04094, 0).lineTo(1.04094, 0.465517).lineTo(0, 0).close().extrude(0.75); result.val().exportStl("MCTS_with_Const.stl")

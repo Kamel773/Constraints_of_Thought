@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model consists of a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the CAD model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate must have overall dimensions of 1.5 units length, 1.37143 units width, and 0.078171 units height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.37143,
+        0.078171
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A slotted groove is cut through the plate, starting at 0.685714 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check the position of a rectangular slot relative to the edge"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7c08564816497d9f7814ce579b8b81d28818a7ec1654136259c8d0e3f29b5a0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the model consists of a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the CAD model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate must have overall dimensions of 1.5 units length, 1.37143 units width, and 0.078171 units height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.37143,
+        0.078171
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A slotted groove is cut through the plate, starting at 0.685714 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check the position of a rectangular slot relative to the edge"
+    }
+  ],
+  "lint_rejections": []
+}

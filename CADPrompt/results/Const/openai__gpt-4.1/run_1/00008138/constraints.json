@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer cylinder as the main body with the specified outer diameter and height.",
+      "constraint": "type == cylinder \u2227 height == 0.75 \u2227 diameter == 0.07812"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the inner cylinder to be subtracted, matching the height and using the inner diameter to create a hollow.",
+      "constraint": "type == cylinder \u2227 height == 0.75 \u2227 diameter == 0.046741"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the inner and outer cylinders concentrically to ensure uniform wall thickness.",
+      "constraint": "center(inner_cylinder) == center(outer_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner cylinder from the outer cylinder to hollow it out.",
+      "constraint": "hollow_cylinder == outer_cylinder - inner_cylinder"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the hollow cylinder along the Z-axis by half its height to center it vertically.",
+      "constraint": "translate_z(hollow_cylinder, 0.75 / 2)"
+    }
+  ]
+}

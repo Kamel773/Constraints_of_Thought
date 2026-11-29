@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define base parameters for the heart: diameter and height.",
+      "constraint": "diameter == 0.374906 \u2227 height == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a circle that will form one lobe of the heart, positioned as specified.",
+      "constraint": "center(circle) == (diameter/2, diameter*2 - 0.187124) \u2227 radius(circle) == diameter/2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define a custom polygon to form the other part of the heart's silhouette.",
+      "constraint": "polygon.points == [(0,0), (0,diameter), ((diameter*0.7) + 0.01883 - 0.0001, diameter)]"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the circle and polygon into a single 2D heart-shaped profile using a union operation.",
+      "constraint": "heart_profile == union(circle, polygon)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the 2D heart profile to the specified height to create a 3D solid.",
+      "constraint": "extrude(heart_profile, height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the 3D heart solid so that it is centered vertically about the Z=0 plane.",
+      "constraint": "center_z(heart_solid) == 0"
+    }
+  ]
+}

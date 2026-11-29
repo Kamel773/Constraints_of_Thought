@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a square base on the X-Z plane with specified dimensions\nbase = cq.Workplane(\"XZ\").rect(0.307377, 0.307377).extrude(0.012295)\n\n# Sketch a smaller rectangle centered at the same location as the square base\nsmall_rect = cq.Workplane(\"XZ\").rect(0.184426, 0.307377).extrude(0.737705)\n\n# Use Boolean operation to form the main body of the pillar\nmain_body = base.union(small_rect)\n\n# Export the solid object as STL file\nmain_body.val().exportStl(\"Const.stl\")"
+}

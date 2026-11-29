@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.066667, length 0.333333, Extrude to height 0.083333, Cut centered cylinder of radius 0.022222, height 0.666667, positioned on one edge of the rectangle, protruding from the top surface",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.066667, 0.333333).extrude(0.083333).faces('>Z').workplane().center(0.033335, 0).circle(0.022222).extrude(0.666667); result.val().exportStl('CTP.stl')"
+}

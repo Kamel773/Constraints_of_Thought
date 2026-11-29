@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified dimensions",
+      "constraint": "width == 1.5 \u2227 height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square to the specified height",
+      "constraint": "extrusion_height == 0.09375 \u2227 aligned(base, extrusion)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the triangle's dimensions for cutting",
+      "constraint": "triangle_base == 1.125 \u2227 triangle_height == 1.3125"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the triangle at the bottom-right corner of the square",
+      "constraint": "aligned(triangle, square_bottom_right) \u2227 touches(triangle_base, square_bottom) \u2227 touches(triangle_height, square_right)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut out the triangle from the square",
+      "constraint": "cut(triangle, square) \u2227 subtracted_volume == triangle_volume"
+    }
+  ]
+}

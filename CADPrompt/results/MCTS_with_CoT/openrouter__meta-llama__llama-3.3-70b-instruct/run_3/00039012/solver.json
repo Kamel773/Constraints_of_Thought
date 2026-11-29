@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a sketch for the inner and outer circles of the pipe\ninner_circle = cq.Workplane('XY').circle(0.35124).extrude(0.75)\nouter_circle = cq.Workplane('XY').circle(0.4125).extrude(0.01125)\n# Extrude the outer circle sketch to create the thin flange at the base of the pipe\nflange = outer_circle\n# Extrude the inner circle sketch to create the hollow pipe\npipe = inner_circle\n# Combine the inner and outer extrusions to form the complete pipe structure\nresult = cq.Workplane('XY').add(pipe).add(flange.cut(pipe))\n# Export the final solid using.val().exportStl(\"MCTS_with_CoT.stl\")\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

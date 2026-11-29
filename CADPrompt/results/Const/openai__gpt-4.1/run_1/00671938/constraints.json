@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the primary geometric parameters: cylinder height and diameter.",
+      "constraint": "height == 0.75 \u2227 diameter == 0.419231"
+    },
+    {
+      "step_id": 2,
+      "intent": "Compute the radius of each circle for the sketch.",
+      "constraint": "radius == diameter / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the first circle in the sketch at the specified XY position.",
+      "constraint": "center1 == (-0.09259, -0.022198) \u2227 radius1 == radius"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the second overlapping circle in the sketch at the specified XY position.",
+      "constraint": "center2 == (0.082574, 0.01872) \u2227 radius2 == radius"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the two circles into one 2D profile using the union (overlapping) operation.",
+      "constraint": "profile == union(circle1, circle2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the combined 2D profile along the Z-axis to the specified height.",
+      "constraint": "extrude(profile, height)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the resulting solid so that the first cylinder's center is at (-0.09259, -0.022198, height/2) and the second at (0.082574, 0.01872, height/2).",
+      "constraint": "center_z == height/2 for both circles"
+    }
+  ]
+}

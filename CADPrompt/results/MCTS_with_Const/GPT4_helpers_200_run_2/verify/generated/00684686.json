@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The resulting part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall dimensions of the plate are 0.231564 x 0.028954 x 0.926255 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.231564,
+      0.028954,
+      0.926255
+    ],
+    "measured": [
+      0.23156420000000022,
+      0.02895420000000023,
+      0.9262552000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There is a rectangular hole through the plate with size 0.12897 x 0.479215 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures a rectangular hole's size; hole helpers are for circular holes only"
+  },
+  {
+    "id": 5,
+    "intent": "The smaller rectangle is positioned with a space of 0.005463 units from the bottom of the original rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures offset of a rectangular hole from the part's edge"
+  }
+]

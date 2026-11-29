@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Define base_len = 0.20312, tri_height = 0.20312, prism_height = 0.75, rot_angle = -90. 2. On the XY-plane, create a right triangle with vertices at (0,0), (base_len,0), (0,tri_height). 3. Close the triangle as a polyline. 4. Extrude the triangle along the Z-axis by prism_height. 5. Rotate the resulting solid by rot_angle degrees about the Y-axis.",
+  "final_answer": "import cadquery as cq;base_len=0.20312;tri_height=0.20312;prism_height=0.75;rot_angle=-90;result=cq.Workplane('XY').polyline([(0,0),(base_len,0),(0,tri_height)]).close().extrude(prism_height).rotate((0,0,0),(0,1,0),rot_angle);result.val().exportStl('CTP.stl')"
+}

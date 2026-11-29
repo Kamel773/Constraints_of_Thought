@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Define a rectangle with a length of approximately 0.333015 units and a width of approximately 0.908225 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle should be 0.006055 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.006055
+    },
+    {
+      "id": 5,
+      "intent": "Create four small square cutouts at each corner of the rectangle. Each cutout should have dimensions of 0.090822 units by 0.090822 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the size or count of rectangular cutouts at the corners."
+    },
+    {
+      "id": 6,
+      "intent": "Each cutout should be as deep as the height of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the depth of the corner cutouts relative to the part height."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "dde422c118ab0b6513816cfdf70b3e150665da4b43de29ad656336d32d244fe2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Define a rectangle with a length of approximately 0.333015 units and a width of approximately 0.908225 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333015,
+        0.908225
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the rectangle should be 0.006055 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.006055
+    },
+    {
+      "id": 5,
+      "intent": "Create four small square cutouts at each corner of the rectangle. Each cutout should have dimensions of 0.090822 units by 0.090822 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the size or count of rectangular cutouts at the corners."
+    },
+    {
+      "id": 6,
+      "intent": "Each cutout should be as deep as the height of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the depth of the corner cutouts relative to the part height."
+    }
+  ],
+  "lint_rejections": []
+}

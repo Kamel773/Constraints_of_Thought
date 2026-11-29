@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular block has the specified dimensions.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.47368,
+      0.31579,
+      0.75
+    ],
+    "measured": [
+      0.4737097467894464,
+      0.3158197467894464,
+      0.7500297467894463
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cylinder has the specified diameter.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.196206,
+    "measured": [
+      0.196206,
+      0.196206
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The cylinder is positioned at the specified height from the top of the rectangle.",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.146132,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 6,
+    "intent": "The slit has the specified width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the width of a slit"
+  },
+  {
+    "id": 7,
+    "intent": "The slit extends from the top of the circular hole to the shorter edge of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the position and extent of a slit"
+  },
+  {
+    "id": 8,
+    "intent": "The slit extends through the entire height of the rectangle from the top surface down to a depth of 0.196132 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the height of a slit"
+  },
+  {
+    "id": 9,
+    "intent": "The cylinder creates a through hole in the block.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

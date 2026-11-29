@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of an isosceles trapezium\ntrapezium_sketch = cq.Sketch()\ntrapezium_sketch.segment((0, -0.075), (0.3, -0.075))  # Base\ntrapezium_sketch.segment((0.3, -0.075), (0.225, 0.075))  # Side\ntrapezium_sketch.segment((0.225, 0.075), (0, 0.075))  # Top\ntrapezium_sketch.segment((0, 0.075), (0, -0.075))  # Side\n\n# Extrude the trapezium sketch to form the prism\ntrapezoidal_prism = trapezium_sketch.extrude(0.75)\n\n# Position the trapezoidal prism\ntrapezoidal_prism = trapezoidal_prism.translate((0, 0, 0))\n\n# Verify the final dimensions and orientation\nresult = trapezoidal_prism.val()\nresult.exportStl(\"MCTS.stl\")"
+}

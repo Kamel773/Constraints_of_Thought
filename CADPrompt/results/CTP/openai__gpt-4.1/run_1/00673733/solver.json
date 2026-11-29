@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define diameter = 0.249945; Compute radius = diameter / 2; Define width = 0.75; Define z_offset = 0.125404; Create cylinder1: cylinder of radius r and height width, centered at (0,0,0) along Z; Create cylinder2: cylinder of radius r and height width, centered at (0,0,z_offset) along Z; Subtract cylinder2 from cylinder1 to obtain crescent; Translate crescent by (0, -width/2, 0) to center along Y.",
+  "final_answer": "import cadquery as cq; diameter=0.249945; radius=diameter/2; width=0.75; z_offset=0.125404; result = cq.Workplane('XY').circle(radius).extrude(width).cut(cq.Workplane('XY').circle(radius).extrude(width).translate((0,0,z_offset))).translate((0,-width/2,0)); result.val().exportStl('CTP.stl')"
+}

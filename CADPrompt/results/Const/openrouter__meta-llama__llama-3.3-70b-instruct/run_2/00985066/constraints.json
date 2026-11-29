@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the upright columns.",
+      "constraint": "column_length == 0.05 \u2227 column_width == 0.35"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the horizontal section.",
+      "constraint": "section_length == 1.175 \u2227 section_width == 0.3"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a block 'U'-shaped object with the given dimensions.",
+      "constraint": "aligned(upright_columns, horizontal_section) \u2227 upright_columns_width > horizontal_section_width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the sketch to create the upright columns.",
+      "constraint": "column_height == 0.725"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the sketch to create the horizontal section.",
+      "constraint": "section_height == 0.025"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the extruded columns and section to form the inverted table.",
+      "constraint": "connected(upright_columns, horizontal_section)"
+    }
+  ]
+}

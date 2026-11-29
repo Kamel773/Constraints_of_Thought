@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular pipe with outer square cross-section of 0.23077 by 0.23077 units, inner square cross-section of 0.18462 by 0.18462 units, extruded along the Y-axis by 0.75 units.",
+  "state_parameters": [
+    "outer_width",
+    "outer_height",
+    "inner_width",
+    "inner_height",
+    "padding",
+    "extrusion_length"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.23077",
+    "outer_height = 0.23077",
+    "padding = 0.023077",
+    "inner_width = outer_width - 2 * padding",
+    "inner_height = outer_height - 2 * padding",
+    "extrusion_length = 0.75",
+    "outer square profile is centered at the origin in the X-Z plane",
+    "inner square profile is centered at the origin in the X-Z plane",
+    "outer square is extruded along the positive Y-axis by extrusion_length",
+    "inner square is extruded along the negative Y-axis by extrusion_length to form the hole"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

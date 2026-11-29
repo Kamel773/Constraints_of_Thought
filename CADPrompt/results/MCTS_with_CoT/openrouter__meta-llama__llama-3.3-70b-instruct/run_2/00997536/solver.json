@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nresult = (cq.Workplane(\"XY\")\n    .circle(0.494096)\n    .extrude(0.75)\n    .faces(\">Z\")\n    .workplane()\n    .polygon(8, 0.39718)\n    .extrude(-0.75, combine=True)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nbase_size = 1.5      # Side length of bottom square\nmargin = 0.05625     # Margin on each side for the top square\nheight = 0.023438    # Extrusion height for both squares\ntop_size = base_size - 2 * margin  # Side length of top square (1.5 - 2*0.05625 = 1.3875)\n\n# Create the base square and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(base_size, base_size)\n    .extrude(height)\n)\n\n# Create the top, smaller square and extrude it on top of the base\nresult = (\n    result\n    .faces(\"+Z\").workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(top_size, top_size)\n    .extrude(height)\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

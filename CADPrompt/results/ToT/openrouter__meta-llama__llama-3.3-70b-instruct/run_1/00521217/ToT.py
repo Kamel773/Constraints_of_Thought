@@ -1,0 +1,13 @@
+from cadquery import cq
+
+cq = cq
+# Create a large cylinder
+result = (cq.Workplane("XY")
+           .circle(0.059646 / 2)
+           .extrude(0.750036)
+           # Create a smaller, longer cylinder on the bottom of the first cylinder
+           .faces("<Z")
+           .circle(0.059646 / 4)
+           .extrude(-3.75018)
+           )
+result.val().exportStl("ToT.stl")

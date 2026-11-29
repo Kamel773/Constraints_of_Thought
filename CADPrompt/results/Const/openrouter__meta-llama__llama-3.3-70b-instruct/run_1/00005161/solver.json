@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndiameter_1 = 0.38527\nheight_1 = 0.256849\ndiameter_2 = 0.256849\nheight_2 = 0.493151\n\n# Create the first cylinder\nresult = (cq.Workplane(\"XY\").circle(diameter_1/2).extrude(height_1))\n\ncylinder_1 = result\n\ncylinder_2 = (cq.Workplane(\"XY\").circle(diameter_2/2).extrude(height_2))\n\n# Align and combine the cylinders\ncombined = cylinder_1.union(cylinder_2.translate((0, 0, height_1)))\n\n# Export the result as an STL file\ncombined.val().exportStl(\"Const.stl\")"
+}

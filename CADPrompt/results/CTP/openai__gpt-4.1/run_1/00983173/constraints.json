@@ -1,0 +1,34 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a square plate with side length 1.3125 inches and thickness 0.0625 inches, with four corner holes of diameter 0.05 inches, combined with a hollow cylinder centered on the square, with outer diameter 1 inch, inner diameter 0.9375 inches, and height 0.6875 inches, such that the cylinder intersects and passes through the square at its center. Translate the entire assembly upward by 0.03125 inches along the Z-axis.",
+  "state_parameters": [
+    "square_side",
+    "square_thickness",
+    "hole_diameter",
+    "hole_offset",
+    "cyl_outer_diameter",
+    "cyl_inner_diameter",
+    "cyl_height",
+    "z_translation"
+  ],
+  "hard_constraints": [
+    "square_side = 1.3125",
+    "square_thickness = 0.0625",
+    "hole_diameter = 0.05",
+    "hole_center_x = square_side/2 - hole_offset",
+    "hole_center_y = square_side/2 - hole_offset",
+    "hole_offset chosen such that each hole is near but not at the corner (e.g., hole_offset = 0.1)",
+    "hole_centers located at (\u00b1hole_center_x, \u00b1hole_center_y)",
+    "holes are through all of square_thickness",
+    "cyl_outer_diameter = 1.0",
+    "cyl_inner_diameter = 0.9375",
+    "cyl_outer_radius = cyl_outer_diameter/2",
+    "cyl_inner_radius = cyl_inner_diameter/2",
+    "cyl_height = 0.6875",
+    "cylinder axis aligned with Z and centered at (0, 0)",
+    "cylinder passes through the center of the square plate",
+    "assembly is translated by z_translation = 0.03125 along Z"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

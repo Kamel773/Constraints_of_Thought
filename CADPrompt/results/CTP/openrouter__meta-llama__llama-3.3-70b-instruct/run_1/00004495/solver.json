@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of circle of outer radius 0.85714/2, Create sketch of circle of inner radius 0.535714/2, Cut centered cylinder of outer radius 0.85714/2 to height 0.75, Cut centered cylinder of inner radius 0.535714/2 to height 0.75",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().circle(0.85714/2).extrude(0.75).faces('<Z').circle(0.535714/2).extrude(-0.75); result.val().exportStl('CTP.stl')"
+}

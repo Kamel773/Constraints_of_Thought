@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism and cut a semi-cylindrical slot through the center of one long face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "radius"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.52105",
+    "height = 0.15789",
+    "diameter = (length / 2) + 2 * 0.067116",
+    "radius = diameter / 2",
+    "rectangular prism aligned along X (length), Y (width), Z (height)",
+    "semi-circular profile centered on midpoint of length edge of one long (length x height) face, with diameter parallel to length",
+    "semi-circle extruded through the entire height (height) of the prism",
+    "semi-circular cut is centered along the length and height of the chosen long face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

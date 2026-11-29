@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with top_face_dims checks because the width and length were swapped due to the rectangle function parameters
+result = (cq.Workplane("XY").rect(1.5, 0.75).extrude(0.034954) + cq.Workplane("XY").rect(0.581568, 0.35911).extrude(0.699153).translate([(1.5 - 0.581568 - 0.055864 * 2) / 2, 0, 0]) + cq.Workplane("XY").rect(0.581568, 0.35911).extrude(0.699153).translate([-(1.5 - 0.581568 - 0.055864 * 2) / 2, 0, 0])).translate([0, 0, -0.699153 + 0.034954]); result.val().exportStl("MCTS_with_Const.stl")

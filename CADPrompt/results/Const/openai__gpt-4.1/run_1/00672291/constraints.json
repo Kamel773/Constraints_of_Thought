@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main body of the bracket as a rectangle for the L-shape sketch.",
+      "constraint": "main_body.length == 0.75 \u2227 main_body.height == 0.3"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the thickness (width) of the bracket for extrusion.",
+      "constraint": "main_body.width == 0.015"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a top extension to the L-shape sketch starting from the top end of the main body.",
+      "constraint": "top_extension.width == 0.15 \u2227 top_extension.height == main_body.width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the top extension horizontally with the main body's top right corner.",
+      "constraint": "aligned(top_extension.left_edge, main_body.right_edge) \u2227 aligned(top_extension.bottom_edge, main_body.top_edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a 2D L-shaped profile by combining the main body rectangle and the top extension rectangle.",
+      "constraint": "L_shape_profile == union(main_body.rectangle, top_extension.rectangle)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the L-shaped profile to the specified width to form the 3D bracket.",
+      "constraint": "extrude(L_shape_profile, distance=main_body.width, direction=width_axis)"
+    }
+  ]
+}

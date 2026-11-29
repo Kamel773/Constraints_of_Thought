@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a square base to serve as the main body of the sketch.",
+      "constraint": "width == 0.86802 \u2227 height == 0.86802 \u2227 shape == square"
+    },
+    {
+      "step_id": 2,
+      "intent": "Attach a semi-circle to the top edge of the square, matching the diameter to the square's width, and aligning the flat side with the square's top edge.",
+      "constraint": "semi_circle.diameter == square.width \u2227 aligned(flat_side(semi_circle), top_edge(square)) \u2227 tangent(semi_circle, square)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the combined square and semi-circle sketch to create a 3D object with the specified height.",
+      "constraint": "extrusion_height == 0.152284 \u2227 extrusion_profile == union(square, semi_circle)"
+    }
+  ]
+}

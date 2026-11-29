@@ -1,0 +1,21 @@
+import cadquery as cq
+outer_length = 1.5
+outer_fillet = 0.157235
+height = 0.655147
+inner_length = 1.44759
+inner_fillet = 0.13103
+result = (
+    cq.Workplane('XY')
+    .rect(outer_length, outer_length)
+    .extrude(height)
+    .edges()
+    .fillet(outer_fillet)
+    .faces('>Z')
+    .workplane(centerOption='CenterOfBoundBox')
+    .rect(inner_length, inner_length)
+    .cutBlind(-height)
+)
+# Apply inner fillet only to the newly created inner cutout vertical edges
+result = result.edges('>Z and |Y or |X').fillet(inner_fillet)
+result = result.translate((0, 0, height / 2))
+result.val().exportStl("MCTS_with_CoT.stl")

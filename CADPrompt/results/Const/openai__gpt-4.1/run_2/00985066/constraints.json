@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions for the upright columns and the horizontal section as per requirements.",
+      "constraint": "upright_length == 0.05 \u2227 upright_width == 0.35 \u2227 horizontal_length == 1.175 \u2227 horizontal_width == 0.35"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the left upright column as a rectangle for the U-shape.",
+      "constraint": "rect1.length == 0.05 \u2227 rect1.width == 0.35"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the right upright column as a rectangle, identical to the left and horizontally offset by the horizontal section's length.",
+      "constraint": "rect2.length == 0.05 \u2227 rect2.width == 0.35 \u2227 x_offset(rect2, rect1) == 1.175"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch the horizontal section as a rectangle connecting the two upright columns, with width matching the columns and length equal to the horizontal section.",
+      "constraint": "rect3.length == 1.175 \u2227 rect3.width == 0.35 \u2227 aligned_bottom(rect3, rect1) \u2227 x_position(rect3) == midpoint(rect1, rect2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the upright columns upward to form the table legs (since the table is upside down).",
+      "constraint": "extrude(rect1, height=0.725) \u2227 extrude(rect2, height=0.725)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the horizontal section to form the tabletop (bottom of the U), with lesser thickness.",
+      "constraint": "extrude(rect3, height=0.025)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the horizontal section on top of the columns so the bottom of the tabletop aligns with the top of the columns.",
+      "constraint": "z_position(bottom(rect3_extruded)) == z_position(top(rect1_extruded)) == z_position(top(rect2_extruded))"
+    }
+  ]
+}

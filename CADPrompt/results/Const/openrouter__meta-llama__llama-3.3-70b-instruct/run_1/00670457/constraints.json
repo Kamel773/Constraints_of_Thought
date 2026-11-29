@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a long rectangle with specific dimensions.",
+      "constraint": "length == 0.051687 \u2227 width == 0.120604"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw a sketch of an isosceles trapezium with a base length equal to the shorter edge of the rectangle.",
+      "constraint": "trapezium_base == 0.051687 \u2227 trapezium_top < trapezium_base"
+    },
+    {
+      "step_id": 3,
+      "intent": "Attach the trapezium to the rectangle at the shorter edge.",
+      "constraint": "aligned(trapezium_base, rectangle_short_edge) \u2227 connected(trapezium, rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined shape to a specified height to form the 3D object.",
+      "constraint": "height == 0.75 \u2227 extruded_shape == combined_2d_shape"
+    }
+  ]
+}

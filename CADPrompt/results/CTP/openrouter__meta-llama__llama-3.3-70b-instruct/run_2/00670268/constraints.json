@@ -1,0 +1,27 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a cylindrical 3D object consisting of three cylinders",
+  "state_parameters": [
+    "large_cylinder_height",
+    "large_cylinder_diameter",
+    "small_cylinder_height",
+    "small_cylinder_diameter",
+    "third_cylinder_height",
+    "third_cylinder_diameter",
+    "padding"
+  ],
+  "hard_constraints": [
+    "large_cylinder_height = 0.75",
+    "large_cylinder_diameter = 0.470339",
+    "small_cylinder_height = large_cylinder_height / 8",
+    "small_cylinder_diameter = large_cylinder_diameter / 4",
+    "third_cylinder_height = small_cylinder_height * 2",
+    "third_cylinder_diameter = small_cylinder_diameter / 2",
+    "padding = 0.247881",
+    "small_cylinder_position = (-large_cylinder_diameter/2 + padding, -large_cylinder_height/2 + small_cylinder_height/2, 0)",
+    "third_cylinder_position = small_cylinder_position",
+    "assembly_rotation = -90 degrees around Y-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=l=1.49973, width=w=0.16071, thickness=t=0.05357, hole_diameter=d=0.080357, semi_circular_end_radius=r=w/2=0.080355; Start a 2D sketch on XY plane; Draw rectangle centered at (0,0) of size (l-w) x w; Draw circles at (-l/2+w/2,0) and (l/2-w/2,0) with radius r, union with rectangle; Extrude profile by t along Z+; Drill hole of diameter d through all at (-l/2+w/2,0, t/2); Drill hole of diameter d through all at (l/2-w/2,0,t/2); Export as STL.",
+  "final_answer": "import cadquery as cq; l=1.49973; w=0.16071; t=0.05357; d=0.080357; r=w/2; result=cq.Workplane('XY').rect(l-w,w).union(cq.Workplane('XY').center(-l/2+w/2,0).circle(r)).union(cq.Workplane('XY').center(l/2-w/2,0).circle(r)).extrude(t).faces('>Z').workplane(centerOption='CenterOfMass').parent.faces('>Z').workplane(centerOption='CenterOfMass'); result=result.faces('>Z').workplane().pushPoints([(-l/2+w/2,0),(l/2-w/2,0)]).hole(d); result.val().exportStl('CTP.stl')"
+}

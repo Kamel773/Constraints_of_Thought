@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Generate a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "Create a square hole through the parallelogram, 0.306589 x 0.25874 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.306589,
+        0.25874
+      ]
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "Extrude the parallelogram to a height of 0.425326 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.425326
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.425326]"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Ensure the square hole goes all the way through the parallelogram",
+        "helper": "through_hole",
+        "args": {
+          "diameter": null
+        },
+        "expected": true,
+        "reason": "unsupported: through_hole only works for circular holes; square hole not supported"
+      },
+      "reason": "Diameter must be positive"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "a4890859dac3d431a1c90983e3961be116a5d8aa6194b5e0652a90f8f68c5429",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Generate a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "Create a square hole through the parallelogram, 0.306589 x 0.25874 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.306589,
+        0.25874
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

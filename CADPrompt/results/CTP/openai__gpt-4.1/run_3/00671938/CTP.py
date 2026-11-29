@@ -1,0 +1,1 @@
+import cadquery as cq;height=0.75;diameter=0.419231;radius=diameter/2;circle1_center=(-0.09259,-0.022198);circle2_center=(0.082574,0.01872);result=cq.Workplane('XY').moveTo(*circle1_center).circle(radius).moveTo(circle2_center[0]-circle1_center[0],circle2_center[1]-circle1_center[1]).circle(radius).extrude(height);result.val().exportStl('CTP.stl')

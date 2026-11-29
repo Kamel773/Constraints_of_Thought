@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer cylinder dimensions and orientation.",
+      "constraint": "outer_diameter == 0.75 \u2227 height == 1.5 \u2227 orientation == horizontal"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the inner hole dimensions and alignment.",
+      "constraint": "inner_diameter == 0.3125 \u2227 aligned(hole, outer_cylinder) \u2227 concentric(hole, outer_cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the hollow cylinder by subtracting the inner hole from the outer cylinder.",
+      "constraint": "hollow_cylinder == outer_cylinder - inner_cylinder \u2227 Boolean_op == subtraction"
+    },
+    {
+      "step_id": 4,
+      "intent": "Orient the hollow cylinder horizontally as required.",
+      "constraint": "orientation(hollow_cylinder) == horizontal \u2227 axis == x"
+    }
+  ]
+}

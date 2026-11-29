@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create circle of radius radius_base, Extrude to height height_base, Create circle of radius radius_top, Extrude to height height_top, Translate top circle vertically by height_base, Combine two cylinders",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.5 / 2).extrude(0.114796).union(cq.Workplane('XY').circle(1.17857 / 2).extrude(0.306123).translate((0, 0, 0.114796))); result.val().exportStl('CTP.stl')"
+}

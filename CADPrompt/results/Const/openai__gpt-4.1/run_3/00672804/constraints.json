@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a square sketch as the profile for the base object, to define its footprint.",
+      "constraint": "length == 1.5 \u2227 width == 1.5 \u2227 shape == square"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square sketch to create a solid with the specified thickness.",
+      "constraint": "extrude_height == 0.1125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Locate the center of the top face of the extruded square to position a hole symmetrically.",
+      "constraint": "hole_center == square_center"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a circular hole at the center with a precise small diameter.",
+      "constraint": "hole_diameter == 0.15 \u2227 hole_axis \u27c2 base_plane"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the hole through the entire thickness of the square to create an open passage.",
+      "constraint": "hole_depth == 0.1125 \u2227 hole_type == through"
+    }
+  ]
+}

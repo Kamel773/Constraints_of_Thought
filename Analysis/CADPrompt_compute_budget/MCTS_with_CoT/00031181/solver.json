@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create a box with the specified dimensions, centered at the origin\nlength = 0.61135  # meters\nwidth = 0.36026   # meters\nheight = 0.33843  # meters\n\nresult = cq.Workplane(\"XY\").box(length, width, height, centered=(True, True, True))\n\n# Step 2: Verify centering (centered=(True, True, True) ensures origin centering)\n# Step 3: Double-check dimensions (parameters set above)\n\n# Step 4: Assign solid to 'result' variable and export as STL\nresult.val().exportStl(\"MCTS_with_CoT.stl\")\n"
+}

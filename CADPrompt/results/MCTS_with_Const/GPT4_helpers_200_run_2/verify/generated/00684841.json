@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a curved, 3D object by extruding a minor sector of a circle with a radius of 0.18 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.36,
+    "measured": [
+      0.3539999999999999,
+      0.36000000000000054
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude the sketch along a path defined by a rectangle of 0.0075 by 0.750037 units centered at (-0.00375, 0) on the XY plane",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check a sweep/extrusion along a rectangular path or to check the rectangle's dimensions and position."
+  },
+  {
+    "id": 3,
+    "intent": "Create a second, marginally smaller sector at the same center and use it to cut out the inside",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring the thickness or for verifying the presence/size of an inner hollow sector."
+  },
+  {
+    "id": 4,
+    "intent": "Translate the final object to (0.180047, -0.375015, 0) and rotate it 180 degrees around the Z-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for checking absolute position or rotation of the entire object."
+  },
+  {
+    "id": 5,
+    "intent": "Produce a single valid solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Produce a single valid solid object",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

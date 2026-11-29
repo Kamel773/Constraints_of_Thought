@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Main rectangle has overall dimensions 1.5 x 0.413793 x 0.031034 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.413793,
+        0.031034
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two rectangular cutouts are placed symmetrically and aligned with main rectangle edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can verify the symmetry or edge alignment of cutouts"
+    },
+    {
+      "id": 5,
+      "intent": "Cutouts have fillets of 0.025 units at two corners each",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for fillet radius or specific corner filleting on cutouts"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "acd7f094906a57f22843a64ffd74df65846401ca5149218f5ab06603012692af",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Main rectangle has overall dimensions 1.5 x 0.413793 x 0.031034 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.413793,
+        0.031034
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two rectangular cutouts are placed symmetrically and aligned with main rectangle edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can verify the symmetry or edge alignment of cutouts"
+    },
+    {
+      "id": 5,
+      "intent": "Cutouts have fillets of 0.025 units at two corners each",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for fillet radius or specific corner filleting on cutouts"
+    }
+  ],
+  "lint_rejections": []
+}

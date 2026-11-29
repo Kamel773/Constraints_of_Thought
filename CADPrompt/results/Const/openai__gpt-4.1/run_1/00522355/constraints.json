@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main hollow cylinder to set the external boundary and height.",
+      "constraint": "cylinder_outer: diameter == 0.533654 \u2227 height == 0.75 \u2227 axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Remove interior material to make the cylinder hollow with a specific wall thickness.",
+      "constraint": "cylinder_inner: diameter == (0.533654 - 2*0.017308) \u2227 height == 0.75 \u2227 axis == Z \u2227 concentric(cylinder_inner, cylinder_outer)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to form a hollow shell.",
+      "constraint": "hollow_cylinder: difference(cylinder_outer, cylinder_inner)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a bottom disk to close off the hollow cylinder at its base.",
+      "constraint": "bottom_disk: diameter == 0.533654 \u2227 thickness == 0 \u2227 location == base(hollow_cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the hollow cylinder and bottom disk to form a closed cup.",
+      "constraint": "closed_cylinder: union(hollow_cylinder, bottom_disk)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a small hollow cylinder (hole) at the center of the bottom disk for the tiny hole.",
+      "constraint": "tiny_hole: diameter == 0.090144 \u2227 height == 0.034616 \u2227 axis == Z \u2227 base == bottom_face(closed_cylinder) \u2227 center == axis(closed_cylinder)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the tiny hole from the closed cylinder to complete the final shape.",
+      "constraint": "final_object: difference(closed_cylinder, tiny_hole)"
+    }
+  ]
+}

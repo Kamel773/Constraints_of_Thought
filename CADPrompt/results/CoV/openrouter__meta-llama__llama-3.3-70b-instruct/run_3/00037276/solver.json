@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane, Step 2: Sketch two circles with diameters 0.485133 units and 0.157385 units, Step 3: Position the circles so that they are separated by a distance approximately equal to the diameter of the larger circle, Step 4: Connect the circles with two lines that are tangent to both circles to form a closed shape, Step 5: Extrude the shape by a width of 0.243343 units to create the 3D object",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").moveTo(0, 0).circle(0.485133/2).moveTo(0.993343- 0.485133/2 -0.157385/2, 0).circle(0.157385/2); result = result.add(cq.Workplane(\"XY\").moveTo(0, 0).lineTo(0.993343- 0.485133/2 - 0.157385/2, 0)); result = result.extrude(0.243343); result.val().exportStl(\"CoV.stl\")"
+}

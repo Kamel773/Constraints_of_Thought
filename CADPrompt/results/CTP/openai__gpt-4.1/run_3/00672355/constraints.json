@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 0.95 and height 0.475, then add a centered rectangular prism on top with width 0.76, length 0.7, height 0.2375.",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_height",
+    "rect_width",
+    "rect_length",
+    "rect_height"
+  ],
+  "hard_constraints": [
+    "cyl_diameter = 0.95",
+    "cyl_height = 0.475",
+    "cyl_radius = cyl_diameter / 2",
+    "cylinder profile is a circle centered at (0, 0)",
+    "rectangle is centered on top face of cylinder",
+    "rect_width = 0.76",
+    "rect_length = 0.7",
+    "rect_height = 0.2375",
+    "rectangular prism base coincident with cylinder top face",
+    "orientation of rectangle: width along X, length along Y"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

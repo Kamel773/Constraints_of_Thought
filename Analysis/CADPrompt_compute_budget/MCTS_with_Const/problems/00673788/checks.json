@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a large square with dimensions 1.5 by 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude it to a height of 0.09375 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Cut out a large right triangle from the bottom-right corner with sides 1.125 and 1.3125 units along the bottom and right edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the presence and exact size/location of a triangular cut at the specified corner"
+    },
+    {
+      "id": 4,
+      "intent": "Produce a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "44821b7bde36d67fad0e165fdd9ded001b92712d90624411c7c51548ed3d5b76",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a large square with dimensions 1.5 by 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude it to a height of 0.09375 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Cut out a large right triangle from the bottom-right corner with sides 1.125 and 1.3125 units along the bottom and right edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the presence and exact size/location of a triangular cut at the specified corner"
+    },
+    {
+      "id": 4,
+      "intent": "Produce a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

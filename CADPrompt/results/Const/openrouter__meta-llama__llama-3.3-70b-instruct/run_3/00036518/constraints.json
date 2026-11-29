@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with specified dimensions",
+      "constraint": "diameter == 0.375 \u2227 height == 0.691189"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the cutting plane's starting point at the base of the cylinder",
+      "constraint": "aligned(cutting_plane, base) \u2227 distance(cutting_plane, base) == 0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extend the cutting plane up to the top of the cylinder",
+      "constraint": "distance(cutting_plane, top) == 0.691189 \u2227 length_along_top == 0.208765"
+    },
+    {
+      "step_id": 4,
+      "intent": "Angle the cutting plane down to the opposite side at the base",
+      "constraint": "angled(cutting_plane, base) \u2227 angle == atan(0.208765 / 0.691189)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Slice the cylinder using the defined cutting plane",
+      "constraint": "sliced_cylinder == cylinder \u2229 cutting_plane"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate and adjust the sliced cylinder for proper orientation and positioning",
+      "constraint": "oriented(sliced_cylinder) \u2227 positioned(sliced_cylinder, origin)"
+    }
+  ]
+}

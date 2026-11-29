@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single rectangular part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has specific dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.375,
+        0.75,
+        0.015611
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Add a small circular hole",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.09375
+    },
+    {
+      "id": 5,
+      "intent": "Hole is positioned in the top right corner with padding",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.09375
+      },
+      "expected": 0.015625
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "24da6a3bc4f98feeff26d8f6ffbc090fca1adc8140468809d1efd7c189045fed",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single rectangular part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has specific dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.375,
+        0.75,
+        0.015611
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Add a small circular hole",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.09375
+    },
+    {
+      "id": 5,
+      "intent": "Hole is positioned in the top right corner with padding",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.09375
+      },
+      "expected": 0.015625
+    }
+  ],
+  "lint_rejections": []
+}

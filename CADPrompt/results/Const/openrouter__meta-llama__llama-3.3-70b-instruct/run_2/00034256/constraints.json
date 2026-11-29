@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a U-shaped sketch with specified base length and width.",
+      "constraint": "base_length == 0.75 \u2227 base_width == 0.3 \u2227 U_shape"
+    },
+    {
+      "step_id": 2,
+      "intent": "Fill in the empty space of the U-shape while maintaining base dimensions.",
+      "constraint": "filled_U_shape \u2227 aligned(walls, base_dimensions)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Close the open part of the U-shape with a wider rectangle.",
+      "constraint": "closing_rectangle \u2227 rectangle_width == U_width + 0.45"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the sketch to form a 3D object with specified base height.",
+      "constraint": "extruded_object \u2227 base_height == 0.15"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add additional elements to extend the object up to the specified total height.",
+      "constraint": "additional_elements \u2227 total_height == 0.45"
+    }
+  ]
+}

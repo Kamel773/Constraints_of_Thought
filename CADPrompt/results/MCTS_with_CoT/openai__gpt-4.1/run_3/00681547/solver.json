@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\nlength = 0.043025\nwidth = 0.985934\nextrude_height = 1.39258\ncut_width = (width - 0.563939) / 2\nremaining_top_length = length - 1.19693\n\nx0 = -length / 2\nx1 = x0 + cut_width\nx2 = x1 + remaining_top_length\nx3 = x0 + length\n\ny0 = -width / 2\ny1 = width / 2\n\npts = [\n    (x0, y0),\n    (x0, y1),\n    (x1, y1),\n    (x2, y1),\n    (x3, y1),\n    (x3, y0),\n    (x0, y0)\n]\n\nresult = (\n    cq.Workplane(\"XY\")\n    .polyline(pts[:-1]).close()\n    .extrude(extrude_height)\n)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

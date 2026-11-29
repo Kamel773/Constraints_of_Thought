@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of the rectangle\nrect = cq.Workplane(\"XY\").rect(0.25, 0.75)\n\n# Extrude the sketch of the rectangle to a height of 0.02 units\nbase = rect.extrude(0.02)\n\n# Draw two small circles on one end of the rectangle\ncircles = cq.Workplane(\"XY\").moveTo(0.1, 0.35).circle(0.035).moveTo(0.1, 0.45).circle(0.035)\n\n# Extrude the circles upwards by the cylinder's height to form two small cylinders\ncylinders = circles.extrude(0.04)\n\n# Combine the base and the cylinders\nresult = base.union(cylinders)\n\n# Save the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

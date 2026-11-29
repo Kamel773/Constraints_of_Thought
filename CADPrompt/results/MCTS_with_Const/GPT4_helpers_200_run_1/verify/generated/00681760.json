@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle has dimensions 0.525 units in length, 0.75 units in width, and 0.1125 units in height.",
+    "helper": "overall_dims_any_orientation",
+    "status": "FAIL",
+    "expected": [
+      0.525,
+      0.75,
+      0.225
+    ],
+    "measured": [
+      0.7875002000000002,
+      0.7500002000000001,
+      0.8062502000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The tiered 'step' above the rectangle is 0.1125 units high.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.1125,
+    "measured": 0.6937500000000001,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The top face is an isosceles trapezium with longer base 0.525 units and shorter base 0.3 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.525,
+      0.3
+    ],
+    "measured": [
+      0.11250020000000012,
+      0.5250002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at (0,0) with length=1.09115 and width=1.5; Extrude rectangle along +Z by block_height=0.361568 to create block; On top face of block (at z=0.361568), sketch circle centered at (0,0) with radius=0.2136015 (cylinder_diameter/2); Extrude circle along +Z by cylinder_height=0.271176 to create cylinder on top; Combine both solids into one.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').center(0,0).rect(1.09115,1.5).extrude(0.361568).faces('>Z').workplane().center(0,0).circle(0.427203/2).extrude(0.271176); result.val().exportStl('CTP.stl')"
+}

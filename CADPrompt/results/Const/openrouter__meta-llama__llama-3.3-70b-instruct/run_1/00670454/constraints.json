@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.125 \u2227 width == 1.5 \u2227 height == 0.039474"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the first hole at the top-left of the rectangle.",
+      "constraint": "hole1_length_offset == 0.108553 \u2227 hole1_width_offset == 0.098684 \u2227 hole1_diameter == 0.059211"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the second hole at the bottom-left of the rectangle.",
+      "constraint": "hole2_length_offset == 0.108553 \u2227 hole2_width_offset == 0.098684 \u2227 hole2_diameter == 0.059211 \u2227 hole2_height_offset == height - 0.059211 - 2*0.098684"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create cylindrical holes at the specified positions.",
+      "constraint": "aligned(hole1, rectangle) \u2227 aligned(hole2, rectangle) \u2227 radius1 == 0.059211/2 \u2227 radius2 == 0.059211/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the sketch to the specified height and subtract the holes.",
+      "constraint": "extruded_rectangle == extrude(sketch, height) \u2227 final_object == extruded_rectangle - hole1 - hole2"
+    }
+  ]
+}

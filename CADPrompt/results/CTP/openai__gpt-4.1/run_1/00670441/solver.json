@@ -1,0 +1,4 @@
+{
+  "reasoning": "Construct a regular octagon with side length 1.00328 centered at the origin on the XY-plane; extrude the octagon perpendicular to the base by 0.271665 units to form a prism; rotate the prism 22.4 degrees about the Z-axis; rotate the prism -90 degrees about the X-axis (after Z rotation); translate the solid by (-0.176576, 0, 0.286546); produce a solid output.",
+  "final_answer": "import cadquery as cq; from math import cos, radians; s=1.00328; n=8; r=s/(2*cos(3.141592653589793/n)); result = cq.Workplane('XY').polygon(n, 2*r).extrude(0.271665).rotate((0,0,0),(0,0,1),22.4).rotate((0,0,0),(1,0,0),-90).translate((-0.176576,0,0.286546)); result.val().exportStl('CTP.stl')"
+}

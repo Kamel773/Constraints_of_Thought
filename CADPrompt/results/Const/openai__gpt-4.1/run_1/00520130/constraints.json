@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a main rectangular solid in the X-Y plane to serve as the base.",
+      "constraint": "length == 1.05 \u2227 width == 0.375 \u2227 height == 0.9 \u2227 base_plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the first smaller rectangle sketch for a groove, to be attached to the left side (negative X face) of the main rectangle.",
+      "constraint": "sketch1.length == 0.6 \u2227 sketch1.width == 0.15 \u2227 attach(sketch1, left_face(main_rectangle)) \u2227 align_y_center(sketch1, main_rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the second smaller rectangle sketch for a groove, to be attached to the right side (positive X face) of the main rectangle.",
+      "constraint": "sketch2.length == 0.6 \u2227 sketch2.width == 0.15 \u2227 attach(sketch2, right_face(main_rectangle)) \u2227 align_y_center(sketch2, main_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the first groove sketch outwards from the left face, to a depth equal to the main rectangle's height, but in the negative X direction.",
+      "constraint": "extrude(sketch1, distance == 0.9, direction == -X)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the second groove sketch outwards from the right face, to a depth equal to the main rectangle's height, but in the positive X direction.",
+      "constraint": "extrude(sketch2, distance == 0.9, direction == +X)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a circle with the specified diameter",
+      "constraint": "diameter == 0.955953"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the height of the trapezium",
+      "constraint": "height == diameter - 0.698688"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small isosceles trapezium with the specified base length and calculated height",
+      "constraint": "base_length == 0.163062 \u2227 top_length == base_length \u2227 trapezium_height == height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut out the trapezium from the top of the circle",
+      "constraint": "circle_sector == circle - trapezium"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the sketch to create the cylindrical object with the specified width",
+      "constraint": "width == 0.295686 \u2227 cylinder == extrude(circle_sector, width)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the cylinder to center it appropriately",
+      "constraint": "translation == (0, width/2, -0.272116) \u2227 final_cylinder == translate(cylinder, translation)"
+    }
+  ]
+}

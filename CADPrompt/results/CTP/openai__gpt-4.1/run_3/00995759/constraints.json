@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length = 0.75, width = 0.5, height = 0.375, and remove a semi-circular cutout of diameter 0.5357 along one long side with its flat edge aligned to the rectangle's face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_diameter",
+    "cutout_radius"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.5",
+    "height = 0.375",
+    "cutout_diameter = 0.5357",
+    "cutout_radius = cutout_diameter / 2",
+    "base_rectangle: rectangular profile with length and width, bottom face on XY plane centered at origin",
+    "extrusion: base_rectangle extruded along +Z by height",
+    "semi_circular_profile: semi-circle of diameter = cutout_diameter, radius = cutout_radius, with flat edge coincident with the long side (length edge) of the rectangle, semi-circle centered on mid-point of that edge",
+    "semi_circular_profile lies in a plane normal to the length edge, with its flat edge coplanar with the rectangular face",
+    "cutout: semi_circular_profile is negatively extruded fully through the solid perpendicular to the long side"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

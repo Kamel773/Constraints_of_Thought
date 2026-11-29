@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch an isosceles triangle to serve as the base profile.",
+      "constraint": "base_length == 1.19143 \u2227 height == 0.85714 \u2227 isosceles(triangle)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Round the two bottom corners of the triangle for smooth edges.",
+      "constraint": "fillet_radius(bottom_left, bottom_right) == 0.094286 \u2227 fillet_outer_diameter(bottom_left, bottom_right) == 0.214604"
+    },
+    {
+      "step_id": 3,
+      "intent": "Trim the top vertex of the triangle to create a flat top edge.",
+      "constraint": "top_flat_edge_height == 0.85714 \u2227 distance(base, flat_edge) == 0.85714 \u2227 flat_edge_parallel_to(base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a small circular hole near each corner for mounting or lightening.",
+      "constraint": "for all corner in [bottom_left, bottom_right, top_flat_left, top_flat_right]: hole_diameter(corner) == 0.094286 \u2227 distance(hole_center, corner) == minimal_clearance"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the completed 2D sketch to achieve the desired thickness.",
+      "constraint": "extrude_height == 0.085714 \u2227 extrusion_normal == sketch_plane_normal"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut a rectangular section from the top flat edge to refine the geometry.",
+      "constraint": "rectangle_cut_width < base_length \u2227 rectangle_cut_depth > 0 \u2227 rectangle_cut_aligned_with_top_flat_edge"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut a cylindrical hole near the center of the base edge for additional refinement.",
+      "constraint": "hole_diameter == custom \u2227 hole_center == midpoint(base_edge) \u2227 hole_axis == extrusion_axis \u2227 hole_offset_from_base > 0"
+    },
+    {
+      "step_id": 8,
+      "intent": "Apply rotation and translation to achieve the final required orientation and position.",
+      "constraint": "apply_rotation(final_object, required_angles) \u2227 translate(final_object, required_offset)"
+    }
+  ]
+}

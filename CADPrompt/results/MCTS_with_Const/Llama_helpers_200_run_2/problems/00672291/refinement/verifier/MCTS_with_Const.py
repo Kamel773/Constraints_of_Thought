@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check for main body length and width, as the original code correctly creates a rectangle with the specified dimensions
+result = (cq.Workplane("XY").rect(0.75, 0.015).extrude(0.3) + cq.Workplane("XY").rect(0.15, 0.015).extrude(0.015).translate((0, 0, 0.3)) + cq.Workplane("XY").rect(0.75 - 0.15, 0.015).extrude(0.015).translate((0.15, 0, 0.3))); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,4 @@
+{
+  "verification": "The code matches the modeling plan and the object description: it starts with an outer diameter (arbitrarily set to 1.0 unit, as not specified in the description), creates the first half with the smaller hole, then extrudes the second half with a larger hole, resulting in a pipe with two distinct hole diameters along its length. The extrusion heights add up to the total height described. The code is correct.",
+  "final_answer": "import cadquery as cq; outer_diam = 1.0; small_hole_diam = 0.332143; large_hole_diam = 0.728571; h1 = 0.242143; h2 = 0.321568; result = cq.Workplane('XY').circle(outer_diam/2).circle(small_hole_diam/2).extrude(h1).faces('>Z').workplane().circle(outer_diam/2).circle(large_hole_diam/2).extrude(h2); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,24 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a rectangular pipe with outer dimensions 0.23077 by 0.23077 units and inner dimensions 0.18462 by 0.18462 units, extruded 0.75 units along the Y-axis",
+  "state_parameters": [
+    "outer_width",
+    "outer_length",
+    "inner_width",
+    "inner_length",
+    "height",
+    "padding"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.23077",
+    "outer_length = 0.23077",
+    "inner_width = outer_width - 2 * padding",
+    "inner_length = outer_length - 2 * padding",
+    "padding = 0.023077",
+    "height = 0.75",
+    "rectangular profile is centered at the origin",
+    "inner rectangular hole is centered at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

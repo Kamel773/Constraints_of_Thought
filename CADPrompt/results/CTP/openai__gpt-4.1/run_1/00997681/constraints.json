@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 0.058594, width 0.75, height 0.216797, and fillet two corners on one long edge with radius equal to (height - 0.1875)",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "fillet_radius"
+  ],
+  "hard_constraints": [
+    "length = 0.058594",
+    "width = 0.75",
+    "height = 0.216797",
+    "fillet_radius = height - 0.1875",
+    "base rectangle profile is axis-aligned and centered at the origin in the XY plane",
+    "two adjacent corners on one long (length) edge are filleted with fillet_radius",
+    "the modified 2D profile is extruded along the Z axis by height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

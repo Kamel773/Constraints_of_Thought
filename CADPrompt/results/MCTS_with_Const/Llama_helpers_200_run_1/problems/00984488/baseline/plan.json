@@ -1,0 +1,35 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": "",
+      "Step": "Create a sketch of a square with a length and width of 0.86802 units.",
+      "Reason": "This action initiates the creation of the base shape as described, satisfying the initial requirement for the object's base geometry."
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": "",
+      "Step": "Attach a semi-circle with a diameter of 0.86802 units to the top of the square, ensuring that the flat side of the semi-circle aligns perfectly with the top edge of the square.",
+      "Reason": "This action modifies the sketch by adding the required semi-circle, contributing to the satisfaction of the object's final shape as per the given description."
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the object is a square with a side length of 0.86802 units and a semi-circle with a diameter of 0.86802 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the combined square and semi-circle feature",
+      "Step": "Extrude the combined sketch of the square and semi-circle to a height of 0.152284 units to form the 3D object.",
+      "Reason": "This action transforms the 2D sketch into a 3D object, satisfying the requirement for the object's final shape and dimensions as described."
+    }
+  ],
+  "checks_sha256": "220d2d12ad26791015ef8a636f2c4455c69bcf501502e4f66231f309711a6942"
+}

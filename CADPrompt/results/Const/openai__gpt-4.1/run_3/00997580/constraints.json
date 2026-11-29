@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle for the base plate to define the overall shape and size.",
+      "constraint": "length == 1.125 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketched rectangle to create a solid base object with the required thickness.",
+      "constraint": "height == 0.06"
+    },
+    {
+      "step_id": 3,
+      "intent": "Select the top face of the base object to serve as the reference for the slot sketch.",
+      "constraint": "on_face(slot_sketch, top_face(base_object))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch a smaller rectangle centered on the top face to define the slot's outline.",
+      "constraint": "slot_length == 0.3825 \u2227 slot_width == 0.7575 \u2227 centered(slot, base_object.top_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the slot sketch negatively to create the slot with the specified shallow depth.",
+      "constraint": "slot_depth == 0.03 \u2227 slot_depth < base_object.height"
+    }
+  ]
+}

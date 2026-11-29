@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch of an equilateral triangle with each side measuring 0.929516 units on the XY plane, Step 2: Cut out a semicircle from the bottom corner of the triangle with a diameter of approximately 0.619677 units, Step 3: Extrude the resulting sketch to a height of 0.3 units to create a 3D object",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").polygon(3, 0.929516).fillet(0.619677/2).extrude(0.3); result.val().exportStl(\"CoV.stl\")"
+}

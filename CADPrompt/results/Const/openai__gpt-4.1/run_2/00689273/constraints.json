@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main body of the whistle as a short, wide cylinder.",
+      "constraint": "cylinder.diameter == 0.651607 \u2227 cylinder.height == 0.325804"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a narrow, short, long rectangular block to serve as the whistle's mouthpiece.",
+      "constraint": "block.width == 0.201998 \u2227 block.height == 0.065161 \u2227 block.length == 0.839006"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the rectangular block so that its width is centered along the cylinder's X axis and its length is parallel to the cylinder's axis.",
+      "constraint": "center(block.width, cylinder.width) \u2227 align(block.length_axis, cylinder.axis)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the block so it extrudes outward from the top center sector of the cylinder, with its bottom face slightly above the cylinder's top surface.",
+      "constraint": "block.bottom_face.z == cylinder.top.z + margin \u2227 margin > 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the block radially so its inner edge is flush with the cylinder's outer curved surface, and it extends outwards.",
+      "constraint": "block.inner_edge coincident_with cylinder.outer_surface \u2227 block extrudes outward from cylinder"
+    }
+  ]
+}

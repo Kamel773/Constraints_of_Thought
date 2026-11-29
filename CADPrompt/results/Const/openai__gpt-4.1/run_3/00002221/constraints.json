@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangle to serve as the 'floor' plate.",
+      "constraint": "length == 0.75 \u2227 width == 0.0625 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second rectangle to serve as the 'wall' plate.",
+      "constraint": "length == 0.75 \u2227 width == 0.0625 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 3,
+      "intent": "Orient the first ('floor') rectangle horizontally in the XY plane.",
+      "constraint": "plane(floor) == XY"
+    },
+    {
+      "step_id": 4,
+      "intent": "Orient the second ('wall') rectangle vertically in the YZ plane.",
+      "constraint": "plane(wall) == YZ"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align and position the long edge of the 'wall' rectangle to touch the long edge of the 'floor' rectangle, forming a perpendicular (right) angle.",
+      "constraint": "aligned(long_edge(wall), long_edge(floor)) \u2227 angle_between(plane(floor), plane(wall)) == 90\u00b0 \u2227 coincident(long_edge(wall), long_edge(floor))"
+    }
+  ]
+}

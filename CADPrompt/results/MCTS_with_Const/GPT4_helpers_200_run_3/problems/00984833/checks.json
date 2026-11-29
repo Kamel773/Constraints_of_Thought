@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The lower rectangle has length 0.475652 and width 0.049547 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.198188,
+        0.475652
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The top rectangle has length 0.475652 and width 0.198188 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.198188,
+        0.475652
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each tier has a height of 0.317101 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.317101
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "bf2baf3bd0d9923e777d4c7cdb719c34ef6bd176637d051fa4dc9da299d6a8ac",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The lower rectangle has length 0.475652 and width 0.049547 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.198188,
+        0.475652
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each tier has a height of 0.317101 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.317101
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The top rectangle has length 0.475652 and width 0.198188 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.198188,
+          0.475652
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

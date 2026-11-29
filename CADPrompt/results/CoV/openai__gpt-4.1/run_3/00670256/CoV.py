@@ -1,0 +1,1 @@
+import cadquery as cq; outer_len=0.1875; outer_wid=0.1875; height=0.75; pad=0.014063; inner_len=outer_len-2*pad; inner_wid=outer_wid-2*pad; result = cq.Workplane('XY').box(outer_len, outer_wid, height).cut(cq.Workplane('XY').box(inner_len, inner_wid, height)); result = result.rotate((0,0,0), (1,0,0), 90); result.val().exportStl('CoV.stl')

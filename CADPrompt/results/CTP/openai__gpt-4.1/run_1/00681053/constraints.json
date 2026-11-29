@@ -1,0 +1,23 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a compound solid resembling an open book by joining two rectangular solids of length 0.46077, width 0.75, and height 0.048077 at a common edge with an obtuse dihedral angle between them",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "spine_angle"
+  ],
+  "hard_constraints": [
+    "length = 0.46077",
+    "width = 0.75",
+    "height = 0.048077",
+    "There are two rectangular solids (BookPage1, BookPage2), each of size length x width x height",
+    "BookPage1 and BookPage2 are joined along one length x height edge",
+    "The dihedral angle between the faces of BookPage1 and BookPage2 is spine_angle",
+    "spine_angle > 180 degrees and < 270 degrees",
+    "The shared edge (the 'spine') is the only connection between BookPage1 and BookPage2",
+    "The compound object consists of both solids joined at the spine"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

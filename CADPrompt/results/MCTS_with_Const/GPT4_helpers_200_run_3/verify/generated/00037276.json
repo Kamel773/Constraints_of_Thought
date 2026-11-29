@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid is a valid CAD object",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Include a large circle with 0.485133 diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.485133,
+    "measured": [
+      0.485133,
+      0.485133,
+      0.48513300000000004,
+      0.48513300000000004,
+      0.1573849999999999,
+      0.1573849999999999,
+      0.15738499999999989,
+      0.15738499999999989
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Include a small circle with 0.157385 diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.157385,
+    "measured": [
+      0.485133,
+      0.485133,
+      0.48513300000000004,
+      0.48513300000000004,
+      0.1573849999999999,
+      0.1573849999999999,
+      0.15738499999999989,
+      0.15738499999999989
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the closed shape by a width of 0.243343 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.243343,
+    "measured": [
+      0.24349348812333357,
+      0.2434946780309555,
+      0.24339195590052823,
+      0.24334445241935307
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Connect the two circles with tangent lines as described",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures tangent line connections or closed chain-like shape"
+  }
+]

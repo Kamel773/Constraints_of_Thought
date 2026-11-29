@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a short cylinder with a central through-hole and an attached rectangular channel with specific dimensions and offset.",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_height",
+    "hole_diameter",
+    "channel_length",
+    "channel_width",
+    "channel_depth",
+    "channel_padding"
+  ],
+  "hard_constraints": [
+    "cyl_diameter = 1.498046",
+    "cyl_height = 0.6",
+    "hole_diameter = 0.748126",
+    "channel_length = 0.188827",
+    "channel_width = cyl_diameter / 2",
+    "channel_depth = cyl_height",
+    "channel_padding = 0.142454",
+    "Cylinder: diameter = cyl_diameter, height = cyl_height, axis along Z, base centered at origin",
+    "Hole: circular, diameter = hole_diameter, axis along Z, centered at cylinder center, extends through full height",
+    "Channel: rectangular prism, length = channel_length (X), width = channel_width (Y), height = channel_depth (Z)",
+    "Channel: one face flush with cylinder's outer surface, positioned radially outward from cylinder, with channel_padding between channel and cylinder tangent point",
+    "Channel: channel base aligned with cylinder base in Z"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

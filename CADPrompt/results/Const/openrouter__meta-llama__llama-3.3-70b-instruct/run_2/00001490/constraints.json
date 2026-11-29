@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with specified height and radius",
+      "constraint": "height == 0.48649 \u2227 radius == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the central circular cutout with specified diameter",
+      "constraint": "cutout_diameter == 0.243243243243244"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cutout at the center of the cylinder",
+      "constraint": "aligned(cutout, cylinder) \u2227 contained(cutout, cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extend the cutout through the entire height of the cylinder",
+      "constraint": "cutout_height == cylinder_height \u2227 cutout_height == 0.48649"
+    },
+    {
+      "step_id": 5,
+      "intent": "Perform the subtraction of the cutout from the cylinder",
+      "constraint": "result == cylinder - cutout"
+    }
+  ]
+}

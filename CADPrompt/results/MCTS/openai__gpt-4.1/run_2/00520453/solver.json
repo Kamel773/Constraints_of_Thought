@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nbase_length = 0.95149\nheight = 0.15482\nthickness = 0.11183\n\n# Calculate coordinates for isosceles triangle (centered at X axis, base on XY plane, base at y=0)\n# Base vertices\nx0 = -base_length / 2\nx1 = base_length / 2\ny0 = 0\n# Apex vertex\nx2 = 0\ny2 = height\n\n# Define the triangle points\ntriangle_pts = [\n    (x0, y0),        # left base\n    (x1, y0),        # right base\n    (x2, y2)         # apex\n]\n\n# Sketch and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .polyline(triangle_pts)\n    .close()\n    .extrude(thickness)\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

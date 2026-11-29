@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a square in the X-Z plane",
+      "constraint": "width == 0.23077 \u2227 height == 0.23077 \u2227 plane == XZ"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square along the Y-axis",
+      "constraint": "extrusion_length == 0.75 \u2227 direction == Y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of a smaller square centered at the same point",
+      "constraint": "width == 0.18462 \u2227 height == 0.18462 \u2227 centered_at == (0, 0, 0) \u2227 plane == XZ"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the smaller square negatively along the Y-axis",
+      "constraint": "extrusion_length == -0.75 \u2227 direction == Y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a hole in the original extrusion",
+      "constraint": "Boolean_op == subtraction \u2227 object1 == original_extrusion \u2227 object2 == smaller_extrusion"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a square with rounded corners",
+      "constraint": "length == 1.5 \u2227 width == 1.5 \u2227 fillet_radius == 0.157235"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketch to a specified height",
+      "constraint": "height == 0.655147"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of an inner square with rounded corners on the top surface",
+      "constraint": "inner_length == 1.44759 \u2227 inner_width == 1.44759 \u2227 inner_fillet_radius == 0.13103 \u2227 aligned(center, original_square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the inner square to create a hollow space",
+      "constraint": "negative_height == 0.655147 \u2227 boolean_op == subtract"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the object vertically to center it properly",
+      "constraint": "translation_vector == (0, 0, 0.655147 / 2) \u2227 axis == z"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; large_cylinder = cq.Workplane(\"XY\").circle(0.029823).extrude(0.750036); small_cylinder = large_cylinder.faces(\"<Z\").workplane().circle(0.0149115).extrude(3.75018); result = large_cylinder.union(small_cylinder); result.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

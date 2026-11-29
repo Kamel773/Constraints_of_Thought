@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 0.875, width 0.15, height 1.5, two corners on the same long edge filleted with radius 0.25, and two circular through holes (diameter 0.3) on the same filleted side, each located near a filleted corner by padding -0.639071 from the length and height edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "fillet_radius",
+    "hole_diameter",
+    "hole_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.875",
+    "width = 0.15",
+    "height = 1.5",
+    "fillet_radius = 0.25",
+    "hole_diameter = 0.3",
+    "hole_radius = hole_diameter / 2",
+    "hole_padding = -0.639071",
+    "rectangle profile is drawn in the XY plane with lower left corner at (0, 0)",
+    "fillet is applied to the two corners on the same long edge (either (0,0) and (0,width) or (length,0) and (length,width))",
+    "sketch is extruded along the Z axis by height",
+    "two circular through holes are placed on the same long edge as the filleted corners, centered at (hole_padding, hole_padding) and (hole_padding, height - hole_padding) relative to the bottom face",
+    "holes are normal to the bottom face and pass through the entire height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

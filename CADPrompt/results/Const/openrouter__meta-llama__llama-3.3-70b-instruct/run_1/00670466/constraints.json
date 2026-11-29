@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an isosceles triangle sketch with base length and height constraints.",
+      "constraint": "base_length == 0.150756 \u2227 height == 1.5 \u2227 base_angle1 \u2248 90 \u2227 base_angle2 \u2248 90"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the triangle sketch to a specified height to form a 3D object.",
+      "constraint": "extrude_height == 0.188445 \u2227 aligned(extruded_object, triangle_sketch)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure the resulting 3D object is a triangular prism with the given dimensions.",
+      "constraint": "object_type == triangular_prism \u2227 base_length == 0.150756 \u2227 height == 1.5 \u2227 extrude_height == 0.188445"
+    }
+  ]
+}

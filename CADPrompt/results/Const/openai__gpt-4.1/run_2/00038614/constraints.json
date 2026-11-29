@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer square profile for the frame to establish the maximum boundary.",
+      "constraint": "outer_length == 1.5 \u2227 outer_width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner square's length and width by subtracting twice the padding from the outer dimensions to set the hollow region.",
+      "constraint": "inner_length == outer_length - 2 * inside_padding \u2227 inner_width == outer_width - 2 * inside_padding \u2227 inside_padding == 0.17649"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the outer square as a 2D profile on the XY plane.",
+      "constraint": "profile_outer: square(length=outer_length, width=outer_width, center=True)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the inner square as a 2D profile on the same center to define the frame's hollow area.",
+      "constraint": "profile_inner: square(length=inner_length, width=inner_width, center=True) \u2227 aligned(profile_inner, profile_outer)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner square from the outer square to form the frame shape.",
+      "constraint": "frame_profile == profile_outer - profile_inner"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the frame profile to the specified height to create the 3D frame.",
+      "constraint": "extrusion_height == 0.00265 \u2227 extrude(frame_profile, extrusion_height)"
+    }
+  ]
+}

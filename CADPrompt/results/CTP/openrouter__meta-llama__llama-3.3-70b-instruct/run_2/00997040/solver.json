@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.042 and height 0.0018, Sketch square of side length 0.021 centered at vertical line through rectangle's center and aligned with rectangle's top right corner, Sketch square of side length 0.0192 aligned with first square's top right corner, Combine sketches to form closed shape, Extrude closed shape to depth 0.84",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.042, 0.0018).extrude(0).union(cq.Workplane('XY').rect(0.021, 0.021).translate((0.021, 0.0018))).union(cq.Workplane('XY').rect(0.0192, 0.0192).translate((0.021, 0.0018 + 0.021))); result = result.extrude(0.84); result.val().exportStl('CTP.stl')"
+}

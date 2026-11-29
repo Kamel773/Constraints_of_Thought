@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').rect(0.1875, 0.1875).extrude(0.75).cut(cq.Workplane('XY').rect(0.159375, 0.159375).extrude(0.75)).rotateAboutCenter((1, 0, 0), 90); result.val().exportStl("MCTS_with_Const.stl")

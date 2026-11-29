@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to serve as the base profile with the specified length and width.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular sketch to achieve the required height.",
+      "constraint": "extrusion.height == 0.375 \u2227 extrude(rectangle, direction == normal_to_sketch_plane)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Select one of the longer (lengthwise) faces of the extruded rectangle for the cutout.",
+      "constraint": "selected_face.length == 0.75 \u2227 selected_face.width == 0.375 \u2227 selected_face \u2208 faces(rectangular_prism)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch a semi-circle with a diameter of 0.5357 units so that its flat edge coincides with the rectangle's lengthwise face edge.",
+      "constraint": "semicircle.diameter == 0.5357 \u2227 semicircle.flat_edge coincident_with selected_face.edge \u2227 semicircle.center aligned_with center_of(selected_face.edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude (cut) the semi-circular sketch into the rectangular object to form the cutout.",
+      "constraint": "cutout.depth >= rectangle.width \u2227 cut(semicircle, direction == into_body)"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to serve as the base of the object.",
+      "constraint": "length == 0.25 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to create a plate of specified thickness.",
+      "constraint": "extrude_height == 0.02"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw two circles (for cylinders) on one end (width-edge) of the rectangle, ensuring they are adjacent and fully on the top face.",
+      "constraint": "\u2200i\u2208{1,2}: diameter(circle_i) == 0.07 \u2227 center(circle_1).y == center(circle_2).y \u2227 |center(circle_1).x - center(circle_2).x| == 0.07 \u2227 min(center(circle_i).x) == 0.25/2 - 0.07 \u2227 position_circles_on_one_end"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the two circles upward to form two small cylinders atop the plate.",
+      "constraint": "extrude_height(cylinder_i) == 0.04 \u2227 base(cylinder_i) == top_face(rectangle)"
+    }
+  ]
+}

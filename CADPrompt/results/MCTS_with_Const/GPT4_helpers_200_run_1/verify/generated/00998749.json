@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1,
+    "intent": "Ensure the part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the model is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle has width 0.440093 units and height 0.143395 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.440093,
+      0.143395
+    ],
+    "measured": [
+      0.14339520000000014,
+      0.4400932000000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The base is extruded to a depth of 0.143395 units",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.143395,
+    "measured": 0.131228,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The inner wall rectangle has width 0.382387 units and length 0.721321 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.382387,
+      0.721321
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the inner rectangle dimensions of a hollow feature"
+  },
+  {
+    "id": 6,
+    "intent": "The inside corners of the wall have a fillet or chamfer radius of 0.017381 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.017381,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure fillet or chamfer radius on inside corners"
+  },
+  {
+    "id": 7,
+    "intent": "The walls are extruded upwards by 0.131228 units from the base top",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.131228,
+    "measured": 0.131228,
+    "suspicious": "",
+    "message": ""
+  }
+]

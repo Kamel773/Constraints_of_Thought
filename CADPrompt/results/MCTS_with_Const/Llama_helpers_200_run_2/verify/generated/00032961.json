@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the shape by a certain height",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.05357,
+    "measured": [
+      0.05359383980343194,
+      0.05359457344520952
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a rectangle with specific length and width",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.49973,
+      0.16071
+    ],
+    "measured": [
+      0.16071020000000044,
+      1.4997302000000008
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Add semi-circular ends to the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure semi-circular ends"
+  },
+  {
+    "id": 6,
+    "intent": "Create two holes with a certain diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.080357,
+    "measured": [
+      0.080357,
+      0.080357,
+      0.080357,
+      0.080357
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Position holes near the center of semi-circular ends",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.080357; found 0"
+  }
+]

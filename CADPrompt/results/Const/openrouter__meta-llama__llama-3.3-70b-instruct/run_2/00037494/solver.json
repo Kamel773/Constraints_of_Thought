@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a sketch of a square in the X-Z plane\nresult = cq.Workplane(\"XZ\").rect(0.23077, 0.23077)\n\n# Step 2: Extrude the square along the Y-axis\nresult = result.extrude(0.75)\n\n# Step 3: Create a sketch of a smaller square centered at the same point\nsmaller_square = cq.Workplane(\"XZ\").rect(0.18462, 0.18462)\n\n# Step 4: Extrude the smaller square negatively along the Y-axis\nsmaller_extrusion = smaller_square.extrude(-0.75)\n\n# Step 5: Create a hole in the original extrusion\nresult = result.cut(smaller_extrusion)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

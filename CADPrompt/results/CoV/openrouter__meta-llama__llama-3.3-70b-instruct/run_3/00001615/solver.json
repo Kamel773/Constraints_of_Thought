@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a cylinder with a height of 1.5 units and a diameter of 0.6 units, Step 2: Create a rectangular prism with a length of 0.235 units, a width of 0.6 units, and a height of 0.292 units, Step 3: Position the rectangular prism at the top center of the cylinder, Step 4: Cut the rectangular prism out of the cylinder",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').cylinder(0.3, 1.5); cut = cq.Workplane('XY').rect(0.235, 0.6).extrude(-0.292); result = result.cut(cut); result.val().exportStl('CoV.stl')"
+}

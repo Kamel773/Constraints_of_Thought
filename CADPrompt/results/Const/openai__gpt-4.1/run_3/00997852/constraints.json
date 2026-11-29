@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base rectangle to serve as the main platform.",
+      "constraint": "length == 1.5 \u2227 width == 0.153061 \u2227 height == 0.918367"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position a smaller rectangle centrally on top of the base to form the tier.",
+      "constraint": "top_face(smaller_rectangle) \u2227 center(smaller_rectangle, base) \u2227 length == 1.43878 \u2227 width == 0.153061 \u2227 height == 0.841837"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the smaller rectangle upwards to create the upper tier.",
+      "constraint": "extrude(smaller_rectangle, distance == 0.229592, direction == +Z)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the bottom face of the smaller rectangle aligns with the top face of the base.",
+      "constraint": "align(bottom_face(smaller_rectangle), top_face(base))"
+    }
+  ]
+}

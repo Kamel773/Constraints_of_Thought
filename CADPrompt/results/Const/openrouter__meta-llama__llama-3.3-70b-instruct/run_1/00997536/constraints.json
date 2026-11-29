@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a circle for the cylinder's base",
+      "constraint": "diameter == 0.988192"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to form the cylinder",
+      "constraint": "height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of a regular octagon for the hole",
+      "constraint": "num_sides == 8 \u2227 diameter == 0.79436"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center and align the octagon within the cylinder",
+      "constraint": "center_octagon == center_cylinder"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude the octagon to create the hole",
+      "constraint": "extrude_height == 0.75 \u2227 operation == subtract"
+    }
+  ]
+}

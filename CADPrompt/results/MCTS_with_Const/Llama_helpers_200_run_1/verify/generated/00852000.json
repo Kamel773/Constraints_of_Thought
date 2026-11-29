@@ -1,0 +1,111 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Outer square dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.830095,
+      0.830095
+    ],
+    "measured": [
+      0.8300952000000004,
+      0.8300952000000004
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Height of the outer square",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.1703531,
+    "measured": [
+      0.17039186024232508,
+      0.17039186024232508,
+      0.17039186024232508,
+      0.17039186024232508
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Depth of the inner square cutout",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.105467,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 7,
+    "intent": "Diameter of the central circle",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.327945,
+    "measured": [
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "Diameter of the corner circles",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.25606,
+    "measured": [
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803,
+      0.12803
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 11,
+    "intent": "Count of corner circles",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 4,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  }
+]

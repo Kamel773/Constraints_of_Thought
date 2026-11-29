@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "intent": "The CAD model is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top profile is a square with small rectangles on both sides",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the complex top profile"
+  },
+  {
+    "id": 4,
+    "intent": "The square has a length of 1.1056 units and a width of 1.22951 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.1056,
+      1.22951
+    ],
+    "measured": [
+      0.36885220000000046,
+      1.7634202000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The small rectangles have a length of 1.76342 units and a width of 0.368852 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the dimensions of the small rectangles"
+  },
+  {
+    "id": 6,
+    "intent": "The height of each rectangle is twice its width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the height of the rectangles"
+  },
+  {
+    "id": 7,
+    "intent": "The sketch is closed and can be extruded",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check if the sketch is closed"
+  },
+  {
+    "id": 8,
+    "intent": "The entire sketch is extruded to a depth of 0.122951 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.122951,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

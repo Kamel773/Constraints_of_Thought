@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the base with specified dimensions.",
+      "constraint": "length == 0.47368 \u2227 width == 0.31579 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position a cylinder above the midpoint of the rectangle so its top face is 0.146132 units below the top surface of the block.",
+      "constraint": "cylinder.diameter == 0.196206 \u2227 cylinder.axis == -Z \u2227 center(cylinder) == center(rectangle) \u2227 top(cylinder) == top(rectangle) - 0.146132"
+    },
+    {
+      "step_id": 3,
+      "intent": "Negatively extrude the cylinder downwards to cut a through-hole through the block.",
+      "constraint": "cylinder.height >= (top(cylinder) - bottom(rectangle)) \u2227 subtract(cylinder, rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a thin slit (rectangular prism) with width 0.007895 units, starting at the top of the circular hole and extending to the nearest short edge of the block.",
+      "constraint": "slit.width == 0.007895 \u2227 slit.length == distance(center(rectangle), nearest_short_edge) \u2227 slit.height == 0.196132 \u2227 align(slit.top, rectangle.top) \u2227 align(slit.center_y, rectangle.center_y) \u2227 align(slit.start, edge_of_circular_hole)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the slit through the rectangle from the top surface down to a depth of 0.196132 units.",
+      "constraint": "subtract(slit, rectangle)"
+    }
+  ]
+}

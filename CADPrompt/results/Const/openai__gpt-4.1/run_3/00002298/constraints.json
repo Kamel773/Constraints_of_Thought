@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular prism base with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.28043 \u2227 height == 0.02045"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a smaller rectangular cut-out with given dimensions.",
+      "constraint": "cutout_length == 0.318403 \u2227 cutout_width == 0.157741 \u2227 cutout_height == height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Center the cut-out along the length of the base.",
+      "constraint": "cutout_center_x == base_center_x"
+    },
+    {
+      "step_id": 4,
+      "intent": "Offset the cut-out along the width by 0.021963 units above the midpoint.",
+      "constraint": "cutout_center_y == base_center_y + 0.021963"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align the cut-out vertically with the top face of the base (same z-origin).",
+      "constraint": "cutout_min_z == base_min_z"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the cut-out from the base to create the pocket.",
+      "constraint": "final_shape == difference(base, cutout)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the entire part by -90 degrees about the x-axis for correct orientation.",
+      "constraint": "rotation(axis == x, angle == -90 deg)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the part to ensure it is centered and properly aligned in 3D space.",
+      "constraint": "center_of_mass(final_shape) == (0, 0, 0)"
+    }
+  ]
+}

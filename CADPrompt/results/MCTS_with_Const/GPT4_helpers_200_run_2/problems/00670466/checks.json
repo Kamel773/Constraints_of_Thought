@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base of the triangle is approximately 0.150756 units long.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.150756,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the triangle from the base to the opposite vertex is about 1.5 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.150756,
+        1.5
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The extrusion height is 0.188445 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.188445
+    },
+    {
+      "id": 6,
+      "intent": "The triangle is isosceles with base angles close to 90 degrees.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures triangle angles or verifies isosceles shape."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ad4bd5f581fffbf3d24625843aba582c82e10a2fc82420477e70cf67e63c0cd5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base of the triangle is approximately 0.150756 units long.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.150756,
+        1.5
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The extrusion height is 0.188445 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.188445
+    },
+    {
+      "id": 6,
+      "intent": "The triangle is isosceles with base angles close to 90 degrees.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures triangle angles or verifies isosceles shape."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The height of the triangle from the base to the opposite vertex is about 1.5 units.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.150756,
+          1.5
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

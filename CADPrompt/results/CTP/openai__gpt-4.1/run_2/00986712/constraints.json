@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid of length length=0.875, width=0.15, and height=1.5, with two corners on one long edge filleted with radius=0.25, and two through holes of diameter=0.3 positioned near these filleted corners with a padding of hole_offset=-0.639071 from both the length and height edges.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "fillet_radius",
+    "hole_diameter",
+    "hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.875",
+    "width = 0.15",
+    "height = 1.5",
+    "fillet_radius = 0.25",
+    "hole_diameter = 0.3",
+    "hole_radius = hole_diameter / 2",
+    "hole_offset = -0.639071",
+    "rectangle base profile: corners at (0,0), (length,0), (length,width), (0,width)",
+    "fillet applied to corners at (0,0) and (length,0)",
+    "extrude rectangle profile along z by height",
+    "holes axis aligned normal to face, pass through entire height",
+    "hole centers at (hole_offset, hole_offset) and (length - hole_offset, hole_offset) on the face at z=0",
+    "both holes are on the same long (length) edge as the filleted corners"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

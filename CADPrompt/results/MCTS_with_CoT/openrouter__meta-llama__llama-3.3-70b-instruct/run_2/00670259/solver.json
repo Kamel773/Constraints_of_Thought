@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Define the dimensions\nlength = 0.06\nwidth = 0.06\nheight = 0.75\npadding = 0.0045\n# Calculate the inner dimensions\ninner_length = length - 2 * padding\ninner_width = width - 2 * padding\n# Create the outer rectangular solid\nouter_solid = cq.Workplane(\"XY\").rect(length, width).extrude(height)\n# Create the inner rectangular solid\ninner_solid = cq.Workplane(\"XY\").rect(inner_length, inner_width).extrude(height)\n# Subtract the inner solid from the outer solid to form the hollow pipe\npipe = outer_solid.cut(inner_solid)\n# Export the final solid as an STL file\npipe.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

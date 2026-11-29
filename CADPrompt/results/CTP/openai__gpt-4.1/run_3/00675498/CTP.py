@@ -1,0 +1,1 @@
+import cadquery as cq; p=[(0,0),(0.75,0),(0.75,0.664347),(0.562673,0.664347),(0.280836,0.664347),(0.280836,0.664347+0.374227),(0,0.664347+0.374227),(0,0.664347),(0,0)]; result=cq.Workplane('XY').polyline(p).close().extrude(0.664347); result.val().exportStl('CTP.stl')

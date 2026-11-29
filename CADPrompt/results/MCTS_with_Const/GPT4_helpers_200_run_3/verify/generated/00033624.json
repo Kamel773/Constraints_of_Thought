@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a long rectangle with length 0.21429, width 0.75, and height 0.21429 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.21429,
+      0.75,
+      0.21429
+    ],
+    "measured": [
+      0.21429020000000024,
+      0.7500002000000002,
+      0.21430689403473624
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude the rectangle",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create two cylindrical holes each with diameter 0.05371 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 2,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Position the holes with 0.048699 units padding from the rectangle's edge to the hole center",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the offset of hole centers from the rectangle's edge"
+  }
+]

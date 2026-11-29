@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Create a valid part",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangle with specified length and width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available for measuring the length and width of a rectangle"
+    },
+    {
+      "id": 4,
+      "intent": "Replace the ends of the rectangle with two circles",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available for checking the replacement of rectangle ends with circles"
+    },
+    {
+      "id": 5,
+      "intent": "Circle on one end has a diameter of 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Circle on the other end has a diameter of 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Create two circular holes within the two circular ends",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available for checking the creation of holes within circles"
+    },
+    {
+      "id": 8,
+      "intent": "Hole in the smaller circle has a diameter of 0.094737 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "Hole in the larger circle has a diameter of 0.094737 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf7b57b10f6a85744b6aaa2d9778febf08a43ded46603c17889f1291ccf6b433",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Create a valid part",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Create a rectangle with specified length and width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available for measuring the length and width of a rectangle"
+    },
+    {
+      "id": 4,
+      "intent": "Replace the ends of the rectangle with two circles",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available for checking the replacement of rectangle ends with circles"
+    },
+    {
+      "id": 5,
+      "intent": "Circle on one end has a diameter of 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Circle on the other end has a diameter of 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Create two circular holes within the two circular ends",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available for checking the creation of holes within circles"
+    },
+    {
+      "id": 8,
+      "intent": "Hole in the smaller circle has a diameter of 0.094737 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 9,
+        "intent": "Hole in the larger circle has a diameter of 0.094737 units",
+        "helper": "through_hole",
+        "args": {
+          "diameter": 0.094737
+        },
+        "expected": true,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

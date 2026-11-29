@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with FAIL: Circle extruded outward by 0.75025 units, as the issue is due to the subtraction operation
+result = (cq.Workplane("XY").polygon(6, 0.61859).extrude(0.214286) + cq.Workplane("XY").circle(0.1607135).extrude(0.75025)); result.val().exportStl("MCTS_with_Const.stl")

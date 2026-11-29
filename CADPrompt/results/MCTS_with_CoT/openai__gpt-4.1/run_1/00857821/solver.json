@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\ndiameter = 0.374906\nheight = 0.1875\nradius = diameter / 2\ncircle_center = (radius, diameter * 2 - 0.187124)\npolygon_points = [\n    (0, 0),\n    (0, diameter),\n    (diameter * 0.7 + 0.01883 - 0.0001, diameter)\n]\nwp = cq.Workplane('XY')\ncircle = wp.moveTo(*circle_center).circle(radius)\npolygon = wp.polyline(polygon_points).close()\nshape2d = circle.union(polygon)\nsolid = shape2d.extrude(height)\nsolid = solid.translate((0, 0, -height / 2))\nsolid.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

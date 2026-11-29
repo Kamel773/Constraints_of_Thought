@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid L-shaped bracket with a main body and a top extension according to specified dimensions",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "main_height",
+    "extension_width",
+    "extension_height"
+  ],
+  "hard_constraints": [
+    "main_length = 0.75",
+    "main_width = 0.015",
+    "main_height = 0.3",
+    "extension_width = 0.15",
+    "extension_height = main_width",
+    "L-shape consists of a vertical rectangle of size main_length x main_height and a top horizontal rectangle of size extension_width x extension_height",
+    "The top extension is attached at the top left of the main body, forming a right angle",
+    "Both rectangles are coplanar in the sketch and share a vertex at the top left corner",
+    "The 2D L-shaped sketch is extruded by main_width along the bracket thickness direction",
+    "Resulting solid is a single solid body"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

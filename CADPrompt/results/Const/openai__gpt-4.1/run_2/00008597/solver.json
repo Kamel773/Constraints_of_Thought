@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 1.5\nwidth = 1.5\nheight = 0.75\n\n# Step 1: Define a square profile for the base shape\nsquare_profile = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n)\n\n# Step 2: Extrude the square profile to the specified height\nsolid = square_profile.extrude(height)\n\n# Export the result as STL\nsolid.val().exportStl(\"Const.stl\")\n"
+}

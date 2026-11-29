@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the top_face_dims check. The original code correctly creates a rectangle with the specified dimensions. 
+result = (cq.Workplane("XY").rect(0.333333, 0.066667).extrude(0.083333) + cq.Workplane("XY").moveTo(0.333333 - 0.022222 - 0.01, 0.066667 / 2).circle(0.022222).extrude(0.666667)); result = result.combine(); result.val().exportStl("MCTS_with_Const.stl")

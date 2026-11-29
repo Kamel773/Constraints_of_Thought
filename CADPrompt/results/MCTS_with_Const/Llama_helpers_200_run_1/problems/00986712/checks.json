@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The sketch is extruded to a height of 1.5 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The top face has a length and width based on the original sketch dimensions.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.875,
+        0.15
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "There are two holes on top with a diameter of 0.3 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The holes are positioned close to the rounded corners with an offset based on the given padding.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "The request specifies a padding for hole placement, but there is no helper available to directly measure this offset. The 'hole_offset_from_top_center' helper does not account for the padding and rounded corners."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca633543bbd52fedc1ed805223f4db4403a4d6e84a5c7500bee214f60e6b820b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The sketch is extruded to a height of 1.5 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The top face has a length and width based on the original sketch dimensions.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.875,
+        0.15
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "There are two holes on top with a diameter of 0.3 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The holes are positioned close to the rounded corners with an offset based on the given padding.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "The request specifies a padding for hole placement, but there is no helper available to directly measure this offset. The 'hole_offset_from_top_center' helper does not account for the padding and rounded corners."
+    }
+  ],
+  "lint_rejections": []
+}

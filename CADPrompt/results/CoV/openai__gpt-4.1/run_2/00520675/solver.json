@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a cylinder with a diameter of 1.5 units and a height of 0.6 units on the XY plane, with its base at z=0. Step 2: Shell the top face of the cylinder inward by 0.075 units to create a hollow. Step 3: Translate the cylinder downward along the Z axis by 0.3 units so that the base is centered at the origin.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').cylinder(0.6, 0.75).faces('+Z').shell(-0.075).translate((0,0,-0.3)); result.val().exportStl('CoV.stl')"
+}

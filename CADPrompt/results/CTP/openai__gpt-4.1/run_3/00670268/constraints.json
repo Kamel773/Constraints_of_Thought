@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a composite solid consisting of three cylinders: a main large cylinder, a smaller offset cylinder protruding from its base, and a third, concentric cylinder protruding from the second, with precise dimensions and placement, then rotate the complete assembly by -90 degrees about the Y-axis.",
+  "state_parameters": [
+    "main_cyl_height",
+    "main_cyl_diameter",
+    "main_cyl_radius",
+    "small_cyl_height",
+    "small_cyl_diameter",
+    "small_cyl_radius",
+    "third_cyl_height",
+    "third_cyl_diameter",
+    "third_cyl_radius",
+    "offset_padding"
+  ],
+  "hard_constraints": [
+    "main_cyl_height = 0.75",
+    "main_cyl_diameter = 0.470339",
+    "main_cyl_radius = main_cyl_diameter / 2",
+    "small_cyl_height = 0.082627",
+    "small_cyl_diameter = 0.152542",
+    "small_cyl_radius = small_cyl_diameter / 2",
+    "third_cyl_height = 0.190678",
+    "third_cyl_diameter = 0.075981",
+    "third_cyl_radius = third_cyl_diameter / 2",
+    "offset_padding = 0.247881",
+    "main_cylinder: base_center at (0, 0, 0), axis along Z",
+    "small_cylinder: base_center at (x_s, y_s, 0), where x_s = (main_cyl_radius - offset_padding), y_s = 0",
+    "small_cylinder: axis parallel to main cylinder (Z), protrudes from main cylinder's base",
+    "third_cylinder: base_center coincident with small cylinder's base_center",
+    "third_cylinder: axis parallel to small cylinder (Z), protrudes from small cylinder's base",
+    "all three cylinders are solid and fused into a single object",
+    "the entire assembly is rotated by -90 degrees about the Y-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

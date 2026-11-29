@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Draw a circle with a diameter of 0.95 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.95,
+    "measured": [
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95,
+      0.95
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the circle to form a cylinder with a height of 0.475 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.475,
+    "measured": [
+      0.47529115333744754
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Center a thin rectangle with a width of approximately 0.76 units and a length of 0.7 units on the top surface",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.76,
+      0.7
+    ],
+    "measured": [
+      0.7000002,
+      0.7600002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The height of the rectangle should be small, about 0.0275 units",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.0275,
+    "measured": 0.027500000000000024,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Extrude the rectangle vertically to about half the height of the cylinder, approximately 0.2375 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the height of a specific feature's extrusion"
+  }
+]

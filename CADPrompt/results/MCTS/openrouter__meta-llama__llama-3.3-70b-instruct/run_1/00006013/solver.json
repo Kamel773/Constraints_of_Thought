@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a rectangle with a length of 0.42 units and a width of 0.75 units.\nresult = cq.Workplane(\"XY\").rect(0.42, 0.75)\n\n# Step 2: Extrude the sketched rectangle by 0.015 units to create a three-dimensional solid.\nresult = result.extrude(0.015)\n\n# Step 3: Position the extruded solid in a suitable location within the CAD environment to prepare for further modifications or assembly.\n# Since no specific position is mentioned, we will keep it at the origin.\n\n# Save the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

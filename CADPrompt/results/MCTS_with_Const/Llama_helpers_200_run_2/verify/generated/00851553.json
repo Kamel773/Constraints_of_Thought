@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "intent": "The workbench is a single part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The workbench is a valid CAD model",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face of the workbench has the specified dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.05974,
+      0.362338
+    ],
+    "measured": [
+      0.3623382,
+      1.0597401999999998
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The workbench has a hollow interior",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no direct helper to check if the interior is hollow, but we can infer it from the dimensions of the cut-out rectangle"
+  },
+  {
+    "id": 5,
+    "intent": "The cut-out rectangle has the specified dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no direct helper to check the dimensions of the cut-out rectangle, but we can infer it from the overall dimensions and the top face dimensions"
+  },
+  {
+    "id": 6,
+    "intent": "The legs have the specified dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no direct helper to check the dimensions of the legs, but we can infer it from the overall dimensions and the top face dimensions"
+  },
+  {
+    "id": 7,
+    "intent": "The legs are centered and perpendicular to the top surface",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no direct helper to check the position and orientation of the legs"
+  },
+  {
+    "id": 8,
+    "intent": "The rod connecting the legs has the specified diameter",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.108522,
+    "measured": [
+      0.108522,
+      0.108522,
+      0.108522,
+      0.108522
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "The rod connecting the legs has the specified length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no direct helper to check the length of the rod, as it depends on the distance between the legs, which is not explicitly stated"
+  }
+]

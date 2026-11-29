@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square block base by extruding a rectangle to the specified height.",
+      "constraint": "length == 0.990099 \u2227 width == 0.415842 \u2227 height == 0.990099"
+    },
+    {
+      "step_id": 2,
+      "intent": "Locate the center of the top surface of the square block for subsequent sketches.",
+      "constraint": "center(circle) == center(top_face(square_block))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a circle at the top-center to define the hole location.",
+      "constraint": "circle_diameter == 0.471867 \u2227 circle_plane == top_face(square_block)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a circular hole by extruding the circle downward through the block.",
+      "constraint": "hole_axis == block_axis \u2227 hole_diameter == 0.471867 \u2227 hole_depth == block_height \u2227 subtract(hole, block)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch an annulus on the top surface, concentric with the hole, to serve as the hollow pipe wall.",
+      "constraint": "annulus_inner_diameter == 0.471867 \u2227 annulus_outer_diameter == 0.517113 \u2227 annulus_center == center(top_face(square_block))"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the annulus upward to form the hollow pipe.",
+      "constraint": "pipe_height == 0.334158 \u2227 pipe_axis == block_axis \u2227 extrude(annulus, pipe_height)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire assembly to center and raise it as specified.",
+      "constraint": "translate(assembly, vector(0, -0.207921, 0.025308))"
+    }
+  ]
+}

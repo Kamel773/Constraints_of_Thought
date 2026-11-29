@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane with a 3-point polygon to form the obtuse scalene triangle with the given length and width, Step 2: Use the polygon to create a face, Step 3: Extrude the face upwards along the Z-axis by the given extrusion depth to form the 3D solid, Step 4: Center and orient the triangle with one angle facing upwards",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").polyline([(0.375, -0.36557), (0.375, 0.36557), (-0.72977, 0)]).close().extrude(0.00472); result.val().exportStl(\"CoV.stl\")"
+}

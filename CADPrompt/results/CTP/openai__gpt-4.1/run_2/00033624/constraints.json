@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length, width width, and height height, with two cylindrical through-holes of diameter hole_diameter positioned along the length, each centered hole_padding from the ends and centered along the width.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.21429",
+    "width = 0.75",
+    "height = 0.21429",
+    "hole_diameter = 0.05371",
+    "hole_radius = hole_diameter / 2",
+    "hole_padding = 0.048699",
+    "rectangular solid is centered at the origin",
+    "two holes axis are parallel to height direction (Z-axis)",
+    "hole centers at (-(length/2 - hole_padding), 0, 0) and ((length/2 - hole_padding), 0, 0)",
+    "holes are through the entire height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

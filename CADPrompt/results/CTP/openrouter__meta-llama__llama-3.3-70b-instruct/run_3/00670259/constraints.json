@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long rectangular pipe with inside padding",
+  "state_parameters": [
+    "length",
+    "width",
+    "extrusion_height",
+    "inside_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.06",
+    "width = 0.06",
+    "extrusion_height = 0.75",
+    "inside_padding = 0.0045",
+    "outer_length = length",
+    "outer_width = width",
+    "inner_length = outer_length - 2 * inside_padding",
+    "inner_width = outer_width - 2 * inside_padding"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create the initial rectangular block\nblock = cq.Workplane(\"XY\").rect(0.75, 0.5).extrude(0.75)\n\n# Step 2: Define the smaller rectangular cutout\n-cutout = cq.Workplane(\"XY\").rect(0.25, 0.5).extrude(0.25)\n\n# Step 3: Position the cutout in the center of the block, aligned with the top edge\n-cutout = cutout.translate((0.75/2 - 0.25/2, 0, 0.75 - 0.25))\n\n# Step 4: Negatively extrude the cutout to create the 'U' shape\nresult = block.cut(cutout)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

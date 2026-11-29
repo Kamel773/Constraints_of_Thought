@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create a 2D rectangle with specified length and width on the XY plane\nlength = 0.59437\nwidth = 0.44577\nheight = 0.37148\nresult = cq.Workplane('XY').rect(length, width)\n\n# Step 2: Extrude the rectangle by the specified height along the Z axis\nresult = result.extrude(height)\n\n# Step 3: Verify the dimensions\nbbox = result.val().BoundingBox()\nassert abs(bbox.xlen - length) < 1e-5, f\"Length mismatch: {bbox.xlen} != {length}\"\nassert abs(bbox.ylen - width) < 1e-5, f\"Width mismatch: {bbox.ylen} != {width}\"\nassert abs(bbox.zlen - height) < 1e-5, f\"Height mismatch: {bbox.zlen} != {height}\"\n\n# Step 4: Export the rectangular prism as an STL file\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

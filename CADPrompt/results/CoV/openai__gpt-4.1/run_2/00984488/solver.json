@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a square with length and width of 0.86802 units on the XY plane, centered at the origin. Step 2: Attach a semi-circle with diameter 0.86802 units to the top edge of the square so that its flat side perfectly aligns with the top edge, with the semi-circle centered horizontally. Step 3: Combine the square and semi-circle into a single closed 2D profile. Step 4: Extrude the profile along the Z-axis to a height of 0.152284 units to create the 3D object.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.86802,0.86802).constrain().moveTo(0,0.86802/2).radiusArc((0,0.86802/2+0.86802/2),(0.86802/2,0.86802/2),-0.86802/2).close().extrude(0.152284); result.val().exportStl('CoV.stl')"
+}

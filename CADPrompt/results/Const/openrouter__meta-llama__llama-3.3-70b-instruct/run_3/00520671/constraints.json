@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first cylinder with a diameter of 1.5 units and extrude it to a height of 0.06 units.",
+      "constraint": "diameter_1 == 1.5 \u2227 height_1 == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second cylinder with a diameter of 0.75 units in the middle of the first one, and extrude it to a height of 0.375 units.",
+      "constraint": "diameter_2 == 0.75 \u2227 height_2 == 0.375 \u2227 aligned(center_1, center_2)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Cut off a small rectangle with a length of 0.21 units and a width of 0.45 units from the first cylinder.",
+      "constraint": "length_rect == 0.21 \u2227 width_rect == 0.45 \u2227 padding == 0.12"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the rectangle on the right side of the second cylinder, ensuring the rectangle is placed with a padding of 0.12 units from the edge of the first cylinder.",
+      "constraint": "aligned(right_edge_2, left_edge_rect) \u2227 distance(right_edge_1, left_edge_rect) == padding"
+    }
+  ]
+}

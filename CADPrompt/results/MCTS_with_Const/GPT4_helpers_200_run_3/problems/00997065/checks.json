@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile is a square with length 1.1056 and width 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Each side rectangle is centered along the horizontal centerline of the square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check feature centering/alignment along the centerline."
+    },
+    {
+      "id": 5,
+      "intent": "Each rectangle on the sides has a length of 1.76342 units and a width of 0.368852 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure the dimensions of sub-features (the rectangles) on the main face."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The total height (extrusion) of the part is 0.122951 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.122951
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.122951]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "75135ed39c30c8c772243f300268edbea03eee1642a51e7ad852e65898778437",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile is a square with length 1.1056 and width 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Each side rectangle is centered along the horizontal centerline of the square.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check feature centering/alignment along the centerline."
+    },
+    {
+      "id": 5,
+      "intent": "Each rectangle on the sides has a length of 1.76342 units and a width of 0.368852 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure the dimensions of sub-features (the rectangles) on the main face."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle's base dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.25
+    ],
+    "measured": [
+      0.06999541567473647,
+      0.13999063134947293
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Height of the rectangle",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.02,
+    "measured": 0.02,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Diameter of the small cylinders",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.07,
+    "measured": [
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07,
+      0.07
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Height of the small cylinders",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.04,
+    "measured": [
+      0.040021728850557596,
+      0.04002128269126568,
+      0.040021728850557596,
+      0.04002128269126568
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Count of small cylinders",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  }
+]

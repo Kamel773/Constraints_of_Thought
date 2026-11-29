@@ -1,0 +1,1 @@
+import cadquery as cq; cube = cq.Workplane('XY').box(0.747683, 0.747683, 0.747683); triangle = cq.Workplane('XY').polyline([(0, 0), (0.1873425, 0), (0, 0.1873425)]).close().extrude(0.747683); combined = cube.union(triangle.translate((0.747683 - 0.1873425, 0, 0))); result = combined; result.val().exportStl("MCTS_with_CoT.stl")

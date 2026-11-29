@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the inner cylinder to represent the hollow part of the pipe.",
+      "constraint": "inner_cylinder.diameter == 0.70248 \u2227 inner_cylinder.height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the outer cylinder to represent the thin flange at the base.",
+      "constraint": "flange_outer_cylinder.diameter == 0.825 \u2227 flange_outer_cylinder.height == 0.01125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align both cylinders concentrically so their centers coincide in the XY plane.",
+      "constraint": "center(inner_cylinder) == center(flange_outer_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the flange so that its top face is flush with the base of the pipe (inner cylinder's base).",
+      "constraint": "flange_outer_cylinder.bottom == inner_cylinder.bottom"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the inner cylinder and the flange using a Boolean union to form the outer profile.",
+      "constraint": "pipe_blank == union(inner_cylinder, flange_outer_cylinder)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Hollow out the pipe by removing the central volume, leaving a wall equal to the difference in diameters.",
+      "constraint": "final_pipe == pipe_blank - cylinder(diameter=0.70248, height=0.75, centered, same_axis)"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an open box with specified base and wall dimensions, and rounded inside corners",
+  "state_parameters": [
+    "width",
+    "height",
+    "depth",
+    "inner_width",
+    "inner_length",
+    "wall_height",
+    "chamfer_radius",
+    "translation_x",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "width = 0.440093",
+    "height = 0.143395",
+    "depth = 0.143395",
+    "inner_width = 0.382387",
+    "inner_length = 0.721321",
+    "wall_height = 0.131228",
+    "chamfer_radius = 0.017381",
+    "translation_x = length/2 - 0.030417",
+    "translation_y = width/2 - 0.030417 + 0.001564",
+    "translation_z = height/2",
+    "width = 2 * height",
+    "base is a rectangle with width and height",
+    "walls are two concentric rectangles with outer dimensions matching the base and inner dimensions as specified",
+    "inside corners of the wall have a rounded edge with the specified chamfer radius",
+    "walls are extruded upwards from the top surface of the base"
+  ],
+  "required_output_form": "shell",
+  "optimization_target": "open_box"
+}

@@ -1,0 +1,34 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create an abstract 3D model consisting of a central extruded rectangle with two extruded squares attached to its left and right edges, with specific dimensional and relational constraints.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "right_square_side",
+    "left_square_side",
+    "right_square_height",
+    "left_square_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 1.5",
+    "rect_width = 0.55102",
+    "rect_height = 0.08347",
+    "right_square_side = 0.438776",
+    "right_square_height = 0.280162",
+    "left_square_side = 0.331633",
+    "left_square_height = 0.127551",
+    "left_square_side^2 = 0.25 * right_square_side^2",
+    "right_square_height = 2 * left_square_height",
+    "extruded rectangle is centered at the origin in the x-y plane",
+    "rectangle is extruded along the z-axis with base at z=0",
+    "right square is placed with its left edge coincident with the rectangle's right edge (x = +rect_length/2)",
+    "right square's bottom face is coplanar with rectangle's bottom face (z=0)",
+    "right square's center is aligned with the rectangle in the y-axis",
+    "left square is placed with its right edge coincident with the rectangle's left edge (x = -rect_length/2)",
+    "left square's bottom face is coplanar with rectangle's bottom face (z=0)",
+    "left square's center is aligned with the rectangle in the y-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

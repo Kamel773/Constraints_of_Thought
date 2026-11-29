@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n\n# Parameters\nnum_sides = 6\nside_length = 1.5\nheight = 0.016238\n\n# Calculate the radius (distance from center to vertex) for a regular hexagon\ntheta = math.pi / num_sides\nradius = side_length / (2 * math.sin(math.pi / num_sides))\n\n# Create the hexagonal prism, base on the XY plane\nresult = (\n    cq.Workplane(\"XY\")\n    .polygon(sides=num_sides, radius=radius)\n    .extrude(height)\n)\n\n# Export the model to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

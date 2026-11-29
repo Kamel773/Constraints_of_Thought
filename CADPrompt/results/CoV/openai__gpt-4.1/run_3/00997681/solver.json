@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base rectangle on the XY plane with a length of 0.058594 units (X direction) and a width of 0.75 units (Y direction). Step 2: On this rectangle, identify the two corners on one of the longer (0.75 units) edges. Step 3: Apply a fillet to these two corners with a radius equal to the height (0.216797) minus 0.1875, which is 0.029297. Step 4: Extrude the modified 2D profile along the Z axis by the height of 0.216797 units to create the 3D solid. Step 5: Export the resulting solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; length=0.058594; width=0.75; height=0.216797; fillet_radius=height-0.1875; base=cq.Workplane('XY').rect(length, width); verts=[(-length/2, width/2), (length/2, width/2)]; result=base.vertices(lambda v: (round(v.Y,6)==width/2 and abs(v.X)<=length/2+1e-6)).fillet(fillet_radius).extrude(height); result.val().exportStl('CoV.stl')"
+}

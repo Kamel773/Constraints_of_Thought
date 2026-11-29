@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be a valid CAD object.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base square has sides of 0.32592 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the length of a square edge on a non-top face."
+  },
+  {
+    "id": 4,
+    "intent": "The right-angle triangle's legs match the square's side length (0.32592 units).",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly measures triangle leg lengths attached to the main shape."
+  }
+]

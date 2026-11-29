@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the widths for the 'U' shape's vertical columns and horizontal section to establish proportions.",
+      "constraint": "column_width == 0.416667 \u2227 horizontal_width == 0.083333 \u2227 column_width == 2 * horizontal_width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the outer dimensions of the 'U' to fit all features proportionally.",
+      "constraint": "U_outer_width > 2 * column_width \u2227 U_outer_height > column_width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the left vertical column as a rectangle.",
+      "constraint": "rect1.width == column_width \u2227 rect1.height == U_outer_height \u2227 rect1.position.x == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch the right vertical column as a rectangle, symmetric to the left.",
+      "constraint": "rect2.width == column_width \u2227 rect2.height == U_outer_height \u2227 rect2.position.x == U_outer_width - column_width"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch the bottom horizontal section connecting the columns.",
+      "constraint": "rect3.width == U_outer_width \u2227 rect3.height == horizontal_width \u2227 rect3.position.y == 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the three rectangles into a single 'U'-shaped profile.",
+      "constraint": "U_profile == union(rect1, rect2, rect3)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the 'U'-shaped sketch to create the 3D inverted table form.",
+      "constraint": "extrude(U_profile, height=0.475)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Locate the center of the upper horizontal surface for the hole.",
+      "constraint": "hole_center.x == U_outer_width/2 \u2227 hole_center.y == U_outer_height - horizontal_width/2 \u2227 hole_center.z == 0.475"
+    },
+    {
+      "step_id": 9,
+      "intent": "Create a circular hole on the horizontal surface with specified diameter.",
+      "constraint": "circle.diameter == 0.1375 \u2227 center(circle) == hole_center"
+    },
+    {
+      "step_id": 10,
+      "intent": "Cut the circular hole through the horizontal section.",
+      "constraint": "cut(extruded_body, cylinder(circle, height=horizontal_width))"
+    }
+  ]
+}

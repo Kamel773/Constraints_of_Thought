@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Table top dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.20302,
+      0.55872
+    ],
+    "measured": [
+      0.6191232000000001,
+      1.2634232
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Table top height",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.020134,
+    "measured": 0.729866,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Legs' base dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the base of the legs. The 'top_face_dims' helper is used for the top face of the part, not for individual features like the legs."
+  },
+  {
+    "id": 6,
+    "intent": "Legs' height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  }
+]

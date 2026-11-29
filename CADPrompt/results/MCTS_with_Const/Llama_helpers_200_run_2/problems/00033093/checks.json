@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Plate dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Diameter of holes",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Holes are through holes",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Left hole offset from left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring offset from edge"
+    },
+    {
+      "id": 7,
+      "intent": "Right hole offset from right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring offset from edge"
+    },
+    {
+      "id": 8,
+      "intent": "Holes offset from top",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 0.595655,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7e61b46506664cc585629ad304dc7b5652f79f6873a819e24f10ebb2bcba4ca",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Plate dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Diameter of holes",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Holes are through holes",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Left hole offset from left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring offset from edge"
+    },
+    {
+      "id": 7,
+      "intent": "Right hole offset from right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring offset from edge"
+    },
+    {
+      "id": 8,
+      "intent": "Holes offset from top",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 0.595655,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

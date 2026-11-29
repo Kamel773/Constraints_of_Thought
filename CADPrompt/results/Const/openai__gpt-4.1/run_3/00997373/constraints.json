@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular solid with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.016304 \u2227 height == 1.22283"
+    },
+    {
+      "step_id": 2,
+      "intent": "Orient the rectangle so that length is along X, width along Y, and height along Z axes.",
+      "constraint": "axis(length) == X \u2227 axis(width) == Y \u2227 axis(height) == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the diameter of the cylindrical holes.",
+      "constraint": "hole_diameter == 0.130435"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first hole's center 0.433378 units from the left (X = 0) edge along the length.",
+      "constraint": "hole1_center_x == 0.433378"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align all three hole centers along the height (Z axis), parallel to the left edge (constant X).",
+      "constraint": "forall i in {1,2,3}: hole_i_center_x == hole1_center_x"
+    },
+    {
+      "step_id": 6,
+      "intent": "Center each hole through the width of the rectangle (Y direction).",
+      "constraint": "forall i in {1,2,3}: hole_i_center_y == width / 2"
+    },
+    {
+      "step_id": 7,
+      "intent": "Space the centers of the holes 0.195652 units apart along the height (Z axis).",
+      "constraint": "forall i in {1,2}: hole_{i+1}_center_z == hole_i_center_z + 0.195652"
+    },
+    {
+      "step_id": 8,
+      "intent": "Align the first hole near the base; set its Z center to a value such that all holes fit within the rectangle.",
+      "constraint": "0 <= hole1_center_z \u2227 hole3_center_z <= height"
+    },
+    {
+      "step_id": 9,
+      "intent": "Cut each cylindrical hole through the entire width (Y direction) of the rectangle.",
+      "constraint": "forall i in {1,2,3}: hole_i_axis == Y \u2227 hole_i_through_all == True"
+    }
+  ]
+}

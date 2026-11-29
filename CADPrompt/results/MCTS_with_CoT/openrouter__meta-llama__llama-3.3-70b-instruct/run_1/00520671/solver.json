@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create the first cylinder\nresult = cq.Workplane(\"XY\").circle(0.75).extrude(0.06)\n# Create the second cylinder\nresult2 = cq.Workplane(\"XY\").circle(0.375).extrude(0.375)\n# Cut a rectangle from the first cylinder\nresult = result - cq.Workplane(\"XY\").rect(0.21, 0.45).translate((0.75 -0.21 / 2 - 0.12, 0)).extrude(0.06)\n# Combine the two cylinders, subtracting the second from the first\nresult = result - result2\n# Export the final solid\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

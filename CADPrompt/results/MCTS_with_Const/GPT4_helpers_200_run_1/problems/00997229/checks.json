@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The sketch must include a rectangle of length 0.848067 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.848067,
+      "reason": "No helper checks the length of a rectangle within a composite sketch"
+    },
+    {
+      "id": 4,
+      "intent": "The sketch must include a rectangle of width 0.197368 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.197368,
+      "reason": "No helper checks the width of a rectangle within a composite sketch"
+    },
+    {
+      "id": 5,
+      "intent": "One end of the wrench must have a circle of diameter 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782
+    },
+    {
+      "id": 6,
+      "intent": "The other end of the wrench must have a circle of diameter 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626
+    },
+    {
+      "id": 7,
+      "intent": "The smaller circular end must have a hole of diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The larger circular end must have a hole of diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 2
+    },
+    {
+      "id": 9,
+      "intent": "Both holes must go through the part",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf7b57b10f6a85744b6aaa2d9778febf08a43ded46603c17889f1291ccf6b433",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The sketch must include a rectangle of length 0.848067 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.848067,
+      "reason": "No helper checks the length of a rectangle within a composite sketch"
+    },
+    {
+      "id": 4,
+      "intent": "The sketch must include a rectangle of width 0.197368 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.197368,
+      "reason": "No helper checks the width of a rectangle within a composite sketch"
+    },
+    {
+      "id": 5,
+      "intent": "One end of the wrench must have a circle of diameter 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782
+    },
+    {
+      "id": 6,
+      "intent": "The other end of the wrench must have a circle of diameter 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626
+    },
+    {
+      "id": 7,
+      "intent": "The smaller circular end must have a hole of diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The larger circular end must have a hole of diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 2
+    },
+    {
+      "id": 9,
+      "intent": "Both holes must go through the part",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid model is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base square is 0.75 units by 0.75 units and 0.25 units high.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.75,
+      0.25
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.7500002000000001,
+      0.2500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A 0.15 x 0.15 chunk is removed at the top-right corner, with the top-right corners touching.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to check for a subtracted square feature at an offset with shared corners; requires feature position and negative extrusion check."
+  }
+]

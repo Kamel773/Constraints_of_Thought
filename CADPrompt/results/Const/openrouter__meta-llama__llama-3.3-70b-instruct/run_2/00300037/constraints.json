@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a U-shaped sketch on the X-Y plane.",
+      "constraint": "length == 0.75 \u2227 width == 0.199115 \u2227 shape == U"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the U-shaped sketch along the Z-axis.",
+      "constraint": "extrusion_height == 0.165929 \u2227 axis == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a square sketch at the bottom left corner of the U-shaped object.",
+      "constraint": "square_length == 0.126106 \u2227 square_width == 0.225664 \u2227 position == bottom_left \u2227 overlap == slight"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a square sketch at the bottom right corner of the U-shaped object.",
+      "constraint": "square_length == 0.126106 \u2227 square_width == 0.225664 \u2227 position == bottom_right \u2227 overlap == slight"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude both square sketches along the Z-axis.",
+      "constraint": "extrusion_height == 0.165929 \u2227 axis == Z \u2227 objects == squares"
+    }
+  ]
+}

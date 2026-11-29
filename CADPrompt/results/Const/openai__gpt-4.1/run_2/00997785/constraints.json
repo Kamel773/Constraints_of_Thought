@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a regular hexagon as the base shape with a specific side length.",
+      "constraint": "polygon(sides=6, side_length=1.50001) \u2227 center == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagon to form a prismatic base of specified height.",
+      "constraint": "extrude(profile=hexagon, height=0.409382, direction=+Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a square with given side length, centered on the hexagon.",
+      "constraint": "polygon(sides=4, side_length=0.867904) \u2227 center == origin"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the square by 45 degrees to ensure no edge is parallel to any hexagon edge.",
+      "constraint": "rotate(square, angle=45\u00b0, axis=Z, center=origin)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rotated square upward from the top face of the hexagon to create the tiered effect.",
+      "constraint": "extrude(profile=rotated_square, height=0.272921, direction=+Z, base_face=top_of_hexagon)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; cube = cq.Workplane('XY').box(0.747683, 0.747683, 0.747683); prism = cq.Workplane('XY').polyline([(0, 0), (0.498375, 0), (0, 0.498375)]).close().extrude(0.747683); result = cube.union(prism.translate((0.2493415, 0.2493415, 0))); result.val().exportStl("MCTS_with_Const.stl")

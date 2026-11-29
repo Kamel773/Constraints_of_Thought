@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Main rectangle is 1.05 units in length and 0.375 units in width, extruded to 0.9 units in height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can check the main block's base dimensions and extrusion together; overall_dims is not allowed unless the request gives the overall size."
+    },
+    {
+      "id": 4,
+      "intent": "Two protruding rectangles each 0.6 units long, 0.15 units wide, extruded to 0.9 units height in the opposite direction, attached to left and right sides",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks attachment or dimensions of side features when overall size is not provided."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "08eee617da0ad0544c3f94e5be6fcf2b29e7f5651a36e63c981ca91256fadc14",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Main rectangle is 1.05 units in length and 0.375 units in width, extruded to 0.9 units in height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can check the main block's base dimensions and extrusion together; overall_dims is not allowed unless the request gives the overall size."
+    },
+    {
+      "id": 4,
+      "intent": "Two protruding rectangles each 0.6 units long, 0.15 units wide, extruded to 0.9 units height in the opposite direction, attached to left and right sides",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks attachment or dimensions of side features when overall size is not provided."
+    }
+  ],
+  "lint_rejections": []
+}

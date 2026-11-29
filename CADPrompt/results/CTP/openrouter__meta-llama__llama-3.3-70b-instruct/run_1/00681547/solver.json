@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.043025 and width 0.985934, Cut centered rectangle of width (0.985934 - 0.563939) / 2 from top two corners to form irregular hexagon, Extrude to height 1.39258",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.043025, 0.985934).vertices().fillet((0.985934 - 0.563939) / 2).extrude(1.39258); result.val().exportStl('CTP.stl')"
+}

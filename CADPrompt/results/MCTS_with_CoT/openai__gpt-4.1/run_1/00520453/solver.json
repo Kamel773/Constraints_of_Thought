@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nbase = 0.95149\nheight = 0.15482\nextrude_depth = 0.11183\nhalf_base = base / 2\npts = [(-half_base, 0), (half_base, 0), (0, height)]\nresult = cq.Workplane('XY').polyline(pts).close().extrude(extrude_depth)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

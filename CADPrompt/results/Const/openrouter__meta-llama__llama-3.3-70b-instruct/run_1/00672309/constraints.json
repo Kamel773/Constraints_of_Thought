@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylindrical object with specific dimensions",
+      "constraint": "height == 0.6 \u2227 diameter == 1.498046"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a circular hole through the center of the cylinder",
+      "constraint": "hole_diameter == 0.748126 \u2227 aligned(hole, cylinder) \u2227 hole_height == cylinder_height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the width of the rectangular channel",
+      "constraint": "channel_width == 0.5 * cylinder_diameter"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small rectangular channel attached to the outer edge of the cylinder",
+      "constraint": "channel_length == 0.188827 \u2227 channel_depth == cylinder_height \u2227 adjacent(channel, cylinder) \u2227 padding == 0.142454"
+    }
+  ]
+}

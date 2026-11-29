@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The outer diameter of the cylinder is 0.533654 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.533654,
+    "measured": [
+      0.533654,
+      0.533654,
+      0.090144,
+      0.499038,
+      0.090144,
+      0.499038
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The height of the cylinder is 0.75 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.75,
+    "measured": [
+      0.7501660692685366,
+      0.0010282183777184546,
+      0.7491553099926768
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The wall thickness of the cylinder is 0.017308 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no direct helper to measure wall thickness, but it can be inferred from the difference between the outer and inner diameters"
+  },
+  {
+    "id": 6,
+    "intent": "The diameter of the tiny hollow circle is 0.090144 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.090144,
+    "measured": [
+      0.533654,
+      0.533654,
+      0.090144,
+      0.499038,
+      0.090144,
+      0.499038
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The depth of the tiny hollow circle is 0.034616 units",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.034616,
+    "measured": 0.749,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The tiny hollow circle is centered at the bottom of the cylinder",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.090144; found 0"
+  }
+]

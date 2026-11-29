@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangular prism with specific dimensions",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.23418,
+      0.617188,
+      0.75
+    ],
+    "measured": [
+      1.2341802000000002,
+      0.6171882,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create two short cylinders with specific diameter",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.380469,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Cylinders have a specific height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.140625,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Cylinders are spaced with a specific padding from the edges",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the spacing between two cylindrical features with a specific padding from the edges of the rectangular prism"
+  }
+]

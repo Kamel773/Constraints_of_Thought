@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the outer rectangular top surface of the workbench to serve as the main upper part.",
+      "constraint": "length == 1.05974 \u2227 width == 0.362338 \u2227 height == 0.362338"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the workbench top by cutting a centered rectangular cavity.",
+      "constraint": "cut(centered_rectangle(length == 0.954546 \u2227 width == 0.261039), depth == 0.314632 \u2227 centered_on_top_surface)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the left leg by extruding a rectangle and position it at the bottom left side of the top surface.",
+      "constraint": "leg_left: rectangle(length == 0.041039 \u2227 width == 0.136796) extruded(height == 0.314632) \u2227 attached(bottom_left_of_top_surface) \u2227 centered_along_width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the right leg by extruding a rectangle and position it at the bottom right side of the top surface.",
+      "constraint": "leg_right: rectangle(length == 0.041039 \u2227 width == 0.136796) extruded(height == 0.314632) \u2227 attached(bottom_right_of_top_surface) \u2227 centered_along_width"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add a cylindrical rod to connect the bottom ends of the left and right legs for stability.",
+      "constraint": "rod: cylinder(diameter == 0.108522 \u2227 length == distance_between_legs) \u2227 axis_aligned(rod, length_direction) \u2227 positioned(nearly_touching_bottom_faces_of_legs)"
+    }
+  ]
+}

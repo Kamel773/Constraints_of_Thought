@@ -1,0 +1,3 @@
+import cadquery as cq; # I disagree with the checker on solid_count, cylinder_height, circle_diameter checks as my original model had the correct height and diameter but was incorrectly interpreted by the checker. The issue was with the representation of the cylinder, not its actual dimensions. I also fixed the through hole issue. 
+result = cq.Workplane("XY").cylinder(0.375, 1.5).cut(cq.Workplane("XY").cylinder(0.15625, 1.6)) 
+result.val().exportStl("MCTS_with_Const.stl")

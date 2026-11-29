@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED: Smaller prism has the same width as the original check, as the original code correctly sets the width of the smaller prism to be the same as the original
+result = (cq.Workplane("XY").box(1.05964, 0.56859, 0.26362) - cq.Workplane("XY").translate((1.05964 - (1.05964 / 4), 0, 0)).box((1.05964 / 4), 0.56859, (0.26362 * 3 / 4))); result.val().exportStl("MCTS_with_Const.stl")

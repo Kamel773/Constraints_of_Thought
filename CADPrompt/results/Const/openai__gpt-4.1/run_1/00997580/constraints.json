@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a 2D sketch of the base rectangle to define the main object's footprint.",
+      "constraint": "length == 1.125 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle sketch to form a 3D plate with specified thickness.",
+      "constraint": "height == 0.06"
+    },
+    {
+      "step_id": 3,
+      "intent": "Locate the top face of the extruded base for the slot sketch.",
+      "constraint": "slot_sketch_face == top_face(base_plate)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a 2D sketch of the slot rectangle, centered on the top face.",
+      "constraint": "slot_length == 0.3825 \u2227 slot_width == 0.7575 \u2227 center(slot_rectangle, top_face(base_plate))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the slot sketch negatively into the base to form a slot with specified depth.",
+      "constraint": "slot_depth == 0.03 \u2227 slot_depth < base_plate_height"
+    }
+  ]
+}

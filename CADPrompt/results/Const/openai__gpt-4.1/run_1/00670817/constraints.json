@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a circle to define the base profile of the cylinder with the specified diameter.",
+      "constraint": "circle.diameter == 1.5 \u2227 circle.center == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circular sketch vertically to create a solid cylinder of given height.",
+      "constraint": "extrusion.height == 0.113636 \u2227 extrusion.direction == +Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a concentric circle on the top face to define the hole, matching the specified hole diameter.",
+      "constraint": "hole_circle.diameter == 0.738636 \u2227 hole_circle.center == cylinder.axis"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut a hole through the full height of the cylinder at its center, using the previously defined circle.",
+      "constraint": "hole.depth == cylinder.height \u2227 hole.axis == cylinder.axis"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object should be a single solid part.",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object should be a valid CAD model.",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The base of the object should have a length of 0.448905 units and a width of 0.75 units.",
+      "helper": "top_face_dims",
+      "expected": [
+        0.75,
+        0.448905
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The object should have a height of 0.136861 units.",
+      "helper": "cylinder_height",
+      "expected": 0.136861,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The holes should have dimensions of approximately 0.328467 units in length and 0.229927 units in width.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "There is no helper available for measuring the dimensions of rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The holes should have rounded corners.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "There is no helper available for checking the type of corner a hole has."
+    },
+    {
+      "id": 7,
+      "intent": "The holes should be symmetrically positioned about the vertical centerline of the rectangle, with a space of 0.104015 units between them.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "There is no helper available for measuring the position and spacing of multiple holes."
+    },
+    {
+      "id": 8,
+      "intent": "The object should have an aspect ratio of height to width of approximately 1:2 for the width of the base and the height implied by the depth of extrusion.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "y"
+      },
+      "expected": 0.5,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "85bacd8cfbf9af2dca9ca1d0dc580641995953da38f4108f587f859b1aeb0b88",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object should be a single solid part.",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object should be a valid CAD model.",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The base of the object should have a length of 0.448905 units and a width of 0.75 units.",
+      "helper": "top_face_dims",
+      "expected": [
+        0.75,
+        0.448905
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The object should have a height of 0.136861 units.",
+      "helper": "cylinder_height",
+      "expected": 0.136861,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The holes should have dimensions of approximately 0.328467 units in length and 0.229927 units in width.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "There is no helper available for measuring the dimensions of rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The holes should have rounded corners.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "There is no helper available for checking the type of corner a hole has."
+    },
+    {
+      "id": 7,
+      "intent": "The holes should be symmetrically positioned about the vertical centerline of the rectangle, with a space of 0.104015 units between them.",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "There is no helper available for measuring the position and spacing of multiple holes."
+    },
+    {
+      "id": 8,
+      "intent": "The object should have an aspect ratio of height to width of approximately 1:2 for the width of the base and the height implied by the depth of extrusion.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "y"
+      },
+      "expected": 0.5,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

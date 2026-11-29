@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylindrical object with specified diameter and width, and a trapezoidal sector removed from the top",
+  "state_parameters": [
+    "diameter",
+    "width",
+    "offset",
+    "base_length"
+  ],
+  "hard_constraints": [
+    "diameter = 0.955953",
+    "width = 0.295686",
+    "offset = 0.698688",
+    "base_length = 0.163062",
+    "radius = diameter/2",
+    "trapezium_height = diameter - offset",
+    "circular profile is centered at the origin",
+    "trapezoidal sector is removed from the top of the circle",
+    "result is extruded to the specified width",
+    "result is translated by (0, width/2, -0.272116)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

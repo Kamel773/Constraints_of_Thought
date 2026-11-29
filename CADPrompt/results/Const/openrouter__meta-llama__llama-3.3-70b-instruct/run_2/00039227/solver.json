@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq.reset_sequence()\n\n# Create a cylinder with a specified diameter\nradius = 1.27949 / 2\nheight = 1  # arbitrary height, can be adjusted as needed\ncylinder = cq.Workplane(\"XY\").circle(radius).extrude(height)\n\n# Define the dimensions of the empty rectangle\nlength = 0.787604\nwidth = 0.506095\n\n# Position the rectangle at the center of the cylinder\nrectangle = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(-0.1)  # arbitrary extrusion, can be adjusted as needed\n)\n\n# Combine the cylinder and rectangle\nresult = cylinder.cut(rectangle)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

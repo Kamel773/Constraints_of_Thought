@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the centers of two large circles, offset along the x-axis to create overlapping circles.",
+      "constraint": "center1 == (0, 0) \u2227 center2 == (0.260308, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch the first large circle at center1 with the specified radius to establish the main profile.",
+      "constraint": "circle1.center == center1 \u2227 circle1.radius == 0.489821"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the second large circle at center2 with the same radius to create overlap.",
+      "constraint": "circle2.center == center2 \u2227 circle2.radius == 0.489821"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the two large circles using a union to form a single 2D profile.",
+      "constraint": "profile2D == union(circle1, circle2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch the first smaller circle at center1 to serve as a hole.",
+      "constraint": "hole1.center == center1 \u2227 hole1.radius == 0.319623"
+    },
+    {
+      "step_id": 6,
+      "intent": "Sketch the second smaller circle at center2 to serve as a hole.",
+      "constraint": "hole2.center == center2 \u2227 hole2.radius == 0.319623"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the two smaller circles from the unioned profile to create holes.",
+      "constraint": "final2D == difference(profile2D, union(hole1, hole2))"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the resulting 2D shape to the specified height to create the 3D object.",
+      "constraint": "height == 0.006808 \u2227 final3D == extrude(final2D, height)"
+    }
+  ]
+}

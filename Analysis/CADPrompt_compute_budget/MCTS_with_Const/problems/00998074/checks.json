@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base circle has a diameter of 0.358436 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.358436
+    },
+    {
+      "id": 4,
+      "intent": "There is a hole near the top edge of the rectangle with a diameter of 0.052367 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.052367
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The 3D object is extruded to a depth of 0.029536 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.029536
+    },
+    {
+      "id": 6,
+      "intent": "The rectangle has a length of 0.192347 units and a width of 0.592709 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for rectangle length and width; overall_dims is not allowed as the overall size is not fully specified."
+    },
+    {
+      "id": 7,
+      "intent": "The rectangle has a height approximately 7 times its width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for comparing a rectangle's height to its width; aspect_ratio is for part-level axes only."
+    },
+    {
+      "id": 8,
+      "intent": "The rectangle overlaps the circle by 0.02193 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring overlap distance between two features."
+    },
+    {
+      "id": 9,
+      "intent": "The hole is positioned 0.048552 units from the edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the offset from a hole to a rectangle's edge."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c6051514317ff44d832f0fec28ae7076b622d2d2d3cc590c0f721a0913dfa247",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base circle has a diameter of 0.358436 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.358436
+    },
+    {
+      "id": 4,
+      "intent": "There is a hole near the top edge of the rectangle with a diameter of 0.052367 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.052367
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The 3D object is extruded to a depth of 0.029536 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.029536
+    },
+    {
+      "id": 6,
+      "intent": "The rectangle has a length of 0.192347 units and a width of 0.592709 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for rectangle length and width; overall_dims is not allowed as the overall size is not fully specified."
+    },
+    {
+      "id": 7,
+      "intent": "The rectangle has a height approximately 7 times its width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for comparing a rectangle's height to its width; aspect_ratio is for part-level axes only."
+    },
+    {
+      "id": 8,
+      "intent": "The rectangle overlaps the circle by 0.02193 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring overlap distance between two features."
+    },
+    {
+      "id": 9,
+      "intent": "The hole is positioned 0.048552 units from the edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the offset from a hole to a rectangle's edge."
+    }
+  ],
+  "lint_rejections": []
+}

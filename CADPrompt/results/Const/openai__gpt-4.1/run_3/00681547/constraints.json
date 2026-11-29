@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle for the tile to establish overall footprint.",
+      "constraint": "length == 0.043025 \u2227 width == 0.985934"
+    },
+    {
+      "step_id": 2,
+      "intent": "Determine the length of the top edge after corner cuts to satisfy the specified edge constraint.",
+      "constraint": "top_edge_length == (height of box) - 1.19693"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the width of each top corner cut to ensure the remaining top edge is centered and correct in length.",
+      "constraint": "cut_width == 0.5 * (box_width - 0.563939)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Trim the top two corners of the rectangle using the calculated cut widths, forming an irregular hexagonal profile.",
+      "constraint": "remove_triangles(top_left, cut_width, cut_height) \u2227 remove_triangles(top_right, cut_width, cut_height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting irregular hexagon profile to create the final 3D tile.",
+      "constraint": "extrude(profile, 1.39258)"
+    }
+  ]
+}

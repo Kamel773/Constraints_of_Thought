@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single right triangular prism part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The triangle has a base of 0.75 units",
+    "helper": "top_face_dims",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.75,
+      0.75
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No planar +Z face; top-face convention is not applicable"
+  },
+  {
+    "id": 5,
+    "intent": "The prism is extruded to a thickness of 0.03 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.03,
+      0.75
+    ],
+    "measured": [
+      0.03000020000000031,
+      0.7500002000000003,
+      0.7500002000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The triangle is oriented in the ZX plane",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify the orientation of the triangle in the ZX plane."
+  },
+  {
+    "id": 7,
+    "intent": "The prism is translated to center it along the Y-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify translation or centering along the Y-axis."
+  }
+]

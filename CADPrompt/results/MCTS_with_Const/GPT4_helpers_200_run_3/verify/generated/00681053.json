@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create two rectangles, each 0.46077 units in length and 0.75 units in width",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.46077,
+      0.75
+    ],
+    "measured": [
+      0.4607702,
+      0.7500002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Each rectangle is 0.048077 units in height",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.048077,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 3,
+    "intent": "The rectangles connect to form an obtuse angle, simulating an open book",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring the angle between two connected blocks"
+  },
+  {
+    "id": 4,
+    "intent": "There is only one edge where the rectangles connect, simulating the spine of the book",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to check that the two rectangles share only one edge"
+  },
+  {
+    "id": 5,
+    "intent": "Result is a single solid part",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a skewed T-shaped solid by combining a tall vertical rectangular prism and a smaller horizontal rectangular prism offset near the top.",
+  "state_parameters": [
+    "vertical_length",
+    "vertical_width",
+    "vertical_height",
+    "horizontal_length",
+    "horizontal_width",
+    "horizontal_height",
+    "horizontal_offset_from_top"
+  ],
+  "hard_constraints": [
+    "vertical_length = 0.036",
+    "vertical_width = 0.0135",
+    "vertical_height = 0.9",
+    "horizontal_length = 0.24",
+    "horizontal_width = vertical_width",
+    "horizontal_height = vertical_length",
+    "horizontal_offset_from_top = 0.15",
+    "vertical rectangle is extruded along Z by vertical_height",
+    "vertical rectangle base is centered at the origin in XY",
+    "horizontal rectangle is positioned such that its width (0.0135) is aligned with the vertical prism thickness and its length (0.24) is perpendicular to the vertical prism",
+    "horizontal rectangle is attached to the front face of the vertical prism",
+    "bottom face of the horizontal prism is located at (vertical_height - horizontal_offset_from_top - horizontal_height) above the base of the vertical prism",
+    "horizontal rectangle is extruded along X by horizontal_height (0.036)",
+    "T-shape is skewed in that the horizontal rectangle does not bisect the vertical rectangle vertically, but is offset closer to the top by horizontal_offset_from_top"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

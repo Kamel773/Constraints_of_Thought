@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the side length of the equilateral triangle\nside_length = 0.929516\n\n# Define the diameter of the semicircular cutout\nsemicircle_diameter = (2/3) * side_length\n\n# Create a new CadQuery assembly\nassembly = cq.Assembly()\n\n# Create an equilateral triangle sketch\ntriangle = cq.Workplane('XY').polygon(3, side_length).extrude(0)\n\n# Cut out a semicircle from the bottom corner of the triangle\ntriangle = triangle.faces('<Z').fillet(semicircle_diameter/2).wires().delete()\n\n# Extrude the sketch to a height of 0.3 units to create a 3D object\nresult = triangle.extrude(0.3)\n\n# Export the result as an STL file\nresult.val().exportStl('Const.stl')"
+}

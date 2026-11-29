@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.058594and width 0.75, Fillet two corners on one of the longer edges with radius calculated as height - 0.1875, Extrude to height 0.216797",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.058594, 0.75).fillet((0.058594/2, 0), (0.058594/2,0.75)).fillet((0.058594/2, 0), (0.058594/2, 0.75)); result = result.extrude(0.216797); result.val().exportStl('CTP.stl')"
+}

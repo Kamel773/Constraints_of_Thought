@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped solid by extruding a rectangle then cutting a centered rectangular slot from the top.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "slot_length",
+    "slot_height",
+    "slot_depth"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "base_width = 0.5",
+    "base_height = 0.75",
+    "slot_length = 0.25",
+    "slot_height = 0.5",
+    "slot_depth = 0.25",
+    "base rectangle profile: width = base_width, length = base_length, centered at origin in XY plane",
+    "base solid: extrude base rectangle by base_height along +Z",
+    "slot rectangle profile: width = slot_length, height = slot_height",
+    "slot rectangle is positioned centered along X, with its bottom edge coincident with the top face of the base solid (Z = base_height)",
+    "slot rectangle is aligned such that its center is at (0, 0, base_height), and extends from Y = -slot_height/2 to Y = +slot_height/2",
+    "cutout: extrude slot rectangle downward (negative Z) by slot_depth, removing material from the base solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

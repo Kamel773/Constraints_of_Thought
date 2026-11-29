@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder with specified dimensions",
+      "constraint": "diameter == 1.5 \u2227 height == 0.1"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the radius of the main cylinder",
+      "constraint": "main_radius == diameter / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the offset for the smaller holes from the center",
+      "constraint": "offset == (main_radius / 2) - (0.1124 / 2) - 0.041187"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create four smaller cylindrical holes with specified dimensions",
+      "constraint": "hole_diameter == 0.1124 \u2227 hole_height == 0.1"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the holes symmetrically around the center in a square layout",
+      "constraint": "aligned(hole1, center) \u2227 aligned(hole2, center) \u2227 aligned(hole3, center) \u2227 aligned(hole4, center) \u2227 distance(hole1, center) == offset \u2227 distance(hole2, center) == offset \u2227 distance(hole3, center) == offset \u2227 distance(hole4, center) == offset"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the configuration by 45 degrees to align the square of holes diagonally",
+      "constraint": "rotation_angle == 45 \u2227 rotation_axis == [0, 0, 1]"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the part 90 degrees around the Y-axis",
+      "constraint": "rotation_angle == 90 \u2227 rotation_axis == [0, 1, 0]"
+    },
+    {
+      "step_id": 8,
+      "intent": "Adjust the position to center the part properly in 3D space",
+      "constraint": "center_x == 0 \u2227 center_y == 0 \u2227 center_z == 0"
+    }
+  ]
+}

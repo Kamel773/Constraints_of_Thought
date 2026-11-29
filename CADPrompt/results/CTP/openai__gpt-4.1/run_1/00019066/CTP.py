@@ -1,0 +1,1 @@
+import cadquery as cq; length_rect=0.345; width_rect=0.0024; thickness_rect=0.0024; rod_width=0.00375; rod_depth=0.0075; rod_height=0.75; result = cq.Workplane('XY').rect(length_rect, width_rect).extrude(thickness_rect).faces('>Z').workplane(origin=(length_rect/2, width_rect/2)).rect(rod_width, rod_depth).extrude(rod_height); result.val().exportStl('CTP.stl')

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the solid_count check, the original request can be interpreted as two connected rectangles forming a single solid part
+result = (cq.Workplane('XY').rect(0.0625, 0.75).extrude(0.0034) + cq.Workplane('XZ').rect(0.0625, 0.75).extrude(0.0034).translate((0, 0.75, 0))).combine(); result.val().exportStl("MCTS_with_Const.stl")

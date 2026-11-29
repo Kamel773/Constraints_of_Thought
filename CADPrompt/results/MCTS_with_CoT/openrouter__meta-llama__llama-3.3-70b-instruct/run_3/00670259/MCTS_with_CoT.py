@@ -1,0 +1,1 @@
+import cadquery as cq; pipe = cq.Workplane("XY").rect(0.06, 0.06).extrude(0.75); cutout = cq.Workplane("XY").rect(0.052, 0.052).extrude(0.75); result = pipe.cut(cutout); result.val().exportStl("MCTS_with_CoT.stl")

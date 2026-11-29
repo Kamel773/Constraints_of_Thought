@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder of radius 0.75 and height 0.6, shell top face inward by 0.075 units, translate to center at origin",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.75).extrude(0.6).faces('>Z').shell(-0.075); result.val().exportStl('CTP.stl')"
+}

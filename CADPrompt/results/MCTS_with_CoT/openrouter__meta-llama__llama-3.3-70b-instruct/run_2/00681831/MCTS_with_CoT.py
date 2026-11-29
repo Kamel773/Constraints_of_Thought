@@ -1,0 +1,1 @@
+import cadquery as cq; diameter = 0.955953; width = 0.295686; offset = 0.698688; base_length = 0.163062; height = diameter - offset; result = (cq.Workplane("XY").circle(diameter/2).extrude(width).faces("<Z").rect(base_length, height, centered=True).cutThruAll()).translate((0, width/2, -0.272116)); result.val().exportStl("MCTS_with_CoT.stl")

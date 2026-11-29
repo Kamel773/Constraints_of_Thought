@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch of an L shape on the XY plane with the main body length of 0.75 units and width of 0.015 units, and the top extension width of 0.15 units and height of 0.015 units Step 2: Extrude the L shape sketch to form the 3D object with a height of 0.3 units Step 3: Use the resulting solid as the final L-shaped bracket",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.75, 0.015).extrude(0.3) + cq.Workplane(\"XY\").rect(0.15, 0.015).translate((0, 0.75 - 0.15, 0)).extrude(0.015); result.val().exportStl(\"CoV.stl\")"
+}

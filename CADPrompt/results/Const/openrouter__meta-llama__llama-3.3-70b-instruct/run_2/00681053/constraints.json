@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangular plate for the book.",
+      "constraint": "length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second rectangular plate for the book.",
+      "constraint": "length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the second rectangle to form an obtuse angle with the first rectangle.",
+      "constraint": "aligned(rectangle1, rectangle2) \u2227 angle(rectangle1, rectangle2) > 90"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the sketch of the two connected rectangles to create the 3D shape of the book.",
+      "constraint": "extruded(sketch) \u2227 single_edge_connection(spine)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Apply transformations to correctly position and orient the rectangles for the open book shape.",
+      "constraint": "transformed(rectangles) \u2227 spine_alignment(single_edge)"
+    }
+  ]
+}

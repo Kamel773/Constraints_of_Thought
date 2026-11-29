@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer dimensions of the rectangular pipe to establish its external boundary.",
+      "constraint": "outer_width == 0.06 \u2227 outer_length == 0.06 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a solid box with the outer dimensions to serve as the base geometry for the pipe.",
+      "constraint": "box(width=outer_width, length=outer_length, height=height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Compute the inner dimensions by subtracting twice the padding from the outer width and length to ensure uniform wall thickness.",
+      "constraint": "inner_width == outer_width - 2 * 0.0045 \u2227 inner_length == outer_length - 2 * 0.0045"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position an inner box concentrically within the outer box to represent the hollow region of the pipe.",
+      "constraint": "center(inner_box, outer_box)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner box from the outer box to create the hollow pipe with specified wall thickness.",
+      "constraint": "pipe == difference(outer_box, inner_box)"
+    }
+  ]
+}

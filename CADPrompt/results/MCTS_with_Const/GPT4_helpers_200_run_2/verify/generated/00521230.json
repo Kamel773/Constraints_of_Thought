@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "intent": "create a long and thin cylinder with diameter 0.02262 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.02262,
+    "measured": [
+      0.02262,
+      0.02262,
+      0.02262,
+      0.02262,
+      0.02262,
+      0.02262,
+      0.02262,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476,
+      0.015476
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "create a long and thin cylinder with height 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.022620333081087487,
+      0.014552895791992461,
+      0.014552714232829651,
+      0.008892641885739428
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "create three circular holes within the cylinder, each with diameter 0.015476 units",
+    "helper": "holes_on_top",
+    "status": "UNVERIFIED",
+    "expected": 3,
+    "measured": null,
+    "suspicious": "",
+    "message": "No planar +Z face; top-face convention is not applicable"
+  },
+  {
+    "id": 4,
+    "intent": "the model must be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "the model must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "hole positions: specific placements at 0.004167 units, 0.123228 units, and 0.06399 units from the respective edges of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures distance from hole edge to cylinder edge; hole_offset_from_top_center only checks centering."
+  }
+]

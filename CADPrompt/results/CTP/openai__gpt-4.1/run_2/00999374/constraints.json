@@ -1,0 +1,28 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a shovel excavator shape by extruding a rhombus defined by four explicit 2D points and attaching a rotated, translated rectangular prism to the center of one extruded edge.",
+  "state_parameters": [
+    "rhombus_points",
+    "extrude_height",
+    "prism_length",
+    "prism_width",
+    "prism_height",
+    "prism_rotation_deg",
+    "prism_translation",
+    "attach_edge_index"
+  ],
+  "hard_constraints": [
+    "rhombus_points = [(-0.215997, -0.071707), (0.283196/2 - 0.086266, -0.571139/2 + 0.128415), (0.283196/2 + 0.154673, 0.571139/2 - 0.103869), (0.283196/3 - 0.094331, 0.571139 - 0.45031)]",
+    "extrude_height = 0.493701",
+    "prism_length = 0.1323",
+    "prism_width = 0.78659",
+    "prism_height = 0.203642",
+    "prism_rotation_deg = -41.7",
+    "prism_translation = (0.223543, -0.361526, 0.301748)",
+    "prism is rotated by prism_rotation_deg about the Z axis before translation",
+    "attach_edge_index = index of the main body's extruded edge closest to prism_translation (centered on that edge)",
+    "the prism is fused to the extruded main body at attach_edge_index"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylindrical ring with a height of 0.00656 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00656
+    },
+    {
+      "id": 2,
+      "intent": "Ring has an outer diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 3,
+      "intent": "Ring has a central hole with a diameter calculated by subtracting 0.203459 units twice from the outer diameter",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 1.5
+      },
+      "expected": 0
+    },
+    {
+      "id": 4,
+      "intent": "Ring has a central hole with a diameter calculated by subtracting 0.203459 units twice from the outer diameter",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 1.5
+      },
+      "expected": 0
+    },
+    {
+      "id": 5,
+      "intent": "Ring has a central hole with a diameter calculated by subtracting 0.203459 units twice from the outer diameter",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 1.5
+      },
+      "expected": 0
+    },
+    {
+      "id": 6,
+      "intent": "Ring has a central hole with a diameter of 1.5 - 2*0.203459 = 1.093082 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "Central hole is through the ring",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "Position the ring so the center aligns with the midpoint of its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures part origin or alignment with respect to the ring's height"
+    },
+    {
+      "id": 9,
+      "intent": "Part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2877626ab06d49f4aa53e28ec52f744889337737f4e517c36d2cad3707c765f5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylindrical ring with a height of 0.00656 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00656
+    },
+    {
+      "id": 2,
+      "intent": "Ring has an outer diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 3,
+      "intent": "Ring has a central hole with a diameter calculated by subtracting 0.203459 units twice from the outer diameter",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 1.5
+      },
+      "expected": 0
+    },
+    {
+      "id": 6,
+      "intent": "Ring has a central hole with a diameter of 1.5 - 2*0.203459 = 1.093082 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "Central hole is through the ring",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.093082
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "Position the ring so the center aligns with the midpoint of its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures part origin or alignment with respect to the ring's height"
+    },
+    {
+      "id": 9,
+      "intent": "Part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Ring has a central hole with a diameter calculated by subtracting 0.203459 units twice from the outer diameter",
+        "helper": "holes_on_top",
+        "args": {
+          "diameter": 1.5
+        },
+        "expected": 0
+      },
+      "reason": "duplicate of an earlier check"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Ring has a central hole with a diameter calculated by subtracting 0.203459 units twice from the outer diameter",
+        "helper": "holes_on_top",
+        "args": {
+          "diameter": 1.5
+        },
+        "expected": 0
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

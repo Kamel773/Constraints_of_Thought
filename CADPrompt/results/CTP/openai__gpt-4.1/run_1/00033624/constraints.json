@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length = 0.21429, width width = 0.75, and height height = 0.21429, with two through cylindrical holes of diameter hole_diameter = 0.05371 positioned along the length near each end, each hole centered at a distance hole_edge_padding = 0.048699 from the respective end faces along the length.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_edge_padding"
+  ],
+  "hard_constraints": [
+    "length = 0.21429",
+    "width = 0.75",
+    "height = 0.21429",
+    "hole_diameter = 0.05371",
+    "hole_radius = hole_diameter / 2",
+    "hole_edge_padding = 0.048699",
+    "rectangular solid is centered at the origin",
+    "first hole center at (-(length/2) + hole_edge_padding, 0, 0)",
+    "second hole center at ((length/2) - hole_edge_padding, 0, 0)",
+    "both holes axis parallel to Z and pass completely through the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

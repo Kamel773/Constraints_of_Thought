@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular prism (box) with length 1 unit, width 0.75 units, and height 0.75 units using the XY plane as the base. Step 2: On the top face of the box, sketch a circle with a diameter of 0.5 units centered on the rectangle. Step 3: Cut a cylinder (hole) with diameter 0.5 units and height 0.75 units through the box to create a hollow cylinder in the center.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(1, 0.75, 0.75).faces('>Z').workplane().center(0, 0).hole(0.5, 0.75); result.val().exportStl('CoV.stl')"
+}

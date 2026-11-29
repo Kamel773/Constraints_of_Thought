@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The circular hole in the center has a diameter of 0.318396 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.318396
+    },
+    {
+      "id": 4,
+      "intent": "The circular hole passes all the way through the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered in the part.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 6,
+      "intent": "The main rectangle is 0.636792 units in length and 0.56638 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the exact dimensions of the main rectangle as a sub-feature."
+    },
+    {
+      "id": 7,
+      "intent": "Two smaller rectangles with extended length and specific width are exactly attached at the centers of the longer sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify position and dimension of these appended rectangles as sub-features."
+    },
+    {
+      "id": 8,
+      "intent": "The part is extruded to a height of 0.099057 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.099057
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "d17e14f058ce20118961f3e6feec2c22984ba6f8cd8d4b68faa0e9f30d59d63e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The circular hole in the center has a diameter of 0.318396 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.318396
+    },
+    {
+      "id": 4,
+      "intent": "The circular hole passes all the way through the part.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered in the part.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 6,
+      "intent": "The main rectangle is 0.636792 units in length and 0.56638 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the exact dimensions of the main rectangle as a sub-feature."
+    },
+    {
+      "id": 7,
+      "intent": "Two smaller rectangles with extended length and specific width are exactly attached at the centers of the longer sides.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify position and dimension of these appended rectangles as sub-features."
+    },
+    {
+      "id": 8,
+      "intent": "The part is extruded to a height of 0.099057 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.099057
+    }
+  ],
+  "lint_rejections": []
+}

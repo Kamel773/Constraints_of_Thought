@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D sketch of an L-shape on the XY plane with a width of 0.333333 units, a height of 0.083333 units, and a length of 0.666667 units, where the vertical leg is 0.083333 wide and the horizontal leg is 0.083333 tall, both legs overlapping at the corner. Step 2: Extrude the L-shaped sketch by 0.083333 units along the Z axis to give the bracket its thickness. Step 3: Export the resulting solid as an STL file named CoV.stl.",
+  "answer": "import cadquery as cq; width=0.333333; height=0.083333; length=0.666667; thickness=0.083333; l_leg=height; h_leg=height; result = (cq.Workplane('XY').polyline([(0,0),(0,length),(l_leg,length),(l_leg,h_leg),(width,h_leg),(width,0),(0,0)]).close().extrude(thickness)); result.val().exportStl('CoV.stl')"
+}

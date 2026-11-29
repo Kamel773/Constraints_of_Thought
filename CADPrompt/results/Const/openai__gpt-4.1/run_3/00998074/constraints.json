@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the main thermometer bulb as a circle to represent the base.",
+      "constraint": "sketch_circle(diameter == 0.358436, center == origin)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a long rectangle to represent the thermometer stem, with its bottom edge overlapping the circle by 0.02193 units and extending upward.",
+      "constraint": "sketch_rectangle(width == 0.592709, height == (0.592709 * 7), length == 0.192347, bottom_edge_overlap_with(circle, overlap == 0.02193), align_bottom(rectangle, tangent_to(circle)), rectangle_vertical_upwards)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the rectangle so its width direction is horizontal, and so it is tangent to the circle, placing its bottom edge so that it overlaps the circle by 0.02193 units.",
+      "constraint": "align(rectangle.width_axis, horizontal) \u2227 align(rectangle.bottom_edge, circle.tangent_at_top) \u2227 overlap(rectangle.bottom_edge, circle, amount == 0.02193)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the rectangle so its center aligns horizontally with the circle center (symmetry).",
+      "constraint": "center_x(rectangle) == center_x(circle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a small circular hole near the top edge of the rectangle, 0.048552 units from the top edge and horizontally centered.",
+      "constraint": "sketch_circle(diameter == 0.052367, center_x == center_x(rectangle), center_y == rectangle.top_edge - 0.048552)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Form a closed 2D profile by combining the circle, rectangle (with overlapping), and hole (as a cut-out).",
+      "constraint": "closed_profile == (circle \u222a rectangle) \\ hole"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the closed 2D profile to a depth of 0.029536 units to create the 3D thermometer-like object.",
+      "constraint": "extrude(profile == closed_profile, depth == 0.029536, direction == normal_to_sketch_plane)"
+    }
+  ]
+}

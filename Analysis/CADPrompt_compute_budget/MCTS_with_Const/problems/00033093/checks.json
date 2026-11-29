@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular plate with dimensions 1.16102 x 0.0729 x 1.5 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Cut out two symmetric holes with a diameter of 0.072899 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 2
+    },
+    {
+      "id": 3,
+      "intent": "Each hole is through the plate (through holes)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The model is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The model is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7e61b46506664cc585629ad304dc7b5652f79f6873a819e24f10ebb2bcba4ca",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular plate with dimensions 1.16102 x 0.0729 x 1.5 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Cut out two symmetric holes with a diameter of 0.072899 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 2
+    },
+    {
+      "id": 3,
+      "intent": "Each hole is through the plate (through holes)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The model is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The model is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

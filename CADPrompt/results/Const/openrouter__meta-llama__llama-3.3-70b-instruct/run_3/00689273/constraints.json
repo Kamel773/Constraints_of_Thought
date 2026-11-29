@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a short, wide cylinder for the whistle base.",
+      "constraint": "width == 0.325804 \u2227 diameter == 0.651607 \u2227 height == 0.325804"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the rectangular block.",
+      "constraint": "block_width == 0.201998 \u2227 block_height == 0.065161 \u2227 block_length == 0.839006"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangular block on the cylinder's curved surface.",
+      "constraint": "aligned(block, cylinder) \u2227 block_center_x == cylinder_radius \u2227 block_center_y == cylinder_height + 0.05 \u2227 block_center_z == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the rectangular block outwards from the cylinder.",
+      "constraint": "extruded(block, cylinder_surface) \u2227 extrusion_direction == [0, 0, 1]"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the cylinder and the extruded block to form the whistle object.",
+      "constraint": "whistle_object == union(cylinder, extruded_block)"
+    }
+  ]
+}

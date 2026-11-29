@@ -1,0 +1,1 @@
+import cadquery as cq; cyl_height = 1.5; cyl_diam = 0.6; cut_len = 0.235; cut_width = cyl_diam; cut_height = 0.292; cyl = cq.Workplane('XY').circle(cyl_diam/2).extrude(cyl_height); cut = cq.Workplane('XY').box(cut_len, cut_width, cut_height).translate((0, 0, cyl_height - cut_height/2)); result = cyl.cut(cut); result.val().exportStl('CoV.stl')

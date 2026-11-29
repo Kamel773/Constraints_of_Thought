@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid resembling a box end wrench by sketching a rectangle of length rect_length and width rect_width, replacing each end with a circle (diameters: circle1_diameter and circle2_diameter), extruding the profile, and cutting circular holes (diameter: hole_diameter) in each circular end.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "circle1_diameter",
+    "circle2_diameter",
+    "extrude_depth",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.848067",
+    "rect_width = 0.197368",
+    "circle1_diameter = 0.157782",
+    "circle2_diameter = 0.196626",
+    "circle1_radius = circle1_diameter / 2",
+    "circle2_radius = circle2_diameter / 2",
+    "circle1 is tangent to one end of rectangle and centered on rectangle's centerline",
+    "circle2 is tangent to opposite end of rectangle and centered on rectangle's centerline",
+    "circle1_diameter > rect_width",
+    "circle2_diameter > rect_width",
+    "profile is a closed 2D shape formed by the rectangle and the two end circles",
+    "extrude_depth = rect_width",
+    "extrude the profile perpendicular to its plane by extrude_depth to form a solid",
+    "hole_diameter = 0.094737",
+    "hole1 is centered in circle1 and passes fully through solid",
+    "hole2 is centered in circle2 and passes fully through solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

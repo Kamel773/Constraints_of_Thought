@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rhombus with a length of 0.375 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.375,
+        0.11438
+      ],
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Create a rhombus with a width of 0.11438 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.375,
+        0.11438
+      ],
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the rhombus to a height of 0.75 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The result should be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The part should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "1a0f8d73e8750846c4fbd30810cd1c834f92b6c1c4c22a1d32fda84d37858a5e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rhombus with a length of 0.375 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.375,
+        0.11438
+      ],
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the rhombus to a height of 0.75 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The result should be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The part should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 2,
+        "intent": "Create a rhombus with a width of 0.11438 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.375,
+          0.11438
+        ],
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

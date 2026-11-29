@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular block as the base of the model.",
+      "constraint": "length == 0.5 \u2227 width == 0.5 \u2227 height == 0.633333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a cylinder on top of the block, centered on the upper face.",
+      "constraint": "cylinder.height == 0.116667 \u2227 cylinder.diameter == 0.316667 \u2227 centered(cylinder, top_face(block))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cavity by subtracting a rectangular prism from the bottom of the block, centered on the bottom face.",
+      "constraint": "cavity.length == 0.411666 \u2227 cavity.width == 0.411666 \u2227 cavity.depth == 0.533333 \u2227 centered(cavity, bottom_face(block))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Recess the bottom of the cavity so it is 0.05 units above the block's bottom face.",
+      "constraint": "distance(bottom_face(cavity), bottom_face(block)) == 0.05"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the whole model so that the base of the rectangle sits on the ground (z=0).",
+      "constraint": "align(bottom_face(block), ground_plane)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: main_d=1.5, main_h=0.1, hole_d=0.1124, padding=0.041187; Compute offset=(main_d/2)-(hole_d/2)-padding; Create a cylinder of diameter main_d and height main_h, centered at origin along Z; For each of four hole positions (offset,offset), (-offset,offset), (-offset,-offset), (offset,-offset) in XY, create a hole of diameter hole_d through all of main_h; Rotate the entire object 45 degrees about the Z axis; Rotate the resulting object 90 degrees about the Y axis; Ensure the solid is centered at the origin; Export as STL.",
+  "final_answer": "import cadquery as cq;main_d=1.5;main_h=0.1;hole_d=0.1124;padding=0.041187;offset=(main_d/2)-(hole_d/2)-padding;result=cq.Workplane('XY').circle(main_d/2).extrude(main_h).faces('>Z').workplane().rarray(offset*2,offset*2,2,2).hole(hole_d);result=result.rotate((0,0,0),(0,0,1),45);result=result.rotate((0,0,0),(0,1,0),90);result=result.translate((0,0,-main_h/2));result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base of the profile must have a total length of 0.676776 units in the x direction.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.676776,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper specifically checks the length of a non-rectangular profile's base edge."
+  },
+  {
+    "id": 4,
+    "intent": "The profile must be extruded by 0.75 units along the y-axis to form the 3D object.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.75,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the extrusion length or the bounding box in the extrusion direction unless overall_dims is justified, but overall part size is not fully specified."
+  },
+  {
+    "id": 5,
+    "intent": "The object must be translated by -0.349931 units along the x-axis.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": -0.349931,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks translation/position relative to the origin."
+  }
+]

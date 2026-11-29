@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 1.5, width 0.40625, height 0.023438, with three holes (diameter 0.046875) in a triangular arrangement positioned using side, width, left, and right paddings, and translate so the base is at Z=0.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "side_padding",
+    "width_padding",
+    "left_padding",
+    "right_padding"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.40625",
+    "height = 0.023438",
+    "hole_diameter = 0.046875",
+    "hole_radius = hole_diameter / 2",
+    "side_padding = 0.048699",
+    "width_padding = 0.039062",
+    "left_padding = 0.242188",
+    "right_padding = 0.242228",
+    "rectangular solid base profile is a rectangle of dimensions length x width centered at (0, 0)",
+    "solid is extruded upward by height",
+    "first hole center: (-(length/2) + side_padding, 0, 0)",
+    "second hole center: ((length/2) - right_padding, (width/2) - width_padding, 0)",
+    "third hole center: ((length/2) - right_padding, -(width/2) + width_padding, 0)",
+    "all holes pass through the full height of the solid",
+    "solid is translated in Z by height/2 so base is at Z=0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

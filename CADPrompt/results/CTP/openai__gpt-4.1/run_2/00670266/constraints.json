@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid tag with filleted top edges and a centered circular cutout near the top edge.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "fillet_radius",
+    "hole_diameter",
+    "hole_offset_left",
+    "hole_center_y"
+  ],
+  "hard_constraints": [
+    "length = 1.08869",
+    "width = 0.870954",
+    "height = 0.108869",
+    "fillet_radius = 0.217746",
+    "hole_diameter = 0.195965",
+    "hole_offset_left = 0.228625",
+    "rectangle profile is oriented such that length is along X axis and width is along Y axis",
+    "rectangle is centered at (length/2, width/2) in the XY plane",
+    "fillet of radius fillet_radius is applied only to the two top corners (at (0, width) and (length, width))",
+    "solid is extruded in the positive Z direction to height",
+    "hole_center_x = hole_offset_left + hole_diameter/2",
+    "hole_center_y = width - fillet_radius",
+    "circular cutout of diameter hole_diameter is centered at (hole_center_x, hole_center_y) and passes completely through the solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

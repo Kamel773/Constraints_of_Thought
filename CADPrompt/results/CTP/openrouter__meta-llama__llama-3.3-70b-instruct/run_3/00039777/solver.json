@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define points (x1, y1), (x2, y2), (x3, y3), (x4, y4), (x5, y5), (x6, y6), (x7, y7), Create polygon by connecting points in order, Extrude polygon to specified height, Translate and rotate extruded object for proper orientation",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().polyline([(0, 0), (0.725228, 0), (0.932436, 0.725228/4 + 0.0155), (1.05676, 0.725228/2), (0.932436, 0.725228 - (0.725228/4 + 0.0155)), (0.725228, 0.725228), (0, 0.725228)]).close().extrude(0.103604); result.val().exportStl('CTP.stl')"
+}

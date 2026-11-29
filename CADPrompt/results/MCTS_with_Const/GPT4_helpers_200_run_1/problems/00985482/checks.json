@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The right margin of the trapezoid is 0.16366 units and the left margin is 0.117823 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure asymmetrical margins from the base to the sides of a trapezoid."
+    },
+    {
+      "id": 7,
+      "intent": "The internal trapezoidal hole must be offset 0.047166 units from the edges of the outer trapezoid.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to measure the uniform offset between two nested trapezoidal perimeters."
+    },
+    {
+      "id": 8,
+      "intent": "The hole must fully cut through the solid to create a recess.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for non-circular, through trapezoidal holes or cutouts."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The trapezoid must have a length of 0.75 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          0.75,
+          null,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [0.75, None, None]"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "The trapezoid must have a width of 0.340821 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          0.340821,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, 0.340821, None]"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "The trapezoid must have an extrusion height of 0.031444 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.031444
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.031444]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "142b38e49eff739eeead09342a9a10126dcd1d8c140bcc24f598df0cddc607e2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The right margin of the trapezoid is 0.16366 units and the left margin is 0.117823 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly measure asymmetrical margins from the base to the sides of a trapezoid."
+    },
+    {
+      "id": 7,
+      "intent": "The internal trapezoidal hole must be offset 0.047166 units from the edges of the outer trapezoid.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to measure the uniform offset between two nested trapezoidal perimeters."
+    },
+    {
+      "id": 8,
+      "intent": "The hole must fully cut through the solid to create a recess.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for non-circular, through trapezoidal holes or cutouts."
+    }
+  ],
+  "lint_rejections": []
+}

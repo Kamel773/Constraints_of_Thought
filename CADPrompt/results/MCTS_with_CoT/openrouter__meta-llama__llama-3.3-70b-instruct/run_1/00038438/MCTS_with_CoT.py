@@ -1,0 +1,1 @@
+import cadquery as cq; import math; rhombus = cq.Workplane("XY").moveTo(0.375/2, 0.11438/2).lineTo(0.375/2, -0.11438/2).lineTo(-0.375/2, -0.11438/2).lineTo(-0.375/2, 0.11438/2).close(); result = rhombus.extrude(0.75); filleted_result = result.fillet(0.01); filleted_result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch an irregular pentagon using the given 5 points",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks that the pentagon uses the exact coordinates or verifies point placement."
+    },
+    {
+      "id": 4,
+      "intent": "The bottom edge of the pentagon is the shortest edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures or compares edge lengths of a polygonal face."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Extrude the pentagon by a length of 0.75",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.75
+        ],
+        "reason": "Only Z (extrusion) is explicitly stated; XY dimensions are defined by the irregular pentagon, not by overall_dims."
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.75]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "408ac3d251a4eeafc2a0105ad9c9b3474c577387fb92a1928b02b697d1aeec70",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch an irregular pentagon using the given 5 points",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks that the pentagon uses the exact coordinates or verifies point placement."
+    },
+    {
+      "id": 4,
+      "intent": "The bottom edge of the pentagon is the shortest edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures or compares edge lengths of a polygonal face."
+    }
+  ],
+  "lint_rejections": []
+}

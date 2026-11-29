@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a prismatic solid resembling a puzzle piece by combining a central rectangle and two symmetrically placed side rectangles, extruding the combined profile, and cutting a centered circular hole.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "side_length",
+    "side_width",
+    "side_offset",
+    "extrude_height",
+    "hole_diameter",
+    "hole_radius"
+  ],
+  "hard_constraints": [
+    "main_length = 0.636792",
+    "main_width = 0.56638",
+    "side_length = main_length + 2*0.113207",
+    "side_width = 0.141509",
+    "side_offset = (main_width - side_width)/2",
+    "extrude_height = 0.099057",
+    "hole_diameter = 0.318396",
+    "hole_radius = hole_diameter/2",
+    "main rectangle centered at (0, 0) in XY plane",
+    "each side rectangle centered at (0, +side_offset) and (0, -side_offset) in XY plane",
+    "side rectangles are connected to the longer edges of the main rectangle",
+    "profile is the union of the main rectangle and both side rectangles",
+    "profile is extruded along Z from z=0 to z=extrude_height",
+    "a cylindrical hole of radius=hole_radius is cut through the center (0,0) of the solid, along the Z axis, through the entire thickness"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

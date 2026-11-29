@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a three-step pedestal by extruding a closed side-profile consisting of three connected rectangles with decreasing lengths, then translate the resulting solid to a specified position.",
+  "state_parameters": [
+    "base_length",
+    "step_reduction",
+    "step_count",
+    "rect_width",
+    "extrude_depth",
+    "final_translate_x",
+    "final_translate_y",
+    "final_translate_z"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "step_reduction = 0.25",
+    "step_count = 3",
+    "rect_width = 0.5",
+    "extrude_depth = 0.25",
+    "Each rectangle is stacked on top of the previous, aligned on one side (forming three steps)",
+    "Rectangle_1 (bottom): length = base_length, width = rect_width",
+    "Rectangle_2 (middle): length = base_length - step_reduction, width = rect_width, positioned directly above Rectangle_1, aligned on one side",
+    "Rectangle_3 (top): length = base_length - 2 * step_reduction, width = rect_width, positioned directly above Rectangle_2, aligned on one side",
+    "Three rectangles are connected to form a single closed profile",
+    "Closed profile is extruded by extrude_depth along the normal direction",
+    "The resulting solid is translated by (final_translate_x, final_translate_y, final_translate_z)",
+    "final_translate_x = 0.375",
+    "final_translate_y = -0.25",
+    "final_translate_z = -0.020659"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

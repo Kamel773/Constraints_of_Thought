@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the square to a length of 0.5 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.5,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a square with each side measuring 0.25 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.25,
+      0.25
+    ],
+    "measured": [
+      0.2500002,
+      0.2500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  }
+]

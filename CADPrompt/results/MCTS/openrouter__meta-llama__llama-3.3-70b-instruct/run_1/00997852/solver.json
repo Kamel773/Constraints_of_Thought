@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create the base rectangle\nbase_rect = cq.Workplane(\"XY\").rect(1.5, 0.153061).extrude(0.918367)\n\n# Step 2: Sketch the smaller rectangle centered on top of the base\nsmaller_rect = cq.Workplane(\"XY\").rect(1.43878, 0.841837).extrude(0.229592)\n\n# To center the smaller rectangle, we need to calculate its position\nsmaller_rect = smaller_rect.translate((0, 0, 0.918367))\n\n# Step 3 & 4: Union the base and the extruded smaller rectangle to form a single object\nresult = base_rect.union(smaller_rect)\n\n# Save the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

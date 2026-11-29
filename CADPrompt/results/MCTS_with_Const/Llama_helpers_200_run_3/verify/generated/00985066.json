@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Upright columns have a width of 0.35 meters",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.35,
+      0.05
+    ],
+    "measured": [
+      0.05000020000000001,
+      0.3500002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Horizontal section has a length of 1.175 meters and a width of 0.35 meters",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.175,
+      0.35
+    ],
+    "measured": [
+      0.05000020000000001,
+      0.3500002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Columns have a height of 0.725 meters",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.725,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Horizontal section has a height of 0.025 meters",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.025,
+    "measured": 0.7,
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single rectangular solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of 1.125 units and width of 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.125,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is extruded to a height of 0.039474 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.039474
+    },
+    {
+      "id": 5,
+      "intent": "There are two holes of diameter 0.059211 units on the left side",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.059211
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole has a diameter of 0.059211 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.059211
+    },
+    {
+      "id": 7,
+      "intent": "Each hole is inset from the left edge by 0.108553 units in length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from a side edge specifically; only offset from top center is available."
+    },
+    {
+      "id": 8,
+      "intent": "Each hole is inset from the top/bottom edge by 0.098684 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from the top or bottom edge specifically; only offset from top center is available."
+    },
+    {
+      "id": 9,
+      "intent": "Each hole is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.059211
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "fd85e3535359797324616071cf5fcbf98647150f3e53ae65e7dc16f6248fb558",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single rectangular solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of 1.125 units and width of 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.125,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is extruded to a height of 0.039474 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.039474
+    },
+    {
+      "id": 5,
+      "intent": "There are two holes of diameter 0.059211 units on the left side",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.059211
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Each hole has a diameter of 0.059211 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.059211
+    },
+    {
+      "id": 7,
+      "intent": "Each hole is inset from the left edge by 0.108553 units in length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from a side edge specifically; only offset from top center is available."
+    },
+    {
+      "id": 8,
+      "intent": "Each hole is inset from the top/bottom edge by 0.098684 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from the top or bottom edge specifically; only offset from top center is available."
+    },
+    {
+      "id": 9,
+      "intent": "Each hole is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.059211
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

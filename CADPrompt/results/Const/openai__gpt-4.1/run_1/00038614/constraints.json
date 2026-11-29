@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer square profile for the frame to set its external dimensions.",
+      "constraint": "outer_length == 1.5 \u2227 outer_width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner square dimensions by subtracting twice the padding from the outer size to define the opening.",
+      "constraint": "inner_length == outer_length - 2 * inside_padding \u2227 inner_width == outer_width - 2 * inside_padding \u2227 inside_padding == 0.17649"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D square for the outer profile and a concentric inner square for the cutout.",
+      "constraint": "concentric(inner_square, outer_square) \u2227 center(inner_square) == center(outer_square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner square from the outer square to form a square frame profile.",
+      "constraint": "frame_profile == difference(outer_square, inner_square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the frame profile to the specified height to create the 3D frame.",
+      "constraint": "extrusion_height == 0.00265"
+    }
+  ]
+}

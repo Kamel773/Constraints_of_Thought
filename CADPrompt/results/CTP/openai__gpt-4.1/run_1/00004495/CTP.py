@@ -1,0 +1,1 @@
+import cadquery as cq; outer_diameter=0.85714; inner_diameter=0.535714; height=0.75; outer_radius=outer_diameter/2; inner_radius=inner_diameter/2; result=cq.Workplane('XY').circle(outer_radius).extrude(height).faces('>Z').workplane().center(0,0).circle(inner_radius).cutThruAll(); result.val().exportStl('CTP.stl')

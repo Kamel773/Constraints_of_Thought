@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base level rectangle dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.5
+    ],
+    "measured": [
+      0.5000002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Second step rectangle dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the second step rectangle dimensions directly, as it's part of a more complex shape"
+  },
+  {
+    "id": 5,
+    "intent": "Third step rectangle dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for measuring the third step rectangle dimensions directly, as it's part of a more complex shape"
+  },
+  {
+    "id": 6,
+    "intent": "Extrusion height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.25,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Step height between levels",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.25,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 8,
+    "intent": "Final position translation",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the final position translation directly"
+  }
+]

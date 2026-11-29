@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: rect_width=0.75, rect_height=0.5, rect_depth=0.25, cutout_size=0.25; Create a rectangle centered at origin in XY with width=rect_width and height=rect_height; Create a square for cutout with side=cutout_size, center it horizontally at x=0, position its top edge at y=+rect_height/2 so its center is at y=+rect_height/2 - cutout_size/2; Subtract the square from the rectangle; Extrude the resulting 2D profile along Z by rect_depth.",
+  "final_answer": "import cadquery as cq; rect_width=0.75; rect_height=0.5; rect_depth=0.25; cutout_size=0.25; result = cq.Workplane('XY').rect(rect_width, rect_height).cut(cq.Workplane('XY').rect(cutout_size, cutout_size).translate((0, rect_height/2-cutout_size/2))).extrude(rect_depth); result.val().exportStl('CTP.stl')"
+}

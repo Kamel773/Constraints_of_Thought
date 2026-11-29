@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square block as the base.",
+      "constraint": "length == 0.990099 \u2227 width == 0.415842 \u2227 height == 0.990099"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the reference point at the center of the top face of the square block for subsequent features.",
+      "constraint": "center(circle) == center(top_face(square_block))"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a circle on the top face to define the hole.",
+      "constraint": "circle.diameter == 0.471867 \u2227 circle.center == center(top_face(square_block))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the circle downward to create a through-hole.",
+      "constraint": "extrude(circle, direction == -Z, depth == height(square_block))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch an annulus on the same top face to define the hollow pipe, with inner diameter matching the hole.",
+      "constraint": "annulus.inner_diameter == 0.471867 \u2227 annulus.outer_diameter == 0.517113 \u2227 annulus.center == center(top_face(square_block))"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the annulus upwards to form the hollow pipe.",
+      "constraint": "extrude(annulus, direction == +Z, height == 0.334158)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire assembly to center and slightly raise it as specified.",
+      "constraint": "translate(assembly, vector == (0, -0.207921, 0.025308))"
+    }
+  ]
+}

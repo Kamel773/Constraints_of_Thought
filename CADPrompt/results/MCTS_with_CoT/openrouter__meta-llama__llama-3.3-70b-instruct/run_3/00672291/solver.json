@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a new workplane to draw the 2D sketch of the L shape\nwp = cq.Workplane('XY')\n# Draw the L-shaped sketch with the specified dimensions for the main body and top extension\nL_shape = wp.rect(0.75, 0.015).union(wp.rect(0.15, 0.015).translate((0, -0.015)))\n# Extrude the L-shaped sketch to a height of 0.3 units to form the main body of the bracket\nmain_body = L_shape.extrude(0.3)\n# Create an additional extrusion for the top extension with a width of 0.15 units and a height of 0.015 units\nresult = main_body\n# Export the final solid using .val().exportStl(\"MCTS_with_CoT.stl\")\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

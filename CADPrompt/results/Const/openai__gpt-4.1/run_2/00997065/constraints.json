@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main square profile as the base of the object.",
+      "constraint": "square.length == 1.1056 \u2227 square.width == 1.22951 \u2227 center(square) == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a small rectangle for the left side, centered vertically along the square's centerline.",
+      "constraint": "rect_left.length == 1.76342 \u2227 rect_left.width == 0.368852 \u2227 center_y(rect_left) == 0 \u2227 left(rect_left) == left(square)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the height of the left rectangle to twice its width, as specified.",
+      "constraint": "rect_left.height == 2 * rect_left.width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small rectangle for the right side, mirroring the left rectangle along the vertical centerline.",
+      "constraint": "rect_right.length == 1.76342 \u2227 rect_right.width == 0.368852 \u2227 center_y(rect_right) == 0 \u2227 right(rect_right) == right(square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Set the height of the right rectangle to twice its width.",
+      "constraint": "rect_right.height == 2 * rect_right.width"
+    },
+    {
+      "step_id": 6,
+      "intent": "Ensure both rectangles are horizontally aligned with the center of the main square.",
+      "constraint": "center_y(rect_left) == center_y(square) \u2227 center_y(rect_right) == center_y(square)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Unite the main square and both rectangles into a single closed 2D profile suitable for extrusion.",
+      "constraint": "profile == union(square, rect_left, rect_right) \u2227 closed(profile)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the closed profile to create a 3D solid with the specified depth.",
+      "constraint": "extrude(profile, depth=0.122951)"
+    }
+  ]
+}

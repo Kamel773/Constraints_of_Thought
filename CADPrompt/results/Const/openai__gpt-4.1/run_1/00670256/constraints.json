@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer rectangle for the pipe's cross-section to establish the external dimensions.",
+      "constraint": "outer_length == 0.1875 \u2227 outer_width == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the pipe's extrusion height to set the pipe's longitudinal size.",
+      "constraint": "extrude_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the inner rectangle dimensions by applying the internal padding to all sides.",
+      "constraint": "inner_length == outer_length - 2 * 0.014063 \u2227 inner_width == outer_width - 2 * 0.014063"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a solid by extruding the outer rectangle to the specified height.",
+      "constraint": "extrude(rectangle(outer_length, outer_width), height == extrude_height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a void by extruding the inner rectangle to the same height for hollowing.",
+      "constraint": "extrude(rectangle(inner_length, inner_width), height == extrude_height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the inner (void) extrusion from the outer solid to form the pipe with uniform wall thickness.",
+      "constraint": "pipe == difference(outer_extrusion, inner_extrusion)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the resulting pipe 90 degrees around the x-axis so that its length/width faces the z/y axes as intended.",
+      "constraint": "rotate(pipe, axis == x, angle == 90\u00b0)"
+    }
+  ]
+}

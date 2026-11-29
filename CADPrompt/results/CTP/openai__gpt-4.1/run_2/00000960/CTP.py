@@ -1,0 +1,1 @@
+import cadquery as cq;base_length=0.75;base_width=0.75;base_height=0.00195;tab_length=0.281257;tab_width=0.0625;tab_height=base_height;result=cq.Workplane('XY').box(base_length,base_width,base_height).union(cq.Workplane('XY').transformed(offset=(base_length,base_width/2,0)).box(tab_length,tab_width,tab_height));result.val().exportStl('CTP.stl')

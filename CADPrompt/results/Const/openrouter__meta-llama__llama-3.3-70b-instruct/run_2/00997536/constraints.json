@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a circle for the cylindrical object's base",
+      "constraint": "circle_diameter == 0.988192"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circular sketch to form the cylindrical object",
+      "constraint": "cylinder_height == 0.75 \u2227 aligned(cylinder, circle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of a regular octagon for the hole",
+      "constraint": "octagon_diameter == 0.79436 \u2227 num_sides == 8"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center and align the octagonal sketch within the cylindrical object",
+      "constraint": "aligned(octagon, cylinder) \u2227 centered(octagon, cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude the octagonal sketch to create the hole within the cylindrical object",
+      "constraint": "hole_height == cylinder_height \u2227 boolean_op == subtract"
+    }
+  ]
+}

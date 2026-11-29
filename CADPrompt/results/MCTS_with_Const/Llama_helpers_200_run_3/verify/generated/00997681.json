@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D rectangular object",
+    "helper": "solid_count",
+    "status": "ERROR",
+    "expected": 1,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997681\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; length = 0.058594; width = 0.75; height = 0.216797; fillet_radius = 0.029297; result = (cq.Workplane('XY').rect(length, width).extrude(height).fillet(fillet_radius)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1244, in fillet\n    s = solid.fillet(radius, edgeList)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 3987, in fillet\n    return self.__class__(fillet_builder.Shape())\n                          ~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.StdFail.StdFail_NotDone: BRep_API: command not done\n"
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "ERROR",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997681\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; length = 0.058594; width = 0.75; height = 0.216797; fillet_radius = 0.029297; result = (cq.Workplane('XY').rect(length, width).extrude(height).fillet(fillet_radius)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1244, in fillet\n    s = solid.fillet(radius, edgeList)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 3987, in fillet\n    return self.__class__(fillet_builder.Shape())\n                          ~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.StdFail.StdFail_NotDone: BRep_API: command not done\n"
+  },
+  {
+    "id": 3,
+    "intent": "Define the overall dimensions of the object",
+    "helper": "overall_dims",
+    "status": "ERROR",
+    "expected": [
+      0.75,
+      0.058594,
+      0.216797
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997681\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; length = 0.058594; width = 0.75; height = 0.216797; fillet_radius = 0.029297; result = (cq.Workplane('XY').rect(length, width).extrude(height).fillet(fillet_radius)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1244, in fillet\n    s = solid.fillet(radius, edgeList)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 3987, in fillet\n    return self.__class__(fillet_builder.Shape())\n                          ~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.StdFail.StdFail_NotDone: BRep_API: command not done\n"
+  },
+  {
+    "id": 4,
+    "intent": "Specify the fillet radius for two corners",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997681\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; length = 0.058594; width = 0.75; height = 0.216797; fillet_radius = 0.029297; result = (cq.Workplane('XY').rect(length, width).extrude(height).fillet(fillet_radius)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1244, in fillet\n    s = solid.fillet(radius, edgeList)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 3987, in fillet\n    return self.__class__(fillet_builder.Shape())\n                          ~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.StdFail.StdFail_NotDone: BRep_API: command not done\n"
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the modified 2D shape to create the 3D object",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997681\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; length = 0.058594; width = 0.75; height = 0.216797; fillet_radius = 0.029297; result = (cq.Workplane('XY').rect(length, width).extrude(height).fillet(fillet_radius)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1244, in fillet\n    s = solid.fillet(radius, edgeList)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 3987, in fillet\n    return self.__class__(fillet_builder.Shape())\n                          ~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.StdFail.StdFail_NotDone: BRep_API: command not done\n"
+  }
+]

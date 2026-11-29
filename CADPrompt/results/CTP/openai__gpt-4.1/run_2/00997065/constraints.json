@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a closed 2D sketch consisting of a rectangle (square profile) of length square_length and width square_width, with two identical rectangles (tab_rectangles) centered on the midpoints of the left and right edges, each with length tab_length, width tab_width, and height tab_height = 2 * tab_width, extruded to thickness extrusion_depth.",
+  "state_parameters": [
+    "square_length",
+    "square_width",
+    "tab_length",
+    "tab_width",
+    "tab_height",
+    "extrusion_depth"
+  ],
+  "hard_constraints": [
+    "square_length = 1.1056",
+    "square_width = 1.22951",
+    "tab_length = 1.76342",
+    "tab_width = 0.368852",
+    "tab_height = 2 * tab_width",
+    "Each tab_rectangle is centered along the horizontal (Y) centerline of the square",
+    "One tab_rectangle is attached to the left edge (X = -square_length/2), the other to the right edge (X = +square_length/2)",
+    "The 2D sketch is closed and suitable for extrusion",
+    "extrusion_depth = 0.122951"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

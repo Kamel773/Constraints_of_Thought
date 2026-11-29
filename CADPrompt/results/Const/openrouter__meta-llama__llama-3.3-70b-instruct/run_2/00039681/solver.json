@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndiameter1 = 0.332143\nheight1 = 0.242143\ndiameter2 = 0.728571\nheight2 = 0.321568\ntotalHeight = height1 + height2\n\n# Sketch the cross-section for the first half of the pipe with the smaller hole diameter\ncrossSection1 = cq.Workplane(\"XY\").circle(diameter1/2).extrude(height1)\n\n# Sketch the cross-section for the second half of the pipe with the larger hole diameter\ncrossSection2 = cq.Workplane(\"XY\").circle(diameter2/2).extrude(height2)\n\n# Combine the two extruded parts to form the complete pipe\npipe = crossSection1.union(crossSection2.translate((0,0,height1)))\n\n# Export the solid object as an STL file\npipe.val().exportStl(\"Const.stl\")"
+}

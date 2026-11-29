@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The pentagon-like shape must have a height (extrude distance) of 0.103604 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.725228,
+        0.725228,
+        0.103604
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The pentagon-like shape must have a length of 0.725228 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.725228,
+        0.725228,
+        0.103604
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each top edge should be broken into two edges at an obtuse angle very close to 180 degrees",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify edge subdivision or angles between specific edges."
+    },
+    {
+      "id": 6,
+      "intent": "The 2D profile must use the specified 7 vertex coordinates",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the coordinates of all profile vertices."
+    },
+    {
+      "id": 7,
+      "intent": "The object should be extruded, translated, and rotated for proper orientation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to confirm translation or rotation/orientation steps."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f64f94f5a7ae09e6d97aebb726758e74f4d8d9081308062cf57f9a9eba8c29fe",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The pentagon-like shape must have a height (extrude distance) of 0.103604 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.725228,
+        0.725228,
+        0.103604
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each top edge should be broken into two edges at an obtuse angle very close to 180 degrees",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify edge subdivision or angles between specific edges."
+    },
+    {
+      "id": 6,
+      "intent": "The 2D profile must use the specified 7 vertex coordinates",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the coordinates of all profile vertices."
+    },
+    {
+      "id": 7,
+      "intent": "The object should be extruded, translated, and rotated for proper orientation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to confirm translation or rotation/orientation steps."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The pentagon-like shape must have a length of 0.725228 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          0.725228,
+          0.725228,
+          0.103604
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

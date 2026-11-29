@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the base with specified dimensions.",
+      "constraint": "length == 0.47368 \u2227 width == 0.31579 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position a cylinder above the midpoint of the rectangle to define the hole location.",
+      "constraint": "cylinder.diameter == 0.196206 \u2227 cylinder.center == (block.length/2, block.width/2) \u2227 cylinder.top_face_offset_below_block_top == 0.146132"
+    },
+    {
+      "step_id": 3,
+      "intent": "Negatively extrude the cylinder through the block to create a circular hole.",
+      "constraint": "cut(block, cylinder) \u2227 cylinder.axis == -z \u2227 cylinder.length \u2265 block.height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a thin slit (as a rectangular cut) from the top of the circular hole to the nearer short edge of the rectangle.",
+      "constraint": "slit.width == 0.007895 \u2227 slit.depth == 0.196132 \u2227 slit.height == block.height \u2227 slit.start == cylinder.top_face \u2227 slit.end == nearest_short_edge(block, cylinder.center) \u2227 slit.aligned_to(cylinder.center, block.short_edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the slit completely through the block from the top surface to the specified depth.",
+      "constraint": "cut(block, slit) \u2227 slit.axis == -z \u2227 slit.length == distance(cylinder.top_face, block.short_edge)"
+    }
+  ]
+}

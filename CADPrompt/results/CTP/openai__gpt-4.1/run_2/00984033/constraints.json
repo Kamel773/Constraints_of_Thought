@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with length length = 1.5, width width = 0.017559, height height = 0.546823, and cut three circular holes with diameter hole_diameter = 0.301003, positioned symmetrically near the top left corner and aligned along the length, with the first hole center at offset_x = 0.446488 from the left edge and offset_y = 0.050167 from the top edge, subsequent holes spaced by (hole_diameter + hole_spacing) where hole_spacing = 0.050167, and rotate the final part 180 degrees around the Z-axis.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_depth",
+    "offset_x",
+    "offset_y",
+    "hole_spacing"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.017559",
+    "height = 0.546823",
+    "hole_diameter = 0.301003",
+    "hole_radius = hole_diameter/2",
+    "hole_depth = height",
+    "offset_x = 0.446488",
+    "offset_y = 0.050167",
+    "hole_spacing = 0.050167",
+    "create a rectangular solid of size length x width x height",
+    "orient rectangle so that its top face is at z = height",
+    "the first hole center is located at (offset_x, width - offset_y) on the top face",
+    "the second and third hole centers are located along the length direction from the first hole, each spaced by (hole_diameter + hole_spacing)",
+    "all holes are normal to the top face and cut through the entire height",
+    "after all operations, rotate the part 180 degrees about the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

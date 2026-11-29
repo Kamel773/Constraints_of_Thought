@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch the base square on X-Z plane\nbase_length = 0.307377\nbase_width = 0.307377\nbase_height = 0.012295\n\npillar_width = 0.184426\npillar_length = 0.307377\npillar_height = 0.737705\n\n# Create the square base\nresult = (\n    cq.Workplane(\"XZ\")\n    .rect(base_length, base_width)\n    .extrude(base_height)\n)\n\n# Sketch the smaller rectangle (pillar) on the top face of the base, centered\nresult = (\n    result\n    .faces(\"+Y\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .rect(pillar_length, pillar_width)\n    .extrude(pillar_height)\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

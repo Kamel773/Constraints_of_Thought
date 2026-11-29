@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered rectangular solid with a base of length base_length = 0.5, base_width = 0.75, and base_height = 0.15; a top block of length top_length = 0.5, top_width = 0.35, and top_height = 0.15, positioned at one end of the base; and a through hole of diameter hole_diameter = 0.2 centered in the upper block and passing through both tiers, with the model's geometric center at the origin.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "top_length",
+    "top_width",
+    "top_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "base_length = 0.5",
+    "base_width = 0.75",
+    "base_height = 0.15",
+    "top_length = 0.5",
+    "top_width = 0.35",
+    "top_height = 0.15",
+    "top block is positioned on top of the base, aligned lengthwise, and flush with one widthwise end",
+    "hole_diameter = 0.2",
+    "hole is centered in the top block (in plan view: x = 0, y = (base_width/2 - top_width/2)), passes through the full height of both blocks",
+    "entire model is translated such that its geometric center is at the origin"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

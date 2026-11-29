@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n# Step 1: Create the main cylinder\nresult = cq.Workplane(\"XY\").circle(1.5/2).extrude(0.375)\n# Step 2: Cut central hole\nresult = result.faces(\"<Z\").workplane().hole(0.1875)\n# Step 3: Cut three smaller holes in a triangular pattern\nnum_holes = 3\nradius = 0.24375\nangle_step = 360 / num_holes\nfor i in range(num_holes):\n    angle_rad = math.radians(i * angle_step)\n    x = radius * math.cos(angle_rad)\n    y = radius * math.sin(angle_rad)\n    result = result.faces(\"<Z\").workplane().transformed(offset=(x, y, 0)).hole(0.1125)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

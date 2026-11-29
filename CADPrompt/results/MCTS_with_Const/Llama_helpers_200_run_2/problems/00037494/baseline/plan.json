@@ -1,0 +1,48 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": "",
+      "Step": "Create a sketch of a square with dimensions 0.23077 by 0.23077 units in the X-Z plane",
+      "Reason": "This action initiates the creation of the rectangular pipe by establishing the outer dimensions of the pipe, which will eventually be extruded and hollowed to meet the constraint of a single solid part"
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": "",
+      "Step": "Extrude the sketch of the square 0.75 units along the Y-axis to create the outer shell of the rectangular pipe",
+      "Reason": "This action satisfies the requirement by creating the outer dimensions of the pipe, which will be used as the base for subsequent operations to ensure the part is valid and meets the constraint of a single solid part"
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the outer square 0.75 units along the Y-axis",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": "",
+      "Step": "Extrude the outer square 0.75 units along the Y-axis to create the outer shell of the rectangular pipe",
+      "Reason": "This action directly satisfies the intent by extruding the specified length along the Y-axis, thus contributing to the creation of the rectangular pipe while adhering to the given constraint of 0.75 units"
+    },
+    {
+      "id": 4,
+      "intent": "Create a square with dimensions 0.23077 by 0.23077 units on top",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.23077,
+        0.23077
+      ],
+      "reason": "",
+      "Step": "Create a sketch of a smaller square with dimensions 0.18462 by 0.18462 units centered at the same point as the original square",
+      "Reason": "This action satisfies the constraint by creating the inner dimensions of the pipe, which will be used to hollow out the center of the extruded outer shell, thus contributing to the creation of the rectangular pipe"
+    }
+  ],
+  "checks_sha256": "ae4953a0e1fc1673349c65a182961585d1a2951884e7ef4b9f735ac8c58bc634"
+}

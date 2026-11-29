@@ -1,0 +1,96 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single part",
+    "helper": "solid_count",
+    "status": "ERROR",
+    "expected": 1,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 2,
+    "intent": "The object is valid",
+    "helper": "is_valid",
+    "status": "ERROR",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 3,
+    "intent": "The base rectangle has specific dimensions",
+    "helper": "overall_dims",
+    "status": "ERROR",
+    "expected": [
+      1.48234,
+      0.413495,
+      0.039009
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 4,
+    "intent": "The object is shifted in the X-axis",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 5,
+    "intent": "The object is centered vertically",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 6,
+    "intent": "The right cutout has specific dimensions",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 7,
+    "intent": "The right cutout is positioned at a specific distance from the right edge",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 8,
+    "intent": "The left cutout has specific dimensions",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  },
+  {
+    "id": 9,
+    "intent": "The left cutout is positioned at a specific distance from the left edge",
+    "helper": "unsupported",
+    "status": "ERROR",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "RuntimeError: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, runpy, sys; from dataclasses import asdict; sys.path.insert(0, sys.argv[1]); from cad_checks import run_checks; namespace = runpy.run_path(sys.argv[2], run_name='__main__'); results = run_checks(namespace['result'], json.loads(sys.argv[3])); open(sys.argv[4], 'w', encoding='utf-8').write(json.dumps([asdict(r) for r in results]))\n                                                                                                                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00999126\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.48234, 0.413495).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.147465, 0.183609).center((1.48234 - 0.115044 - 0.147465/2, 0)).extrude(0.039009) - cq.Workplane(\"XY\").rect(0.320737, 0.187173).center((0.101171 + 0.320737/2, 0)).extrude(0.039009)).translate([0.008832, 0, 0.039009/2]); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Workplane.center() missing 1 required positional argument: 'y'\n"
+  }
+]

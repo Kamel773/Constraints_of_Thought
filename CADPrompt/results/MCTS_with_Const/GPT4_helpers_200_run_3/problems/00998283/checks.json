@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid prism.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The prism is extruded by 0.75 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.75
+    },
+    {
+      "id": 5,
+      "intent": "The trapezium base length is 0.3 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.3,
+      "reason": "No helper measures the length of the bottom face of a trapezoidal prism."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezium height is 0.1875 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.1875,
+      "reason": "No helper measures the height between parallel sides of a trapezium feature."
+    },
+    {
+      "id": 7,
+      "intent": "The prism is centered and oriented correctly before extrusion.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks for centering or specific orientation of the trapezium before extrusion."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The trapezium top face has a length of 0.225 units.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.225,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.225, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "2fc2c2cd43a28320cdb5adc4850dde19b93a854b114de044dfc67802a468415b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid prism.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "The prism is extruded by 0.75 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.75
+    },
+    {
+      "id": 5,
+      "intent": "The trapezium base length is 0.3 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.3,
+      "reason": "No helper measures the length of the bottom face of a trapezoidal prism."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezium height is 0.1875 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.1875,
+      "reason": "No helper measures the height between parallel sides of a trapezium feature."
+    },
+    {
+      "id": 7,
+      "intent": "The prism is centered and oriented correctly before extrusion.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks for centering or specific orientation of the trapezium before extrusion."
+    }
+  ],
+  "lint_rejections": []
+}

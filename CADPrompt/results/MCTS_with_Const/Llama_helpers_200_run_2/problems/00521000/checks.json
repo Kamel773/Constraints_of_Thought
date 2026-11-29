@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "The ring has a height of 0.010714 units",
+      "helper": "cylinder_height",
+      "expected": 0.010714,
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "The ring has an outer diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "expected": 1.5,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "The ring has an inner diameter calculated by subtracting 0.342858 units from the outer diameter",
+      "helper": "circle_diameter",
+      "expected": 1.157142,
+      "reason": null
+    },
+    {
+      "id": 6,
+      "intent": "There are three small circular holes within the ring",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.105429
+      },
+      "expected": 3,
+      "reason": null
+    },
+    {
+      "id": 7,
+      "intent": "Each hole has a diameter of 0.105429 units",
+      "helper": "circle_diameter",
+      "expected": 0.105429,
+      "reason": null
+    },
+    {
+      "id": 8,
+      "intent": "The holes are placed equidistant from each other, with their centers located at a radius of (outer diameter/2 - (outer diameter - inner diameter)/4) from the center of the ring",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "No helper fits to check the relative positioning of the holes"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8362c19ddc377c6ac0d4cd5f3d33d1c4ac9c8753a418672933bdc47d14ff2ba8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "The ring has a height of 0.010714 units",
+      "helper": "cylinder_height",
+      "expected": 0.010714,
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "The ring has an outer diameter of 1.5 units",
+      "helper": "circle_diameter",
+      "expected": 1.5,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "The ring has an inner diameter calculated by subtracting 0.342858 units from the outer diameter",
+      "helper": "circle_diameter",
+      "expected": 1.157142,
+      "reason": null
+    },
+    {
+      "id": 6,
+      "intent": "There are three small circular holes within the ring",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.105429
+      },
+      "expected": 3,
+      "reason": null
+    },
+    {
+      "id": 7,
+      "intent": "Each hole has a diameter of 0.105429 units",
+      "helper": "circle_diameter",
+      "expected": 0.105429,
+      "reason": null
+    },
+    {
+      "id": 8,
+      "intent": "The holes are placed equidistant from each other, with their centers located at a radius of (outer diameter/2 - (outer diameter - inner diameter)/4) from the center of the ring",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "No helper fits to check the relative positioning of the holes"
+    }
+  ],
+  "lint_rejections": []
+}

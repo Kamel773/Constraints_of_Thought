@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid composed of two coaxial cylinders: the first with diameter_cyl = 0.681818 and height_cyl = 0.681818, the second with diameter_top = 1.5 and height_top = 0.252273, where the second cylinder sits atop the first and both are centered on the same axis.",
+  "state_parameters": [
+    "diameter_cyl",
+    "height_cyl",
+    "diameter_top",
+    "height_top"
+  ],
+  "hard_constraints": [
+    "diameter_cyl = 0.681818",
+    "height_cyl = 0.681818",
+    "diameter_top = 1.5",
+    "height_top = 0.252273",
+    "radius_cyl = diameter_cyl / 2",
+    "radius_top = diameter_top / 2",
+    "axis_cyl = axis_top",
+    "base of first cylinder is at z = 0",
+    "base of second cylinder is at z = height_cyl",
+    "both cylinders are centered at (0, 0)",
+    "both cylinders are solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

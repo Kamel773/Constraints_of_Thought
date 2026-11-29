@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The plate must be extruded by 0.05357 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.05357
+    },
+    {
+      "id": 4,
+      "intent": "There must be two holes with a diameter of 0.080357 units on top.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.080357
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Each hole must be near the center of a semi-circular end (not exactly centered on the part).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to measure the offset of each hole from the center of its respective semi-circular end."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "22e488fadb11b297028c05f9be12eaec534571ded2ea2c0814e2450b5655667e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The plate must be extruded by 0.05357 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.05357
+    },
+    {
+      "id": 4,
+      "intent": "There must be two holes with a diameter of 0.080357 units on top.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.080357
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Each hole must be near the center of a semi-circular end (not exactly centered on the part).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to measure the offset of each hole from the center of its respective semi-circular end."
+    }
+  ],
+  "lint_rejections": []
+}

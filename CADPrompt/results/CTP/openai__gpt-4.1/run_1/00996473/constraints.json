@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length 1.5, width 0.40625, height 0.023438, and three through-holes of diameter 0.046875 positioned in a triangular pattern with specified paddings, then translate so the base is at z=0.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "side_padding",
+    "width_padding",
+    "left_padding",
+    "right_padding"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.40625",
+    "height = 0.023438",
+    "hole_diameter = 0.046875",
+    "side_padding = 0.048699",
+    "width_padding = 0.039062",
+    "left_padding = 0.242188",
+    "right_padding = 0.242228",
+    "block is a rectangular prism of size (length x width x height)",
+    "first hole center at (left_padding, width/2, 0)",
+    "second hole center at (length - right_padding, side_padding, 0)",
+    "third hole center at (length - right_padding, width - side_padding, 0)",
+    "each hole is a cylinder of diameter = hole_diameter, depth = height, aligned along z-axis, through the block",
+    "all holes are subtracted from the solid",
+    "the entire solid is translated by (0, 0, height/2) so that its base lies on z=0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

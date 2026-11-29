@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(1.5, 1.5, 0.023438); smaller_square = cq.Workplane('XY').box(1.5 - 0.05625 * 2, 1.5 - 0.05625 * 2, 0.023438); result = result.union(smaller_square.translate((0, 0, 0.023438))); result.val().exportStl('CoV.stl')

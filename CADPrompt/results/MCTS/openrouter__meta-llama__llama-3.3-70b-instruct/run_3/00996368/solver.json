@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a rectangle with dimensions 0.399631 units in width and 0.091591 units in height.\nrect_sketch = cq.Sketch()\nrect_sketch.rect(0.399631, 0.091591)\n\n# Step 2: Attach a semi-hexagonal section to the longer edge of the rectangle.\nsemi_hex_sketch = cq.Sketch()\nsemi_hex_sketch.move(0, 0).line(0.188808, 0).line(0.094404, 0.081695).line(0, 0.081695).line(-0.094404, 0.081695).line(-0.188808, 0)\ncombined_sketch = rect_sketch.combine(semi_hex_sketch)\n\n# Step 3: Extrude the combined sketch of the rectangle and semi-hexagonal section by 0.133054 units to form the 3D object.\nresult = combined_sketch.extrude(0.133054)\nresult.val().exportStl(\"MCTS.stl\")"
+}

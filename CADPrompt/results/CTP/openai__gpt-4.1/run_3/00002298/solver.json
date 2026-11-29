@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with width=prism_length=0.75 and height=prism_width=0.28043 centered at (0,0); extrude symmetrically to prism_height=0.02045; select top face at z=prism_height/2; on this face, sketch rectangle with width=cut_length=0.318403 and height=cut_width=0.157741 centered at (0,cut_center_y=0.021963); cut pocket through all (cut_depth=prism_height); rotate solid -90 degrees about x-axis; reposition so final part is centered at origin.",
+  "final_answer": "import cadquery as cq; prism_length=0.75; prism_width=0.28043; prism_height=0.02045; cut_length=0.318403; cut_width=0.157741; cut_center_y=0.021963; result=cq.Workplane('XY').box(prism_length,prism_width,prism_height,center=True).faces('>Z').workplane(centerOption='CenterOfMass').center(0,cut_center_y).rect(cut_length,cut_width,center=True).cutBlind(-prism_height).rotate((0,0,0),(1,0,0),-90).translate((0,0,0)); result.val().exportStl('CTP.stl')"
+}

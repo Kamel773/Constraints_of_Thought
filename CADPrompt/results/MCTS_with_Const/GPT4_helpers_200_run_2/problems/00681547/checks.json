@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded tile must have an overall length of 0.043025 units in X, width of 0.985934 units in Y, and height of 1.39258 units in Z.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.043025,
+        0.985934,
+        1.39258
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The top two corners of the rectangle must be cut off to form an irregular hexagon.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to specifically validate the presence and geometry of two corner cuts forming an irregular hexagon."
+    },
+    {
+      "id": 5,
+      "intent": "The width of each top cut from the side edges must be half the difference between the box width and 0.563939 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure the width of the top cuts from the side edges."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "31f1d354f3f05e4da00f885b500e36ac8c6c5ba6871966c929e07c390f90b814",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded tile must have an overall length of 0.043025 units in X, width of 0.985934 units in Y, and height of 1.39258 units in Z.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.043025,
+        0.985934,
+        1.39258
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The top two corners of the rectangle must be cut off to form an irregular hexagon.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to specifically validate the presence and geometry of two corner cuts forming an irregular hexagon."
+    },
+    {
+      "id": 5,
+      "intent": "The width of each top cut from the side edges must be half the difference between the box width and 0.563939 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to measure the width of the top cuts from the side edges."
+    }
+  ],
+  "lint_rejections": []
+}

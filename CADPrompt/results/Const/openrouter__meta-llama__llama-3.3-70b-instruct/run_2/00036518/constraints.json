@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with specific dimensions",
+      "constraint": "diameter == 0.375 \u2227 height == 0.691189"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the cutting plane's starting point at the base of the cylinder",
+      "constraint": "start_point == (0, 0, 0) \u2227 aligned(start_point, cylinder_base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the cutting plane's ending point at the top of the cylinder",
+      "constraint": "end_point == (0, 0, 0.691189) \u2227 length_along_top == 0.208765 \u2227 aligned(end_point, cylinder_top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the cutting plane's angle and intersection with the cylinder",
+      "constraint": "angle == atan(0.208765 / 0.691189) \u2227 intersect(cutting_plane, cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Slice the cylinder using the cutting plane",
+      "constraint": "slice(cylinder, cutting_plane) \u2227 removed_material == 1/3 * cylinder_volume"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate and adjust the final object for proper orientation and positioning",
+      "constraint": "rotated(object, 90, 'x') \u2227 translated(object, (0, 0, -0.345595)) \u2227 aligned(object, global_coords)"
+    }
+  ]
+}

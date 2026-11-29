@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an irregular, 3D pentagonal prism with specified dimensions",
+  "state_parameters": [
+    "top_height",
+    "mid_length",
+    "bottom_length",
+    "mid_height",
+    "bottom_height",
+    "mid_shift",
+    "bottom_shift",
+    "extrude_length"
+  ],
+  "hard_constraints": [
+    "top_vertex = (0, top_height)",
+    "middle_left_vertex = (-mid_length/2 + mid_shift, 0)",
+    "bottom_left_vertex = (-bottom_length/2 + bottom_shift, -bottom_height)",
+    "bottom_right_vertex = (bottom_length/2 + bottom_shift, -bottom_height)",
+    "middle_right_vertex = (mid_length/2 + mid_shift, 0)",
+    "bottom_edge_length = bottom_length",
+    "extrude_length = 0.75",
+    "mid_length = 0.234841",
+    "bottom_length = 0.11742",
+    "mid_height = 0.280088",
+    "top_height = 0.204477",
+    "bottom_height = 0.279461",
+    "mid_shift = 0.004644",
+    "bottom_shift = 0.002349",
+    "pentagon is centered at the origin for extrusion",
+    "extrusion height = 1.9 * (top_height + bottom_height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "pentagonal_prism"
+}

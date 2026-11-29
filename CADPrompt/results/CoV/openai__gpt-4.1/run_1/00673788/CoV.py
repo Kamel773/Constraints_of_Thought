@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).extrude(0.09375); triangle_pts = [(1.5, 0), (0.375, 0), (1.5, 1.3125)]; result = result.faces('<Z').workplane().polyline(triangle_pts + [triangle_pts[0]]).close().cutBlind(0.09375); result.val().exportStl('CoV.stl')

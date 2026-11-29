@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a circle with a diameter of 0.15 units as the base",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.15,
+    "measured": [
+      0.15,
+      0.15
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude the circle to a height of 0.0375 units to form a small cylinder",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.0375,
+    "measured": [
+      0.15004682269987762
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Add a rectangle with dimensions 0.691425 units in length and 0.093715 units in width at the top edge of the circle",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.691425,
+      0.093715
+    ],
+    "measured": [
+      0.02625020000000011,
+      0.09371520000000012
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the rectangle to a height of 0.02625 units (slightly less than the cylinder)",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.02625,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

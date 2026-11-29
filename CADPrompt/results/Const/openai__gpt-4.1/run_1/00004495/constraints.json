@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main solid cylinder to define the outer dimensions.",
+      "constraint": "cylinder(diameter == 0.85714 \u2227 height == 0.75)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a concentric inner cylinder to form the hollow section.",
+      "constraint": "cylinder(diameter == 0.535714 \u2227 height == 0.75 \u2227 center == outer_cylinder.center)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the inner cylinder from the outer cylinder to produce a hollow cylinder.",
+      "constraint": "hollow_cylinder == outer_cylinder \\ inner_cylinder"
+    }
+  ]
+}

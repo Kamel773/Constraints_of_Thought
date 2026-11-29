@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create the first cylinder (base)\nbase_diameter = 0.38527\nbase_height = 0.256849\nbase_cyl = cq.Workplane('XY').circle(base_diameter / 2).extrude(base_height)\n# Create the second, taller cylinder, centered on the base of the first\nsecond_diameter = 0.256849\nsecond_height = 0.493151\nsecond_cyl = cq.Workplane('XY').circle(second_diameter / 2).extrude(second_height)\n# Combine the two cylinders into one solid\nresult = base_cyl.union(second_cyl)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

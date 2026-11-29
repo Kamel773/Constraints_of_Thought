@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular table top with specified dimensions.",
+      "constraint": "length == 1.20302 \u2227 width == 0.55872 \u2227 height == 0.020134"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions of the table legs.",
+      "constraint": "leg_length == 0.060403 \u2227 leg_width == 0.060403 \u2227 leg_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the legs at each corner of the table top.",
+      "constraint": "aligned(leg1, tabletop_corner1) \u2227 aligned(leg2, tabletop_corner2) \u2227 aligned(leg3, tabletop_corner3) \u2227 aligned(leg4, tabletop_corner4)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Link the legs to the bottom of the table top.",
+      "constraint": "linked(leg1, tabletop_bottom) \u2227 linked(leg2, tabletop_bottom) \u2227 linked(leg3, tabletop_bottom) \u2227 linked(leg4, tabletop_bottom)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the table top and legs into a single object.",
+      "constraint": "table == union(tabletop, leg1, leg2, leg3, leg4)"
+    }
+  ]
+}

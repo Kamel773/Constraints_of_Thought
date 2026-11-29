@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw the base rectangle of the pedestal to define the first step's side profile.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.height == 0.284211"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw the upper step rectangle directly above the base, same width, and positioned on top.",
+      "constraint": "upper_rectangle.length == 0.347368 \u2227 upper_rectangle.height == 0.135789 \u2227 upper_rectangle.bottom == base_rectangle.top \u2227 upper_rectangle.align_left_with(base_rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Combine the two rectangles to form a single continuous side profile of the pedestal.",
+      "constraint": "profile == union(base_rectangle, upper_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the side profile along the width direction to create the 3D pedestal.",
+      "constraint": "extrude(profile, distance=0.658737, direction=width_axis)"
+    }
+  ]
+}

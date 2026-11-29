@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered cylindrical solid consisting of a base cylinder with diameter d1 and height h1, and a coaxial top cylinder with diameter d2 and height h2, where d2 = 0.266022 and h2 = 0.1875, both centered at the origin.",
+  "state_parameters": [
+    "d1",
+    "h1",
+    "d2",
+    "h2"
+  ],
+  "hard_constraints": [
+    "d1 = 0.567213",
+    "h1 = 0.5625",
+    "d2 = 0.266022",
+    "h2 = 0.1875",
+    "base_cylinder: circular profile with diameter d1, centered at (0,0), extruded by h1 along +Z",
+    "top_cylinder: circular profile with diameter d2, centered at (0,0) on top face of base_cylinder, extruded by h2 along +Z",
+    "d2 = d1 / 2 (for clarity, even though explicit value is given)",
+    "top_cylinder is coaxial with base_cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

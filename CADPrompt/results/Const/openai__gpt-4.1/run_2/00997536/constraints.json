@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a 2D sketch of a circle for the main cylinder base to define its shape.",
+      "constraint": "sketch.type == circle \u2227 sketch.diameter == 0.988192 \u2227 sketch.center == (0,0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circular sketch along the Z-axis to form a solid cylinder of the specified height.",
+      "constraint": "extrude(sketch, height=0.75) \u2227 direction == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D sketch of a regular octagon to define the hole, centered on the top face of the cylinder.",
+      "constraint": "sketch.type == regular_polygon \u2227 sketch.sides == 8 \u2227 sketch.diameter == 0.79436 \u2227 sketch.center == (0,0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the octagonal sketch concentrically with the cylinder to ensure proper centering.",
+      "constraint": "aligned(sketch.center, cylinder.axis) \u2227 coincident(sketch.center, cylinder.center)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the octagonal profile through the entire height of the cylinder to create the hole.",
+      "constraint": "cut(extrude(sketch, height=0.75, direction=-Z), cylinder)"
+    }
+  ]
+}

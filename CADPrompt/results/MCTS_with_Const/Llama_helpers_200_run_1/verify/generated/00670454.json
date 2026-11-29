@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle has a length of 1.125 units and a width of 1.5 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.125
+    ],
+    "measured": [
+      1.1250002000000001,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the rectangle to a height of 0.039474 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.039474,
+    "measured": [
+      0.039483401922274876
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Add two small holes on the left side of the rectangle",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The holes have a diameter of 0.059211 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.059211,
+    "measured": [
+      0.0296055,
+      0.0296055
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The holes are inset from the edges by 0.108553 units in length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the offset from the edge in the length direction"
+  },
+  {
+    "id": 8,
+    "intent": "The holes are inset from the edges by 0.098684 units in width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the offset from the edge in the width direction"
+  },
+  {
+    "id": 9,
+    "intent": "The holes are positioned at the top and bottom of the object",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure the position of the holes relative to the top and bottom of the object"
+  }
+]

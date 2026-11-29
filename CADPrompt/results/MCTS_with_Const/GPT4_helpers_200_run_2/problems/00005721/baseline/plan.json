@@ -1,0 +1,35 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "Part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Create a single planar sketch of an obtuse scalene triangle with a base length of 1.5 units and width (height) of 0.73113 units, centered on the origin and oriented with one angle facing upwards.",
+      "Reason": "This step ensures the model begins as a single, unified shape matching the required dimensions and orientation, providing a valid basis for creating a single solid body as intended."
+    },
+    {
+      "id": 2,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Extrude the obtuse scalene triangle sketch symmetrically by 0.00472 units to create a 3D solid.",
+      "Reason": "Extruding the triangle sketch forms a valid 3D part with the required depth, ensuring the shape is a single solid and meets the part validity constraint."
+    },
+    {
+      "id": 3,
+      "intent": "Triangle has a length of 1.5 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.73113
+      ],
+      "Step": "Verify that the base edge of the extruded triangle measures exactly 1.5 units in length to ensure dimensional accuracy.",
+      "Reason": "This step checks that the triangle's base meets the specified length constraint, confirming that the primary shape adheres to the required dimensions and supports the overall model intent."
+    }
+  ],
+  "checks_sha256": "0a324b1c34d9b98a9f899b8f0cc16391dc4aff289b224349bb099e4fe2c323c5"
+}

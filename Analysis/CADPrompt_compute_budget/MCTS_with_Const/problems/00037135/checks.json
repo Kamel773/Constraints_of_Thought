@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid bench object from the extruded and transformed 'h'-shaped sketch",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The resulting solid must be a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the sketch along the Z-axis by 0.1016 meters before scaling and rotation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.1016,
+      "reason": "No helper exists to directly verify the pre-transformation extrusion height"
+    },
+    {
+      "id": 4,
+      "intent": "Scale the whole object by a factor of 7.38186180173805",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 7.38186180173805,
+      "reason": "No helper exists to directly check the application of a non-uniform scale factor"
+    },
+    {
+      "id": 5,
+      "intent": "Rotate the object -90 degrees about the X-axis and then -90 degrees about the Z-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        -90,
+        -90
+      ],
+      "reason": "No helper exists to verify the specific sequence of rotations"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "702300bf0b2caff086b888062bdba3ae7dabeea93f98f5cea4d103dd63a7fdbf",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid bench object from the extruded and transformed 'h'-shaped sketch",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The resulting solid must be a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the sketch along the Z-axis by 0.1016 meters before scaling and rotation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.1016,
+      "reason": "No helper exists to directly verify the pre-transformation extrusion height"
+    },
+    {
+      "id": 4,
+      "intent": "Scale the whole object by a factor of 7.38186180173805",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 7.38186180173805,
+      "reason": "No helper exists to directly check the application of a non-uniform scale factor"
+    },
+    {
+      "id": 5,
+      "intent": "Rotate the object -90 degrees about the X-axis and then -90 degrees about the Z-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        -90,
+        -90
+      ],
+      "reason": "No helper exists to verify the specific sequence of rotations"
+    }
+  ],
+  "lint_rejections": []
+}

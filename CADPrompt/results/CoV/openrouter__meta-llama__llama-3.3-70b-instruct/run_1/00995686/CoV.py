@@ -1,0 +1,1 @@
+import cadquery as cq; outer_diameter = 0.702675; wall_thickness = 0.049281; inner_diameter = outer_diameter - 2 * wall_thickness; result = cq.Workplane('XY').cylinder(inner_diameter / 2, 0.75).union(cq.Workplane('XY').cylinder(outer_diameter / 2, 0.75)); result = result.cut(cq.Workplane('XY').box(outer_diameter, outer_diameter, 0.75)); result.val().exportStl('CoV.stl')

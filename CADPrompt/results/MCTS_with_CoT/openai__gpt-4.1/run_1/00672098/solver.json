@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Dimensions\nbase_length = 0.337772\nbase_width = 0.75\nbase_height = 0.021792\nmargin = 0.01816\n# Create base\nresult = cq.Workplane('XY').box(base_length, base_width, base_height)\n# Calculate inner cutout dimensions\ncutout_length = base_length - 2 * margin\ncutout_width = base_width - margin\n# Position the cutout: centered in X, shifted in Y to leave margin at top\ncutout_center_y = (margin - (base_width - margin) / 2)\n# Cut the rectangle from the top face\nresult = result.faces('>Z').workplane().center(0, cutout_center_y).rect(cutout_length, cutout_width).cutBlind(-base_height)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

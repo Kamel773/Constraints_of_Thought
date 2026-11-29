@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a cylindrical 3D object with a diameter of 0.955953 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.955953,
+    "measured": [
+      0.955953,
+      0.955953
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Cylinder has a width (height) of 0.295686 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.295686,
+    "measured": [
+      0.2959839524602318
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Cut out a small isosceles trapezium from the top of the circle with base length 0.163062 units, top length equal to base, and a height equal to (diameter - 0.698688)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure a trapezium cutout or a removed trapezoidal sector from the cylinder"
+  },
+  {
+    "id": 4,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The solid is a valid CAD object",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

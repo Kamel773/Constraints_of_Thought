@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular block as the base with defined length, width, and height.",
+      "constraint": "rectangle.length == 0.525 \u2227 rectangle.width == 0.75 \u2227 rectangle.height == 0.1125"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define an isosceles trapezium sketch with the longer base equal to the base rectangle's length, shorter base 0.3 units, and height matching the rectangle's height.",
+      "constraint": "trapezium.long_base == 0.525 \u2227 trapezium.short_base == 0.3 \u2227 trapezium.height == 0.1125 \u2227 is_isosceles(trapezium)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Attach the smaller base of the trapezium to one of the longer edges of the rectangle, ensuring the faces are coplanar.",
+      "constraint": "coplanar(trapezium.short_base_edge, rectangle.long_edge) \u2227 coincide(trapezium.short_base_edge, rectangle.long_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the trapezium in the X direction so its center matches the rectangle's edge center for symmetry.",
+      "constraint": "center(trapezium.short_base_edge) == center(rectangle.long_edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined profile (rectangle + attached trapezium) along the width direction to match the rectangle's width.",
+      "constraint": "extrude.direction == width_axis(rectangle) \u2227 extrude.distance == rectangle.width"
+    },
+    {
+      "step_id": 6,
+      "intent": "Center the resulting solid in 3D space so the base rectangle sits flush with the bottom and all features are symmetrically distributed.",
+      "constraint": "center(object) == origin \u2227 base(rectangle) == min_z(object)"
+    }
+  ]
+}

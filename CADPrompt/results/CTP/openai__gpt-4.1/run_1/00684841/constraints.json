@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow curved sector by extruding a minor sector of a circle (radius r_outer) along a rectangular path, then subtracting a slightly smaller concentric sector (radius r_inner) to form a thin-walled curved slice, and finally translating and rotating the result.",
+  "state_parameters": [
+    "r_outer",
+    "r_inner",
+    "sector_angle",
+    "rect_width",
+    "rect_height",
+    "rect_center_x",
+    "rect_center_y",
+    "translate_x",
+    "translate_y",
+    "translate_z",
+    "rotation_angle_deg"
+  ],
+  "hard_constraints": [
+    "r_outer = 0.18",
+    "r_inner = r_outer - epsilon, where epsilon is a small positive value (e.g., 0.001)",
+    "sector_angle << 360 (minor sector, e.g., sector_angle = 30 degrees or as specified)",
+    "The outer sector is sketched on the XZ plane and centered at the origin",
+    "The rectangular extrusion path lies on the XY plane, has width rect_width = 0.0075 and height rect_height = 0.750037, and is centered at (rect_center_x, rect_center_y) = (-0.00375, 0)",
+    "The sector is swept/extruded along the rectangular path",
+    "The inner sector (radius r_inner) is concentric with the outer sector, sketched at the same location, and used to cut through the previously created shape, forming a hollow sector",
+    "The entire object is translated by (translate_x, translate_y, translate_z) = (0.180047, -0.375015, 0)",
+    "The entire object is rotated by rotation_angle_deg = 180 degrees about the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

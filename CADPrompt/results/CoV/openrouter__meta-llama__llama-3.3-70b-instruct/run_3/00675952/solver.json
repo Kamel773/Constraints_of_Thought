@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane to define the base sketch of the trapezoid, Step 2: Draw the trapezoid on the workplane with the specified base length, top length, and height, Step 3: Center the trapezoid and shift it along the x-axis by the specified amount, Step 4: Extrude the trapezoidal face to the specified width to form the prism",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(1.49593, 0.382114).extrude(0.589754); result = result.faces(\"<Z\").fillet(0.910569); result.val().exportStl(\"CoV.stl\")"
+}

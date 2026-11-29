@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a long rectangle for the wrench handle base.",
+      "constraint": "length == 0.848067 \u2227 width == 0.197368"
+    },
+    {
+      "step_id": 2,
+      "intent": "Place a circle with diameter larger than the rectangle width at one end (left) of the rectangle.",
+      "constraint": "circle_1.center == left_end(rectangle) \u2227 circle_1.diameter == 0.157782 \u2227 circle_1.diameter > rectangle.width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Place a larger circle at the other end (right) of the rectangle.",
+      "constraint": "circle_2.center == right_end(rectangle) \u2227 circle_2.diameter == 0.196626 \u2227 circle_2.diameter > rectangle.width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Unite the rectangle and both circles into a single 2D profile.",
+      "constraint": "profile == union(rectangle, circle_1, circle_2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the 2D profile to give the wrench thickness.",
+      "constraint": "extrude(profile, thickness) \u2227 thickness > 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a circular hole in the center of the smaller (left) circular end.",
+      "constraint": "hole_1.center == circle_1.center \u2227 hole_1.diameter == 0.094737 \u2227 hole_1.axis == extrusion_axis"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create a circular hole in the center of the larger (right) circular end.",
+      "constraint": "hole_2.center == circle_2.center \u2227 hole_2.diameter == 0.094737 \u2227 hole_2.axis == extrusion_axis"
+    },
+    {
+      "step_id": 8,
+      "intent": "Subtract the two holes from the extruded wrench body.",
+      "constraint": "final_object == extruded_body - (hole_1 + hole_2)"
+    }
+  ]
+}

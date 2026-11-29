@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with length length = 1.5, width width = 0.413793, and height height = 0.031034, featuring two symmetrically placed rectangular cutouts of size cutout_length = (length - 1.28276)/2 and cutout_width = width - 0.31034, each with two adjacent corners filleted with radius fillet_radius = 0.025, cut through the plate.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_length",
+    "cutout_width",
+    "fillet_radius"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.413793",
+    "height = 0.031034",
+    "cutout_length = (length - 1.28276)/2",
+    "cutout_width = width - 0.31034",
+    "fillet_radius = 0.025",
+    "main rectangle profile is centered at the origin in XY plane",
+    "extrude main rectangle by height along +Z",
+    "each cutout rectangle is placed symmetrically along X axis, touching the left and right edges (X min and X max) of the plate, and centered along Y",
+    "cutouts are extruded negatively through the plate thickness",
+    "each cutout has fillets at the two corners on the longer edge adjacent to the plate edge",
+    "resulting shape is a solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

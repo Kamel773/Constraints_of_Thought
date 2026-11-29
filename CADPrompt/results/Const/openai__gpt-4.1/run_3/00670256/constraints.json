@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer rectangle profile for the pipe cross-section with the specified width and length.",
+      "constraint": "outer_width == 0.1875 \u2227 outer_length == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the inner rectangle profile by offsetting the outer profile inwards by the internal padding to create the pipe wall.",
+      "constraint": "inner_width == outer_width - 2 * 0.014063 \u2227 inner_length == outer_length - 2 * 0.014063"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the outer rectangle to the specified height to form the external pipe body.",
+      "constraint": "extrusion_height == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the inner rectangle by the same height to create a cut for the hollow section.",
+      "constraint": "cut_extrusion_height == extrusion_height \u2227 aligned(inner_profile, outer_profile)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner extrusion from the outer body to form a rectangular pipe with thin walls.",
+      "constraint": "pipe == difference(outer_extrusion, inner_extrusion)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the pipe 90 degrees around the x-axis as specified.",
+      "constraint": "rotation_axis == x \u2227 rotation_angle == 90\u00b0"
+    }
+  ]
+}

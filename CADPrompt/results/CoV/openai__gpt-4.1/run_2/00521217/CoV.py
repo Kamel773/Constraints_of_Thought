@@ -1,0 +1,1 @@
+import cadquery as cq;base_dia=0.059646;base_h=0.750036;small_dia=base_dia/2;small_h=base_h*5;result=cq.Workplane('XY').circle(base_dia/2).extrude(base_h).faces('<Z').workplane().circle(small_dia/2).extrude(-small_h);result.val().exportStl('CoV.stl')

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set diameter = 1.27949; Set radius = diameter / 2 = 0.639745; Set height = 1.0; Set rect_length = 0.787604; Set rect_width = 0.506095; Create cylinder of radius 0.639745 and height 1.0 centered at origin along Z; On top face, sketch rectangle of size 0.787604 x 0.506095 centered at (0,0); Cut rectangle through entire cylinder along Z axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.639745).extrude(1.0).faces('>Z').workplane().rect(0.787604,0.506095).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

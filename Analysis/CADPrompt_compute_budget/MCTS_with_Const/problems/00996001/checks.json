@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object (solid)",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The upright columns are 0.416667 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.416667,
+      "reason": "No helper directly measures the width of a leg or column feature"
+    },
+    {
+      "id": 4,
+      "intent": "The horizontal section is 0.083333 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.083333,
+      "reason": "No helper directly measures the width of the U's horizontal section"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the sketch to a height of 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 6,
+      "intent": "Create a small circular hole with a diameter of 0.1375 units at the center of the horizontal surface",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 8,
+      "intent": "The hole diameter is 0.1375 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.1375
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "363ab191e4bad33e15e7598ff9e514e4fb2f572c42036b230b10dd9fd6eac78f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object (solid)",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The upright columns are 0.416667 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.416667,
+      "reason": "No helper directly measures the width of a leg or column feature"
+    },
+    {
+      "id": 4,
+      "intent": "The horizontal section is 0.083333 units wide",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.083333,
+      "reason": "No helper directly measures the width of the U's horizontal section"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the sketch to a height of 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 6,
+      "intent": "Create a small circular hole with a diameter of 0.1375 units at the center of the horizontal surface",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The hole is centered on the top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 8,
+      "intent": "The hole diameter is 0.1375 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.1375
+    }
+  ],
+  "lint_rejections": []
+}

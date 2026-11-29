@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The initial rectangle must be 0.043025 units in length and 0.985934 units in width.",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      0.043025,
+      0.985934,
+      1.39258
+    ],
+    "measured": [
+      0.04302520000000023,
+      0.9859342000000001,
+      1.3925802
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The tile must be extruded by 1.39258 units.",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 1.39258,
+    "measured": 32.366617703113356,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The top two corners must be cut off such that the width of each cut from the side edges is half the difference between the box width and 0.563939 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the width of the cut at the corners or verifies the cut geometry directly."
+  },
+  {
+    "id": 6,
+    "intent": "After the cuts, the remaining top edge lengths must be equal to the box height minus 1.19693 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper verifies the remaining edge length of the top face after the cuts."
+  }
+]

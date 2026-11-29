@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism base to serve as the main plate.",
+      "constraint": "length == 1.5 \u2227 width == 1.2 \u2227 height == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Locate the center of the rectangle for positioning the central hole.",
+      "constraint": "center_hole.x == length / 2 \u2227 center_hole.y == width / 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Cut a large circular hole through the center of the plate.",
+      "constraint": "center_hole.diameter == 0.675 \u2227 center_hole.center == (length / 2, width / 2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Determine the y-position for the two smaller holes aligned horizontally with the central hole.",
+      "constraint": "small_hole.y == width / 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the left small hole 0.033 units from the left edge, aligned vertically with the center.",
+      "constraint": "left_hole.x == 0.033 + small_hole.diameter / 2 \u2227 left_hole.y == width / 2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the right small hole 0.033 units from the right edge, aligned vertically with the center.",
+      "constraint": "right_hole.x == length - 0.033 - small_hole.diameter / 2 \u2227 right_hole.y == width / 2"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut the two smaller holes through the plate at the specified positions.",
+      "constraint": "\u2200h \u2208 {left_hole, right_hole}: h.diameter == 0.1968"
+    }
+  ]
+}

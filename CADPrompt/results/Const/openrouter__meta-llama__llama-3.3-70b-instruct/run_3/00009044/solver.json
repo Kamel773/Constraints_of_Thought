@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq.reset_shape_hierarchy()\n\n# Step 1: Create a cylinder with specified dimensions\nheight = 0.375\nradius = 1.5 / 2\ncylinder = cq.Workplane(\"XY\").circle(radius).extrude(height)\n\n# Step 2: Define the small circular cutout dimensions\ncutout_radius = 0.237219 / 2\ncutout = cq.Workplane(\"XY\").circle(cutout_radius).extrude(height)\n\n# Step 3 & 4: Position the cutout at the center of the cylinder and perform the subtraction\nresult = cylinder.cut(cutout)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

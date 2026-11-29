@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define dimensions for the left upright column to match specified length and width.",
+      "constraint": "left_column.length == 0.05 \u2227 left_column.width == 0.35"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the right upright column with the same dimensions as the left column.",
+      "constraint": "right_column.length == 0.05 \u2227 right_column.width == 0.35"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the horizontal section connecting the two columns, with specified larger length and same width.",
+      "constraint": "horizontal_section.length == 1.175 \u2227 horizontal_section.width == 0.35"
+    },
+    {
+      "step_id": 4,
+      "intent": "Set the heights for the components: columns taller than the horizontal section.",
+      "constraint": "left_column.height == 0.725 \u2227 right_column.height == 0.725 \u2227 horizontal_section.height == 0.025"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the left and right columns upright and parallel, spaced to allow the horizontal section to bridge them with flush outer faces.",
+      "constraint": "distance_between(left_column.outer_face, right_column.outer_face) == horizontal_section.length"
+    },
+    {
+      "step_id": 6,
+      "intent": "Align the bottom faces of both columns and the horizontal section to form a 'U' shape, with the horizontal section on top, forming an upside-down table.",
+      "constraint": "bottom_face(left_column) == bottom_face(right_column) \u2227 top_face(horizontal_section) == top_face(left_column)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure the horizontal section sits atop and connects the inner faces of both columns, centered in width.",
+      "constraint": "inner_face(left_column) == end_face(horizontal_section) \u2227 inner_face(right_column) == opposite_end_face(horizontal_section) \u2227 center(horizontal_section.width) == center(left_column.width)"
+    }
+  ]
+}

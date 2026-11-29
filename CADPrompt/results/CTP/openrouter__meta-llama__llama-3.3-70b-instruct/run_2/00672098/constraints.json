@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped object with a rectangular base and a subtracted smaller rectangle",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "margin",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.337772",
+    "base_width = 0.75",
+    "base_height = 0.021792",
+    "margin = 0.01816",
+    "smaller_rectangle_length = base_length - 2 * margin",
+    "smaller_rectangle_width = base_width - 2 * margin",
+    "smaller_rectangle_height = base_height",
+    "extrude_height = 0.01",
+    "U_shape = base_rectangle - smaller_rectangle",
+    "result = U_shape.extrude(extrude_height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

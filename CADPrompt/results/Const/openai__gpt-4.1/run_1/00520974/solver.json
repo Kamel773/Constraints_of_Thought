@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define parameters for the square\nside_length = 0.25\nextrusion_length = 0.5\n\n# Step 2: Create a square base and extrude\nresult = (\n    cq.Workplane('XY')\n      .rect(side_length, side_length)\n      .extrude(extrusion_length)\n)\n\n# Export the solid to STL\nresult.val().exportStl(\"Const.stl\")"
+}

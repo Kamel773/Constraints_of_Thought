@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq = cq\n\n# Step 1: Sketch a circle with a diameter of 0.95 units as the base of the cylindrical object.\nresult = cq.Workplane('XY').circle(0.475).extrude(0.475)\n\n# Step 2: The circle is already extruded in step 1, so we can move on to step 3.\n\n# Step 3: Sketch a thin rectangle centered on the top surface of the cylinder with a width of 0.76 units and a length of 0.7 units.\nrectangle = cq.Workplane('XY').rect(0.38, 0.35).extrude(0.0275)\n\n# Step 4: Extrude the thin rectangle vertically to a height of 0.2375 units to complete the 3D model.\nresult = result.union(rectangle.translate((0, 0, 0.475 - 0.0275)).extrude(0.2375))\n\n# Save the output with .val().exportStl(\"MCTS.stl\")\nresult.val().exportStl(\"MCTS.stl\")"
+}

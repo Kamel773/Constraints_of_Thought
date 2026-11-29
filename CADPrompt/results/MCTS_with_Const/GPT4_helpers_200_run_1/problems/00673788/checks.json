@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall size of the part must be 1.5 by 1.5 units in X and Y, and 0.09375 units in Z",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A right triangle must be cut from the bottom-right corner with legs 1.125 units along the bottom and 1.3125 units along the right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures the size and precise location of a triangular cutout at a specific corner."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "44821b7bde36d67fad0e165fdd9ded001b92712d90624411c7c51548ed3d5b76",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall size of the part must be 1.5 by 1.5 units in X and Y, and 0.09375 units in Z",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A right triangle must be cut from the bottom-right corner with legs 1.125 units along the bottom and 1.3125 units along the right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures the size and precise location of a triangular cutout at a specific corner."
+    }
+  ],
+  "lint_rejections": []
+}

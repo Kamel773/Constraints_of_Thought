@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "There is exactly one solid 3D tile.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The tile is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle base has dimensions 0.043025 units in length and 0.985934 units in width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures both length and width of a base rectangle, and overall_dims is only for the whole part."
+  },
+  {
+    "id": 4,
+    "intent": "The tile is extruded by 1.39258 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.043025,
+      0.985934,
+      1.39258
+    ],
+    "measured": [
+      0.04302520000000015,
+      0.7749367,
+      1.3925802
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The top two corners are cut so the remaining top edge lengths are equal to the height of the box minus 1.19693 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the length of a top edge after corner cuts."
+  },
+  {
+    "id": 6,
+    "intent": "The width of each top corner cut from the side edge is half of the difference between box width and 0.563939 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the width of a cut or the distance from the side edge to a cut."
+  }
+]

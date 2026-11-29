@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square must have each side measuring 0.32592 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a specific square side in an arbitrary profile"
+    },
+    {
+      "id": 4,
+      "intent": "The right-angle triangle added to the top must have its right-angle edges matching the square's side length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the matching of triangle edges to the square's side in a composite sketch"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The entire shape must be extruded by 0.023387 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.023387
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.023387]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "4fc0353811a1c00cebb10217241c8ac8ef4a9f96916c8e9f9185df5575fa91dd",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square must have each side measuring 0.32592 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a specific square side in an arbitrary profile"
+    },
+    {
+      "id": 4,
+      "intent": "The right-angle triangle added to the top must have its right-angle edges matching the square's side length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the matching of triangle edges to the square's side in a composite sketch"
+    }
+  ],
+  "lint_rejections": []
+}

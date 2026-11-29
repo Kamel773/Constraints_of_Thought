@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of a single 'page' rectangle to represent one side of the open book.",
+      "constraint": "length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create two identical rectangles (the two 'pages') using the specified dimensions.",
+      "constraint": "rect1.dim == rect2.dim == (length == 0.46077 \u2227 width == 0.75 \u2227 height == 0.048077)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position both rectangles so that their long edges meet along a common line, forming a hinge (book spine).",
+      "constraint": "align(edge(rect1, length), edge(rect2, length)) \u2227 coincide(edge(rect1, length), edge(rect2, length))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Orient the rectangles so they form an obtuse angle (open book pose) at the shared edge.",
+      "constraint": "angle_between(plane(rect1), plane(rect2)) == \u03b8 \u2227 120\u00b0 < \u03b8 < 180\u00b0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude both rectangles to the specified height (thickness) to form solid 'pages'.",
+      "constraint": "extrude(rect1, height) \u2227 extrude(rect2, height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Ensure the two solids are fused only along the shared edge, simulating a real book's spine.",
+      "constraint": "fuse_along(edge(rect1, length), edge(rect2, length))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the open book object so its spine lies along the global X axis, centered at the origin.",
+      "constraint": "center(spine) == origin \u2227 align(spine, X_axis)"
+    }
+  ]
+}

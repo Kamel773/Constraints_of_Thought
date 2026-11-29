@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.52105 \u2227 height == 0.15789"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the diameter of the semi-circle.",
+      "constraint": "diameter == 0.5 * length + 2 * 0.067116"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the radius of the semi-circle.",
+      "constraint": "radius == diameter / 2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the semi-circle at the center of one of the longer faces of the prism.",
+      "constraint": "aligned(semi_circle, longer_face) \u2227 centered(semi_circle, longer_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the semi-circle through the height of the prism.",
+      "constraint": "extruded(semi_circle, height) \u2227 subtracted(prism, semi_circle)"
+    }
+  ]
+}

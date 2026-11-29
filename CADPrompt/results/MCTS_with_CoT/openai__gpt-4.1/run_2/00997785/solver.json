@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Draw a regular hexagon with a side length of 1.50001 units\nhex_side = 1.50001\nhexagon = (\n    cq.Workplane('XY')\n    .polygon(6, 2 * hex_side * (3 ** 0.5) / 3)\n)\n\n# Step 2: Extrude the hexagon sketch upward by 0.409382 units\nhex_solid = hexagon.extrude(0.409382)\n\n# Step 3: Draw a square with side length 0.867904, centered and rotated by 45 degrees\nsquare_side = 0.867904\nsquare = (\n    cq.Workplane('XY')\n    .workplane(offset=0.409382)\n    .rect(square_side, square_side)\n    .rotate((0, 0, 0), (0, 0, 1), 45)\n    .extrude(0.272921)\n)\n\n# Combine the two solids\ntiered_object = hex_solid.union(square)\n\ntiered_object.val().exportStl(\"MCTS_with_CoT.stl\")\n"
+}

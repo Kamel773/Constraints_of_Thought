@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base cylinder by drawing a circle with a diameter of 0.6 units on the XY plane and extruding it upward by 1.5 units to form the main body. Step 2: Create the rectangular cutout by positioning a box with a length of 0.235 units (along X), a width of 0.6 units (along Y), and a height of 0.292 units (along Z) so that its top face is flush with the top of the cylinder, centered in X and Y on the cylinder. Step 3: Subtract (cut) the box from the top center of the cylinder to create the rectangular notch.",
+  "answer": "import cadquery as cq; d = 0.6; h = 1.5; cut_length = 0.235; cut_width = d; cut_height = 0.292; result = cq.Workplane('XY').circle(d/2).extrude(h).cut(cq.Workplane('XY').center(0,0).transformed(offset=(0,0,h-cut_height/2)).box(cut_length, cut_width, cut_height, centered=(True,True,True))); result.val().exportStl('CoV.stl')"
+}

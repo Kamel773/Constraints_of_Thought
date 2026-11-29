@@ -1,0 +1,40 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a stacked assembly of hexagons and a triangle with specified dimensions and rotations",
+  "state_parameters": [
+    "side_length_1",
+    "height_1",
+    "side_length_2",
+    "height_2",
+    "side_length_3",
+    "height_3",
+    "triangle_side_length",
+    "triangle_height",
+    "rotation_angle_1",
+    "rotation_angle_2",
+    "rotation_angle_3"
+  ],
+  "hard_constraints": [
+    "side_length_1 = 1.15342",
+    "height_1 = 0.249723",
+    "side_length_2 = 0.865066",
+    "height_2 = 0.199778",
+    "side_length_3 = 0.576711",
+    "height_3 = 0.099889",
+    "triangle_side_length = 0.228054 * sqrt(3)",
+    "triangle_height = 0.079911",
+    "rotation_angle_1 = 10",
+    "rotation_angle_2 = 20",
+    "rotation_angle_3 = 30",
+    "hexagon_1 is centered at the origin",
+    "hexagon_2 is centered at the origin and rotated by rotation_angle_1 degrees",
+    "hexagon_3 is centered at the origin and rotated by rotation_angle_2 degrees",
+    "triangle is centered at the origin and rotated by rotation_angle_3 degrees",
+    "hexagon_1 is extruded to height_1",
+    "hexagon_2 is extruded to height_2 and positioned on top of hexagon_1",
+    "hexagon_3 is extruded to height_3 and positioned on top of hexagon_2",
+    "triangle is extruded to triangle_height and positioned on top of hexagon_3"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

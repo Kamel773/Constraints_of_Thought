@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: top_face_dims, the original code had correct column dimensions but incorrect horizontal section dimensions
+result = (cq.Workplane("XY").rect(0.35, 0.05).extrude(0.725) + cq.Workplane("XY").rect(0.35, 0.05).translate((0, 0.6, 0)).extrude(0.725) + cq.Workplane("XY").rect(1.175, 0.35).translate((0, 0.3, 0)).extrude(0.025)); result.val().exportStl("MCTS_with_Const.stl")

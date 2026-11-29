@@ -1,0 +1,30 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create an abstract 3D solid consisting of an extruded rectangle (length 1.5, width 0.55102, height 0.08347) with two extruded squares attached to its left and right edges; the right square has size 0.438776 x 0.438776 and height 0.280162, the left square has size 0.331633 x 0.331633 and height 0.127551; the left square's surface area is 75% less than the right's; the right square's height is twice the left's; both squares are fully connected to the rectangle's corresponding edge.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "right_square_size",
+    "right_square_height",
+    "left_square_size",
+    "left_square_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 1.5",
+    "rect_width = 0.55102",
+    "rect_height = 0.08347",
+    "right_square_size = 0.438776",
+    "right_square_height = 0.280162",
+    "left_square_size = 0.331633",
+    "left_square_height = 0.127551",
+    "left_square_size^2 = 0.25 * right_square_size^2",
+    "right_square_height = 2 * left_square_height",
+    "the base of the extruded rectangle lies in the XY plane, centered at the origin",
+    "the right square is extruded from the XY plane, its left edge aligned and flush with the rectangle's right edge at x = +rect_length/2, and its center aligned at y = 0",
+    "the left square is extruded from the XY plane, its right edge aligned and flush with the rectangle's left edge at x = -rect_length/2, and its center aligned at y = 0",
+    "the two squares are fully connected to the corresponding rectangle edges along their respective faces"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Make a rectangular 3D object with length 1.5, width 0.413793, height 0.031034",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.413793,
+        0.031034
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create two small rectangles with length (1.5 - 1.28276)/2 and width 0.413793 - 0.31034",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the size of subtracted rectangles or their filleted corners"
+    },
+    {
+      "id": 3,
+      "intent": "Add fillet radius 0.025 units to two corners at the longer edge of each rectangle cutout",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying fillet radius or edge rounding on specific cutout edges"
+    },
+    {
+      "id": 4,
+      "intent": "Symmetrically place and align the cutouts to the edges of the main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the symmetry and alignment of internal cutouts"
+    },
+    {
+      "id": 5,
+      "intent": "Resulting solid should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Resulting solid should be a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "acd7f094906a57f22843a64ffd74df65846401ca5149218f5ab06603012692af",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Make a rectangular 3D object with length 1.5, width 0.413793, height 0.031034",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.413793,
+        0.031034
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create two small rectangles with length (1.5 - 1.28276)/2 and width 0.413793 - 0.31034",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the size of subtracted rectangles or their filleted corners"
+    },
+    {
+      "id": 3,
+      "intent": "Add fillet radius 0.025 units to two corners at the longer edge of each rectangle cutout",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying fillet radius or edge rounding on specific cutout edges"
+    },
+    {
+      "id": 4,
+      "intent": "Symmetrically place and align the cutouts to the edges of the main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the symmetry and alignment of internal cutouts"
+    },
+    {
+      "id": 5,
+      "intent": "Resulting solid should be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "Resulting solid should be a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    }
+  ],
+  "lint_rejections": []
+}

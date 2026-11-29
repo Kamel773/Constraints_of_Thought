@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch with specified dimensions.",
+      "constraint": "length == 0.875 \u2227 width == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Round two corners of the same long edge of the rectangle.",
+      "constraint": "fillet_radius == 0.25 \u2227 rounded_corners == 2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the sketch to a specified height.",
+      "constraint": "height == 1.5"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create two small, evenly-spaced circular holes on the same side as the rounded corners.",
+      "constraint": "hole_diameter == 0.3 \u2227 num_holes == 2 \u2227 spacing == 'even'"
+    },
+    {
+      "step_id": 5,
+      "intent": "Adjust the placement of the holes by adding a padding to the length and height dimensions.",
+      "constraint": "padding_length == -0.639071 \u2227 padding_height == -0.639071"
+    }
+  ]
+}

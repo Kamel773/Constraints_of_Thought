@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid tiered object by sketching a rectangle (width = 0.75, height = 0.664347), attaching a right trapezoid (height = 0.374227, base1 = 0.280836, base2 = 0.562673) to one 0.75-unit-wide end, then extruding the composite shape to a depth of 0.664347.",
+  "state_parameters": [
+    "rect_width",
+    "rect_height",
+    "trap_height",
+    "trap_base_short",
+    "trap_base_long",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "rect_width = 0.75",
+    "rect_height = 0.664347",
+    "trap_height = 0.374227",
+    "trap_base_short = 0.280836",
+    "trap_base_long = 0.562673",
+    "trapezoid is a right trapezoid",
+    "trapezoid's longer base (trap_base_long) is coincident and colinear with one rect_height edge of the rectangle",
+    "composite 2D profile is planar before extrusion",
+    "extrude_depth = 0.664347",
+    "extrusion is orthogonal to the sketch plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

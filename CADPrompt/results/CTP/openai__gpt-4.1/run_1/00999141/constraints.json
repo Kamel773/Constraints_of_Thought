@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid plate by extruding an isosceles trapezium with base angle angle_base = 70 degrees, bottom length bottom_len = 0.628103, top length top_len = 0.240157, height height_trap = 0.722001, with the top edge horizontally centered and shifted right by offset_top = 0.009237 relative to the center of the bottom edge; extrude by thickness = 0.011084, then translate the solid left by center_offset = 0.018474.",
+  "state_parameters": [
+    "bottom_len",
+    "top_len",
+    "height_trap",
+    "angle_base",
+    "offset_top",
+    "thickness",
+    "center_offset"
+  ],
+  "hard_constraints": [
+    "bottom_len = 0.628103",
+    "top_len = 0.240157",
+    "height_trap = 0.722001",
+    "angle_base = 70 deg",
+    "offset_top = 0.009237",
+    "The isosceles trapezium is constructed such that the bottom edge lies on y=0 from (-bottom_len/2, 0) to (bottom_len/2, 0)",
+    "The top edge lies on y=height_trap from (-(top_len/2) + offset_top, height_trap) to ((top_len/2) + offset_top, height_trap)",
+    "The non-parallel sides connect the corresponding endpoints",
+    "trapezium is extruded in the positive z direction by thickness = 0.011084",
+    "The resulting solid is translated in the negative x direction by center_offset = 0.018474"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

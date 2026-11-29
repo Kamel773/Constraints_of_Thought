@@ -1,0 +1,32 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a short, wide cylinder with diameter diameter_cyl = 0.651607 and width width_cyl = 0.325804, then add a rectangular block of width width_block = 0.201998, height height_block = 0.065161, and length length_block = 0.839006 extruding from the top, centered and slightly raised above the cylinder, with the block's length direction tangent to the cylinder's surface.",
+  "state_parameters": [
+    "diameter_cyl",
+    "width_cyl",
+    "radius_cyl",
+    "width_block",
+    "height_block",
+    "length_block",
+    "block_offset_z",
+    "block_offset_y"
+  ],
+  "hard_constraints": [
+    "diameter_cyl = 0.651607",
+    "radius_cyl = diameter_cyl / 2",
+    "width_cyl = 0.325804",
+    "cylinder axis aligned along Z and centered at (0, 0, 0)",
+    "rectangular block width = width_block = 0.201998",
+    "rectangular block height = height_block = 0.065161",
+    "rectangular block length = length_block = 0.839006",
+    "rectangular block is centered along X and Y axes relative to the cylinder",
+    "rectangular block's bottom face is offset above the cylinder's top face by block_offset_z > 0 (slightly raised)",
+    "rectangular block's central axis is tangential to the curved surface of the cylinder at Y = radius_cyl",
+    "rectangular block extrudes outward from the top, centered on the cylinder in X, positioned at Y = radius_cyl + width_block/2",
+    "rectangular block is symmetric about the X=0 plane",
+    "rectangular block fully overlaps the top sector of the cylinder",
+    "all units are in the same system"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

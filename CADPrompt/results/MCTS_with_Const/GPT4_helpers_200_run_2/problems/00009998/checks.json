@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with a length of approximately 0.333333 units and a width of approximately 0.066667 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333333,
+        0.066667
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "The height of the rectangle should be 0.083333 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.083333
+    },
+    {
+      "id": 3,
+      "intent": "Place a cylinder on one side of the rectangle very close to the edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures the proximity of a cylinder to a rectangle's edge."
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder should have a radius of approximately 0.022222 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.044444
+    },
+    {
+      "id": 5,
+      "intent": "The height of the cylinder should be 0.666667 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.666667
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder protrudes from the top surface of the rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.083333
+    },
+    {
+      "id": 7,
+      "intent": "solid_count = 1",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "is_valid = true",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0704ef1328756cd2bacdc8ab53dacd98b37adb7ad0ae45f3f060890ee318a0c8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with a length of approximately 0.333333 units and a width of approximately 0.066667 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.333333,
+        0.066667
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "The height of the rectangle should be 0.083333 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.083333
+    },
+    {
+      "id": 3,
+      "intent": "Place a cylinder on one side of the rectangle very close to the edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures the proximity of a cylinder to a rectangle's edge."
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder should have a radius of approximately 0.022222 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.044444
+    },
+    {
+      "id": 5,
+      "intent": "The height of the cylinder should be 0.666667 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.666667
+    },
+    {
+      "id": 7,
+      "intent": "solid_count = 1",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "is_valid = true",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The cylinder protrudes from the top surface of the rectangle.",
+        "helper": "step_height",
+        "args": {},
+        "expected": 0.083333
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

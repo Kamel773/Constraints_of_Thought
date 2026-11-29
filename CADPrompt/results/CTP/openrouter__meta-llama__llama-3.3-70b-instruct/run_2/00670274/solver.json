@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.908225 and length 0.333015, Extrude to height06055, Cut four centered squares of side 0.090822 at each corner, each as deep as the height of the rectangle",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.908225, 0.333015).extrude(0.006055).faces('+Z').fillet(0.001).vertices().rect(0.090822,0.090822).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

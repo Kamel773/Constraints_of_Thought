@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw the outer circle to define the base of the cylinder.",
+      "constraint": "circle.diameter == 1.5 \u2227 center(circle) == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer circle positively to create the solid cylinder.",
+      "constraint": "extrusion.height == 0.381001 \u2227 direction == +Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a smaller inner circle at the center of the cylinder's top face to define the hole.",
+      "constraint": "inner_circle.diameter == 0.060198 \u2227 center(inner_circle) == center(outer_circle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the inner circle through the entire height of the cylinder to form the hole.",
+      "constraint": "hole.extrusion.height == 0.381001 \u2227 direction == -Z \u2227 through_all == true"
+    }
+  ]
+}

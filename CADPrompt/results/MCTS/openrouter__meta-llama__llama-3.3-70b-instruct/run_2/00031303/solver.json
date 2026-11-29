@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ntag = (cq.Workplane(\"XY\")\n           .rect(0.75, 0.75)\n           .edges(\"<Y\")\n           .fillet(0.375)\n           .wires()\n           .toPending()\n           .extrude(0.16071)\n           )\n\ncut = (cq.Workplane(\"XY\")\n         .circle(0.1875 / 2).extrude(0.16071)\n        )\n\nresult = tag.cut(cut)\nresult.val().exportStl(\"MCTS.stl\")"
+}

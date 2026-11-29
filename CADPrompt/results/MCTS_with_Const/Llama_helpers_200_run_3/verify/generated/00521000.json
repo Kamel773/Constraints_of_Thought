@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The ring has a height of 0.010714 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.010714,
+    "measured": [
+      0.011180426998775876,
+      0.010746969230836111,
+      0.01074696923083616,
+      0.011073860561211719,
+      0.010746969230836187
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The ring has an outer diameter of 1.5 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5,
+      0.105429,
+      0.105429,
+      1.157142,
+      0.105429,
+      0.105429,
+      0.105429,
+      1.157142,
+      0.105429
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The ring has three small circular holes within it.",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 3,
+    "measured": 3,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The holes have a diameter of 0.105429 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.105429,
+    "measured": [
+      1.5,
+      1.5,
+      0.105429,
+      0.105429,
+      1.157142,
+      0.105429,
+      0.105429,
+      0.105429,
+      1.157142,
+      0.105429
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The holes are positioned in a triangular formation.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the formation of the holes."
+  },
+  {
+    "id": 9,
+    "intent": "The holes are equidistant from each other.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to check the equidistance of the holes."
+  },
+  {
+    "id": 10,
+    "intent": "The centers of the holes are located at a radius of (outer diameter/2 - (outer diameter - inner diameter)/4) from the center of the ring.",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.5,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.105429; found 3"
+  }
+]

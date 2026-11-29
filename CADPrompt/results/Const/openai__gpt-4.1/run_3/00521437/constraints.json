@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base rectangle sketch for the plate with given dimensions.",
+      "constraint": "length == 0.03547 \u2227 width == 1.27689"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a thin plate of specified height.",
+      "constraint": "extrude(height == 0.14188)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions for the two rectangular holes to be cut in the plate.",
+      "constraint": "hole_length == 0.03547 \u2227 hole_width == 0.5677508"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure each hole is extruded negatively through the plate to fully cut through.",
+      "constraint": "hole_extrude(depth == -0.094585 \u2227 depth >= -plate_height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the two holes symmetrically along the width, ensuring a spacing of 0.047292 units between them, and that they do not touch each other or any plate edge.",
+      "constraint": "distance_between_holes == 0.047292 \u2227 min(edge_to_hole) > 0 \u2227 symmetric(hole1, hole2, about=plate_center_width)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Align each hole along the plate length, centered with respect to the plate.",
+      "constraint": "center(hole1, plate, axis=length) \u2227 center(hole2, plate, axis=length)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the final part so that it is centered in z and offset by 0.111555 units in the y-direction.",
+      "constraint": "center(part, global, axis=z) \u2227 translate(part, y=0.111555)"
+    }
+  ]
+}

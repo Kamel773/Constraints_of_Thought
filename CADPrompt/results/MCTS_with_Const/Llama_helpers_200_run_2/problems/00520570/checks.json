@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base width of the trapezoid is 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the base width of the trapezoid directly"
+    },
+    {
+      "id": 4,
+      "intent": "Top width of the trapezoid is 1.04978 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Height of the trapezoid is 0.576632 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the height of the trapezoid directly, but we can use the cylinder_height helper if we consider the trapezoid as a prism"
+    },
+    {
+      "id": 6,
+      "intent": "Length of the trapezoid is 0.012814 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the length of the trapezoid directly, but we can use the top_face_dims helper to get the length and width of the top face"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "eaa253ccc153cb79320eae2b2fdefc30a788c97026e385fc4fb50faa63db3ef3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base width of the trapezoid is 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the base width of the trapezoid directly"
+    },
+    {
+      "id": 4,
+      "intent": "Top width of the trapezoid is 1.04978 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ],
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Height of the trapezoid is 0.576632 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the height of the trapezoid directly, but we can use the cylinder_height helper if we consider the trapezoid as a prism"
+    },
+    {
+      "id": 6,
+      "intent": "Length of the trapezoid is 0.012814 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the length of the trapezoid directly, but we can use the top_face_dims helper to get the length and width of the top face"
+    }
+  ],
+  "lint_rejections": []
+}

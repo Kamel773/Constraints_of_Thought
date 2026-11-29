@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the diameter and height of the heart-shaped object",
+      "constraint": "diameter == 0.374906 \u2227 height == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a circle centered at the specified location with the given radius",
+      "constraint": "circle_center_x == diameter/2 \u2227 circle_center_y == diameter*2 - 0.187124 \u2227 circle_radius == diameter/2"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the points of the custom polygon",
+      "constraint": "polygon_point1 == (0, 0) \u2227 polygon_point2 == (0, diameter) \u2227 polygon_point3 == ((diameter*0.7) + 0.01883 - 0.0001, diameter)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the circle and polygon to form the heart shape",
+      "constraint": "heart_shape == circle \u222a polygon"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the heart shape to create the 3D model",
+      "constraint": "extruded_shape == extrude(heart_shape, height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the extruded shape to center it vertically",
+      "constraint": "final_model == translate(extruded_shape, (0, height/2, 0))"
+    }
+  ]
+}

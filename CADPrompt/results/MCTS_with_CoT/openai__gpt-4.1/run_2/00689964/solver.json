@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nhex_side = 0.61859\nhex_extrude = 0.214286\ncircle_diameter = 0.321427\nshaft_extrude = 0.75025\nresult = cq.Workplane('XY').polygon(6, 2 * hex_side / (3 ** 0.5)).extrude(hex_extrude)\nresult = result.faces('>Z').workplane().circle(circle_diameter / 2).extrude(shaft_extrude)\nresult.val().exportStl('MCTS_with_CoT.stl')"
+}

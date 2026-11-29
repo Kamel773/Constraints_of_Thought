@@ -1,0 +1,40 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow rectangular workbench with two rectangular legs and a connecting cylindrical rod.",
+  "state_parameters": [
+    "top_length",
+    "top_width",
+    "top_height",
+    "inner_length",
+    "inner_width",
+    "inner_depth",
+    "leg_length",
+    "leg_width",
+    "leg_height",
+    "rod_diameter",
+    "rod_length",
+    "rod_offset"
+  ],
+  "hard_constraints": [
+    "top_length = 1.05974",
+    "top_width = 0.362338",
+    "top_height = 0.362338",
+    "inner_length = 0.954546",
+    "inner_width = 0.261039",
+    "inner_depth = 0.314632",
+    "leg_length = 0.041039",
+    "leg_width = 0.136796",
+    "leg_height = 0.314632",
+    "rod_diameter = 0.108522",
+    "rod_length = top_length - 2 * leg_length",
+    "rod_offset = 0.05 * leg_height",
+    "outer_box: rectangular solid with dimensions (top_length, top_width, top_height), centered at origin",
+    "inner_box: rectangular solid with dimensions (inner_length, inner_width, inner_depth), centered at origin, subtracted from outer_box",
+    "leg_left: rectangular solid with dimensions (leg_length, leg_width, leg_height), positioned flush to bottom face of outer_box, left edge aligned with outer_box's leftmost x face, centered in y under outer_box",
+    "leg_right: same as leg_left but positioned at rightmost x face of outer_box",
+    "rod: cylinder with diameter = rod_diameter and length = rod_length, oriented along x-axis, positioned at y = 0, z = -top_height/2 - leg_height + rod_offset, x centered between legs",
+    "all parts are combined into a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

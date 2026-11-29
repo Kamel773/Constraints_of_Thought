@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 1.125\nwidth = 1.5\nextrude_height = 0.039474\nhole_diameter = 0.059211\ninset_x = 0.108553\ninset_y = 0.098684\n\n# Create the main rectangular plate\nplate = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(extrude_height)\n)\n\n# Calculate positions of the two holes (from the bottom-left origin)\nhole1_center = (inset_x, width - inset_y)  # Top-left hole\nhole2_center = (inset_x, inset_y)          # Bottom-left hole\n\n# Add through holes\nresult = (\n    plate\n    .faces(\"+Z\")\n    .workplane()\n    .pushPoints([hole1_center, hole2_center])\n    .hole(hole_diameter)\n)\n\n# Export the result\nresult.val().exportStl(\"Const.stl\")"
+}

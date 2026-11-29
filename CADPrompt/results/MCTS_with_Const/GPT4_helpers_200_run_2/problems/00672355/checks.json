@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base cylinder must have a diameter of 0.95 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.95
+    },
+    {
+      "id": 4,
+      "intent": "The base cylinder must have a height of 0.475 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 5,
+      "intent": "On top of the cylinder, center a rectangle with width 0.76 units and length 0.7 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.76,
+        0.7
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The height of the rectangle feature is about 0.0275 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.0275
+    },
+    {
+      "id": 7,
+      "intent": "The rectangle on top is extruded to a height of approximately 0.2375 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.2375,
+      "reason": "The top rectangle is a thin block, not a cylinder, so no helper fits."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "b67c3dee15917a911d5635a336310fab0add2f11afdbbb277b678525721d8f3c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base cylinder must have a diameter of 0.95 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.95
+    },
+    {
+      "id": 4,
+      "intent": "The base cylinder must have a height of 0.475 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 5,
+      "intent": "On top of the cylinder, center a rectangle with width 0.76 units and length 0.7 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.76,
+        0.7
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The height of the rectangle feature is about 0.0275 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.0275
+    },
+    {
+      "id": 7,
+      "intent": "The rectangle on top is extruded to a height of approximately 0.2375 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.2375,
+      "reason": "The top rectangle is a thin block, not a cylinder, so no helper fits."
+    }
+  ],
+  "lint_rejections": []
+}

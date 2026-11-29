@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must consist of exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular base must be 0.043025 units in length and 0.985934 units in width before corner cuts.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.043025,
+        0.985934,
+        1.39258
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The extrusion (thickness) of the tile must be 1.39258 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.39258
+    },
+    {
+      "id": 5,
+      "intent": "The top two corners are cut so that the remaining top edge lengths are equal to the height of the box minus 1.19693 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the custom cut length of the top edge after corner removal."
+    },
+    {
+      "id": 6,
+      "intent": "Each top corner cut width from the side edges is half the difference between the box width and 0.563939 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the cut width from the edge or the resulting edge segment after a corner cut."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "31f1d354f3f05e4da00f885b500e36ac8c6c5ba6871966c929e07c390f90b814",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must consist of exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular base must be 0.043025 units in length and 0.985934 units in width before corner cuts.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.043025,
+        0.985934,
+        1.39258
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The extrusion (thickness) of the tile must be 1.39258 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.39258
+    },
+    {
+      "id": 5,
+      "intent": "The top two corners are cut so that the remaining top edge lengths are equal to the height of the box minus 1.19693 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the custom cut length of the top edge after corner removal."
+    },
+    {
+      "id": 6,
+      "intent": "Each top corner cut width from the side edges is half the difference between the box width and 0.563939 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures the cut width from the edge or the resulting edge segment after a corner cut."
+    }
+  ],
+  "lint_rejections": []
+}

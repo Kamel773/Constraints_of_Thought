@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define width w=0.23077; Define height h=0.75; Define padding p=0.023077; Compute inner_width iw=w-2*p=0.184616; Sketch square of size w x w centered at origin in X-Z plane; Extrude square along +Y by height h; On starting face, sketch square of size iw x iw centered at origin; Extrude inner square along -Y by height h; Subtract inner extrusion from outer solid to create hollow pipe.",
+  "final_answer": "import cadquery as cq; w=0.23077; h=0.75; p=0.023077; iw=w-2*p; result=cq.Workplane('XZ').center(0,0).rect(w,w).extrude(h).faces('>Y').workplane().rect(iw,iw).extrude(-h); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create a cylinder with height 0.6 units and diameter 1.5 units\nheight = 0.6\ndiameter = 1.5\nradius = diameter / 2\ncyl = cq.Workplane(\"XY\").circle(radius).extrude(height)\n\n# Step 2: Shell the top face inward by 0.075 units\n# The top face is the face with normal in +Z\nshelled = cyl.faces(\"+Z\").shell(-0.075)\n\n# Step 3: Translate so that the base is centered at the origin (bottom face at z=0)\n# By default, cylinder base is at z=0; no translation needed unless the origin is elsewhere\n# But to be explicit, move so that base is at z=0 (if not already)\nshelled_translated = shelled.translate((0, 0, 0))\n\n# Export to STL\nshelled_translated.val().exportStl(\"MCTS.stl\")\n"
+}

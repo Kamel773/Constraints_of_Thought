@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the 'UNVERIFIED: The cutout is 0.25 units in length (expected: None)' check as the original request does specify the cutout's length as 0.25 units
+result = (cq.Workplane("XY").rect(0.75, 0.5).extrude(0.75) - cq.Workplane("XY").rect(0.25, 0.5).translate((0.75/2 - 0.25/2, 0, 0.75)).extrude(-0.25)); result.val().exportStl("MCTS_with_Const.stl")

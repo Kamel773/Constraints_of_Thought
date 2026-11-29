@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a 2D profile formed by the union of two overlapping circles (radius_large) with centers offset along the x-axis by center_offset, and subtracting two smaller overlapping circles (radius_small) at the same centers as holes.",
+  "state_parameters": [
+    "radius_large",
+    "radius_small",
+    "center_offset",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "radius_large = 0.489821",
+    "radius_small = 0.319623",
+    "center_offset = 0.260308",
+    "extrude_height = 0.006808",
+    "circle1_center = ( -center_offset / 2, 0 )",
+    "circle2_center = ( +center_offset / 2, 0 )",
+    "large circles: one at circle1_center, one at circle2_center, each with radius_large",
+    "small circles: one at circle1_center, one at circle2_center, each with radius_small (to be used as holes)",
+    "final 2D profile = (large circles union) minus (small circles union)",
+    "extrude 2D profile by extrude_height along the positive z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

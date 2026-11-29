@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\nbase = 0.150756\nheight = 1.5\nhalf_base = base / 2\n# Points: base left, base right, apex\nt1 = (-half_base, 0)\nt2 = (half_base, 0)\nt3 = (0, height)\ntriangle = cq.Workplane('XY').polyline([t1, t2, t3, t1]).close()\nsolid = triangle.extrude(0.188445)\n# Find vertical edges (parallel to Z)\nvertical_edges = solid.edges('|Z')\n# Apply a small fillet to the three vertical edges\nsolid = solid.edges(vertical_edges).fillet(0.02)\nsolid.val().exportStl('MCTS_with_CoT.stl')"
+}

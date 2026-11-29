@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 5670,
+  "completion_tokens": 1772,
+  "total_tokens": 7442,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "verifier",
+  "baseline_sha256": "15fae077db5c6b133b29442bd8b5e9b09f37d1ca8424521c9a2e2f0cfa55bd3c",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "18b33880aa89041acf1f50da285ad5b27bf3a3db39b49d3e352728a61a5d3f9a",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "15fae077db5c6b133b29442bd8b5e9b09f37d1ca8424521c9a2e2f0cfa55bd3c"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_2\\problems\\00997616\\refinement\\verifier\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\")      .rect(1.30586, 0.616516)      .edges(\"<Z and |X\")      .fillet(0.019678/2)      .extrude(0.023051)      .add(cq.Workplane(\"XY\")          .moveTo(-1.30586/2, 0.616516)          .lineTo(0, 1.25576 - 0.616516)          .lineTo(1.30586/2, 0.616516)          .close()           )      .cut(cq.Workplane(\"XY\")          .moveTo(-1.30586/2 + 0.019678/2, -0.616516 + 0.101205)          .polyline([(-1.30586/2 + 0.019678/2, -0.616516 + 0.101205), (-1.30586/2 + 0.019678/2, -0.616516), (-1.30586/2 - 0.019678/2, -0.616516)])          .close()           )      .cut(cq.Workplane(\"XY\")          .moveTo(1.30586/2 - 0.019678/2, -0.616516 + 0.101205)          .polyline([(1.30586/2 - 0.019678/2, -0.616516 + 0.101205), (1.30586/2 - 0.019678/2, -0.616516), (1.30586/2 + 0.019678/2, -0.616516)])          .close()           )      .rotateAboutCenter(cq.Vector(0,0,1), -90)      .translate(cq.Vector(0.605354, -0.75, 0))           ); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1238, in fillet\n    solid = self.findSolid()\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 747, in findSolid\n    raise ValueError(\n        \"Cannot find a solid {}in the parent chain\".format(message)\n    )\nValueError: Cannot find a solid on the stack or in the parent chain\n"
+}

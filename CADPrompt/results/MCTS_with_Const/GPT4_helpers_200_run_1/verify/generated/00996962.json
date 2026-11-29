@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "Ensure the model consists of a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the CAD model is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate must have overall dimensions of 1.5 units length, 1.37143 units width, and 0.078171 units height",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.37143,
+      0.078171
+    ],
+    "measured": [
+      1.5000002000000003,
+      1.3714302000000003,
+      0.07817120000000058
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A slotted groove is cut through the plate, starting at 0.685714 units from the left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check the position of a rectangular slot relative to the edge"
+  }
+]

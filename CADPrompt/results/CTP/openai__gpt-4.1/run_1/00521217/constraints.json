@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid composed of a large vertical cylinder (diameter 0.059646, height 0.750036) with a coaxial smaller cylinder (diameter 0.029823, height 3.75018) attached to its bottom face.",
+  "state_parameters": [
+    "large_cyl_diameter",
+    "large_cyl_height",
+    "small_cyl_diameter",
+    "small_cyl_height"
+  ],
+  "hard_constraints": [
+    "large_cyl_diameter = 0.059646",
+    "large_cyl_height = 0.750036",
+    "small_cyl_diameter = large_cyl_diameter / 2",
+    "small_cyl_height = large_cyl_height * 5",
+    "both cylinders are right circular and coaxial along the z-axis",
+    "large cylinder base is at z = 0",
+    "small cylinder is attached to the bottom face of the large cylinder, centered, and extends in the negative z-direction"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

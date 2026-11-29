@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 0.75\nwidth = 0.1875\nheight = 0.00391\nhole_dia = 0.12512\n\n# 1. Create base rectangle and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n)\n\n# 2. Cut central hole on the top face\nresult = (\n    result\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfMass\")\n    .hole(hole_dia)\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

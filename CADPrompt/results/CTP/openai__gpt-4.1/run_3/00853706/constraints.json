@@ -1,0 +1,38 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a four-level stepped solid by stacking three hexagonal prisms and a triangular prism, each with specified side lengths, heights, and unique rotational offsets to prevent vertex alignment.",
+  "state_parameters": [
+    "hex1_side",
+    "hex1_height",
+    "hex2_side",
+    "hex2_height",
+    "hex3_side",
+    "hex3_height",
+    "tri_radius",
+    "tri_height",
+    "hex2_rotation",
+    "hex3_rotation",
+    "tri_rotation"
+  ],
+  "hard_constraints": [
+    "hex1_side = 1.15342",
+    "hex1_height = 0.249723",
+    "hex2_side = 0.865066",
+    "hex2_height = 0.199778",
+    "hex3_side = 0.576711",
+    "hex3_height = 0.099889",
+    "tri_radius = 0.228054",
+    "tri_height = 0.079911",
+    "all prisms are regular polygons extruded perpendicular to the XY-plane",
+    "all polygonal bases are centered at the origin (0,0) in XY-plane",
+    "hex2 is stacked on top of hex1, with its base coinciding with the top face of hex1",
+    "hex3 is stacked on top of hex2, with its base coinciding with the top face of hex2",
+    "triangle is stacked on top of hex3, with its base coinciding with the top face of hex3",
+    "hex2 base is rotated by hex2_rotation \u2260 0\u00b0 relative to hex1 base to avoid vertex alignment",
+    "hex3 base is rotated by hex3_rotation \u2260 hex2_rotation \u2260 0\u00b0 relative to underlying hexagons",
+    "triangle base is rotated by tri_rotation \u2260 hex3_rotation \u2260 hex2_rotation \u2260 0\u00b0 relative to underlying polygons",
+    "no vertices of any polygon align vertically with vertices of polygons below"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

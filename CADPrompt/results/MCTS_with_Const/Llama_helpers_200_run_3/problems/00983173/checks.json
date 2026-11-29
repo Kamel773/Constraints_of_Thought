@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The assembly is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The assembly is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The square has dimensions 1.3125 inches by 1.3125 inches",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.3125,
+        1.3125
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The square extrudes to a height of 0.0625 inches",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.0625,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "There are four tiny circular holes, each with a diameter of 0.05 inches",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05
+      },
+      "expected": 4,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Each hole is positioned near a corner of the square",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.05
+      },
+      "expected": 0.5,
+      "reason": "The holes should be near the corners, so the offset from the center should be half the length of the square's side"
+    },
+    {
+      "id": 7,
+      "intent": "The hollow cylinder has an outer diameter of 1 inch",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The hollow cylinder has an inner diameter of 0.9375 inches",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.9375,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The hollow cylinder extrudes to a height of 0.6875 inches",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.6875,
+      "reason": ""
+    },
+    {
+      "id": 10,
+      "intent": "The assembly is translated slightly in the Z-axis by approximately 0.03125 inches",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper for checking the translation of the assembly in the Z-axis"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f4e81e1a009af268129f9e27f0ea6a868df7c5bf11260597e6c64b332d3aaa62",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The assembly is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The assembly is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The square has dimensions 1.3125 inches by 1.3125 inches",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.3125,
+        1.3125
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The square extrudes to a height of 0.0625 inches",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.0625,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "There are four tiny circular holes, each with a diameter of 0.05 inches",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05
+      },
+      "expected": 4,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Each hole is positioned near a corner of the square",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.05
+      },
+      "expected": 0.5,
+      "reason": "The holes should be near the corners, so the offset from the center should be half the length of the square's side"
+    },
+    {
+      "id": 7,
+      "intent": "The hollow cylinder has an outer diameter of 1 inch",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "The hollow cylinder has an inner diameter of 0.9375 inches",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.9375,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The hollow cylinder extrudes to a height of 0.6875 inches",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.6875,
+      "reason": ""
+    },
+    {
+      "id": 10,
+      "intent": "The assembly is translated slightly in the Z-axis by approximately 0.03125 inches",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper for checking the translation of the assembly in the Z-axis"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base profile according to specified length and width.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.4"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to create a 3D solid with the specified height.",
+      "constraint": "extrusion.height == 0.2375 \u2227 extrude(rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Locate the center point of the top face to position the hole accurately.",
+      "constraint": "hole.center == centroid(rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a circular hole at the center with the specified diameter.",
+      "constraint": "hole.diameter == 0.11875 \u2227 hole.axis == extrusion.axis \u2227 hole.position == center"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut the circular hole through the entire height of the solid.",
+      "constraint": "cut_through(hole, extrusion)"
+    }
+  ]
+}

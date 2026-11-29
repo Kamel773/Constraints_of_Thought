@@ -1,0 +1,36 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D plate shaped like a pentagon by sketching a rectangle with width w and height h, attaching an isosceles triangle of base w and height ht on top, cutting out two identical right triangles of base bt and height bh from the bottom-left and bottom-right corners, extruding the resulting sketch by t, rotating by angle_deg around the Z-axis, and translating to center at (cx, cy, cz).",
+  "state_parameters": [
+    "w",
+    "h",
+    "ht",
+    "bt",
+    "bh",
+    "t",
+    "angle_deg",
+    "cx",
+    "cy",
+    "cz"
+  ],
+  "hard_constraints": [
+    "w = 1.30586",
+    "h = 0.616516",
+    "ht = 1.25576 - h",
+    "bt = 0.019678",
+    "bh = 0.101205",
+    "t = 0.023051",
+    "angle_deg = -90",
+    "The base of the isosceles triangle is coincident with the top edge of the rectangle and is of length w",
+    "The apex of the triangle is vertically above the center of the rectangle's top edge, at a distance ht from that edge",
+    "Each cutout triangle is a right triangle with base bt and height bh, with the right angle at the respective bottom corner of the rectangle",
+    "Extrude the resulting 2D profile by t along the positive Z-axis",
+    "Rotate the solid by angle_deg about Z-axis",
+    "Translate the solid so its centroid is at (cx, cy, cz)",
+    "cx = 0.605354",
+    "cy = -0.75",
+    "cz = 0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

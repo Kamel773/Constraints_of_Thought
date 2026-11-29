@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an inverted table consisting of a rectangular base and two extruded rectangular columns at each end, with specified dimensions and precise placement.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_thickness",
+    "column_length",
+    "column_width",
+    "column_height",
+    "column_margin"
+  ],
+  "hard_constraints": [
+    "base_length = 1.5",
+    "base_width = 0.75",
+    "base_thickness = 0.034954",
+    "column_length = 0.35911",
+    "column_width = 0.581568",
+    "column_height = 0.699153",
+    "column_margin = 0.055864",
+    "the base is a rectangle of size base_length x base_width extruded by base_thickness",
+    "two columns are rectangles of size column_length x column_width, extruded by column_height",
+    "columns are positioned symmetrically along the base_length, centered along base_width, with their nearest edge parallel to the short side of the base offset by column_margin from each end",
+    "the assembly is translated so that the bottom of the columns is aligned with the bottom face of the base"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

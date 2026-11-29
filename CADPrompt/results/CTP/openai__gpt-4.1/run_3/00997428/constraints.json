@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder (bucket-like) with an outer diameter of 0.503822 units, height 0.75 units, and an internal hollow of diameter 0.426316 units and depth 0.710526 units, plus a horizontal rod of diameter 0.05921 units and length 0.631579 units passing through the cylinder near the top with a top margin of 0.049342 units.",
+  "state_parameters": [
+    "outer_diameter",
+    "outer_radius",
+    "cylinder_height",
+    "inner_diameter",
+    "inner_radius",
+    "hollow_depth",
+    "rod_diameter",
+    "rod_radius",
+    "rod_length",
+    "rod_top_margin"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.503822",
+    "outer_radius = outer_diameter / 2",
+    "cylinder_height = 0.75",
+    "cylinder axis is vertical (along Z), centered at (0,0,0)",
+    "inner_diameter = 0.426316",
+    "inner_radius = inner_diameter / 2",
+    "hollow_depth = 0.710526",
+    "hollow is concentric with outer cylinder, starts at top face (z = cylinder_height), extrudes downward by hollow_depth (along -Z)",
+    "hollow does not extend through entire cylinder: hollow_depth < cylinder_height",
+    "rod_diameter = 0.05921",
+    "rod_radius = rod_diameter / 2",
+    "rod_length = 0.631579",
+    "rod axis is horizontal (along X), passes through cylinder centerline at height z = cylinder_height - rod_top_margin",
+    "rod_top_margin = 0.049342",
+    "rod center is at (0, 0, cylinder_height - rod_top_margin)",
+    "rod extends from x = -rod_length/2 to x = +rod_length/2",
+    "rod_length > outer_diameter (so rod protrudes from both sides)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.5 and width 0.75, Extrude to height 0.15, Sketch rectangle of length 0.5 and width 0.35 on top, Extrude to height 0.15, Cut centered cylinder of radius 0.1 through the upper block",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.5, 0.75).extrude(0.15).faces('>Z').workplane().rect(0.5, 0.35).extrude(0.15).faces('>Z').workplane().hole(0.1); result.val().exportStl('CTP.stl')"
+}

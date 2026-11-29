@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid rectangular plate with holes.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 4,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid must be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular plate must have overall dimensions 1.5 x 0.017559 x 0.546823 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.017559,
+      0.546823
+    ],
+    "measured": [
+      1.500000200000002,
+      0.01759124529656533,
+      0.5468552452965643
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There must be three circular holes with diameter 0.301003 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 3,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "All three holes must be through holes of 0.301003 diameter.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The first hole's center must be 0.446488 units from the left edge and 0.050167 units from the top edge.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to measure a hole's offset from the left/top edge."
+  },
+  {
+    "id": 7,
+    "intent": "The holes must be spaced along the length by hole diameter plus 0.050167 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to measure the spacing between holes."
+  },
+  {
+    "id": 8,
+    "intent": "The final part must be rotated 180 degrees around the Z-axis.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check for rotation about Z-axis."
+  }
+]

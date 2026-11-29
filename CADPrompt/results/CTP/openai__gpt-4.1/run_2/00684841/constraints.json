@@ -1,0 +1,32 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow sector of a curved cylinder by extruding a minor circular sector of radius outer_radius along a rectangular path, then cutting a slightly smaller sector of radius inner_radius through it, finally translating and rotating the result.",
+  "state_parameters": [
+    "outer_radius",
+    "inner_radius",
+    "sector_angle",
+    "rect_width",
+    "rect_length",
+    "rect_center_x",
+    "rect_center_y",
+    "translation_x",
+    "translation_y",
+    "translation_z",
+    "rotation_angle_z"
+  ],
+  "hard_constraints": [
+    "outer_radius = 0.18",
+    "inner_radius = outer_radius - epsilon, epsilon > 0 and << outer_radius",
+    "sector_angle = theta, 0 < theta < 2*pi (minor sector, theta << 2*pi)",
+    "initial_sector_center = (0, 0, 0) on XZ plane",
+    "rect_width = 0.0075",
+    "rect_length = 0.750037",
+    "rect_center = (rect_center_x, rect_center_y) = (-0.00375, 0) on XY plane",
+    "extrude minor sector profile along the rectangle path",
+    "cut through resulting solid with the inner sector, centered at same point and oriented as outer sector",
+    "translation = (translation_x, translation_y, translation_z) = (0.180047, -0.375015, 0)",
+    "rotation_angle_z = 180 degrees about Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with lower-left at (0,0), width=0.668421, height=0.334211; on same plane, sketch circle of radius 0.13125 centered at (0.668421,0.334211); subtract circle from rectangle to produce profile with corner cutout; extrude resulting profile to height 0.668421 to form 3D solid.",
+  "final_answer": "import cadquery as cq; length=0.668421; width=0.334211; height=0.668421; circle_diameter=0.2625; circle_radius=circle_diameter/2; result = cq.Workplane('XY').rect(length,width).vertices((1,1)).workplane(centerOption='center').moveTo(length-width/2,width-height/2).center(width/2,height/2).circle(circle_radius).cutThruAll().extrude(height); result.val().exportStl('CTP.stl')"
+}

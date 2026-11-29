@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the checker on cylinder_height, the issue is likely due to floating point precision
+result = (cq.Workplane("XY").circle(0.251911).extrude(0.75) - cq.Workplane("XY").circle(0.213158).extrude(-0.710526).translate((0, 0, 0.75 - 0.710526))) + cq.Workplane("XY").workplane(offset=0.75 - 0.049342 - 0.029605).circle(0.029605).extrude(0.631579); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the rectangular base plate.",
+      "constraint": "length == 0.448905 \u2227 width == 0.75 \u2227 height == 0.375"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a sketch of the rectangular base plate.",
+      "constraint": "aligned(rectangle, origin) \u2227 rectangle.length == 0.448905 \u2227 rectangle.width == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions of the rectangular holes.",
+      "constraint": "hole_length == 0.328467 \u2227 hole_width == 0.229927"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create two symmetrical rectangular holes within the rectangle.",
+      "constraint": "aligned(hole1, rectangle) \u2227 aligned(hole2, rectangle) \u2227 hole1.length == 0.328467 \u2227 hole1.width == 0.229927 \u2227 hole2.length == 0.328467 \u2227 hole2.width == 0.229927 \u2227 distance(hole1, hole2) == 0.104015"
+    },
+    {
+      "step_id": 5,
+      "intent": "Apply rounded corners to the holes.",
+      "constraint": "hole1.corner_radius == 0.01 \u2227 hole2.corner_radius == 0.01"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the sketch to form the 3D cinder block-like object.",
+      "constraint": "extrusion_depth == 0.136861 \u2227 extruded_shape == rectangle - hole1 - hole2"
+    }
+  ]
+}

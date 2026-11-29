@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at origin with side_length=1.5; Extrude rectangle along Z by height=0.1125; Drill through-hole at center with hole_diameter=0.15 along Z axis;",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5,1.5,forConstruction=False).extrude(0.1125).hole(0.15); result.val().exportStl('CTP.stl')"
+}

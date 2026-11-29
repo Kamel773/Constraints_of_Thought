@@ -1,0 +1,1 @@
+import cadquery as cq; cyl_dia=0.651607; cyl_h=0.325804; box_w=0.201998; box_l=0.839006; box_h=0.065161; margin=0.01; cyl = cq.Workplane('XY').circle(cyl_dia/2).extrude(cyl_h); box = cq.Workplane('XY').box(box_w, box_l, box_h).translate((0, (cyl_dia/2)+(box_l/2), cyl_h/2 + box_h/2 + margin)); result = cyl.union(box); result.val().exportStl('CoV.stl')

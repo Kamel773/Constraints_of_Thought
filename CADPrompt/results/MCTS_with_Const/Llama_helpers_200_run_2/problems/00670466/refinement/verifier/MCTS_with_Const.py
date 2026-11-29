@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED checks, the original code already matches the request on those points
+result = (cq.Workplane("XY").moveTo(0.075378, 0).lineTo(0.075378, 1.5).lineTo(-0.075378, 1.5).close().extrude(0.188445)); result.val().exportStl("MCTS_with_Const.stl")

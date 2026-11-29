@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the main rectangle based on the given length-to-width ratio.",
+      "constraint": "length == 0.345 \u2227 width == 0.0024 \u2227 length \u2248 1.5 * width"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to create a thin base plate.",
+      "constraint": "extrude(base_rectangle, thickness=0.0024)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions of the small rectangular rod, setting its height as 3 times the rectangle's length.",
+      "constraint": "rod_length == 0.00375 \u2227 rod_width == 0.0075 \u2227 rod_height == 0.75 * 0.345 == 0.25875 \u2227 rod_height == 3 * length"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place the rod at one corner of the base rectangle, aligned with the base's top face, and oriented so the height points upwards.",
+      "constraint": "corner(rod) == corner(base_rectangle) \u2227 align(rod.bottom_face, base_rectangle.top_face) \u2227 direction(rod.height) == +Z"
+    },
+    {
+      "step_id": 5,
+      "intent": "Fuse the rod and the base plate into a single solid.",
+      "constraint": "fused_solid == union(base_plate, rod)"
+    }
+  ]
+}

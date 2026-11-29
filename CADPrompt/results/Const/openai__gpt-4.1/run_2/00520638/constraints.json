@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base box to serve as the foundation of the part.",
+      "constraint": "length == 1.10769 \u2227 width == 0.474725 \u2227 height == 0.18989"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a cylinder on top of the base with diameter half the length of the base and height equal to the width of the base.",
+      "constraint": "cylinder.diameter == 0.553845 \u2227 cylinder.height == 0.474725 \u2227 top_face(cylinder) == top_face(base) + height(base) \u2227 partially_protrude(cylinder, base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cylinder so that it partially protrudes from the base along the length direction.",
+      "constraint": "cylinder.center.x == length(base) - cylinder.diameter/2 \u2227 cylinder.center.y == width(base)/2 \u2227 cylinder.base.z == height(base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a connector box on top of the cylinder, with a square profile equal to the cylinder's diameter and height half the cylinder's height, centered.",
+      "constraint": "connector.length == cylinder.diameter \u2227 connector.width == cylinder.diameter \u2227 connector.height == cylinder.height/2 \u2227 center(connector, cylinder) \u2227 connector.base.z == top_face(cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract an inner cylinder from the assembly, centered in the cylinder and connector, to create a through-hole.",
+      "constraint": "inner_cylinder.diameter == 0.194358 \u2227 inner_cylinder.height >= connector.height + cylinder.height \u2227 center(inner_cylinder, cylinder) \u2227 center(inner_cylinder, connector)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract an inner box from the assembly, with square cross-section equal to the inner cylinder's diameter, positioned through the center of the cylinder and connector.",
+      "constraint": "inner_box.length == inner_cylinder.diameter \u2227 inner_box.width == inner_cylinder.diameter \u2227 inner_box.height >= connector.height + cylinder.height \u2227 center(inner_box, cylinder) \u2227 center(inner_box, connector)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create an arm with a polyline cross-section defined by given points and extrude it along the width of the base.",
+      "constraint": "arm_profile.points == [(0,0.316484),(-0.056,0.483119),(length/2,0.613244),(length/2,0.434708)] \u2227 arm_extrusion.direction == Y \u2227 arm_extrusion.distance == width(base)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate and translate the entire assembly as required for alignment and positioning.",
+      "constraint": "apply_transform(assembly, rotation(R, \u03b8), translation(T))"
+    }
+  ]
+}

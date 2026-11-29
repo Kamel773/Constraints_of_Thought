@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length base_length = 1.125, width base_width = 1.5, and height base_height = 0.06, featuring a centered rectangular slot on the top face with slot_length = 0.3825, slot_width = 0.7575, and slot_depth = 0.03",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "slot_length",
+    "slot_width",
+    "slot_depth"
+  ],
+  "hard_constraints": [
+    "base_length = 1.125",
+    "base_width = 1.5",
+    "base_height = 0.06",
+    "slot_length = 0.3825",
+    "slot_width = 0.7575",
+    "slot_depth = 0.03",
+    "slot_depth < base_height",
+    "base solid is a rectangular prism extruded from a rectangle of base_length x base_width",
+    "slot is a rectangular cut on the top face of the base solid",
+    "slot is centered on the top face in both x and y directions",
+    "slot cut is normal to the top face and has depth slot_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

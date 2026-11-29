@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid is a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular base has dimensions 0.337772 units in length, 0.75 units in width, and 0.021792 units in height.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.337772,
+      0.75,
+      0.021792
+    ],
+    "measured": [
+      0.33777220000000013,
+      0.7500002000000001,
+      0.03179220000000011
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A smaller rectangle is subtracted from the center to leave a margin of 0.01816 units on the sides and top.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the thickness of the U arms or the margin of the cutout directly."
+  }
+]

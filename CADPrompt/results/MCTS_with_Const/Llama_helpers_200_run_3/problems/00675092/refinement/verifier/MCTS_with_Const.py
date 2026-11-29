@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the FAIL check, cylinder_height is not applicable to a triangular prism
+result = cq.Workplane("ZX").moveTo(0, 0).lineTo(0.75, 0).lineTo(0, 0.75).close().extrude(-0.03).translate((0, 0.015, 0)); result.val().exportStl("MCTS_with_Const.stl")

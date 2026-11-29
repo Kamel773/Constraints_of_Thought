@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define parameters\nnum_sides = 6\nside_length = 1.5\nextrude_height = 0.016238\n\n# Calculate the radius of the circumscribed circle for the hexagon\n# For a regular polygon: radius = side_length / (2 * sin(pi / n))\nimport math\nradius = side_length / (2 * math.sin(math.pi / num_sides))\n\n# Step 2: Create the hexagonal base and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .polygon(num_sides, 2 * radius)  # CQ polygon expects diameter, so 2*radius\n    .extrude(extrude_height)\n)\n\n# Export as STL\nresult.val().exportStl(\"Const.stl\")"
+}

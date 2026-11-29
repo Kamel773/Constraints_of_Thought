@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single, valid solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a single, valid solid object",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Sketch a sector of a circle with a radius of 0.18 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.36,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the sector along a path defined by a rectangle with dimensions 0.0075 by 0.750037 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures sweep/extrusion path or rectangular path dimensions."
+  },
+  {
+    "id": 5,
+    "intent": "Cut a hollow sector using another sector sketch with a marginally smaller radius of 0.18 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures wall thickness or verifies hollowing by sector subtraction."
+  },
+  {
+    "id": 6,
+    "intent": "Translate the final object to (0.180047, -0.375015, 0) and rotate it 180 degrees around the Z-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures part translation or rotation in world coordinates."
+  }
+]

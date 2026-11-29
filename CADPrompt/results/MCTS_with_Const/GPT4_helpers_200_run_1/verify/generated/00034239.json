@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular prism has overall dimensions 1.5 x 1.2 x 0.15 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.2,
+      0.15
+    ],
+    "measured": [
+      1.5000002000000008,
+      1.2000002000000007,
+      0.15021000214944913
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There is a large circular hole with a diameter of 0.675 units in the center.",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The large circular hole is centered.",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.015,
+    "measured": 1.60881387547677e-15,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The large circular hole goes through the part.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units.",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 2,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The two smaller holes are spaced 0.033 units from the left and right edges of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the distance from holes to rectangle edges."
+  }
+]

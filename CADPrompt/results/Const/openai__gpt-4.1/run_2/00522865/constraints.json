@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the rectangular base to serve as the foundation of the model.",
+      "constraint": "length(base) == 1.5 \u2227 width(base) == 1.2 \u2227 height(base) == 0.147638"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut a centered rectangular hollow from the base to create a recess.",
+      "constraint": "length(hollow) == 0.975 \u2227 width(hollow) == 0.675 \u2227 depth(hollow) == 0.11811 \u2227 centered(hollow, base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a second rectangular solid on top of the base, centered, to form an upper platform.",
+      "constraint": "length(platform2) == 1.25274 \u2227 width(platform2) == 0.982742 \u2227 height(platform2) == 0.041339 \u2227 centered(platform2, base) \u2227 bottom_face(platform2) == top_face(base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place a third small rectangle on top of platform2, positioned at specified distances from one end and one side.",
+      "constraint": "length(rect3) == 0.059055 \u2227 width(rect3) == 0.11811 \u2227 height(rect3) == 0.088583 \u2227 top_face(rect3) == top_face(platform2) + height(rect3) \u2227 offset(rect3, platform2, x) == 0.390573 \u2227 offset(rect3, platform2, y) == 0.314204"
+    },
+    {
+      "step_id": 5,
+      "intent": "Mirror the third rectangle to the opposite edge of platform2, maintaining the same offsets.",
+      "constraint": "mirrored(rect3_mirrored, rect3, axis=platform2_midplane_y) \u2227 offset(rect3_mirrored, platform2, x) == 0.390573 \u2227 offset(rect3_mirrored, platform2, y) == 0.314204"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire assembly so that the base is centered vertically at its half height (i.e., so its midplane is at z=0).",
+      "constraint": "center_z(base) == 0"
+    }
+  ]
+}

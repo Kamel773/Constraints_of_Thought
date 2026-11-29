@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nouter_length = 0.06      # meters\nouter_width = 0.06       # meters\nheight = 0.75            # meters\npadding = 0.0045         # meters\ninner_length = outer_length - 2 * padding  # 0.051\ninner_width = outer_width - 2 * padding    # 0.051\n\n# 1. Sketch outer rectangle\npipe = (\n    cq.Workplane(\"XY\")\n    .rect(outer_length, outer_width)\n    .extrude(height)\n)\n\n# 2. Sketch inner rectangle on top face and cut through\npipe = (\n    pipe\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(inner_length, inner_width)\n    .cutBlind(-height)\n)\n\n# Export to STL\npipe.val().exportStl(\"MCTS.stl\")\n"
+}

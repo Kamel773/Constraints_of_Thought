@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").cylinder(0.3, 1.5); cut = cq.Workplane("XY").rect(0.235, 0.6).extrude(-0.292); result = result.cut(cut); result.val().exportStl("CoV.stl")

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangle for the wrench handle to establish the core length and width.",
+      "constraint": "rectangle.length == 0.848067 \u2227 rectangle.width == 0.197368"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a circle to the left end of the rectangle, ensuring the circle is centered on the rectangle's left edge and has the smaller specified diameter.",
+      "constraint": "circle1.center == rectangle.left_edge_center \u2227 circle1.diameter == 0.157782 \u2227 circle1.diameter > rectangle.width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a second circle to the right end of the rectangle, ensuring this circle is centered on the rectangle's right edge and has the larger specified diameter.",
+      "constraint": "circle2.center == rectangle.right_edge_center \u2227 circle2.diameter == 0.196626 \u2227 circle2.diameter > rectangle.width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the rectangle and both circles into a single closed 2D profile representing the wrench's outline.",
+      "constraint": "profile == union(rectangle, circle1, circle2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined 2D profile to add thickness and form the 3D wrench body.",
+      "constraint": "extrusion.height == thickness \u2227 thickness > 0 \u2227 extrusion.profile == profile"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a circular hole in the center of the smaller circular end to form the box opening.",
+      "constraint": "hole1.center == circle1.center \u2227 hole1.diameter == 0.094737 \u2227 hole1.axis == extrusion.axis"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create a circular hole in the center of the larger circular end to form the other box opening.",
+      "constraint": "hole2.center == circle2.center \u2227 hole2.diameter == 0.094737 \u2227 hole2.axis == extrusion.axis"
+    }
+  ]
+}

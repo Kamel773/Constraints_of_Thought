@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified dimensions.",
+      "constraint": "square.width == 1.3125 \u2227 square.length == 1.3125"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square to form a thin plate.",
+      "constraint": "extrude(square, height=0.0625)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position four circular holes near each corner of the square base.",
+      "constraint": "\u2200hole \u2208 {1,2,3,4}: hole.diameter == 0.05 \u2227 distance(hole.center, nearest_corner(square)) == 0.125"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut the four corner holes through the base plate.",
+      "constraint": "\u2200hole: cut_through(hole, plate)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a hollow cylinder with specified outer and inner diameters.",
+      "constraint": "cylinder_outer.diameter == 1.0 \u2227 cylinder_inner.diameter == 0.9375 \u2227 concentric(cylinder_inner, cylinder_outer)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the hollow cylinder to the specified height.",
+      "constraint": "extrude(cylinder_outer, height=0.6875) \u2227 extrude(cylinder_inner, height=0.6875)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the inner cylinder from the outer to make it hollow.",
+      "constraint": "hollow_cylinder == difference(cylinder_outer, cylinder_inner)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Align the hollow cylinder concentrically with the base plate and intersect them at the center.",
+      "constraint": "center(hollow_cylinder) == center(square) \u2227 intersect(hollow_cylinder, plate)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Combine the hollow cylinder and the base plate into one assembly.",
+      "constraint": "assembly == union(plate_with_holes, hollow_cylinder)"
+    },
+    {
+      "step_id": 10,
+      "intent": "Translate the entire assembly upward along the Z-axis.",
+      "constraint": "translate(assembly, z=0.03125)"
+    }
+  ]
+}

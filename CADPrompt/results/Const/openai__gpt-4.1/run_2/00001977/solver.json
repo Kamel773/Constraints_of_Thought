@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define base and height\nbase = 0.20312\nheight = 0.20312\nextrude_height = 0.75\n\n# Create the right triangle in the XY plane, right angle at (0,0)\ntriangle_pts = [\n    (0, 0),                  # right angle vertex\n    (base, 0),               # along X (base)\n    (0, height)              # along Y (height)\n]\ntriangle_wire = cq.Workplane(\"XY\").polyline(triangle_pts).close()\n\n# Step 2: Extrude along Z axis\ntri_prism = triangle_wire.extrude(extrude_height)\n\n# Step 3: Rotate -90 deg around Y axis\ntri_prism_rot = tri_prism.rotate((0,0,0), (0,1,0), -90)\n\n# Export\ntri_prism_rot.val().exportStl(\"Const.stl\")\n"
+}

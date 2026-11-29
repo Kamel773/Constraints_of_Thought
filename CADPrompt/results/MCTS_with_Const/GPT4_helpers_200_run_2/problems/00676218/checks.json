@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a square base with dimensions 1.5 units by 1.5 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.046876
+      ],
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the base square to a height of 0.023438 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.023438,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "Create a smaller square on top, reduced by 0.05625 units per side",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ],
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the top square by 0.023438 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.023438,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": null
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "b2044a4b432e749858c7f75c53bd2dbd74ebc457eda241dce54e26d30bcb59eb",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a square base with dimensions 1.5 units by 1.5 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.046876
+      ],
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the base square to a height of 0.023438 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.023438,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "Create a smaller square on top, reduced by 0.05625 units per side",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5
+      ],
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": null
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Extrude the top square by 0.023438 units",
+        "helper": "step_height",
+        "args": {},
+        "expected": 0.023438,
+        "reason": null
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

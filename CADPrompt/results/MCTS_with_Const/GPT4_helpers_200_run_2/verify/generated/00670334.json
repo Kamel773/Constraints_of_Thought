@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid object.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle's length is 0.75 units and width is 0.4 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.4
+    ],
+    "measured": [
+      0.40000020000000014,
+      0.7500002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The rectangle is extruded to a height of 0.2375 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.2375,
+    "measured": [
+      0.2375371096374031
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There is a circular hole at the center with a diameter of 0.11875 units.",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The hole is centered on the rectangle.",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.0075,
+    "measured": 2.7743368463909557e-16,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The hole is through the entire height of the part.",
+    "helper": "through_hole",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a large square with dimensions 1.5 by 1.5 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude the square to a height of 0.09375 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Cut out a right triangle from the bottom-right corner of the square with legs 1.125 and 1.3125 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures or verifies the presence or size of a cut corner or triangle feature."
+    },
+    {
+      "id": 4,
+      "intent": "Ensure the cut aligns precisely with the square's bottom-right corner",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can check the precise placement or alignment of a triangular cut at a corner."
+    },
+    {
+      "id": 5,
+      "intent": "Create a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "44821b7bde36d67fad0e165fdd9ded001b92712d90624411c7c51548ed3d5b76",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a large square with dimensions 1.5 by 1.5 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.5,
+        0.09375
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Cut out a right triangle from the bottom-right corner of the square with legs 1.125 and 1.3125 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures or verifies the presence or size of a cut corner or triangle feature."
+    },
+    {
+      "id": 4,
+      "intent": "Ensure the cut aligns precisely with the square's bottom-right corner",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can check the precise placement or alignment of a triangular cut at a corner."
+    },
+    {
+      "id": 5,
+      "intent": "Create a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 2,
+        "intent": "Extrude the square to a height of 0.09375 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          1.5,
+          1.5,
+          0.09375
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle sketch has length 0.051687 and width 0.120604 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of a rectangular sketch or face that is not the overall part or the top face"
+    },
+    {
+      "id": 4,
+      "intent": "Base of the trapezium matches the shorter edge of the rectangle (0.051687 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a specific edge that is not a circle or the overall/top size"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the combined shape to a height of 0.75 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.120604,
+        0.051687,
+        0.75
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "15fc75a5d13619a55a6dcd48aad70eaf7f90c949f9c9187d9116b81643d40c92",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle sketch has length 0.051687 and width 0.120604 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of a rectangular sketch or face that is not the overall part or the top face"
+    },
+    {
+      "id": 4,
+      "intent": "Base of the trapezium matches the shorter edge of the rectangle (0.051687 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a specific edge that is not a circle or the overall/top size"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the combined shape to a height of 0.75 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.120604,
+        0.051687,
+        0.75
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

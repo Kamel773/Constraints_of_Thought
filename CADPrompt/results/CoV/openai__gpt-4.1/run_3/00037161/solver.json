@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base solid square by drawing a rectangle of 1.5 x 1.5 units on the XY plane and extruding it upward by 0.0255 units. Step 2: On the top face of the square, center a rectangle of 0.12 x 0.24 units. Step 3: Cut (pocket) this inner rectangle through the entire height (0.0255 units) to create a central rectangular hole.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).extrude(0.0255).faces('>Z').workplane().center(0,0).rect(0.12,0.24).cutThruAll(); result.val().exportStl('CoV.stl')"
+}

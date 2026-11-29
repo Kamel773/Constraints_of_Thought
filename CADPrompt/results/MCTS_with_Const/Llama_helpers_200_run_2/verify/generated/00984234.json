@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D object",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the 3D object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the sketch by 0.827586 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.827586,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Adjust the object's height by 0.077586 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for adjusting the height of the object after extrusion"
+  },
+  {
+    "id": 5,
+    "intent": "Create a sketch of a rectangle with dimensions 0.982759 units in length and 0.124138 units in width",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.982759,
+      0.124138
+    ],
+    "measured": [
+      0.12413820000000024,
+      0.9827592000000003
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Cut out two small rectangles from the bottom left and bottom right corners of the sketch",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for cutting out small rectangles from the corners of the sketch"
+  },
+  {
+    "id": 7,
+    "intent": "Center the object properly with respect to its width",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for centering the object with respect to its width"
+  }
+]

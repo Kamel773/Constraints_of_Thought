@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a hollow cylinder to serve as the base shape.",
+      "constraint": "outer_diameter == 0.078575 \u2227 inner_diameter == 0.058318 \u2227 height == 0.75 \u2227 hollow == true \u2227 concentric(inner_cylinder, outer_cylinder)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Align the cylinder's axis with the Z-axis, origin-centered, to prepare for further operations.",
+      "constraint": "axis(cylinder) == Z \u2227 center(cylinder) == (0, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the cylinder along its axis to achieve the specified height.",
+      "constraint": "extrude_direction == Z \u2227 extrude_length == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a semi-circular profile with diameter 0.078654 to be used for cutting.",
+      "constraint": "profile_type == semi_circle \u2227 profile_diameter == 0.078654"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the semi-circular cut profile at the mid-height (center) of the cylinder, perpendicular to the cylinder's axis.",
+      "constraint": "center(semi_circular_profile) == (0, 0, 0) \u2227 plane(semi_circular_profile) \u27c2 axis(cylinder)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Orient the semi-circular cut so its flat edge is tangent to the cylinder's inner wall and faces outward.",
+      "constraint": "flat_edge(semi_circular_profile) tangent_to inner_wall(cylinder) \u2227 orientation(flat_edge) == X"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the semi-circular profile through the cylinder to perform the cut.",
+      "constraint": "extrude_direction == Y \u2227 extrude_length > outer_diameter \u2227 boolean_operation == cut"
+    }
+  ]
+}

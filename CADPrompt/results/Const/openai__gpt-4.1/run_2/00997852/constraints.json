@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base rectangular prism to serve as the bottom tier.",
+      "constraint": "length == 1.5 \u2227 width == 0.153061 \u2227 height == 0.918367"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a smaller rectangle on the top face of the base, centered to ensure symmetry.",
+      "constraint": "sketch.length == 1.43878 \u2227 sketch.width == 0.841837 \u2227 centered(sketch, base.top)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the smaller rectangle upwards to form the upper tier and achieve the tiered effect.",
+      "constraint": "extrude(sketch, direction=+Z, distance=0.229592)"
+    }
+  ]
+}

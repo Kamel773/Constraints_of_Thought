@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of 1.5 units and a width of 0.55102 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.55102
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle has an extrusion height of 0.08347 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.08347,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The surface area of the square on the left is 75% smaller than the square on the right.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to measure surface area ratio between two features"
+    },
+    {
+      "id": 10,
+      "intent": "The larger square on the right is extruded by twice the amount of the smaller square on the left.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to compare extrusion heights between two features"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The square on the right has dimensions of 0.438776 units by 0.438776 units.",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "right_square"
+        },
+        "expected": [
+          0.438776,
+          0.438776
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "The square on the right has an extrusion height of 0.280162 units.",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "right_square"
+        },
+        "expected": 0.280162,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 7,
+        "intent": "The square on the left has dimensions of 0.331633 units by 0.331633 units.",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "left_square"
+        },
+        "expected": [
+          0.331633,
+          0.331633
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "The square on the left has an extrusion height of 0.127551 units.",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "left_square"
+        },
+        "expected": 0.127551,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "9029b7d82c1c7bdb75c1385cc59d756f4e8a34fab089883bdeee6adbef5ce7e3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle has a length of 1.5 units and a width of 0.55102 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.55102
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle has an extrusion height of 0.08347 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.08347,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The surface area of the square on the left is 75% smaller than the square on the right.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to measure surface area ratio between two features"
+    },
+    {
+      "id": 10,
+      "intent": "The larger square on the right is extruded by twice the amount of the smaller square on the left.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to compare extrusion heights between two features"
+    }
+  ],
+  "lint_rejections": []
+}

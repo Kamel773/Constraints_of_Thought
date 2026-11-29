@@ -1,0 +1,6 @@
+import cadquery as cq
+outer_diameter = 1.5
+height = 0.09494
+hole_diameter = 0.93038
+result = cq.Workplane('XY').circle(outer_diameter / 2).extrude(height).faces('>Z').workplane(centerOption='CenterOfBoundBox').hole(hole_diameter)
+result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and length 0.75, Extrude to height 0.00195, Sketch rectangle of width 0.0625 and length 0.281257, Position second rectangle at right edge of first rectangle and halfway up its height, Union two rectangles",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.75, 0.75).extrude(0.00195).union(cq.Workplane().rect(0.0625, 0.281257).translate((0.75, 0, 0.00195 / 2)).extrude(0.00195)); result.val().exportStl('CTP.stl')"
+}

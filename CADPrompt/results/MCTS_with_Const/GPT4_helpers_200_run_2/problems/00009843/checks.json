@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There must be exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle block must be 1.40217 units long, 0.062517 units wide, and 0.75 units high.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of a specific lower feature/block; overall_dims is only for the whole part."
+    },
+    {
+      "id": 4,
+      "intent": "The second rectangle on top must be 1.27174 units long, 0.103421 units wide, and 0.75 units high, with widths on the left and right slightly smaller than the first rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of an intermediate, non-top feature/block."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The top feature must have a top face of an isosceles trapezoid (base 1.33696 units, top width slightly smaller, height 0.75 units, angle 72 deg), and the trapezoid's width is slightly longer than the width of the second rectangle.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          1.33696,
+          "<slightly smaller>"
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [1.33696, '<slightly smaller>']"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "88f0894f6081a2cba6fcc388d65983e2d36978e206f63ee27fb4e9b40ecf76f4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There must be exactly one solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle block must be 1.40217 units long, 0.062517 units wide, and 0.75 units high.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of a specific lower feature/block; overall_dims is only for the whole part."
+    },
+    {
+      "id": 4,
+      "intent": "The second rectangle on top must be 1.27174 units long, 0.103421 units wide, and 0.75 units high, with widths on the left and right slightly smaller than the first rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of an intermediate, non-top feature/block."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a new CadQuery script\nresult = cq.Workplane(\"XY\").polygon(6, 0.61859).extrude(0.214286)\n\n# Draw a smaller circle inside the hexagon\nresult = result.faces(\"<Z\").workplane().circle(0.1607135).extrude(0.75025, combine=False)\n\n# Save the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

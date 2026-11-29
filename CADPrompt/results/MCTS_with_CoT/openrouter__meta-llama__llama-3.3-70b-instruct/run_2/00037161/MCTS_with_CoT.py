@@ -1,0 +1,1 @@
+import cadquery as cq; square_base = cq.Workplane('XY').rect(1.5, 1.5).extrude(0.0255); smaller_rectangle = square_base.faces('<Z').workplane().rect(0.12, 0.24).extrude(0.0255, combine=False); result = square_base.cut(smaller_rectangle); result.val().exportStl("MCTS_with_CoT.stl")

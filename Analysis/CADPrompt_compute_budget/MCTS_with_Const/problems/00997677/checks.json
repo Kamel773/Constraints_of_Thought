@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have dimensions 1.5 units in length and 0.75 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle must be extruded by 0.034954 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.034954
+    },
+    {
+      "id": 5,
+      "intent": "Each column must be a rectangle with dimensions 0.35911 units in length and 0.581568 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.35911,
+        0.581568
+      ],
+      "reason": "No helper checks the dimensions of a rectangular column feature specifically."
+    },
+    {
+      "id": 6,
+      "intent": "Each column must be extruded by 0.699153 units from the base.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.699153
+    },
+    {
+      "id": 7,
+      "intent": "Each column must have a margin of 0.055864 units from the nearest end of the base rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.055864,
+      "reason": "No helper checks the offset/margin between two rectangular features."
+    },
+    {
+      "id": 8,
+      "intent": "The entire object must be translated so that the base of the columns aligns with the bottom of the base rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks relative vertical alignment between two features after translation."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a7b6df10db024366e9a9cf0ac26decd281418f285714a9910236c2d728c42e38",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle must have dimensions 1.5 units in length and 0.75 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle must be extruded by 0.034954 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.034954
+    },
+    {
+      "id": 5,
+      "intent": "Each column must be a rectangle with dimensions 0.35911 units in length and 0.581568 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.35911,
+        0.581568
+      ],
+      "reason": "No helper checks the dimensions of a rectangular column feature specifically."
+    },
+    {
+      "id": 6,
+      "intent": "Each column must be extruded by 0.699153 units from the base.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.699153
+    },
+    {
+      "id": 7,
+      "intent": "Each column must have a margin of 0.055864 units from the nearest end of the base rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.055864,
+      "reason": "No helper checks the offset/margin between two rectangular features."
+    },
+    {
+      "id": 8,
+      "intent": "The entire object must be translated so that the base of the columns aligns with the bottom of the base rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks relative vertical alignment between two features after translation."
+    }
+  ],
+  "lint_rejections": []
+}

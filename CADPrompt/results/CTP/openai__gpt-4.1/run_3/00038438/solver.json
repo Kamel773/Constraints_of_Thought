@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length = 0.375, width = 0.11438, height = 0.75; Compute half-diagonals: dx = length/2 = 0.1875, dy = width/2 = 0.05719; Sketch rhombus in the XY plane centered at origin using four points at (dx,0), (0,dy), (-dx,0), (0,-dy); Create closed polyline from these points; Extrude the 2D rhombus profile along the positive Z axis by height; Resulting solid is a rhombic prism centered at the origin; Export as STL.",
+  "final_answer": "import cadquery as cq;length=0.375;width=0.11438;height=0.75;dx=length/2;dy=width/2;result=cq.Workplane('XY').polyline([(dx,0),(0,dy),(-dx,0),(0,-dy)]).close().extrude(height);result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: top_face_dims, the original model was already correct in this aspect
+result = (cq.Workplane('XZ').rect(0.307377, 0.307377).extrude(0.012295) + cq.Workplane('XZ').rect(0.307377, 0.184426).extrude(0.737705 + 0.012295, combine=False)); result.val().exportStl("MCTS_with_Const.stl")

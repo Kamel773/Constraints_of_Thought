@@ -1,0 +1,25 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid consisting of a primary rectangle (rect1) with length rect1_length = 0.75, width rect1_width = 0.75, height rect1_height = 0.00195, and a secondary rectangle (rect2) with length rect2_length = 0.281257, width rect2_width = 0.0625, positioned such that rect2 is attached to the right edge of rect1, with its base aligned halfway up the height of rect1.",
+  "state_parameters": [
+    "rect1_length",
+    "rect1_width",
+    "rect1_height",
+    "rect2_length",
+    "rect2_width"
+  ],
+  "hard_constraints": [
+    "rect1_length = 0.75",
+    "rect1_width = 0.75",
+    "rect1_height = 0.00195",
+    "rect2_length = 0.281257",
+    "rect2_width = 0.0625",
+    "rect2 is extruded to height = rect1_height",
+    "rect1 base face is positioned such that its center is at (0,0,0)",
+    "rect2 base face is attached to the right edge of rect1 (rect2_x = rect1_length / 2)",
+    "rect2 base face vertical position: rect2_y = (rect1_width / 2) - (rect2_width / 2)",
+    "rect2 base face is coplanar with rect1 base face (z = 0)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

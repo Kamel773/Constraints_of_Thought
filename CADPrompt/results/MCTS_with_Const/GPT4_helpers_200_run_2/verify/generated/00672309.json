@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a cylinder with a height of 0.6 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.6,
+    "measured": [
+      0.6004658196604055,
+      0.6002327310264574
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Cylinder has a diameter of approximately 1.498046 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.498046,
+    "measured": [
+      1.498046,
+      1.498046,
+      0.748126,
+      0.748126
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a circular hole through the center of the cylinder with diameter approximately 0.748126 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Hole extends through the entire height of the cylinder",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Attach a small rectangular channel to the outer edge of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for verifying the attachment or shape of a rectangular channel on the edge of a cylinder"
+  },
+  {
+    "id": 6,
+    "intent": "Channel has a length of 0.188827 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.188827,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the length of an attached rectangular channel"
+  },
+  {
+    "id": 7,
+    "intent": "Channel has a width approximately equal to half the diameter of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.749023,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the width of an attached rectangular channel"
+  },
+  {
+    "id": 8,
+    "intent": "Channel has a depth equal to the height of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.6,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the depth of an attached rectangular channel"
+  },
+  {
+    "id": 9,
+    "intent": "Channel is positioned with a small padding of approximately 0.142454 units from the edge of the cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.142454,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the positional offset of a rectangular channel from the cylinder edge"
+  },
+  {
+    "id": 10,
+    "intent": "Part is a single solid",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 11,
+    "intent": "Part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

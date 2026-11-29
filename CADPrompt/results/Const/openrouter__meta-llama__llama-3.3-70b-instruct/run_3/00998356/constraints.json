@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an isosceles triangle sketch with specified dimensions",
+      "constraint": "base_length == 1.19143 \u2227 height == 0.85714"
+    },
+    {
+      "step_id": 2,
+      "intent": "Round the edges of the two bottom corners of the triangle",
+      "constraint": "inner_radius == 0.094286 \u2227 outer_diameter == 0.214604"
+    },
+    {
+      "step_id": 3,
+      "intent": "Cut off the top corner of the triangle to create a flat edge",
+      "constraint": "cut_height == 0.85714 \u2227 edge_type == straight"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch small circular holes near each corner of the triangle",
+      "constraint": "hole_diameter == 0.094286 \u2227 position == near_corner"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the sketch to form the 3D object",
+      "constraint": "extrude_height == 0.085714"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut a rectangular section from the top flat edge",
+      "constraint": "rectangular_section == true \u2227 position == top_edge"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut a cylindrical hole near the base center",
+      "constraint": "cylindrical_hole == true \u2227 position == base_center"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate and translate the final object to align and position it",
+      "constraint": "rotation == as_required \u2227 translation == as_required"
+    }
+  ]
+}

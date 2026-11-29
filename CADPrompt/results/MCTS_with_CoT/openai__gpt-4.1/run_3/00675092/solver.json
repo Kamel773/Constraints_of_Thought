@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nbase = 0.75\nheight = 0.75\nthickness = 0.03\ntriangle = (\n    cq.Workplane('YZ')\n    .polyline([(0, 0), (base, 0), (0, height), (0, 0)])\n    .close()\n)\nprism = triangle.extrude(thickness, dir=(0, 1, 0))\ncentered_prism = prism.translate((0, -thickness / 2, 0))\ncentered_prism.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

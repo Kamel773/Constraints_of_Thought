@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main rectangular prism as the base solid.",
+      "constraint": "length == 1.0 \u2227 width == 0.1 \u2227 height == 1.25"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular prism slightly along the width to ensure solidness.",
+      "constraint": "extrude_direction == 'width' \u2227 extrude_amount > 0 \u2227 new_width == width + extrude_amount"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define a rectangular hole with specified dimensions to be cut from the prism.",
+      "constraint": "hole_length == 0.5 \u2227 hole_width == 0.1 \u2227 hole_height == 0.075"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the hole horizontally centered within the prism.",
+      "constraint": "hole_center_x == prism_center_x \u2227 hole_center_y == prism_center_y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Place the hole close to the bottom with 0.25 units padding from the base of the prism.",
+      "constraint": "hole_bottom_z == prism_bottom_z + 0.25"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the hole from the prism to create the void.",
+      "constraint": "prism == difference(prism, hole)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire structure for improved visualization.",
+      "constraint": "translate(vector) \u2227 vector \u2260 (0,0,0)"
+    }
+  ]
+}

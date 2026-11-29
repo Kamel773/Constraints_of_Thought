@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an extruded irregular hexagonal tile by sketching a rectangle of length box_length = 0.043025 and width box_width = 0.985934, cutting off the two top corners such that the top edge length is (box_length - 1.19693) and each cut width from the side is (box_width - 0.563939)/2, then extruding the resulting hexagonal face by extrude_height = 1.39258",
+  "state_parameters": [
+    "box_length",
+    "box_width",
+    "cut_width",
+    "top_edge_length",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "box_length = 0.043025",
+    "box_width = 0.985934",
+    "extrude_height = 1.39258",
+    "top_edge_length = box_length - 1.19693",
+    "cut_width = (box_width - 0.563939) / 2",
+    "Start with a rectangle of size box_length x box_width, aligned such that its bottom left corner is at the origin and its long edge (width) is along the X axis",
+    "Trim the top left and top right corners with straight cuts such that the new top edge (parallel to the bottom) has length top_edge_length and each cut from the side edges is cut_width",
+    "Extrude the resulting planar hexagonal face by extrude_height in the positive Z direction to create a solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

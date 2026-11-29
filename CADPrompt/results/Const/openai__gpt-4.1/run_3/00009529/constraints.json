@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main base rectangle with specified length, width, and extrusion height.",
+      "constraint": "length == 1.5 \u2227 width == 0.55102 \u2227 height == 0.08347"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the right square with given side and extrusion, ensuring it is the larger square.",
+      "constraint": "side_right == 0.438776 \u2227 height_right == 0.280162"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the left square with specified side and extrusion, ensuring it is the smaller square.",
+      "constraint": "side_left == 0.331633 \u2227 height_left == 0.127551"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the surface area of the left square is 75% smaller than the right square's area.",
+      "constraint": "area_left == 0.25 * area_right \u2227 area_left == side_left^2 \u2227 area_right == side_right^2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Make the extrusion height of the right square exactly twice the left square's height.",
+      "constraint": "height_right == 2 * height_left"
+    },
+    {
+      "step_id": 6,
+      "intent": "Align the right square's left edge flush with the rectangle's right edge, and center it vertically.",
+      "constraint": "min_x_right_square == max_x_rectangle \u2227 center_y_right_square == center_y_rectangle"
+    },
+    {
+      "step_id": 7,
+      "intent": "Align the left square's right edge flush with the rectangle's left edge, and center it vertically.",
+      "constraint": "max_x_left_square == min_x_rectangle \u2227 center_y_left_square == center_y_rectangle"
+    },
+    {
+      "step_id": 8,
+      "intent": "Ensure both squares are fused/connected to the base rectangle at their respective sides.",
+      "constraint": "touches(right_square, rectangle) \u2227 touches(left_square, rectangle)"
+    }
+  ]
+}

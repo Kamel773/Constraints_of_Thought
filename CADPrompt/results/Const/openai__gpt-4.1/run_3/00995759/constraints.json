@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base profile of the 3D object.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a solid block with the given height.",
+      "constraint": "extrusion.height == 0.375 \u2227 extruded_solid.profile == rectangle"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a semi-circle with specified diameter on one of the longer (0.75 units) sides of the rectangle.",
+      "constraint": "semicircle.diameter == 0.5357 \u2227 semicircle.center aligned_with rectangle.length_midpoint \u2227 semicircle.flat_edge coincident_with rectangle.length_side"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the semi-circle profile into the solid to create the cutout.",
+      "constraint": "cutout.profile == semicircle \u2227 cutout.direction == inward \u2227 cutout.depth == rectangle.width"
+    }
+  ]
+}

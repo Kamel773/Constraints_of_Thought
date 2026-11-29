@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle's 2D profile to serve as the foundation of the model.",
+      "constraint": "rectangle.length == 0.9375 \u2227 rectangle.width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle upwards to form a solid block.",
+      "constraint": "extrusion.height == 0.375"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create an 'L'-shaped 2D sketch with one short arm and one long arm to be placed atop the base.",
+      "constraint": "L_shape.arm1.length == 0.234375 \u2227 L_shape.arm1.height == 0.328125 \u2227 L_shape.arm2.length == 0.9375"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the 'L'-shaped sketch so that its inner corner is aligned with one corner of the top face of the base rectangle.",
+      "constraint": "align(corner(L_shape), corner(base.top_face))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the 'L'-shaped sketch upwards to form an L-shaped block sitting atop the base.",
+      "constraint": "L_shape_extrusion.height == user_defined \u2227 L_shape_extrusion.start_face == base.top_face"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire structure vertically so that the base is centered about the XY plane.",
+      "constraint": "translate.z == 0.375 / 2"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular prism with dimensions of 1 unit in length, 0.1 unit in width, and 1.25 units in height",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1,
+      0.1,
+      1.25
+    ],
+    "measured": [
+      1.0000002000000006,
+      0.10000020000000047,
+      1.3000002000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude this rectangle slightly",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "The request does not specify an amount for the additional extrusion, so it cannot be verified numerically"
+  },
+  {
+    "id": 3,
+    "intent": "Create a rectangular hole within this prism with dimensions of 0.5 units in length, 0.1 units in width, and 0.075 units in height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for measuring a rectangular hole or its exact dimensions"
+  },
+  {
+    "id": 4,
+    "intent": "Position the hole so it is centered horizontally and close to the bottom with a bottom padding of 0.25 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for measuring the position or padding of a rectangular hole"
+  },
+  {
+    "id": 5,
+    "intent": "Ensure the entire structure is translated slightly for better positioning and visualization",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying translation or visualization, as it does not affect geometry"
+  },
+  {
+    "id": 6,
+    "intent": "The result should be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The result should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

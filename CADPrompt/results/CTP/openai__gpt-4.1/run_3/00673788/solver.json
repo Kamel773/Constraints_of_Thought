@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle from (0,0) to (1.5,1.5) on XY plane; Extrude rectangle by 0.09375 units along Z; Define triangle with vertices at (1.5-1.125,0), (1.5,0), (1.5,1.3125); Cut prism by extruding triangle profile upward through solid from bottom face.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5,1.5).extrude(0.09375).cut(cq.Workplane('XY').polyline([(1.5-1.125,0),(1.5,0),(1.5,1.3125)]).close().extrude(0.09375)); result.val().exportStl('CTP.stl')"
+}

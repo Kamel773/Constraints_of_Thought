@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base and height of the right triangular prism",
+      "constraint": "base == 0.75 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a right triangular prism with the specified base and height",
+      "constraint": "exists(triangle) \u2227 triangle.base == 0.75 \u2227 triangle.height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the triangle to the specified thickness",
+      "constraint": "exists(prism) \u2227 prism.thickness == 0.03 \u2227 prism.base == triangle"
+    },
+    {
+      "step_id": 4,
+      "intent": "Orient the triangular prism in the ZX plane",
+      "constraint": "prism.orientation == ZX \u2227 prism.normal == Y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the prism to center it along the Y-axis",
+      "constraint": "prism.centered_at(Y) \u2227 prism.translation == (0, 0, 0)"
+    }
+  ]
+}

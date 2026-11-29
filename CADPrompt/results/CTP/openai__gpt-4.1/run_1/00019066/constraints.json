@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a rectangular prism with length length_rect = 0.345, width width_rect = 0.0024, and thickness thickness_rect (default to 0.0024), with a rectangular rod of width rod_width = 0.00375, depth rod_depth = 0.0075, and height rod_height = 0.75 attached at one corner of the top face, where rod_height = 3 * length_rect.",
+  "state_parameters": [
+    "length_rect",
+    "width_rect",
+    "thickness_rect",
+    "rod_width",
+    "rod_depth",
+    "rod_height"
+  ],
+  "hard_constraints": [
+    "length_rect = 0.345",
+    "width_rect = 0.0024",
+    "thickness_rect = 0.0024",
+    "length_rect = 1.5 * width_rect",
+    "rod_width = 0.00375",
+    "rod_depth = 0.0075",
+    "rod_height = 0.75",
+    "rod_height = 3 * length_rect",
+    "rod is placed flush with one corner of the rectangle, on top face, with its smallest face (rod_width x rod_depth) coplanar with the rectangle's top face corner"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

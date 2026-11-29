@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow right-angled triangular prism with base_length 0.037173, height 0.759401, and thickness 0.015931",
+  "state_parameters": [
+    "base_length",
+    "height",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "base_length = 0.037173",
+    "height = 0.759401",
+    "thickness = 0.015931",
+    "outer profile is a right triangle with base base_length and height height, right angle at origin",
+    "inner profile is a right triangle, offset inward from outer by wall_thickness on all sides",
+    "wall_thickness = min(base_length, height) / 10",
+    "the triangle is sketched on the XY plane with base along X axis and height along Y axis, right angle at (0,0)",
+    "the sketch is hollow, i.e., a closed wire with triangular cross-section",
+    "the sketch is extruded along the Z axis by thickness",
+    "resulting solid is a single part"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

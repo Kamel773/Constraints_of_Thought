@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.35 and length 0.05 for upright column, Sketch rectangle of width 0.3 and length 1.175 for horizontal section, Combine two column sketches with horizontal section sketch to form U-shaped base, Extrude upright columns to height 0.725, Extrude horizontal section to height 0.025, Combine extruded columns and horizontal section to form upside-down table",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.35, 0.05).extrude(0.725).union(cq.Workplane('XY').rect(0.3, 1.175).extrude(0.025).translate((-(1.175-0.35)/2, 0, 0))).union(cq.Workplane('XY').rect(0.35, 0.05).extrude(0.725).translate((-(1.175-0.35)/2 + 1.175 - 0.05, 0, 0))); result.val().exportStl('CTP.stl')"
+}

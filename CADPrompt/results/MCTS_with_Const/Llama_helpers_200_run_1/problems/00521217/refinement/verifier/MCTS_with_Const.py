@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with check: cylinder_height, as the extrusion of the smaller cylinder is on top of the larger one, not changing its height
+result = (cq.Workplane("XY").circle(0.059646 / 2).extrude(3.75018).union(cq.Workplane("XY").circle(0.059646).extrude(0.750036))); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall part must be 0.75 units long, 0.5 units wide, 0.75 units tall",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The cutout on top is 0.25 units long and 0.5 units wide, positioned in the middle and aligned with the top edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying position and dimensions of a rectangular cutout on the top face"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "fda0874e62d5cf49da2c701a4dbff4f74f694d09fbcb2d8096ebf7043ba368ed",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall part must be 0.75 units long, 0.5 units wide, 0.75 units tall",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The cutout on top is 0.25 units long and 0.5 units wide, positioned in the middle and aligned with the top edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying position and dimensions of a rectangular cutout on the top face"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the trapezium's bottom and top lengths.",
+      "constraint": "bottom_length == 0.628103 \u2227 top_length == 0.240157"
+    },
+    {
+      "step_id": 2,
+      "intent": "Specify the height of the trapezium.",
+      "constraint": "height == 0.722001"
+    },
+    {
+      "step_id": 3,
+      "intent": "Determine the base angle of the trapezium.",
+      "constraint": "base_angle \u2248 70 degrees"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the top edge horizontally and apply a slight rightward shift.",
+      "constraint": "top_edge_shift == 0.009237 \u2227 aligned(top_edge, bottom_edge, 'horizontal')"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the isosceles trapezium sketch using the defined dimensions and angle.",
+      "constraint": "sketch == trapezium(bottom_length, top_length, height, base_angle)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the trapezium sketch to form the 3D plate.",
+      "constraint": "plate == extrude(sketch, 0.011084)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the extruded plate to the left for proper centering.",
+      "constraint": "final_plate == translate(plate, -0.018474, 'x')"
+    }
+  ]
+}

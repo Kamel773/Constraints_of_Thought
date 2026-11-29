@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base is a rectangle of 1.5 x 0.75 units extruded by 0.034954 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.75
+    ],
+    "measured": [
+      0.5815682000000001,
+      1.3882722
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Each column is a rectangle of 0.35911 x 0.581568 units extruded by 0.699153 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.35911,
+      0.581568,
+      0.699153
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly verify the size and extrusion of two identical rectangular columns as features on the base."
+  },
+  {
+    "id": 5,
+    "intent": "Smaller rectangles are placed symmetrically at each end of the base with a margin of 0.055864 units from the edge.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying the margin and symmetric placement of features relative to the base."
+  },
+  {
+    "id": 6,
+    "intent": "The entire assembly is translated so that the base of the columns aligns with the bottom of the base rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying relative translation/alignment of multiple features."
+  }
+]

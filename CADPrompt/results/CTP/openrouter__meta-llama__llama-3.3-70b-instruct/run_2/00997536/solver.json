@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of circle with diameter 0.988192, Extrude to height 0.75, Create sketch of regular octagon with diameter 0.79436, Cut centered octagonal hole through entire height",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.988192/2).extrude(0.75).faces('>Z').workplane().polygon(8, 0.79436/2).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

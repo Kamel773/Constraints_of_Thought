@@ -1,0 +1,15 @@
+{
+  "prompt_tokens": 3223,
+  "completion_tokens": 283,
+  "total_tokens": 3506,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "stage": "generate",
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+  "max_workers": 20,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00004596\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = cq.Workplane(\"XY\").cylinder(0.375, 1.5).hole(cq.Workplane(\"XY\").circle(0.15625).extrude(1.5)); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 2973, in hole\n    h = Solid.makeCylinder(\n        diameter / 2.0, depth, Vector(), boreDir\n    )  # local coordinates!\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 4250, in makeCylinder\n    BRepPrimAPI_MakeCylinder(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        gp_Ax2(Vector(pnt).toPnt(), Vector(dir).toDir()),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        radians(angleDegrees),\n        ^^^^^^^^^^^^^^^^^^^^^^\n    ).Shape()\n    ^\nTypeError: __init__(): incompatible constructor arguments. The following argument types are supported:\n    1. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(R: float, H: float)\n    2. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(R: float, H: float, Angle: float)\n    3. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(Axes: OCP.OCP.gp.gp_Ax2, R: float, H: float)\n    4. OCP.OCP.BRepPrimAPI.BRepPrimAPI_MakeCylinder(Axes: OCP.OCP.gp.gp_Ax2, R: float, H: float, Angle: float)\n\nInvoked with: <OCP.OCP.gp.gp_Ax2 object at 0x00000209A708DEB0>, <cadquery.cq.Workplane object at 0x00000209A73A1AE0>, 4.259181259350205, 6.283185307179586\n",
+  "wall_clock_time": 44.31234530000074
+}

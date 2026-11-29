@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 3137,
+  "completion_tokens": 803,
+  "total_tokens": 3940,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "control",
+  "baseline_sha256": "3e765aaf7f7a01613e52997b1064b226745f8a5767ccf0b9cf7e4da77197bb41",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "cb52b490769ba1eb0058320cf82ac10ab14626479fb3b0a279777396832c3c8a",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "3e765aaf7f7a01613e52997b1064b226745f8a5767ccf0b9cf7e4da77197bb41"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997229\\refinement\\control\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").moveTo(0.848067 / 2 - 0.157782 / 2, 0).circle(0.157782 / 2).moveTo(0.848067 - 0.157782 / 2 - 0.196626 / 2, 0).circle(0.196626 / 2).moveTo(0, 0.197368 / 2).vLine(0, -0.197368).hLine(-0.848067, 0).vLine(0, 0.197368).close().extrude(0.1)); result = result.faces(\">Z\").hole(0.094737 / 2); result = result.faces(\"<Z\").hole(0.094737 / 2); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1629, in vLine\n    return self.line(0, distance, forConstruction)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1620, in line\n    return self.lineTo(p.x + xDist, yDist + p.y, forConstruction)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1567, in lineTo\n    p = Edge.makeLine(startPoint, endPoint)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 2859, in makeLine\n    BRepBuilderAPI_MakeEdge(Vector(v1).toPnt(), Vector(v2).toPnt()).Edge()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.StdFail.StdFail_NotDone: BRep_API: command not done\n"
+}

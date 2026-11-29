@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch to serve as the base of the shape.",
+      "constraint": "forall sides s in square: length(s) == 0.32592 \u2227 square has 4 sides \u2227 all angles == 90\u00b0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a right-angle triangle whose legs are equal to the square's side length.",
+      "constraint": "triangle has one angle == 90\u00b0 \u2227 length(leg1) == 0.32592 \u2227 length(leg2) == 0.32592"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align one right-angle edge of the triangle with the top edge of the square so that they are collinear and coincident.",
+      "constraint": "coincident(triangle.leg1, square.top) \u2227 length(triangle.leg1) == length(square.top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure triangle is attached above the square in the same plane as the square sketch.",
+      "constraint": "triangle and square are coplanar \u2227 triangle's right-angle vertex coincides with square's top-left vertex"
+    },
+    {
+      "step_id": 5,
+      "intent": "Join the triangle and square sketches into a single closed profile to form an irregular rhombus-like 2D region.",
+      "constraint": "profile == union(square, triangle) \u2227 profile is a single closed 2D region"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the combined 2D profile to form the 3D object.",
+      "constraint": "extrude(profile, height=0.023387)"
+    }
+  ]
+}

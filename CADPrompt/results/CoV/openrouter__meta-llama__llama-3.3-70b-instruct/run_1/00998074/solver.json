@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch by drawing a circle with a diameter of 0.358436 units on the XY plane, Step 2: Sketch a long thin rectangle with a length of 0.192347 units, a width of 0.592709 units, and a height of approximately 7 times its width, Step 3: Position the rectangle so its bottom touches the circle with an overlap of 0.02193 units, Step 4: Create a small circular hole with a diameter of 0.052367 units near the top edge of the rectangle, 0.048552 units from the edge, Step 5: Extrude the sketch to a depth of 0.029536 units to form the 3D object",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(0.358436/2).extrude(0.029536); result = result.faces(\"<Z\").workplane().rect(0.192347, 0.592709).extrude(0.592709*7); result = result.faces(\"<Z\").workplane().move(0, 0.048552).circle(0.052367/2).cutThruAll(); result.val().exportStl(\"CoV.stl\")"
+}

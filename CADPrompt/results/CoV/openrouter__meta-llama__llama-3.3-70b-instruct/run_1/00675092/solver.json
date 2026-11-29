@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane in the XZ plane to define the base triangle, Step 2: Draw a right triangle with a base of 0.75 units and a height of0.75 units on this workplane, Step 3: Extrude the triangle to a thickness of0.03 units to form the prism, Step 4: Translate the prism to center it along the Y-axis",
+  "answer": "import cadquery as cq; result = cq.Workplane('XZ').polygon(3, 0.75).extrude(0.03).translate((0, 0, 0)); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a square with dimensions of length 0.668421 units and width 0.334211 units.\nresult = cq.Workplane(\"XY\").rect(0.668421, 0.334211)\n\n# Step 2: Create a circular cutout with a diameter of 0.2625 units at the top-right corner of the square sketch.\nresult = result.fillet({\"radius\": 0.13125, \"edges\": \"<(X > 0.668421 - 0.2625) AND (Y > 0.334211 - 0.2625)\"})\nresult = result.faces(\"<Z\").hole(0.13125)\n\n# Step 3: Extrude the sketch with the circular cutout to a height of 0.668421 units to form the 3D object.\nresult = result.extrude(0.668421)\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

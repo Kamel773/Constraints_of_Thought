@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylindrical ring with the specified outer diameter and height.",
+      "constraint": "outer_diameter == 1.5 \u2227 height ==01463"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a centered cylindrical hole along the Z-axis with the specified inner diameter.",
+      "constraint": "inner_diameter == 1.45232\u2227 aligned(hole, shaft)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Ensure the ring and hole are concentric and the hole is fully embedded within the ring.",
+      "constraint": "concentric(ring, hole) \u2227 contained(hole, ring)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define diameter = 0.374906 and height = 0.1875; Calculate circle center at (diameter/2, diameter*2 - 0.187124), radius = diameter/2; Define polygon with points (0,0), (0,diameter), ((diameter*0.7)+0.01883-0.0001, diameter); Create a 2D workplane; Draw the circle and the polygon; Union the circle and polygon to form the heart-shaped 2D profile; Extrude the unioned profile by height along Z axis; Translate the resulting solid by -height/2 along Z to center it vertically.",
+  "final_answer": "import cadquery as cq; diameter=0.374906; height=0.1875; circle_x=diameter/2; circle_y=diameter*2-0.187124; circle_r=diameter/2; poly_pts=[(0,0),(0,diameter),((diameter*0.7)+0.01883-0.0001,diameter)]; result = cq.Workplane('XY').polyline(poly_pts).close().union(cq.Workplane('XY').center(circle_x,circle_y).circle(circle_r)).extrude(height).translate((0,0,-height/2)); result.val().exportStl('CTP.stl')"
+}

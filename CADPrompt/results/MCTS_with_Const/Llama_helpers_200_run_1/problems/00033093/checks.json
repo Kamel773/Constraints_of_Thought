@@ -1,0 +1,138 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the part are 1.16102 units in length, 0.0729 units in width, and 1.5 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Two small symmetric holes have a diameter of 0.072899 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The left hole is 0.252909 units from the left edge and the right hole is 0.127776 units from the right edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the offset of holes from the edges of the rectangle."
+    },
+    {
+      "id": 7,
+      "intent": "Both holes are 0.595655 units from the top of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 0.595655,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7e61b46506664cc585629ad304dc7b5652f79f6873a819e24f10ebb2bcba4ca",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the part are 1.16102 units in length, 0.0729 units in width, and 1.5 units in height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Two small symmetric holes have a diameter of 0.072899 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The left hole is 0.252909 units from the left edge and the right hole is 0.127776 units from the right edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper is available to measure the offset of holes from the edges of the rectangle."
+    },
+    {
+      "id": 7,
+      "intent": "Both holes are 0.595655 units from the top of the rectangle.",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 0.595655,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

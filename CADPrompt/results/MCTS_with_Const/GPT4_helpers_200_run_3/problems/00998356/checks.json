@@ -1,0 +1,151 @@
+{
+  "checks": [
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Round the bottom corners of the triangle with a radius of 0.094286 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.188572
+    },
+    {
+      "id": 4,
+      "intent": "Small circular holes near each triangle corner, each diameter 0.094286 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094286
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the sketch to a height of 0.085714 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.085714
+    },
+    {
+      "id": 6,
+      "intent": "Round the bottom corners with an outer diameter of 0.214604 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.214604
+    },
+    {
+      "id": 7,
+      "intent": "Unsupported: Isosceles triangle with base 1.19143 units and height 0.85714 units",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper measures the side lengths or height of a triangle"
+    },
+    {
+      "id": 8,
+      "intent": "Unsupported: Cut off the top corner to create a flat edge at 0.85714 units from the base",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper for verifying location/height of a chamfered or cut-off edge"
+    },
+    {
+      "id": 9,
+      "intent": "Unsupported: Cut a rectangular section from the top flat edge",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper for verifying presence/size/location of a cutout of this kind"
+    },
+    {
+      "id": 10,
+      "intent": "Unsupported: Cut a cylindrical hole near the base center",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper for verifying presence/location of a base-centered hole"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 1,
+        "intent": "Create a single solid part",
+        "heater": "solid_count",
+        "args": {},
+        "expected": 1
+      },
+      "reason": "Unknown helper: None"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "d16397e0163ed25abfabe866ef4b70a22a41261fd7b88108a9d05190292db073",
+  "accepted_checks": [
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Round the bottom corners of the triangle with a radius of 0.094286 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.188572
+    },
+    {
+      "id": 4,
+      "intent": "Small circular holes near each triangle corner, each diameter 0.094286 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094286
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the sketch to a height of 0.085714 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.085714
+    },
+    {
+      "id": 6,
+      "intent": "Round the bottom corners with an outer diameter of 0.214604 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.214604
+    },
+    {
+      "id": 7,
+      "intent": "Unsupported: Isosceles triangle with base 1.19143 units and height 0.85714 units",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper measures the side lengths or height of a triangle"
+    },
+    {
+      "id": 8,
+      "intent": "Unsupported: Cut off the top corner to create a flat edge at 0.85714 units from the base",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper for verifying location/height of a chamfered or cut-off edge"
+    },
+    {
+      "id": 9,
+      "intent": "Unsupported: Cut a rectangular section from the top flat edge",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper for verifying presence/size/location of a cutout of this kind"
+    },
+    {
+      "id": 10,
+      "intent": "Unsupported: Cut a cylindrical hole near the base center",
+      "helper": "unsupported",
+      "args": {},
+      "reason": "No helper for verifying presence/location of a base-centered hole"
+    }
+  ],
+  "lint_rejections": []
+}

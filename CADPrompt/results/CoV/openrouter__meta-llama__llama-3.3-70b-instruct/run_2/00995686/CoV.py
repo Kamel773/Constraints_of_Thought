@@ -1,0 +1,1 @@
+import cadquery as cq; outer_radius = 0.702675 / 2; inner_radius = outer_radius - 0.049281; result = cq.Workplane('XY').cylinder(outer_radius, 0.75).cut(cq.Workplane('XY').cylinder(inner_radius, 0.75)); result = result.cut(cq.Workplane('XY').box(0.702675, 0.702675, 0.75)); result.val().exportStl('CoV.stl')

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified dimensions.",
+      "constraint": "width == 0.75 \u2227 height == 0.664347"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the shorter sides of the rectangle as roughly half the size of the longer sides.",
+      "constraint": "shorter_side == 0.5 * longer_side \u2227 longer_side == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a right trapezoid with specified dimensions.",
+      "constraint": "trapezoid_height == 0.374227 \u2227 base1 == 0.280836 \u2227 base2 == 0.562673"
+    },
+    {
+      "step_id": 4,
+      "intent": "Attach the longer base of the trapezoid to one end of the rectangle.",
+      "constraint": "aligned(trapezoid_base2, rectangle_end) \u2227 distance(trapezoid_base2, rectangle_end) == 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the entire sketch to form a tiered, rectangular object.",
+      "constraint": "extrusion_depth == 0.664347"
+    }
+  ]
+}

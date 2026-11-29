@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The result must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face must be a 0.23077 by 0.23077 square",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.23077,
+        0.23077
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There must be a square hole of 0.18462 by 0.18462 through the part",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for a square through-hole or its dimensions"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "e736a47afcdad76a223d4d846d22d09abfbf79bbbd58b927b4b1af5aaec1f427",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The result must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face must be a 0.23077 by 0.23077 square",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.23077,
+        0.23077
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There must be a square hole of 0.18462 by 0.18462 through the part",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for a square through-hole or its dimensions"
+    }
+  ],
+  "lint_rejections": []
+}

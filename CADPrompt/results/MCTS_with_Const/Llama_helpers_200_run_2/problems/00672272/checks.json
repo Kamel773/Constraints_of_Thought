@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle length",
+      "helper": "top_face_dims",
+      "expected": [
+        0.051136,
+        0.647727
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle height",
+      "helper": "cylinder_height",
+      "expected": 0.025568
+    },
+    {
+      "id": 5,
+      "intent": "Small square length",
+      "helper": "unsupported",
+      "reason": "No helper for the length of a specific feature, but we can check its dimensions and position indirectly"
+    },
+    {
+      "id": 6,
+      "intent": "Small square height",
+      "helper": "step_height",
+      "expected": 0.008523
+    },
+    {
+      "id": 7,
+      "intent": "Small square position",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.051136
+      },
+      "expected": 0.003074
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a623e22be933091497526b72424d802faacf566f85e376fd95dd8730c32a2b29",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle length",
+      "helper": "top_face_dims",
+      "expected": [
+        0.051136,
+        0.647727
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle height",
+      "helper": "cylinder_height",
+      "expected": 0.025568
+    },
+    {
+      "id": 5,
+      "intent": "Small square length",
+      "helper": "unsupported",
+      "reason": "No helper for the length of a specific feature, but we can check its dimensions and position indirectly"
+    },
+    {
+      "id": 6,
+      "intent": "Small square height",
+      "helper": "step_height",
+      "expected": 0.008523
+    },
+    {
+      "id": 7,
+      "intent": "Small square position",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.051136
+      },
+      "expected": 0.003074
+    }
+  ],
+  "lint_rejections": []
+}

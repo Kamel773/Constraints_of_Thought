@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set diameter=0.419231; Set height=0.75; Compute radius=diameter/2=0.2096155; Set first circle center at (x1,y1)=(-0.09259,-0.022198); Set second circle center at (x2,y2)=(0.082574,0.01872); On z=0 plane, sketch circle of radius at (x1,y1); On same plane, sketch another circle of radius at (x2,y2); Union both circles in one sketch; Extrude the unioned profile in +z direction by height=0.75; Assign final solid to variable result; Export result as STL to 'CTP.stl'.",
+  "final_answer": "import cadquery as cq;diameter=0.419231;height=0.75;radius=diameter/2;x1,y1=-0.09259,-0.022198;x2,y2=0.082574,0.01872;result=cq.Workplane('XY').moveTo(x1,y1).circle(radius).moveTo(x2-x1,y2-y1).circle(radius).union().extrude(height);result.val().exportStl('CTP.stl')"
+}

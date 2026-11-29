@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Compute the circumradius R of a regular octagon with edge length edge_len by R = edge_len/(2*sin(pi/8)). 2. Create a regular polygon (octagon) centered at the origin with 8 sides and circumradius R. 3. Extrude the octagon profile along the normal by prism_height to form a prism. 4. Rotate the solid 22.4 degrees about the Z-axis passing through the centroid. 5. Rotate the solid -90 degrees about the X-axis passing through the centroid. 6. Translate the solid by vector (trans_x, trans_y, trans_z).",
+  "final_answer": "import cadquery as cq; import math; edge_len=1.00328; prism_height=0.271665; rot_z_deg=22.4; rot_x_deg=-90; trans_x=-0.176576; trans_y=0; trans_z=0.286546; R=edge_len/(2*math.sin(math.pi/8)); result=cq.Workplane('XY').polygon(8,R).extrude(prism_height).rotate((0,0,0),(0,0,1),rot_z_deg).rotate((0,0,0),(1,0,0),rot_x_deg).translate((trans_x,trans_y,trans_z)); result.val().exportStl('CTP.stl')"
+}

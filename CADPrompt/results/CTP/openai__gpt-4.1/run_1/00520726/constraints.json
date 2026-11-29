@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular block with a centered top cylinder and a centered bottom cavity, then translate so the block's base aligns with the ground plane.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "cyl_height",
+    "cyl_diameter",
+    "cyl_radius",
+    "cavity_length",
+    "cavity_width",
+    "cavity_depth",
+    "cavity_recess"
+  ],
+  "hard_constraints": [
+    "block_length = 0.5",
+    "block_width = 0.5",
+    "block_height = 0.633333",
+    "cyl_height = 0.116667",
+    "cyl_diameter = 0.316667",
+    "cyl_radius = cyl_diameter / 2",
+    "cylinder is placed on the top face of the block and centered (in XY) relative to the block",
+    "cavity_length = 0.411666",
+    "cavity_width = 0.411666",
+    "cavity_depth = 0.533333",
+    "cavity_recess = 0.05",
+    "cavity is a rectangular prism, centered within the bottom face of the block",
+    "the bottom of the cavity is recessed by cavity_recess above the bottom of the block (the cavity does not break through the block)",
+    "the entire model is translated so that the bottom face of the block lies on the XY (ground) plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

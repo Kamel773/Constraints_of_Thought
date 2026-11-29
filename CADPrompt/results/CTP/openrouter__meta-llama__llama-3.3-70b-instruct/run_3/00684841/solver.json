@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of minor sector of circle with radius 0.18 on XZ plane, Extrude sketch along path defined by rectangle with dimensions 0.0075 by 0.750037 centered at (-0.00375, 0) on XY plane, Create sketch of another sector centered at same point with marginally smaller radius 0.18, Negatively extrude second sketch through original object to cut out inside, Translate final object to (0.180047, -0.375015, 0), Rotate final object 180 degrees around Z-axis",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XZ').moveTo(-0.00375, 0).circle(0.18, 90).extrude(cq.Workplane('XY').moveTo(-0.00375, 0).rect(0.0075, 0.750037).val()); result = result.cut(cq.Workplane('XZ').moveTo(-0.00375, 0).circle(0.18, 90).extrude(cq.Workplane('XY').moveTo(-0.00375, 0).rect(0.0075, 0.750037).val()); result = result.translate((0.180047, -0.375015, 0)).rotate((0, 0, 1), 180); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base rectangle for the tile to set the outer bounds.",
+      "constraint": "length == 0.043025 \u2227 width == 0.985934"
+    },
+    {
+      "step_id": 2,
+      "intent": "Determine the height of the final tile as the length of the rectangle.",
+      "constraint": "tile_height == length == 0.043025"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the top edge length after corner cuts, as specified.",
+      "constraint": "top_edge_length == tile_height - 1.19693"
+    },
+    {
+      "step_id": 4,
+      "intent": "Determine the offset distance to cut from each top corner, based on width.",
+      "constraint": "cut_offset == (width - 0.563939) / 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch the irregular hexagonal profile by trimming the top two corners according to calculated offsets and edge length.",
+      "constraint": "polygon_vertices == [ (0,0), (width,0), (width, tile_height - cut_offset), (width - cut_offset, tile_height), (cut_offset, tile_height), (0, tile_height - cut_offset) ]"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the hexagonal sketch to form the 3D tile with the given thickness.",
+      "constraint": "extrude_height == 1.39258"
+    }
+  ]
+}

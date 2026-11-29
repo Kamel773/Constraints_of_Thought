@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the thin rectangular plate base for the object.",
+      "constraint": "length == 0.75 \u2227 width == 0.605769 \u2227 thickness == 0.018035"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch an isosceles trapezium with base length equal to approximately 0.375 units (about 2/3 of the rectangle's shorter edge).",
+      "constraint": "trapezium.base == 0.375 \u2227 trapezium.isosceles == True \u2227 trapezium.base \u2248 (2/3) * 0.605769"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the lengths of the non-parallel, angular sides of the trapezium to 0.028846 units and the base angles to approximately 45 degrees.",
+      "constraint": "trapezium.side_a == 0.028846 \u2227 trapezium.side_b == 0.028846 \u2227 trapezium.base_angle \u2248 45\u00b0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Attach the base of the trapezium to the shorter (width) edge of the rectangle, with the trapezium's center slightly offset to the right from the center of that edge.",
+      "constraint": "align(trapezium.base, rectangle.width_edge) \u2227 center(trapezium).x == center(rectangle.width_edge).x + \u03b4, \u03b4 > 0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined rectangle and attached trapezium sketch by 0.018035 units to form the 3D object.",
+      "constraint": "extrude(sketch, height=0.018035)"
+    }
+  ]
+}

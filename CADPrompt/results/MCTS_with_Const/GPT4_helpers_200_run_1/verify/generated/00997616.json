@@ -1,0 +1,97 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D plate part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the 3D part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle base has width approximately 1.30586 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 1.30586,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the width of a rectangular feature within a composite shape"
+  },
+  {
+    "id": 4,
+    "intent": "Rectangle base has height approximately 0.616516 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.616516,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly measure the height of a rectangular feature within a composite shape"
+  },
+  {
+    "id": 5,
+    "intent": "Isosceles triangle on top extends to make total height approximately 1.25576 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.30586,
+      1.25576,
+      0.023051
+    ],
+    "measured": [
+      1.2557602000000003,
+      1.3058602000000006,
+      0.023051200000000494
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Small triangles cut from bottom corners have base about 0.019678 units and height about 0.101205 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.019678,
+      0.101205
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to specifically measure the size of small triangular cutouts"
+  },
+  {
+    "id": 7,
+    "intent": "Extrude the sketch upwards by 0.023051 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.023051,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 8,
+    "intent": "Rotate by -90 degrees around Z and translate to (0.605354, -0.75, 0)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.605354,
+      -0.75,
+      0
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to verify rotation and translation of the part in global coordinates"
+  }
+]

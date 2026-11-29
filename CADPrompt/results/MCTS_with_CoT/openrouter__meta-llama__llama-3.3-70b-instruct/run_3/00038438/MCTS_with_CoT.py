@@ -1,0 +1,1 @@
+import cadquery as cq; rhombus = cq.Workplane("XY").rect(0.75, 0.75).extrude(0.75).fillet(0.01); rhombus.val().exportStl("MCTS_with_CoT.stl")

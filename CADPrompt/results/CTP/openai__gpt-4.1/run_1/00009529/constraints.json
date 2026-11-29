@@ -1,0 +1,31 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid by combining an extruded rectangle with two extruded squares attached to its left and right edges",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "right_sq_size",
+    "right_sq_height",
+    "left_sq_size",
+    "left_sq_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 1.5",
+    "rect_width = 0.55102",
+    "rect_height = 0.08347",
+    "right_sq_size = 0.438776",
+    "right_sq_height = 0.280162",
+    "left_sq_size = 0.331633",
+    "left_sq_height = 0.127551",
+    "left_sq_size^2 = 0.25 * right_sq_size^2",
+    "right_sq_height = 2 * left_sq_height",
+    "extruded rectangle profile centered at origin in XY plane",
+    "extrude rectangle along +Z by rect_height",
+    "extruded right square attached to right edge of rectangle, with its left face coincident with rectangle's right face, centered vertically",
+    "extruded left square attached to left edge of rectangle, with its right face coincident with rectangle's left face, centered vertically",
+    "all extrusions along +Z direction"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

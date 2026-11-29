@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of two overlapping circles with radii of half the diameter on the XY plane, Step 2: Define the radius and height of the cylindrical object, Step 3: Extrude the sketch to the specified height to form the cylindrical object, Step 4: Position the first cylinder at coordinates (-0.09259, -0.022198, height/2) and the second cylinder at coordinates (0.082574, 0.01872, height/2), Step 5: Combine the two cylindrical objects into a single solid",
+  "answer": "import cadquery as cq; radius = 0.419231 / 2; height = 0.75; result = (cq.Workplane('XY').circle(radius).extrude(height).translate([-0.09259, -0.022198, height/2]) + cq.Workplane('XY').circle(radius).extrude(height).translate([0.082574, 0.01872, height/2])); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified length and width.",
+      "constraint": "square(length == 0.830095 \u2227 width == 0.830095)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base to form a solid block.",
+      "constraint": "extrude(base, height == 0.1703531)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Hollow out the inside by cutting a centered smaller square pocket without removing the top.",
+      "constraint": "cut(extruded_block, square(length == 0.676879 \u2227 width == 0.676879), depth == 0.105467 \u2227 centered(base))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small circular extrusion at the center of the bottom face.",
+      "constraint": "circle(diameter == 0.327945 \u2227 center == base_center) \u2227 extrude(circle, height == 0.105467 \u2227 start == bottom_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create four smaller circles, each to be extruded near the corners of the top face.",
+      "constraint": "\u2200i \u2208 {1,2,3,4}: circle_i(diameter == 0.25606 \u2227 center == corner_i_offset) \u2227 extrude(circle_i, height == 0.094448 \u2227 start == top_face)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Symmetrically position the four corner circles, each offset inward from the square's corners.",
+      "constraint": "\u2200i \u2208 {1,2,3,4}: dist(circle_i_center, corner_i) == (0.830095 - 0.25606)/2"
+    }
+  ]
+}

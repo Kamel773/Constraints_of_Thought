@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle for the base with specified dimensions to serve as the foundation.",
+      "constraint": "length == 0.5 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to give the object a thickness.",
+      "constraint": "extrude(base, height == 0.15)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a second rectangle on top of the first, positioned at one end, to form the upper tier.",
+      "constraint": "length == 0.5 \u2227 width == 0.35 \u2227 position(lower_left_corner, coincident(base.lower_left_corner)) \u2227 sketch_plane == top_face(base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the upper rectangle to create a smaller block on top of the base, forming the staircase effect.",
+      "constraint": "extrude(upper_block, height == 0.15)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a circular hole centered on the upper block, passing through both tiers.",
+      "constraint": "hole_center == center(upper_block.top_face) \u2227 diameter == 0.2 \u2227 through_all == True"
+    },
+    {
+      "step_id": 6,
+      "intent": "Move the entire model so that its geometric center coincides with the coordinate origin.",
+      "constraint": "center_of_mass(model) == origin"
+    }
+  ]
+}

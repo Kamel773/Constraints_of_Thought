@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile contains a square with length 1.1056 units and width 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The entire object is extruded to a depth of 0.122951 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.76342,
+        1.22951,
+        0.122951
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each rectangle on the sides has a length of 1.76342 units and a width of 0.368852 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures side rectangle dimensions specifically."
+    },
+    {
+      "id": 6,
+      "intent": "Each rectangle's height is twice its width (0.737704 units).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a specific side rectangle feature."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "75135ed39c30c8c772243f300268edbea03eee1642a51e7ad852e65898778437",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top profile contains a square with length 1.1056 units and width 1.22951 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.1056,
+        1.22951
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The entire object is extruded to a depth of 0.122951 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.76342,
+        1.22951,
+        0.122951
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Each rectangle on the sides has a length of 1.76342 units and a width of 0.368852 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures side rectangle dimensions specifically."
+    },
+    {
+      "id": 6,
+      "intent": "Each rectangle's height is twice its width (0.737704 units).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a specific side rectangle feature."
+    }
+  ],
+  "lint_rejections": []
+}

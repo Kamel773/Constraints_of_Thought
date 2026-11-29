@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular base with length 0.00875, width 0.74801, and height 0.03125 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.00875,
+      0.74801,
+      0.03125
+    ],
+    "measured": [
+      0.008750200000000003,
+      0.7480102,
+      0.0312502
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Add a small rectangular cutout with width 0.1625 and height 0.0125 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for verifying a rectangular cutout or pocket"
+  },
+  {
+    "id": 3,
+    "intent": "Position the cutout 0.01875 units from the left edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists for measuring offset of a non-circular cutout from an edge"
+  },
+  {
+    "id": 4,
+    "intent": "The cutout should be approximately 1/4th the length of the original shape",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check a feature's size as a fraction of the base length"
+  },
+  {
+    "id": 5,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

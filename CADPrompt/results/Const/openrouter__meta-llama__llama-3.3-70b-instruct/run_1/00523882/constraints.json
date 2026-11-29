@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first right trapezoidal prism.",
+      "constraint": "base_length ==1.11043 \u2227 top_length == 0.55953 \u2227 height == 0.625913 \u2227 width == 1.0011"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second right trapezoidal prism.",
+      "constraint": "base_length ==1.2798 \u2227 top_length == 0.619642 \u2227 height == 0.75 \u2227 width == 0.21835"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the second trapezoid with one side of the first trapezoid.",
+      "constraint": "aligned(second_trapezoid, first_trapezoid) \u2227 translation_x == 0.5 \u2227 rotation_y == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the two trapezoidal prisms into a single object.",
+      "constraint": "union(first_trapezoid, second_trapezoid)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; square_size=0.86802; semi_diam=0.86802; height=0.152284; wp=cq.Workplane('XY'); profile=wp.moveTo(-square_size/2,-square_size/2).lineTo(square_size/2,-square_size/2).lineTo(square_size/2,square_size/2).radiusArc(( -square_size/2, square_size/2),semi_diam/2).close(); result=profile.extrude(height); result.val().exportStl('CoV.stl')

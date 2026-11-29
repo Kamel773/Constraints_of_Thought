@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a closed 2D profile consisting of a rectangle (length = 1.1056, width = 1.22951) with two additional rectangles (each: length = 1.76342, width = 0.368852, height = 2*0.368852) centered on the left and right edges, then extruded to a depth of 0.122951",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "side_rect_length",
+    "side_rect_width",
+    "side_rect_height",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "base_length = 1.1056",
+    "base_width = 1.22951",
+    "side_rect_length = 1.76342",
+    "side_rect_width = 0.368852",
+    "side_rect_height = 2 * side_rect_width",
+    "extrude_depth = 0.122951",
+    "base rectangle is centered at the origin in the XY plane",
+    "side rectangles are each centered along the Y axis at (-(base_length/2), 0) and (base_length/2, 0)",
+    "side rectangles' longer side (length) is parallel to the Y axis",
+    "profile is a single closed sketch formed by the union of the base rectangle and both side rectangles",
+    "entire profile is extruded perpendicular to the XY plane by extrude_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

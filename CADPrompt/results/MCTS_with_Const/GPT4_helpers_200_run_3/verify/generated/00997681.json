@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Define a rectangle with length 0.058594, width 0.75, and height 0.216797 units",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      0.058594,
+      0.75,
+      0.216797
+    ],
+    "measured": [
+      0.05863258928809363,
+      0.7500385892880936,
+      0.21683558928809366
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Add fillets to two corners with a radius of (height - 0.1875) units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.029297,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures fillet radius or verifies the number of filleted corners"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a long rectangle to form the wrench handle.",
+      "constraint": "rectangle.length == 0.848067 \u2227 rectangle.width == 0.197368"
+    },
+    {
+      "step_id": 2,
+      "intent": "Place a circle at one end of the rectangle to form the smaller box end.",
+      "constraint": "circle1.center == rectangle.left_midpoint \u2227 circle1.diameter == 0.157782"
+    },
+    {
+      "step_id": 3,
+      "intent": "Place a larger circle at the other end of the rectangle to form the larger box end.",
+      "constraint": "circle2.center == rectangle.right_midpoint \u2227 circle2.diameter == 0.196626"
+    },
+    {
+      "step_id": 4,
+      "intent": "Join the rectangle and both circles into a single closed profile for extrusion.",
+      "constraint": "profile == union(rectangle, circle1, circle2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed profile to give the wrench thickness.",
+      "constraint": "extrusion.height == thickness \u2227 thickness > 0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a circular hole in the center of the smaller circle end.",
+      "constraint": "hole1.center == circle1.center \u2227 hole1.diameter == 0.094737 \u2227 hole1.normal == extrusion.normal"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create a circular hole in the center of the larger circle end.",
+      "constraint": "hole2.center == circle2.center \u2227 hole2.diameter == 0.094737 \u2227 hole2.normal == extrusion.normal"
+    }
+  ]
+}

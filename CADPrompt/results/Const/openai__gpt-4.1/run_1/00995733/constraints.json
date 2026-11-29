@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the starting point of the L-sketch at the origin for reference.",
+      "constraint": "start_point == (0.0, 0.0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw the horizontal section of the L from the origin to the right, using the specified length.",
+      "constraint": "horizontal_line.start == (0.0, 0.0) \u2227 horizontal_line.length == 0.024896 \u2227 horizontal_line.angle == 0\u00b0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a curved vertical section by drawing a spline starting from the end of the horizontal segment.",
+      "constraint": "spline.start == horizontal_line.end \u2227 spline.length \u2248 0.752339 \u2227 spline.curvature > 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Continue the vertical section with a straight line upwards from the end of the spline.",
+      "constraint": "vertical_line.start == spline.end \u2227 vertical_line.angle == 90\u00b0"
+    },
+    {
+      "step_id": 5,
+      "intent": "Close the L-shape profile by connecting the end of the vertical section back to the origin, forming a closed contour.",
+      "constraint": "close_profile(vertices == [origin, horizontal_line.end, spline.end, vertical_line.end, origin])"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the closed L-shaped profile to the specified depth to create the final 3D object.",
+      "constraint": "extrude(profile, depth == 0.018672)"
+    }
+  ]
+}

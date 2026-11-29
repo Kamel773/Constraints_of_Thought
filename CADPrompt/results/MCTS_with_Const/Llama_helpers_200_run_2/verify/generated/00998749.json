@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "intent": "The CAD model is a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base is a rectangle with a width of 0.440093 units and a height of 0.143395 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.440093,
+      0.143395
+    ],
+    "measured": [
+      0.14339520000000006,
+      0.4400932000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The base has a depth of 0.143395 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.143395,
+    "measured": [
+      0.01739176951798134,
+      0.01739176951798134,
+      0.01739176951798134,
+      0.017391769517981312
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The wall's inner dimensions are 0.382387 units by 0.721321 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.382387,
+      0.721321
+    ],
+    "measured": [
+      0.14339520000000006,
+      0.4400932000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The inside corners of the wall have a rounded edge with a radius of 0.017381 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.034762,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The walls are extruded upwards by 0.131228 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.131228,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 9,
+    "intent": "The box is translated to the center with coordinates (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for translation"
+  }
+]

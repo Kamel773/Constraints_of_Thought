@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Circle on one end has diameter 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782
+    },
+    {
+      "id": 4,
+      "intent": "Circle on the other end has diameter 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626
+    },
+    {
+      "id": 5,
+      "intent": "Hole in the smaller circle has diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 2
+    },
+    {
+      "id": 6,
+      "intent": "Hole in the larger circle has diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 2
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf7b57b10f6a85744b6aaa2d9778febf08a43ded46603c17889f1291ccf6b433",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Circle on one end has diameter 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782
+    },
+    {
+      "id": 4,
+      "intent": "Circle on the other end has diameter 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626
+    },
+    {
+      "id": 5,
+      "intent": "Hole in the smaller circle has diameter 0.094737 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": 2
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "Hole in the larger circle has diameter 0.094737 units",
+        "helper": "holes_on_top",
+        "args": {
+          "diameter": 0.094737
+        },
+        "expected": 2
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

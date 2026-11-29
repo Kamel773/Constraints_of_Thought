@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with an outer diameter of outer_diameter, wall thickness of wall_thickness, and width of width, then remove a box-shaped section with dimensions outer_diameter x outer_diameter x width intersecting the cylinder to form an open pipe.",
+  "state_parameters": [
+    "outer_diameter",
+    "wall_thickness",
+    "width"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.702675",
+    "wall_thickness = 0.049281",
+    "width = 0.75",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = outer_radius - wall_thickness",
+    "cylinder axis is along the Z axis and centered at the origin",
+    "hollow_cylinder is created by subtracting a cylinder of radius inner_radius from a cylinder of radius outer_radius, both with height width and same axis",
+    "cut_box has dimensions outer_diameter (X) x outer_diameter (Y) x width (Z)",
+    "cut_box is positioned so that one of its faces is tangent to the outer surface of the cylinder and its center in Z matches the cylinder's center",
+    "final_object = hollow_cylinder minus cut_box"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "final_object"
+}

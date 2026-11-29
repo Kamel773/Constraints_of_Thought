@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid 3D object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a square in the X-Y plane with dimensions 0.75 units by 0.75 units and extrude to 0.25 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Sketch another square at the top-right corner with dimensions approximately 0.15 units by 0.15 units (1/5th the size), ensuring their top-right corners touch and negatively extrude by 0.5 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check for a subtractive feature (cut) at a specific corner with precise alignment and depth."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "37219d351dac4d28ca6ad2d858e9989fba2bb3b3e0159c6eeff6754bead00df1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid 3D object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Sketch a square in the X-Y plane with dimensions 0.75 units by 0.75 units and extrude to 0.25 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Sketch another square at the top-right corner with dimensions approximately 0.15 units by 0.15 units (1/5th the size), ensuring their top-right corners touch and negatively extrude by 0.5 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check for a subtractive feature (cut) at a specific corner with precise alignment and depth."
+    }
+  ],
+  "lint_rejections": []
+}

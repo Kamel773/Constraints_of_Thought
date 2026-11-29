@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle's length and width",
+      "helper": "top_face_dims",
+      "expected": [
+        0.345,
+        0.0024
+      ],
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle's length is approximately 1.5 times the width",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "x",
+        "den": "y"
+      },
+      "expected": 1.5,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "Rod's dimensions",
+      "helper": "top_face_dims",
+      "expected": [
+        0.00375,
+        0.75
+      ],
+      "reason": "This check is for the rod's base, not the overall part"
+    },
+    {
+      "id": 6,
+      "intent": "Rod's height is 3 times the rectangle's length",
+      "helper": "cylinder_height",
+      "expected": 0.0075,
+      "reason": null
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6e7efef7888a115cc8f48790d748c51db861069f75810048432173f2820ef065",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "Part is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle's length and width",
+      "helper": "top_face_dims",
+      "expected": [
+        0.345,
+        0.0024
+      ],
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle's length is approximately 1.5 times the width",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "x",
+        "den": "y"
+      },
+      "expected": 1.5,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "Rod's dimensions",
+      "helper": "top_face_dims",
+      "expected": [
+        0.00375,
+        0.75
+      ],
+      "reason": "This check is for the rod's base, not the overall part"
+    },
+    {
+      "id": 6,
+      "intent": "Rod's height is 3 times the rectangle's length",
+      "helper": "cylinder_height",
+      "expected": 0.0075,
+      "reason": null
+    }
+  ],
+  "lint_rejections": []
+}

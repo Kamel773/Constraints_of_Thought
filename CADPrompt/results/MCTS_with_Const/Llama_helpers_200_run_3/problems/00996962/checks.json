@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has a specific width and length",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.37143,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The rectangular plate has a specific height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.078171,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The slotted groove has a specific length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the length of the groove"
+    },
+    {
+      "id": 6,
+      "intent": "The slotted groove has a specific height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.078171,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The slotted groove is positioned at a specific distance from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the offset of the groove from the left edge"
+    },
+    {
+      "id": 8,
+      "intent": "The slotted groove has a specific width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the width of the groove"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7c08564816497d9f7814ce579b8b81d28818a7ec1654136259c8d0e3f29b5a0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has a specific width and length",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.37143,
+        1.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The rectangular plate has a specific height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.078171,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The slotted groove has a specific length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the length of the groove"
+    },
+    {
+      "id": 7,
+      "intent": "The slotted groove is positioned at a specific distance from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the offset of the groove from the left edge"
+    },
+    {
+      "id": 8,
+      "intent": "The slotted groove has a specific width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for measuring the width of the groove"
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The slotted groove has a specific height",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.078171,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

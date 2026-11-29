@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base cylinder to serve as the main body.",
+      "constraint": "diameter(base_cyl) == 1.5 \u2227 height(base_cyl) == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second cylinder centered on the base cylinder.",
+      "constraint": "diameter(top_cyl) == 0.75 \u2227 height(top_cyl) == 0.375 \u2227 concentric(top_cyl, base_cyl)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Unite the second cylinder with the base cylinder to form one solid.",
+      "constraint": "solid == union(base_cyl, top_cyl)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular prism to be cut from the base cylinder, matching the specified dimensions.",
+      "constraint": "length(rect) == 0.21 \u2227 width(rect) == 0.45 \u2227 height(rect) >= height(base_cyl)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the rectangle on the right side of the second cylinder, with a padding of 0.12 units from the edge of the base cylinder.",
+      "constraint": "min_edge(rect, base_cyl, direction=+X) == max_edge(base_cyl, +X) - 0.12 \u2227 align_y(rect, base_cyl) \u2227 base(rect) == base(base_cyl)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the rectangle from the unioned cylinders to finalize the cut.",
+      "constraint": "final_solid == difference(solid, rect)"
+    }
+  ]
+}

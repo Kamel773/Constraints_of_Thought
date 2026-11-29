@@ -1,0 +1,3 @@
+import cadquery as cq
+
+cq.Workplane('XY').box(1.5, 0.413793, 0.031034).faces('+Z').workplane().moveTo(-0.75 + ((1.5 - 1.28276) / 2)/2, -0.2068965+ ((0.413793 -0.31034)/2)).rect((1.5 -1.28276) / 2, (0.413793 -0.31034)).cutThruAll().faces('+Z').workplane().moveTo(-0.75 - ((1.5 - 1.28276) / 2)/2, -0.2068965+ ((0.413793 -0.31034)/2)).rect((1.5 -1.28276) / 2, (0.413793 -0.31034)).cutThruAll().val().exportStl('CoV.stl')

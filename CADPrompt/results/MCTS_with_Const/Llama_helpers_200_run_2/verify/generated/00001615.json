@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Cylinder height is 1.5 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 1.5,
+    "measured": [
+      0.30093265399755165
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Cylinder diameter is 0.6 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.6,
+    "measured": [
+      3.0,
+      3.0
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Cut a rectangular portion with specific dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper to directly measure the dimensions of the cut rectangular portion"
+  },
+  {
+    "id": 6,
+    "intent": "Position the cut at the top center of the cylinder",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.6; found 0"
+  }
+]

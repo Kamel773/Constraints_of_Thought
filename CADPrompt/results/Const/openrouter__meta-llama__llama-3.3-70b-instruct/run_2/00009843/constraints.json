@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangular part.",
+      "constraint": "length == 1.40217 \u2227 width == 0.062517 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second rectangular part on top of the first one with slightly smaller widths.",
+      "constraint": "length == 1.27174 \u2227 width == 0.103421 \u2227 height == 0.75 \u2227 aligned(top, first_rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions and position of the isosceles trapezoid.",
+      "constraint": "base_width == 1.33696 \u2227 top_width < base_width \u2227 height == 0.75 \u2227 angle == 72 \u2227 aligned(top, second_rectangle) \u2227 width > second_rectangle_width"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine all parts into a single 3D object using Boolean operations.",
+      "constraint": "object == union(first_rectangle, second_rectangle, trapezoid)"
+    }
+  ]
+}

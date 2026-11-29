@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The main rectangular base must have length 0.647727 units, width 0.051136 units, and height 0.025568 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.647727,
+      0.051136,
+      0.025568
+    ],
+    "measured": [
+      0.6477272000000001,
+      0.05113620000000001,
+      0.03409086666666667
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Each of the two small squares must have width 0.051136 units and length approximately 0.040483 units on their top faces.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.051136,
+      0.040483
+    ],
+    "measured": [
+      0.05113620000000001,
+      0.6477272000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Each small square must be extruded to a height of approximately 0.008523 units above the base.",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.008523,
+    "measured": 0.008522666666666665,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The small squares must be positioned symmetrically on the centers of the rectangle's short edges.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the symmetric placement of features on the base's short edges."
+  }
+]

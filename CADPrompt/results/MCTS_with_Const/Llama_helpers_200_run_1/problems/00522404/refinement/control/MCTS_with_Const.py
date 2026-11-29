@@ -1,0 +1,1 @@
+import cadquery as cq; base = cq.Workplane("XY").rect(0.307377, 0.307377).extrude(0.012295); pillar = cq.Workplane("XY").rect(0.307377, 0.184426).extrude(0.737705 + 0.012295); result = base.union(pillar); result.val().exportStl("MCTS_with_Const.stl")

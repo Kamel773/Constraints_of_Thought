@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with diameter 1.5 and height 0.375, with a central hole of diameter 0.1875 through the height, and three equally spaced holes of diameter 0.1125 positioned on a circle of radius 0.24375 centered on the cylinder axis.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "central_hole_diameter",
+    "small_hole_diameter",
+    "hole_circle_radius"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 1.5",
+    "cylinder_height = 0.375",
+    "central_hole_diameter = 0.1875",
+    "small_hole_diameter = 0.1125",
+    "hole_circle_radius = 0.24375",
+    "cylinder axis is aligned with the Z axis and centered at the origin",
+    "central hole axis coincides with cylinder axis",
+    "central hole passes completely through the cylinder (length = cylinder_height)",
+    "three small holes are positioned at 0\u00b0, 120\u00b0, and 240\u00b0 around the cylinder axis, each offset from the center by hole_circle_radius in the XY plane",
+    "small holes pass completely through the cylinder (length = cylinder_height)",
+    "all holes are perpendicular to the top and bottom faces"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

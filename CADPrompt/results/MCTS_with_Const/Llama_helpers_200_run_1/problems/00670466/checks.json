@@ -1,0 +1,89 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the triangle to a height of 0.188445 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.188445,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Height from the base to the opposite vertex should be about 1.5 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to measure the height of a triangular face"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Base of the triangle should be approximately 0.150756 units long",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.150756,
+          null
+        ],
+        "reason": ""
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.150756, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "ad4bd5f581fffbf3d24625843aba582c82e10a2fc82420477e70cf67e63c0cd5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the 3D object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the triangle to a height of 0.188445 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.188445,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Height from the base to the opposite vertex should be about 1.5 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available to measure the height of a triangular face"
+    }
+  ],
+  "lint_rejections": []
+}

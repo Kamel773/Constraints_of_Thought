@@ -1,0 +1,1 @@
+import cadquery as cq; radius = 0.2096165; height = 0.75; first_cylinder = (cq.Workplane("XY") .circle(radius).extrude(height)).translate((-0.09259, -0.022198, height/2)); second_cylinder = (cq.Workplane("XY") .circle(radius).extrude(height)).translate((0.082574, 0.01872, height/2)); result = first_cylinder.union(second_cylinder); result.val().exportStl("MCTS_with_Const.stl")

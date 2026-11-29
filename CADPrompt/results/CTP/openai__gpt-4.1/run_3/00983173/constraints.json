@@ -1,0 +1,39 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a square plate with side length square_side, thickness plate_thickness, four corner holes of diameter hole_diameter, a concentric hollow cylinder with outer diameter cyl_outer_diameter, inner diameter cyl_inner_diameter, height cyl_height, intersecting the square in the middle, and translate the entire assembly by z_offset along the Z-axis.",
+  "state_parameters": [
+    "square_side",
+    "plate_thickness",
+    "hole_diameter",
+    "hole_offset",
+    "cyl_outer_diameter",
+    "cyl_inner_diameter",
+    "cyl_height",
+    "z_offset"
+  ],
+  "hard_constraints": [
+    "square_side = 1.3125",
+    "plate_thickness = 0.0625",
+    "hole_diameter = 0.05",
+    "hole_radius = hole_diameter / 2",
+    "hole_offset = 0.125",
+    "cyl_outer_diameter = 1.0",
+    "cyl_outer_radius = cyl_outer_diameter / 2",
+    "cyl_inner_diameter = 0.9375",
+    "cyl_inner_radius = cyl_inner_diameter / 2",
+    "cyl_height = 0.6875",
+    "z_offset = 0.03125",
+    "plate profile is a square of side square_side centered at (0, 0)",
+    "plate is extruded along Z by plate_thickness",
+    "each hole center is offset hole_offset from the nearest two square edges (positions: (+/-square_side/2 - hole_offset, +/-square_side/2 - hole_offset))",
+    "each hole passes fully through the plate",
+    "hollow cylinder is centered at (0, 0) in XY",
+    "hollow cylinder has outer radius cyl_outer_radius and inner radius cyl_inner_radius",
+    "hollow cylinder is extruded along Z by cyl_height",
+    "hollow cylinder is positioned so that its base aligns with the bottom of the plate",
+    "hollow cylinder intersects and passes through the plate",
+    "final assembly is translated by z_offset along the Z axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

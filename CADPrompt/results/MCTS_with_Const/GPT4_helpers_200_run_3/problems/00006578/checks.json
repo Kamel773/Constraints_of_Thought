@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The rectangular prism must have overall dimensions of 1.5 x 1.02857 x 0.17143 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.02857,
+        0.17143
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "There must be four small holes within the top face, one near each corner.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.095635
+      },
+      "expected": 4
+    },
+    {
+      "id": 3,
+      "intent": "Each hole should have a diameter of 0.095635 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.095635
+    },
+    {
+      "id": 4,
+      "intent": "The holes must be inset from the edges by 0.263507 units along the length and 0.219429 units along the width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the offset of holes from specific edges or corners."
+    },
+    {
+      "id": 5,
+      "intent": "There should be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The resulting part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4b96801c77f365523819591d8757534c04ddb98b33bb02581d6fe64f6c3de295",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The rectangular prism must have overall dimensions of 1.5 x 1.02857 x 0.17143 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.02857,
+        0.17143
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "There must be four small holes within the top face, one near each corner.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.095635
+      },
+      "expected": 4
+    },
+    {
+      "id": 3,
+      "intent": "Each hole should have a diameter of 0.095635 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.095635
+    },
+    {
+      "id": 4,
+      "intent": "The holes must be inset from the edges by 0.263507 units along the length and 0.219429 units along the width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the offset of holes from specific edges or corners."
+    },
+    {
+      "id": 5,
+      "intent": "There should be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The resulting part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

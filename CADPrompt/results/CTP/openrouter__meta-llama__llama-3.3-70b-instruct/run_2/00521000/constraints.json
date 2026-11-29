@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a ring with specified outer and inner diameters and three small circular holes",
+  "state_parameters": [
+    "outer_diameter",
+    "inner_diameter",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "ring_radius",
+    "hole_distance_from_center"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 1.5",
+    "inner_diameter = outer_diameter - 0.342858",
+    "height = 0.010714",
+    "hole_diameter = 0.105429",
+    "hole_radius = hole_diameter / 2",
+    "ring_radius = outer_diameter / 2",
+    "hole_distance_from_center = ring_radius - (outer_diameter - inner_diameter) / 4",
+    "three holes are positioned in a triangular formation, equidistant from each other",
+    "holes are centered at a radius of hole_distance_from_center from the center of the ring",
+    "final object is rotated by -90 degrees around the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

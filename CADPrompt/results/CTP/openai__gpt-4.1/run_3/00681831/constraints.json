@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid cylinder with diameter diameter and width width, with a small isosceles trapezium of base_length removed from the top such that the trapezium has top_length = base_length and height_trap = diameter - offset, then extrude and translate the object by (0, width/2, translate_z).",
+  "state_parameters": [
+    "diameter",
+    "width",
+    "base_length",
+    "top_length",
+    "offset",
+    "height_trap",
+    "translate_z"
+  ],
+  "hard_constraints": [
+    "diameter = 0.955953",
+    "width = 0.295686",
+    "base_length = 0.163062",
+    "top_length = base_length",
+    "offset = 0.698688",
+    "height_trap = diameter - offset",
+    "circular profile is centered at the origin in the XY plane",
+    "isosceles trapezium is positioned at the top of the circle (centered horizontally), with its base coincident with the topmost arc of the circle",
+    "trapezium extends downward into the circle by height_trap",
+    "sketch is extruded in the positive Z direction by width",
+    "resulting solid is translated by (0, width/2, -0.272116)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

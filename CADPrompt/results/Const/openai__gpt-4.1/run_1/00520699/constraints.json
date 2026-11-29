@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a circle to form the thermometer bulb base.",
+      "constraint": "diameter(circle) == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to create a short cylinder representing the bulb.",
+      "constraint": "extrude(circle, height=0.0375)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a rectangle for the thermometer stem, sized to be long and narrow.",
+      "constraint": "length(rectangle) == 0.691425 \u2227 width(rectangle) == 0.093715"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the rectangle to a height slightly less than the bulb's height.",
+      "constraint": "extrude(rectangle, height=0.02625) \u2227 height(rectangle) < height(cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the rectangle so one of its short edges is flush with the top edge of the cylinder, and both are centered laterally.",
+      "constraint": "align(rectangle.short_edge, cylinder.top_edge) \u2227 center(rectangle.width, cylinder.diameter)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Ensure the rectangle extends outward from the circle, forming the thermometer's stem.",
+      "constraint": "rectangle.overlaps(circle) == False \u2227 rectangle.touches(cylinder.top_face)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Union the cylinder and rectangle to create a single thermometer-shaped solid.",
+      "constraint": "solid == union(cylinder, rectangle)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate the entire assembly for proper thermometer orientation.",
+      "constraint": "rotate(solid, axis='Y', angle=90deg)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.61135, 0.36026, 0.33843, centered=True); result.val().exportStl('CoV.stl')

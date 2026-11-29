@@ -1,0 +1,166 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a circle with a diameter of 0.358436 units at the base.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.358436
+    },
+    {
+      "id": 2,
+      "intent": "The main solid is a single part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 3,
+      "intent": "The model is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "There is a rectangle at the edge of the circle, with a width of 0.592709 units and length of 0.192347 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the rectangle's width and length directly; overall_dims is not allowed for a feature."
+    },
+    {
+      "id": 5,
+      "intent": "The rectangle's height is approximately 7 times its width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a feature's height relative to its width."
+    },
+    {
+      "id": 6,
+      "intent": "The rectangle overlaps the circle by 0.02193 units at the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the specific overlap between two features."
+    },
+    {
+      "id": 7,
+      "intent": "There is a hole near the top edge of the rectangle with a diameter of 0.052367 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.052367
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The hole is positioned 0.048552 units from the edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from a feature's edge."
+    },
+    {
+      "id": 9,
+      "intent": "The sketch forms a closed area suitable for extrusion.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 10,
+      "intent": "The whole model is extruded to a depth of 0.029536 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.029536
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c6051514317ff44d832f0fec28ae7076b622d2d2d3cc590c0f721a0913dfa247",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a circle with a diameter of 0.358436 units at the base.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.358436
+    },
+    {
+      "id": 2,
+      "intent": "The main solid is a single part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 3,
+      "intent": "The model is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "There is a rectangle at the edge of the circle, with a width of 0.592709 units and length of 0.192347 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the rectangle's width and length directly; overall_dims is not allowed for a feature."
+    },
+    {
+      "id": 5,
+      "intent": "The rectangle's height is approximately 7 times its width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a feature's height relative to its width."
+    },
+    {
+      "id": 6,
+      "intent": "The rectangle overlaps the circle by 0.02193 units at the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the specific overlap between two features."
+    },
+    {
+      "id": 7,
+      "intent": "There is a hole near the top edge of the rectangle with a diameter of 0.052367 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.052367
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The hole is positioned 0.048552 units from the edge of the rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from a feature's edge."
+    },
+    {
+      "id": 10,
+      "intent": "The whole model is extruded to a depth of 0.029536 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.029536
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 9,
+        "intent": "The sketch forms a closed area suitable for extrusion.",
+        "helper": "is_valid",
+        "args": {},
+        "expected": true
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

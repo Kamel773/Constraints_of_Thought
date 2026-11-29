@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an L-shaped solid with a short horizontal leg, a longer vertical leg that is partially curved, and extrude the 2D profile to a specified thickness.",
+  "state_parameters": [
+    "horizontal_length",
+    "vertical_spline_length",
+    "vertical_straight_length",
+    "extrude_depth",
+    "horizontal_thickness",
+    "vertical_thickness",
+    "spline_curve_control_points"
+  ],
+  "hard_constraints": [
+    "horizontal_length = 0.024896",
+    "vertical_spline_length = 0.752339",
+    "extrude_depth = 0.018672",
+    "horizontal_thickness = vertical_thickness",
+    "the 2D sketch starts at (0,0)",
+    "draw a horizontal line of length horizontal_length along +X from (0,0)",
+    "from (horizontal_length, 0), draw a spline curve of length vertical_spline_length with defined control points spline_curve_control_points, curving upwards (+Y)",
+    "after the spline, continue with a vertical straight line (along +Y) of length vertical_straight_length",
+    "the profile is completed by lines returning to the starting point, forming a closed L-shaped loop",
+    "extrude the closed 2D L-profile by extrude_depth along +Z to create a solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

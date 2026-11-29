@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the parallelogram's vertices for sketching",
+      "constraint": "point1 == (0.6147, 0) \u2227 point2 == (1.500795, 0) \u2227 point3 == (0.886095, 0.354438) \u2227 point4 == (0, 0.354438)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the parallelogram to the specified height",
+      "constraint": "height == 0.425326 \u2227 base_shape == parallelogram"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the square's dimensions for the inner shape",
+      "constraint": "square_width == 0.306589 \u2227 square_height ==0.25874"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the square centrally within the parallelogram",
+      "constraint": "aligned(square, parallelogram) \u2227 centered(square, parallelogram)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude the square through the parallelogram",
+      "constraint": "extrusion_type == negative \u2227 extrusion_height == 0.425326 \u2227 shape_to_extrude == square"
+    }
+  ]
+}

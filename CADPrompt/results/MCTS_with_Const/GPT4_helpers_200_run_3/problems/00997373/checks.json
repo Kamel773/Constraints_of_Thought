@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a 3D rectangular object with dimensions 1.5 x 0.016304 x 1.22283 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.016304,
+        1.22283
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "The object should have three cylindrical holes",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 3
+    },
+    {
+      "id": 3,
+      "intent": "Each hole should have a diameter of 0.130435 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.130435
+    },
+    {
+      "id": 4,
+      "intent": "Each hole is centered through the width of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 0.00016304
+    },
+    {
+      "id": 5,
+      "intent": "Each hole is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "There is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The holes are aligned along the height, spaced 0.195652 units apart, with the first hole 0.433378 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the linear alignment and spacing of multiple holes along the height or their offset from the left edge; existing helpers only check presence/count/diameter/position relative to center"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "20899260b50b10a67a8dbeb9588842b23bd087f6b73d003779c392c038e55c9e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a 3D rectangular object with dimensions 1.5 x 0.016304 x 1.22283 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.016304,
+        1.22283
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "The object should have three cylindrical holes",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 3
+    },
+    {
+      "id": 3,
+      "intent": "Each hole should have a diameter of 0.130435 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.130435
+    },
+    {
+      "id": 4,
+      "intent": "Each hole is centered through the width of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": 0.00016304
+    },
+    {
+      "id": 5,
+      "intent": "Each hole is a through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.130435
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "There is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The holes are aligned along the height, spaced 0.195652 units apart, with the first hole 0.433378 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the linear alignment and spacing of multiple holes along the height or their offset from the left edge; existing helpers only check presence/count/diameter/position relative to center"
+    }
+  ],
+  "lint_rejections": []
+}

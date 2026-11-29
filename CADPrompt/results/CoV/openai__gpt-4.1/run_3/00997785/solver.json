@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a regular hexagon sketch with a side length of 1.50001 units on the XY plane, centered at the origin. Step 2: Extrude this hexagon upward by 0.409382 units to form the base tier. Step 3: On the top face of the hexagonal base, sketch a square with side lengths of 0.867904 units, centered at the same point. Step 4: Rotate the square by 45 degrees so none of its edges are parallel to those of the hexagon. Step 5: Extrude the rotated square upward by 0.272921 units to form the upper tier.",
+  "answer": "import cadquery as cq; import math; result = cq.Workplane('XY').polygon(6, 2*1.50001*math.sin(math.pi/6)).extrude(0.409382).faces('>Z').workplane().rect(0.867904, 0.867904, forConstruction=False).rotate((0,0,0),(0,0,1),45).extrude(0.272921); result.val().exportStl('CoV.stl')"
+}

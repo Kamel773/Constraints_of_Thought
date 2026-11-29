@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main long, thin cylinder as the base body.",
+      "constraint": "cylinder_diameter == 0.02262 \u2227 cylinder_height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the hole diameter for all three holes.",
+      "constraint": "hole_diameter == 0.015476"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first hole near the top face, offset from the top edge by 0.004167 units.",
+      "constraint": "hole1_center_z == cylinder_height - 0.004167 \u2227 hole1_axis == Y"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second hole near the bottom face, offset from the bottom edge by 0.123228 units.",
+      "constraint": "hole2_center_z == 0.123228 \u2227 hole2_axis == Y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the third hole near the bottom face, offset from the bottom edge by 0.06399 units. This hole is slightly closer to the center than the previous one.",
+      "constraint": "hole3_center_z == 0.06399 \u2227 hole3_axis == Y"
+    },
+    {
+      "step_id": 6,
+      "intent": "Align all holes so that their axes are perpendicular to the cylinder's axis and pass through the cylinder's central axis.",
+      "constraint": "\u2200hole \u2208 {hole1, hole2, hole3}: aligned(center_xy(hole), center_xy(cylinder))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract all three holes from the cylinder using Boolean subtraction.",
+      "constraint": "result == cylinder - (hole1 \u222a hole2 \u222a hole3)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Apply final rotation and translation to properly orient the cylinder as required.",
+      "constraint": "apply(rotation \u2227 translation) to result"
+    }
+  ]
+}

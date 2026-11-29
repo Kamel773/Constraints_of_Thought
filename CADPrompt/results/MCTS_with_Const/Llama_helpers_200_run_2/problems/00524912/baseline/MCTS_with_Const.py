@@ -1,0 +1,1 @@
+import cadquery as cq; larger_rect = cq.Workplane('XY').rect(0.416808, 0.033235).extrude(0.75); smaller_rect = cq.Workplane('YZ').rect(0.211685, 0.065736).extrude(0.411987).rotateAboutCenter((0,0,1), 90).translate((0, 0.033235 / 2 + 0.065736 / 2 + 0.0065309, 0)); result = larger_rect.union(smaller_rect); result.val().exportStl("MCTS_with_Const.stl")

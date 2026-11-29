@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base trapezoid's bottom edge to set overall length.",
+      "constraint": "bottom_length == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the top edge length using the left and right margins to complete the trapezoid profile.",
+      "constraint": "top_length == bottom_length - left_margin - right_margin \u2227 left_margin == 0.117823 \u2227 right_margin == 0.16366"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the height (width in sketch plane) of the trapezoid profile.",
+      "constraint": "trapezoid_height == 0.340821"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch the trapezoid using the defined base, top edge, height, and margins.",
+      "constraint": "trapezoid_profile == Trapezoid(bottom_length, top_length, trapezoid_height, left_margin, right_margin)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the trapezoidal profile to create a solid with the specified height.",
+      "constraint": "extrude_height == 0.031444 \u2227 solid == extrude(trapezoid_profile, extrude_height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create an inner trapezoid (hole) offset from each edge by 0.047166 units to maintain a uniform wall.",
+      "constraint": "hole_offset == 0.047166 \u2227 inner_bottom_length == bottom_length - 2*hole_offset \u2227 inner_top_length == top_length - 2*hole_offset \u2227 inner_trapezoid_height == trapezoid_height - 2*hole_offset"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the inner trapezoid concentrically within the base trapezoid.",
+      "constraint": "center(inner_trapezoid, base_trapezoid)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the inner trapezoid as a cut through the solid to form the hole.",
+      "constraint": "cut_depth == extrude_height \u2227 solid_with_hole == subtract(solid, extrude(inner_trapezoid, cut_depth))"
+    }
+  ]
+}

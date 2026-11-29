@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with a length of 0.66788 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.66788,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create an extruded rectangle with a width of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.66788,
+        0.75
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Extrusion height is 0.32847 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.32847
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is centered at the origin in the XY plane",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures feature centering in the XY plane"
+    },
+    {
+      "id": 5,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "Resulting part must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0ea1ce57377be3dfc83cc9a3740283084136d52b3fe66b76ee79541bb642183c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create an extruded rectangle with a length of 0.66788 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.66788,
+        0.75
+      ]
+    },
+    {
+      "id": 3,
+      "intent": "Extrusion height is 0.32847 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.32847
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle is centered at the origin in the XY plane",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures feature centering in the XY plane"
+    },
+    {
+      "id": 5,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "Resulting part must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 2,
+        "intent": "Create an extruded rectangle with a width of 0.75 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.66788,
+          0.75
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

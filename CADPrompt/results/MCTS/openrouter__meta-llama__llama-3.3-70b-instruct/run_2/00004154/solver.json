@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndef create_box():\n    # Sketch a rectangle with dimensions 0.70588 units by 0.40809 units to serve as the base of the box.\n    box = cq.Workplane(\"XY\").rect(0.70588, 0.40809)\n    \n    # Extrude the sketch to a height of 0.22059 units to create the box.\n    box = box.extrude(0.22059)\n    \n    # Apply a fillet with a radius of 0.08 units to the vertical edges of the box to round them.\n    box = box.fillet(0.08)\n    \n    # Translate the rounded box so that its base is centered at the origin.\n    box = box.translate((-(0.70588/2), -(0.40809/2), 0))\n    \n    return box\n\nresult = create_box()\nresult.val().exportStl(\"MCTS.stl\")"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.5 and width 1.5 centered at origin; Extrude rectangle to height 0.0255; Sketch rectangle of length 0.12 and width 0.24 centered at origin on top face; Extrude cut rectangle through height 0.0255 to create hole; Assign resulting solid to variable 'result'; Export result as STL file named 'CTP.stl'",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5,1.5).extrude(0.0255).faces('>Z').workplane().rect(0.12,0.24).cutBlind(-0.0255); result.val().exportStl('CTP.stl')"
+}

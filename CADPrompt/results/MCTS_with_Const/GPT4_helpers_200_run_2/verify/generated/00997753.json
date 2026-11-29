@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "The object must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base square must have a length and width of 1.5 units.",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.655147
+    ],
+    "measured": [
+      1.500094912484605,
+      1.500094912484605,
+      0.6552419124846051
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face (rim) should be a square with side length 1.5 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5
+    ],
+    "measured": [
+      1.5000002000000006,
+      1.5000002000000006
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The inner hollow square on top must have a length and width of 1.44759 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 1.44759,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exactly measures an internal hollow's square dimensions; top_face_dims refers to the outer face."
+  },
+  {
+    "id": 6,
+    "intent": "The base square corners must be filleted with radius 0.157235 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.157235,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the fillet radius of a square's corners."
+  },
+  {
+    "id": 7,
+    "intent": "The inner square (hollow) corners must be filleted with radius 0.13103 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.13103,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the fillet radius at the corners of an internal profile."
+  },
+  {
+    "id": 9,
+    "intent": "The inner hollow must be extruded negatively by 0.655147 units.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.655147,
+    "measured": 0.3275735000000002,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 10,
+    "intent": "The final object must be centered vertically by half the height of the extrusion.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks vertical centering by translation; overall_dims only checks size, not position relative to origin."
+  }
+]

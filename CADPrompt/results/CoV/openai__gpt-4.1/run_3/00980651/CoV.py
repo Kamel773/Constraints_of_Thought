@@ -1,0 +1,1 @@
+import cadquery as cq; import math; side_len=1.47802; hex_radius=side_len/(2*math.sin(math.pi/6)); hex_height=0.5; cyl_dia=1.2; cyl_height=0.25; result=cq.Workplane('XY').polygon(6,2*hex_radius).extrude(hex_height).faces('>Z').workplane().circle(cyl_dia/2).extrude(cyl_height); result.val().exportStl('CoV.stl')

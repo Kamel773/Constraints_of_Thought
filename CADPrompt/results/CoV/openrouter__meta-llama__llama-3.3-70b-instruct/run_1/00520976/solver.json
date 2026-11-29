@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch of a square in the X-Y plane with dimensions 0.75 units by 0.75 units, Step 2: Extrude the base sketch along the Z-axis to a height of 0.25 units, Step 3: Sketch another square at the top-right corner of the original square with dimensions approximately 0.15 units by 0.15 units, Step 4: Negatively extrude the smaller square by 0.5 units to create a cut-out effect",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").box(0.75, 0.75,0.25); result = result.faces(\">Z\").workplane().rect(0.15, 0.15, center=True).extrude(-0.5); result.val().exportStl(\"CoV.stl\")"
+}

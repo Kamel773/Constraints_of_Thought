@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a 2D sketch of the L-shaped bracket\nL_bracket = (cq.Sketch()\n              .segment((0, 0), (0.333333, 0))\n              .segment((0.333333, 0), (0.333333, 0.083333))\n              .segment((0.333333, 0.083333), (0, 0.083333))\n              )\n\n# Extrude the L-shaped sketch to a length of 0.666667 units\nL_bracket = (cq.Workplane(\"XY\")\n              .add(L_bracket)\n              .extrude(0.666667)\n              )\n\n# Position the L-shaped bracket in a suitable location\nL_bracket = L_bracket.translate((0, 0, 0))\n\n# Export the L-shaped bracket as an STL file\nL_bracket.val().exportStl(\"MCTS.stl\")"
+}

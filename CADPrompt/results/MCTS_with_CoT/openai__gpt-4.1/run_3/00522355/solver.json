@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\nouter_diam = 0.533654\nwall_thickness = 0.017308\ninner_diam = outer_diam - 2 * wall_thickness\nheight = 0.75\n\nbottom_hole_diam = 0.090144\nbottom_hole_depth = 0.034616\n\n# Step 1: Hollow cylinder (annular ring extruded)\nresult = (\n    cq.Workplane(\"XY\")\n    .circle(outer_diam / 2)\n    .circle(inner_diam / 2)\n    .extrude(height)\n)\n\n# Step 2: Close the bottom with a circular face\nresult = (\n    result\n    .faces(\"<Z\").workplane()\n    .circle(inner_diam / 2)\n    .extrude(-wall_thickness)\n)\n\n# Step 3: Cut tiny central hollow in the bottom\nresult = (\n    result\n    .faces(\"<Z\").workplane()\n    .hole(bottom_hole_diam, bottom_hole_depth)\n)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

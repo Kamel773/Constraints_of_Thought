@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a tiered rectangular 3D object with two rectangles stacked",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The first (lower) rectangle has length 0.475652 and width 0.049547",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check the dimensions of the lower (base) rectangle; overall_dims only applies to the whole part and top_face_dims only to the top feature."
+    },
+    {
+      "id": 4,
+      "intent": "The second (upper) rectangle has length 0.475652 and width 0.198188",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.475652,
+        0.198188
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Both rectangles are extruded to a height of 0.317101 each",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.317101
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "bf2baf3bd0d9923e777d4c7cdb719c34ef6bd176637d051fa4dc9da299d6a8ac",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a tiered rectangular 3D object with two rectangles stacked",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The first (lower) rectangle has length 0.475652 and width 0.049547",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check the dimensions of the lower (base) rectangle; overall_dims only applies to the whole part and top_face_dims only to the top feature."
+    },
+    {
+      "id": 4,
+      "intent": "The second (upper) rectangle has length 0.475652 and width 0.198188",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.475652,
+        0.198188
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "Both rectangles are extruded to a height of 0.317101 each",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.317101
+    }
+  ],
+  "lint_rejections": []
+}

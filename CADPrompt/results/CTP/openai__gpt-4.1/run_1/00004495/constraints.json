@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow cylinder with an outer diameter of 0.85714 units, an inner hole diameter of 0.535714 units, and a height of 0.75 units",
+  "state_parameters": [
+    "outer_diameter",
+    "inner_diameter",
+    "height"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.85714",
+    "inner_diameter = 0.535714",
+    "height = 0.75",
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = inner_diameter / 2",
+    "cylinder axis aligned along the Z axis",
+    "circular profiles centered at the origin",
+    "inner_radius < outer_radius",
+    "hollow region is a through hole along the cylinder's axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

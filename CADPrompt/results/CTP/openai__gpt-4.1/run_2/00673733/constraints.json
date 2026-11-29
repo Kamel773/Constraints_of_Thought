@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a crescent-shaped solid by subtracting two cylinders of diameter 0.249945 and height 0.75, with the second cylinder translated by 0.125404 along Z, and translate the result by -width/2 along Y.",
+  "state_parameters": [
+    "diameter",
+    "radius",
+    "width",
+    "z_offset"
+  ],
+  "hard_constraints": [
+    "diameter = 0.249945",
+    "radius = diameter / 2",
+    "width = 0.75",
+    "z_offset = 0.125404",
+    "First cylinder: base circle centered at (0, 0, 0), height = width, radius = diameter/2, axis along Z",
+    "Second cylinder: base circle centered at (0, 0, z_offset), height = width, radius = diameter/2, axis along Z",
+    "Crescent shape = First cylinder MINUS Second cylinder",
+    "Translate resulting solid by (0, -width/2, 0)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "crescent"
+}

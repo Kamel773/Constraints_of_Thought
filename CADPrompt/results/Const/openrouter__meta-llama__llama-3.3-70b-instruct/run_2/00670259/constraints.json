@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer dimensions of the rectangular pipe.",
+      "constraint": "length == 0.06 \u2227 width == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Specify the extrusion height of the pipe.",
+      "constraint": "height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the inner dimensions by subtracting the padding from the outer dimensions.",
+      "constraint": "inner_length == length - 2*0.0045 \u2227 inner_width == width - 2*0.0045"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular base plate with the outer dimensions.",
+      "constraint": "rectangular_base(length, width)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the base plate to the specified height to form the outer pipe.",
+      "constraint": "outer_pipe == extrude(rectangular_base, height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a rectangular hole with the inner dimensions.",
+      "constraint": "rectangular_hole(inner_length, inner_width)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the hole to the same height as the outer pipe.",
+      "constraint": "inner_pipe == extrude(rectangular_hole, height)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Subtract the inner pipe from the outer pipe to create the final hollow pipe.",
+      "constraint": "final_pipe == outer_pipe - inner_pipe"
+    }
+  ]
+}

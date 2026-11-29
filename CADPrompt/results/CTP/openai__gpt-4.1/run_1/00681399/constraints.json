@@ -1,0 +1,40 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow pipe protruding from a square block with precise dimensions, hole, annulus, and extrusion parameters.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "hole_diameter",
+    "pipe_inner_diameter",
+    "pipe_outer_diameter",
+    "pipe_height",
+    "translation_x",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "block_length = 0.990099",
+    "block_width = 0.415842",
+    "block_height = 0.990099",
+    "block is a rectangular prism of block_length x block_width x block_height",
+    "block center is at (0, 0, 0)",
+    "hole_diameter = 0.471867",
+    "circular hole is centered on the top face of the block",
+    "hole_radius = hole_diameter / 2",
+    "hole is a through-cut with depth = block_height",
+    "pipe_inner_diameter = hole_diameter",
+    "pipe_inner_radius = pipe_inner_diameter / 2",
+    "pipe_outer_diameter = 0.517113",
+    "pipe_outer_radius = pipe_outer_diameter / 2",
+    "pipe is an annulus (circular ring) centered on the top face of the block",
+    "pipe_height = 0.334158",
+    "pipe annulus is extruded upwards from the top face by pipe_height",
+    "translation_x = 0",
+    "translation_y = -0.207921",
+    "translation_z = 0.025308",
+    "entire assembly is translated by (translation_x, translation_y, translation_z)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

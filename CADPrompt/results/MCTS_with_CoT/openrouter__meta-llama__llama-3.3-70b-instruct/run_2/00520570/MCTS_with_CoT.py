@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").rect(0.767871 / 2, 0.012814 / 2).extrude(0.576632)); result = result.faces("<Z").rect(1.04978 / 2, 0.012814 / 2); solid = result.loft(); solid = solid.translate((0, 0, 0.576632/ 2)).rotate((0, 0, 0), (0, 1, 0), 90); solid.val().exportStl("MCTS_with_CoT.stl")

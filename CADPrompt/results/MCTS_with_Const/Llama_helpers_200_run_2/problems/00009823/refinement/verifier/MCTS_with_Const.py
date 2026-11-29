@@ -1,0 +1,1 @@
+import cadquery as cq; import math; result = cq.Workplane("XY").polygon(6, 1.5 / (2 * math.sin(math.pi/6))).extrude(0.016238); result.val().exportStl("MCTS_with_Const.stl")

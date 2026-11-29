@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the rectangle must have dimensions length 1.5 units and width 0.40625 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.40625
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle must be extruded to a height of 0.023438 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.023438
+    },
+    {
+      "id": 5,
+      "intent": "There must be three holes on top with diameter 0.046875 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": 3
+    },
+    {
+      "id": 6,
+      "intent": "Each hole must have a diameter of 0.046875 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.046875
+    },
+    {
+      "id": 7,
+      "intent": "Each hole must go through the rectangle (through holes).",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The part must be translated so its base aligns with Z=0 (the origin) by moving it up by half its height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the absolute Z coordinate of the part's base or its translation relative to the origin."
+    },
+    {
+      "id": 9,
+      "intent": "The three holes must be positioned in a triangular formation with specified paddings from the rectangle's edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the exact X/Y placement of holes relative to edges or each other with specific paddings."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a593545c43a65e58794e7f46192e7c6183acbd746c59627085fe414a9930765a",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the rectangle must have dimensions length 1.5 units and width 0.40625 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.40625
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The rectangle must be extruded to a height of 0.023438 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.023438
+    },
+    {
+      "id": 5,
+      "intent": "There must be three holes on top with diameter 0.046875 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": 3
+    },
+    {
+      "id": 6,
+      "intent": "Each hole must have a diameter of 0.046875 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.046875
+    },
+    {
+      "id": 7,
+      "intent": "Each hole must go through the rectangle (through holes).",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.046875
+      },
+      "expected": true
+    },
+    {
+      "id": 8,
+      "intent": "The part must be translated so its base aligns with Z=0 (the origin) by moving it up by half its height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the absolute Z coordinate of the part's base or its translation relative to the origin."
+    },
+    {
+      "id": 9,
+      "intent": "The three holes must be positioned in a triangular formation with specified paddings from the rectangle's edges.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper checks the exact X/Y placement of holes relative to edges or each other with specific paddings."
+    }
+  ],
+  "lint_rejections": []
+}

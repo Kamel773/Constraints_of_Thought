@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "create a rectangular prism with a length of 1 unit, a width of 0.75 units, and a height of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "create a rectangular prism with a length of 1 unit, a width of 0.75 units, and a height of 0.75 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "create a hollow cylinder with a diameter of 0.5 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "create a hollow cylinder with a diameter of 0.5 units, positioned in the center of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 5,
+      "intent": "create a hollow cylinder with a height equal to the height of the rectangle (0.75 units)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "single part is created",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9ef65f4107571314cf6138a108d9826747827ce13a1ca9245b604365fcc078e5",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "create a rectangular prism with a length of 1 unit, a width of 0.75 units, and a height of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "create a rectangular prism with a length of 1 unit, a width of 0.75 units, and a height of 0.75 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "create a hollow cylinder with a diameter of 0.5 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "create a hollow cylinder with a diameter of 0.5 units, positioned in the center of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 5,
+      "intent": "create a hollow cylinder with a height equal to the height of the rectangle (0.75 units)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.5
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "single part is created",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

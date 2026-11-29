@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a circle with a diameter of 1.27949 units on the XY plane\ncylinder = (\n    cq.Workplane(\"XY\")\n    .circle(1.27949 / 2)\n    .extrude(1)  # Default height; height not specified so using 1 unit\n)\n\n# Step 3: Sketch a rectangle with a length of 0.787604 units and width of 0.506095 units centered on the top face of the cylinder, then cut it through\nresult = (\n    cylinder\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(0.787604, 0.506095, centered=True)\n    .cutBlind(-1)  # Cut through the full cylinder thickness\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

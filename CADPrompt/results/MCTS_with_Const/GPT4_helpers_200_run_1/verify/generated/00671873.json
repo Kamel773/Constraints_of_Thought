@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Model must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base level has length 0.75, width 0.658737, and height 0.284211",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can directly measure the dimensions of the lower (base) feature only"
+  },
+  {
+    "id": 4,
+    "intent": "The second step has length 0.347368, width 0.658737, and height 0.135789",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.347368,
+      0.658737
+    ],
+    "measured": [
+      0.4026322000000001,
+      0.6587372000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The step height between the first and second level is 0.135789",
+    "helper": "step_height",
+    "status": "PASS",
+    "expected": 0.135789,
+    "measured": 0.135789,
+    "suspicious": "",
+    "message": ""
+  }
+]

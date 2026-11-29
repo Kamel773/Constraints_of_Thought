@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a 2D hexagonal base sketch with 6 sides, each having a length of 1.5 units.\nhex_prism = (cq.Workplane(\"XY\")\n               .polygon(6, 1.5)\n               .extrude(0.016238)\n               )\n\n# Position the hexagonal prism in a standard orientation, such as aligning one face with the X-Y plane and centering it at the origin.\nresult = hex_prism.val().translate((0, 0, -0.016238/2))\n\n# Export the result as an STL file\nresult.exportStl(\"MCTS.stl\")"
+}

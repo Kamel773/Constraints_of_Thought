@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified dimensions",
+      "constraint": "length == 0.990099 \u2227 width == 0.415842"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base to form the square block",
+      "constraint": "height == 0.990099 \u2227 aligned(base, block)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a circle on the top surface for the hole",
+      "constraint": "diameter == 0.471867 \u2227 centered(circle, block_top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform a negative extrusion to create the circular hole",
+      "constraint": "hole_depth == 0.990099 \u2227 contained(hole, block)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch an annulus on the top surface for the hollow pipe",
+      "constraint": "inner_diameter == 0.471867 \u2227 outer_diameter == 0.517113 \u2227 centered(annulus, block_top)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the annulus upwards to form the hollow pipe",
+      "constraint": "pipe_height == 0.334158 \u2227 aligned(pipe, block)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire assembly to the specified position",
+      "constraint": "translation_x == 0 \u2227 translation_y == -0.207921 \u2227 translation_z == 0.025308"
+    }
+  ]
+}

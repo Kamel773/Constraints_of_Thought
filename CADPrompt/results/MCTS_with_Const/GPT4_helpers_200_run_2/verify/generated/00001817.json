@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular table top with a length of 1.20302 units and width of 0.55872 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.20302,
+      0.55872
+    ],
+    "measured": [
+      0.5587202000000001,
+      1.2030202
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Table top has a height of 0.020134 units above the legs",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.020134,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 3,
+    "intent": "Each leg is a square with length and width of 0.060403 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.060403,
+      0.060403
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks square cross-section of a vertical leg feature"
+  },
+  {
+    "id": 4,
+    "intent": "Each leg has a height of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There are four legs positioned at the corners, linked to the underside of the tabletop",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 4,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper checks the number or positions of leg features"
+  },
+  {
+    "id": 6,
+    "intent": "Create a single valid solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

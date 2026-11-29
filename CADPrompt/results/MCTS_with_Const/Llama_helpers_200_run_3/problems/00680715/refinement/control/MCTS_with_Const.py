@@ -1,0 +1,1 @@
+import cadquery as cq; outer_diameter = 1.5; inner_diameter = outer_diameter - 2 * 0.203459; ring = cq.Workplane("XY").circle(outer_diameter / 2).extrude(0.00656).cut(cq.Workplane("XY").circle(inner_diameter / 2).extrude(0.00656)); result = ring.translate((0, 0, 0.00328)); result.val().exportStl("MCTS_with_Const.stl")

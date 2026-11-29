@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the primary 2D sketch as an isosceles triangle with the given base and height for the main profile.",
+      "constraint": "triangle.base == 1.19143 \u2227 triangle.height == 0.85714 \u2227 triangle.type == isosceles"
+    },
+    {
+      "step_id": 2,
+      "intent": "Round the two lower corners of the triangle for ergonomic edges, using specified inner and outer radii.",
+      "constraint": "fillet(corner1, r == 0.094286) \u2227 fillet(corner2, r == 0.094286) \u2227 fillet_outer_diameter == 0.214604"
+    },
+    {
+      "step_id": 3,
+      "intent": "Trim the top vertex of the triangle to create a flat edge at the specified height from the base.",
+      "constraint": "flat_edge.position == (base_to_flat == 0.85714) \u2227 flat_edge.parallel_to == triangle.base"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add small circular holes near each of the three triangle corners for mounting or lightening.",
+      "constraint": "\u2200corner \u2208 triangle.corners, hole_at(corner, diameter == 0.094286 \u2227 offset_from_corner > 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the completed 2D sketch to create the 3D solid body.",
+      "constraint": "extrude_height == 0.085714"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut a rectangular section from the newly created top flat edge for additional clearance or design.",
+      "constraint": "cut_rect.width > 0 \u2227 cut_rect.height > 0 \u2227 cut_rect.aligned_with == flat_edge \u2227 cut_rect.position == near_flat_edge"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut a cylindrical hole near the center of the triangle's base for further refinement or mounting.",
+      "constraint": "cyl_hole.center == midpoint(triangle.base) \u2227 cyl_hole.diameter > 0 \u2227 cyl_hole.offset_from_base > 0"
+    },
+    {
+      "step_id": 8,
+      "intent": "Apply final rotation and translation to align the object as required for downstream usage or assembly.",
+      "constraint": "final_object.orientation == target_orientation \u2227 final_object.position == target_position"
+    }
+  ]
+}

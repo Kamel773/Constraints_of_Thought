@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder with a height of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "Three circular holes in the cylinder, each with a diameter of 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "Part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "One hole near the top, two near the bottom, with placements at 0.004167, 0.123228, and 0.06399 units from the respective edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures hole offsets from the cylinder's edges or their specific placements"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2b21ec9ff4223fd8bd958d4d0daa45ab2cde41de1783fc53034290802772e64e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder with a height of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "Three circular holes in the cylinder, each with a diameter of 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "Part is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "One hole near the top, two near the bottom, with placements at 0.004167, 0.123228, and 0.06399 units from the respective edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures hole offsets from the cylinder's edges or their specific placements"
+    }
+  ],
+  "lint_rejections": []
+}

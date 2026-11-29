@@ -1,0 +1,21 @@
+{
+  "task_type": "modify_shape",
+  "intent": "Create a hollow cylinder and cut out a sector to form an open pipe",
+  "state_parameters": [
+    "outer_diameter",
+    "wall_thickness",
+    "width"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 0.702675",
+    "wall_thickness = 0.049281",
+    "width = 0.75",
+    "inner_diameter = outer_diameter - 2 * wall_thickness",
+    "radius = outer_diameter / 2",
+    "inner_radius = radius - wall_thickness",
+    "cylinder is centered at the origin",
+    "box for cutting has dimensions equal to cylinder's diameter in height and depth, and the same width as the cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "open_pipe"
+}

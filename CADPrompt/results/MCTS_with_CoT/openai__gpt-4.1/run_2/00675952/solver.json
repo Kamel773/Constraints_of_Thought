@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nbase_length = 1.49593\ntop_length = 0.910569\ntrapezoid_height = 0.382114\nprism_width = 0.589754\nx_shift = 0.026423\nhalf_base = base_length / 2\nhalf_top = top_length / 2\nhalf_height = trapezoid_height / 2\n# Trapezoid vertices, centered at origin, then shifted along x-axis\npt1 = (-(half_base) + x_shift, -half_height)\npt2 = ((half_base) + x_shift, -half_height)\npt3 = ((half_top) + x_shift, half_height)\npt4 = (-(half_top) + x_shift, half_height)\ntrapezoid = cq.Workplane(\"XY\").polyline([pt1, pt2, pt3, pt4, pt1]).close()\nprism = trapezoid.extrude(prism_width)\nprism.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

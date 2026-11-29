@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length length, width width, and height height; add four holes of diameter hole_diameter through the top face, each hole inset from the edges by inset_length along length and inset_width along width.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "inset_length",
+    "inset_width"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 1.02857",
+    "height = 0.17143",
+    "hole_diameter = 0.095635",
+    "inset_length = 0.263507",
+    "inset_width = 0.219429",
+    "rectangular prism base is centered at (0, 0, 0)",
+    "rectangular prism extends from z=0 to z=height",
+    "top face is at z=height",
+    "each hole axis is perpendicular to the top face and passes through the top face",
+    "hole centers are located at: (\u00b1(length/2 - inset_length), \u00b1(width/2 - inset_width), height)",
+    "holes pass entirely through the prism along the negative z direction",
+    "all holes have diameter = hole_diameter"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

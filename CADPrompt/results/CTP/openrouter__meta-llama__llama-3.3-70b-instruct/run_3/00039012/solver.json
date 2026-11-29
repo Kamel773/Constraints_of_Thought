@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of inner circle with radius inner_diameter/2, Extrude to height pipe_height, Create sketch of outer circle with radius outer_diameter/2, Cut centered cylinder of radius outer_diameter/2 to height flange_height, Combine inner extrusion and outer cut",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.35124).extrude(0.75) - cq.Workplane('XY').circle(0.4125).extrude(0.01125); result.val().exportStl('CTP.stl')"
+}

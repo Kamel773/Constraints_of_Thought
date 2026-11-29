@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create rectangle base\nlength = 0.9\nwidth = 1.5\nheight = 0.75\nresult = cq.Workplane(\"XY\").rect(length, width).extrude(height)\n# Step 2: Position for hole (offset 0.075 units to the left from center along length)\nhole_offset_x = -0.075\nhole_offset_y = 0\nhole_diameter = 0.45\n# Step 3: Add the circular hole\nresult = result.faces(\"+Z\").workplane().center(hole_offset_x, hole_offset_y).hole(hole_diameter)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

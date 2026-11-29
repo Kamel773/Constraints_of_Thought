@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a regular hexagon sketch to form the screw head.",
+      "constraint": "polygon(sides=6, side_length=0.61859) \u2227 center == (0,0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagon to give the head thickness.",
+      "constraint": "extrude(height=0.214286, direction=+Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a concentric circular sketch inside the hexagonal head to represent the screw shaft.",
+      "constraint": "circle(diameter=0.321427) \u2227 center == (0,0) \u2227 plane == top_face(hexagon)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the circle outward to form the screw's shaft.",
+      "constraint": "extrude(height=0.75025, direction=+Z, from=top_face(hexagon))"
+    }
+  ]
+}

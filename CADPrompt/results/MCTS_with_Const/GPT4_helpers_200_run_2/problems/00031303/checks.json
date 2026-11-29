@@ -1,0 +1,172 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a 3D object resembling a tag by extruding a filled U-shaped figure",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Add a semi-circle with a diameter of 0.75 units at the bottom of the rectangle",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle has a length of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangle's length in a composite sketch; overall_dims does not apply as the request does not state the overall size."
+    },
+    {
+      "id": 5,
+      "intent": "Rectangle has a width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangle's width in a composite sketch; overall_dims does not apply as the request does not state the overall size."
+    },
+    {
+      "id": 6,
+      "intent": "Extrude this sketch to a height of 0.16071 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071
+    },
+    {
+      "id": 7,
+      "intent": "At the center of the semi-circle, make a circular cutout with a diameter of 0.267857 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 1
+    },
+    {
+      "id": 8,
+      "intent": "The cutout has a height of 0.16071 units (same as the extrusion)",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071
+    },
+    {
+      "id": 9,
+      "intent": "The cutout is through (from top to bottom)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": true
+    },
+    {
+      "id": 10,
+      "intent": "The cutout is centered at the center of the semi-circle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 0.0075,
+      "reason": "0.01 * part size (approx 0.75) = 0.0075, used as maximum allowed offset for 'centered'"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0e2a582e1c456e2225e0040fc6f9e85c27295b8cd0f38641999e13b1b2d771f1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a 3D object resembling a tag by extruding a filled U-shaped figure",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Add a semi-circle with a diameter of 0.75 units at the bottom of the rectangle",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle has a length of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangle's length in a composite sketch; overall_dims does not apply as the request does not state the overall size."
+    },
+    {
+      "id": 5,
+      "intent": "Rectangle has a width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a rectangle's width in a composite sketch; overall_dims does not apply as the request does not state the overall size."
+    },
+    {
+      "id": 6,
+      "intent": "Extrude this sketch to a height of 0.16071 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071
+    },
+    {
+      "id": 7,
+      "intent": "At the center of the semi-circle, make a circular cutout with a diameter of 0.267857 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 1
+    },
+    {
+      "id": 9,
+      "intent": "The cutout is through (from top to bottom)",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": true
+    },
+    {
+      "id": 10,
+      "intent": "The cutout is centered at the center of the semi-circle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.267857
+      },
+      "expected": 0.0075,
+      "reason": "0.01 * part size (approx 0.75) = 0.0075, used as maximum allowed offset for 'centered'"
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 8,
+        "intent": "The cutout has a height of 0.16071 units (same as the extrusion)",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.16071
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

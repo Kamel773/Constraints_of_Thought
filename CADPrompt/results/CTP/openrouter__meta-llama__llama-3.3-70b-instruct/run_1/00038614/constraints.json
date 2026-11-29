@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square-shaped frame with specified outer dimensions, inside padding, and extrusion height",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "inside_padding",
+    "extrusion_height"
+  ],
+  "hard_constraints": [
+    "outer_length = 1.5",
+    "outer_width = 1.5",
+    "inside_padding = 0.17649",
+    "extrusion_height = 0.00265",
+    "frame is a square with centered inner hole",
+    "inner_length = outer_length - 2 * inside_padding",
+    "inner_width = outer_width - 2 * inside_padding"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

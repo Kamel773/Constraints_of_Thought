@@ -1,0 +1,1 @@
+import cadquery as cq; diameter = 0.75 + 2 * 0.067116; result = cq.Workplane('XY').box(1.5, 0.52105, 0.15789); result = result.cut(cq.Workplane('XY').moveTo(0.75, 0.260525).circle(diameter / 2).extrude(0.15789)); result.val().exportStl('CoV.stl')

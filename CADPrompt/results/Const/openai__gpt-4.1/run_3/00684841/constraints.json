@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a minor sector of a circle (radius 0.18) on the XZ plane at the origin for the outer wall.",
+      "constraint": "sketch_plane == XZ \u2227 center == (0, 0, 0) \u2227 sector_radius == 0.18 \u2227 sector_angle < 180\u00b0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define an extrusion path: a rectangle (0.0075 x 0.750037) in the XY plane, centered at (-0.00375, 0).",
+      "constraint": "path_plane == XY \u2227 path_shape == rectangle \u2227 path_width == 0.0075 \u2227 path_height == 0.750037 \u2227 path_center == (-0.00375, 0, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sweep the sector sketch along the rectangular path to form a curved minor sector volume.",
+      "constraint": "sweep_profile == sector_sketch_1 \u2227 sweep_path == rectangle_path \u2227 result == curved_sector_solid"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a second sector sketch, centered at the same origin, with a marginally smaller radius for the inner wall.",
+      "constraint": "sketch_plane == XZ \u2227 center == (0, 0, 0) \u2227 sector_radius == 0.18 - delta \u2227 0 < delta << 0.18 \u2227 sector_angle == sector_sketch_1_angle"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sweep the smaller sector along the same rectangular path to create the inner void volume.",
+      "constraint": "sweep_profile == sector_sketch_2 \u2227 sweep_path == rectangle_path \u2227 result == curved_sector_inner_solid"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the inner swept volume from the outer to create a hollow sector shell.",
+      "constraint": "final_solid == curved_sector_solid - curved_sector_inner_solid"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the object to (0.180047, -0.375015, 0) for final positioning.",
+      "constraint": "translate(final_solid, (0.180047, -0.375015, 0))"
+    },
+    {
+      "step_id": 8,
+      "intent": "Rotate the object 180 degrees around the Z-axis to achieve the desired orientation.",
+      "constraint": "rotate(final_solid, axis == Z, angle == 180\u00b0)"
+    }
+  ]
+}

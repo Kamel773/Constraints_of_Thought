@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with length=0.75 and width=0.5 on XY plane at origin; Extrude rectangle by height=0.375 in positive Z; Select x=0 face (YZ plane at origin); On this face, sketch semi-circle of diameter=0.5357 (radius=0.26785) centered at (y=0.25, z=0.1875); Negatively extrude semi-circular profile by 0.375 along +X into the solid to create cutout.",
+  "final_answer": "import cadquery as cq; length=0.75; width=0.5; height=0.375; cutout_diameter=0.5357; cutout_radius=cutout_diameter/2; result = cq.Workplane('XY').rect(length, width).extrude(height).faces('>X').workplane(origin=(0,width/2,height/2)).center(0,0).transformed(rotate=(90,0,0)).slot2D(cutout_diameter,cutout_radius*2,0,180).cutBlind(-height); result.val().exportStl('CTP.stl')"
+}

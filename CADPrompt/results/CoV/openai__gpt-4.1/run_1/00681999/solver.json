@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangle on the XY plane with width 0.75 units and height 0.5 units, centered at the origin. Step 2: Create a square cutout of 0.25 units on each side such that its top edge aligns with the center of the rectangle's top edge and it extends downward to the rectangle's midline. Step 3: Subtract the square cutout from the rectangle to form the 2D profile. Step 4: Extrude the resulting profile along the Z axis to a depth of 0.25 units to create the 3D object.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.5).extrude(0.25); cutout_center_x = 0; cutout_center_y = 0.25 - 0.25/2; cutout = cq.Workplane('XY').center(cutout_center_x, cutout_center_y).rect(0.25, 0.25).extrude(0.251); result = result.cut(cutout); result.val().exportStl('CoV.stl')"
+}

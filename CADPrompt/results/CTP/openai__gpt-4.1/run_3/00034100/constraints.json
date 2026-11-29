@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular block with a through hole and a thin slit as specified.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_top_offset",
+    "slit_width",
+    "slit_depth"
+  ],
+  "hard_constraints": [
+    "length = 0.47368",
+    "width = 0.31579",
+    "height = 0.75",
+    "block base is positioned with its bottom face on the XY plane",
+    "hole_diameter = 0.196206",
+    "hole_radius = hole_diameter / 2",
+    "hole axis is normal to top face and passes through (length/2, width/2)",
+    "hole top face is offset hole_top_offset = 0.146132 below block top face (z = height - hole_top_offset)",
+    "hole extrudes negatively through the block, sufficient to make a through hole",
+    "slit_width = 0.007895",
+    "slit_depth = 0.196132",
+    "slit is a rectangular cut starting at the top face at the midpoint of the circular hole",
+    "slit extends from the top of the block down to a depth of slit_depth",
+    "slit rectangle extends from the hole's edge to the nearest short edge of the block (width edge), along the line connecting (length/2, width/2) to (length/2, 0)",
+    "slit is centered on the radial direction from the hole center to the closest short edge"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,40 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a complex part consisting of a base box, a cylindrical shape, a connector box, and an arm, with specified dimensions and positions, and subtract an inner cylinder and an inner box",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cylinder_diameter",
+    "cylinder_height",
+    "connector_diameter",
+    "connector_height",
+    "inner_cylinder_diameter",
+    "inner_box_length",
+    "inner_box_width",
+    "inner_box_height",
+    "arm_points"
+  ],
+  "hard_constraints": [
+    "length = 1.10769",
+    "width = 0.474725",
+    "height = 0.18989",
+    "cylinder_diameter = length / 2",
+    "cylinder_height = width",
+    "connector_diameter = cylinder_diameter",
+    "connector_height = cylinder_height / 2",
+    "inner_cylinder_diameter = 0.194358",
+    "inner_box_length = inner_cylinder_diameter",
+    "inner_box_width = inner_cylinder_diameter",
+    "inner_box_height = height",
+    "arm_points = [(0, 0.316484), (-0.056, 0.483119), (length/2, 0.613244), (length/2, 0.434708)]",
+    "base_box_position = (0, 0, 0)",
+    "cylinder_position = (length/2 - cylinder_diameter/2, width/2, height)",
+    "connector_position = (length/2 - connector_diameter/2, width/2, height + cylinder_height)",
+    "inner_cylinder_position = (length/2 - inner_cylinder_diameter/2, width/2, height/2)",
+    "inner_box_position = (length/2 - inner_box_length/2, width/2, height/2)",
+    "arm_extrusion_direction = (0, 1, 0)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

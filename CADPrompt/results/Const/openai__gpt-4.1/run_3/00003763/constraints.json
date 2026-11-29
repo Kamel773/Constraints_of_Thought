@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first (main) cylinder as the base of the assembly.",
+      "constraint": "cyl1.height == 0.248985 \u2227 cyl1.diameter == 0.192096"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second, narrower cylinder to attach concentrically to the base of the first cylinder.",
+      "constraint": "cyl2.height == 0.220645 \u2227 cyl2.diameter == 0.13302 \u2227 aligned(cyl2.axis, cyl1.axis) \u2227 coincident(cyl2.base, cyl1.base)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a third, wider and shorter cylinder to attach concentrically to the opposite end of the second cylinder.",
+      "constraint": "cyl3.height == 0.070261 \u2227 cyl3.diameter == 0.250707 \u2227 aligned(cyl3.axis, cyl2.axis) \u2227 coincident(cyl3.base, cyl2.top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a central circular cut-out through the entire length of the three cylinders.",
+      "constraint": "hole.height == (cyl1.height + cyl2.height + cyl3.height) \u2227 hole.diameter == 0.098666 \u2227 aligned(hole.axis, cyl1.axis) \u2227 concentric(hole, cyl1)"
+    }
+  ]
+}

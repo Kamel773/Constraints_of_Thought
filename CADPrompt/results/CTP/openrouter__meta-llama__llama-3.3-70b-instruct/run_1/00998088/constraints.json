@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular 3D object with specific dimensions and cutouts",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_length",
+    "cutout_width",
+    "fillet_radius"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.413793",
+    "height = 0.031034",
+    "cutout_length = (length - 1.28276)/2",
+    "cutout_width = width - 0.31034",
+    "fillet_radius = 0.025",
+    "two cutouts are symmetrically placed and aligned with the edges of the main rectangle",
+    "cutouts have rounded edges at two corners corresponding to the longer edge of the rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

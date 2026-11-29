@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with a through rectangular hole, then translate the entire part to a specified position.",
+  "state_parameters": [
+    "plate_length",
+    "plate_width",
+    "plate_height",
+    "hole_length",
+    "hole_height",
+    "hole_bottom_clearance",
+    "translation_x",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "plate_length = 0.231564",
+    "plate_width = 0.028954",
+    "plate_height = 0.926255",
+    "hole_length = 0.12897",
+    "hole_height = 0.479215",
+    "hole_bottom_clearance = 0.005463",
+    "hole_width = plate_width",
+    "hole is positioned such that its bottom edge is hole_bottom_clearance above the bottom face of the plate",
+    "hole is centered along the width of the plate",
+    "hole is a through-cut (extruded entirely through the plate_height)",
+    "the entire part is translated by (translation_x, translation_y, translation_z)",
+    "translation_x = -0.050509",
+    "translation_y = -0.014477",
+    "translation_z = 0.286873"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

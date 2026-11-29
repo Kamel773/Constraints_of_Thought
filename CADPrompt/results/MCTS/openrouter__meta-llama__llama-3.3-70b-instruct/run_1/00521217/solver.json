@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a circle with a diameter of 0.059646 units to create the base of the large cylinder.\nresult = cq.Workplane(\"XY\").circle(0.059646 / 2).extrude(0.750036)\n\n# Step 3: Sketch a circle with a diameter of 0.029823 units, centered at the bottom of the large cylinder, to create the base of the smaller cylinder.\nsmaller_cylinder = cq.Workplane(\"XY\").circle(0.029823 / 2).extrude(3.75018)\n\n# Combine the two cylinders\ncombined = result.union(smaller_cylinder.translate((0, 0, -3.75018)))\n\n# Save the output as an STL file\ncombined.val().exportStl(\"MCTS.stl\")"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "The pipe must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The outside rectangle must have a width of 0.06 meters and a length of 0.06 meters.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.06,
+      0.06
+    ],
+    "measured": [
+      0.060000200000000004,
+      0.060000200000000004
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The pipe must have an extrusion height of 0.75 meters.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.06,
+      0.06,
+      0.75
+    ],
+    "measured": [
+      0.060000200000000004,
+      0.060000200000000004,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The pipe must have an inside padding of 0.0045 meters on all sides.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the wall/padding thickness between the outer and inner rectangles."
+  }
+]

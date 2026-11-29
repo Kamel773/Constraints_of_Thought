@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nouter_side = 0.06\npadding = 0.0045\ninner_side = outer_side - 2 * padding\nheight = 0.75\nouter = cq.Workplane('XY').rect(outer_side, outer_side)\ninner = cq.Workplane('XY').rect(inner_side, inner_side)\npipe = outer.cut(inner).extrude(height)\npipe.val().exportStl('MCTS_with_CoT.stl')"
+}

@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length = prism_length, width = prism_width, and height = prism_height; extrude it slightly; cut a centered rectangular hole with length = hole_length, width = hole_width, height = hole_height, with bottom of hole at a distance hole_bottom_padding from the prism base; translate the result by translation_vector.",
+  "state_parameters": [
+    "prism_length",
+    "prism_width",
+    "prism_height",
+    "extrude_offset",
+    "hole_length",
+    "hole_width",
+    "hole_height",
+    "hole_bottom_padding",
+    "translation_vector"
+  ],
+  "hard_constraints": [
+    "prism_length = 1.0",
+    "prism_width = 0.1",
+    "prism_height = 1.25",
+    "extrude_offset > 0 and extrude_offset << prism_height",
+    "hole_length = 0.5",
+    "hole_width = prism_width",
+    "hole_height = 0.075",
+    "hole is centered along length and width axes",
+    "bottom face of hole is hole_bottom_padding = 0.25 above base of prism",
+    "hole_top = hole_bottom_padding + hole_height",
+    "hole_length <= prism_length",
+    "hole_width = prism_width",
+    "hole_height < prism_height",
+    "translate entire result by translation_vector = (tx, ty, tz), where tx > 0, ty > 0, tz > 0 for visualization"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nlength = 0.21429\nwidth = 0.75\nheight = 0.21429\nhole_diameter = 0.05371\nedge_padding = 0.048699\n\n# Create the base rectangle and extrude\nresult = (\n    cq.Workplane('XY')\n    .rect(length, width)\n    .extrude(height)\n)\n\n# Determine Y position (centered along width)\ny_center = 0\n\n# X positions for the hole centers (from each short edge)\nx1 = -length/2 + edge_padding\nx2 = length/2 - edge_padding\n\n# Place holes on the top face\nresult = (\n    result.faces('>Z')\n    .workplane()\n    .pushPoints([(x1, y_center), (x2, y_center)])\n    .hole(hole_diameter)\n)\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")\n"
+}

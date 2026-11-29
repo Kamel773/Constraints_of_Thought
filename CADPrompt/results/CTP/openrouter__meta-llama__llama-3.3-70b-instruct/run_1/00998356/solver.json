@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch isosceles triangle of base length 1.19143 and height 0.85714, Round edges of two bottom corners with radius 0.094286 and outer diameter 0.214604, Cut off top corner with straight line at height 0.85714, Sketch small circular holes near each corner with diameter 0.094286, Extrude to height 0.085714, Cut rectangular section from top flat edge of width 0.1 and depth 0.05, Cut centered cylinder of radius 0.05 and height 0.05 near base center",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").moveTo(0.595715, 0).lineTo(1.19143, 0).lineTo(0.595715, 0.85714).lineTo(0, 0).close().fillet(0.094286).extrude(0.085714); result = result.faces(\"<Z\").fillet(0.094286); result = result.faces(\">Z\").workplane().moveTo(0.595715 - 0.05, 0.85714 - 0.05).rect(0.1, 0.05, forConstruction=True).cutThruAll(); result = result.faces(\"<Z\").workplane().circle(0.05).cutThruAll(); result.val().exportStl(\"CTP.stl\")"
+}

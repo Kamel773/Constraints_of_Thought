@@ -1,0 +1,27 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid consisting of a rectangular prism with length length, width width, and height rect_height, and a cylinder with radius cyl_radius and height cyl_height, positioned on one side of the top face of the rectangle so that the side of the cylinder is tangent and aligned with the rectangle's edge, protruding from the top surface.",
+  "state_parameters": [
+    "length",
+    "width",
+    "rect_height",
+    "cyl_radius",
+    "cyl_height"
+  ],
+  "hard_constraints": [
+    "length = 0.333333",
+    "width = 0.066667",
+    "rect_height = 0.083333",
+    "cyl_radius = 0.022222",
+    "cyl_height = 0.666667",
+    "cyl_radius = width / 3",
+    "rectangular prism base is centered at (0, 0, 0)",
+    "rectangle is extruded in positive Z by rect_height",
+    "cylinder axis is parallel to Z and its base lies on the top face of the rectangle at Z = rect_height",
+    "the cylinder's center in X is at (length / 2) - cyl_radius",
+    "the cylinder's center in Y is at 0",
+    "the cylinder's base is tangent to the rectangle's side at X = length / 2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

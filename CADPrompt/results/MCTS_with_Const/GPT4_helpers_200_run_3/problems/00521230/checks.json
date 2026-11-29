@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder height is 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "Create three circular holes within the cylinder, each with a diameter of 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "Solid part count should be 1",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The model should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "One hole is positioned near the top of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the vertical position of a hole relative to the top face"
+    },
+    {
+      "id": 7,
+      "intent": "Two holes are positioned near the bottom of the cylinder, one slightly closer to the center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the vertical or radial positions of holes relative to the bottom face or center"
+    },
+    {
+      "id": 8,
+      "intent": "Specific hole placements at 0.004167, 0.123228, and 0.06399 units from the respective edges of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the placement of holes with respect to edges of the cylinder"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2b21ec9ff4223fd8bd958d4d0daa45ab2cde41de1783fc53034290802772e64e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a long and thin cylinder with a diameter of 0.02262 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.02262
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder height is 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 3,
+      "intent": "Create three circular holes within the cylinder, each with a diameter of 0.015476 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.015476
+      },
+      "expected": 3
+    },
+    {
+      "id": 4,
+      "intent": "Solid part count should be 1",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The model should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "One hole is positioned near the top of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the vertical position of a hole relative to the top face"
+    },
+    {
+      "id": 7,
+      "intent": "Two holes are positioned near the bottom of the cylinder, one slightly closer to the center",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the vertical or radial positions of holes relative to the bottom face or center"
+    },
+    {
+      "id": 8,
+      "intent": "Specific hole placements at 0.004167, 0.123228, and 0.06399 units from the respective edges of the cylinder",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the placement of holes with respect to edges of the cylinder"
+    }
+  ],
+  "lint_rejections": []
+}

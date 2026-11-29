@@ -1,0 +1,20 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by slicing a cylinder of diameter 0.375 and height 0.691189 with a plane that removes approximately one-third of its volume, where the slicing plane passes through the cylinder base at x=0 and z=0, extends to the top face with a segment of length 0.208765 along the top face, and then returns to the base at the opposite side.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "slice_top_length"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 0.375",
+    "cylinder_radius = cylinder_diameter / 2",
+    "cylinder_height = 0.691189",
+    "cylinder axis aligned along z-axis, centered at (0,0,0)",
+    "slice_top_length = 0.208765",
+    "slice cutting plane passes through (x1, y1, z1) = (cylinder_radius, 0, 0), (x2, y2, z2) = (cylinder_radius - slice_top_length, 0, cylinder_height), and (x3, y3, z3) = (-cylinder_radius, 0, 0)",
+    "the portion of the cylinder on the side of the cutting plane that includes the positive x-axis is kept, the other portion is removed"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

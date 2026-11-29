@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Hexagonal head side length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No direct helper for hexagon side length, but can check top face dims"
+  },
+  {
+    "id": 4,
+    "intent": "Hexagonal head extrusion height",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.214286,
+    "measured": 0.535964,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Circle diameter inside the hexagon",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.321427,
+    "measured": [
+      0.321427,
+      0.321427
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Bolt extrusion height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75025,
+    "measured": [
+      0.5360641052970238
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Top face dimensions of hexagonal head",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.61859,
+      0.61859
+    ],
+    "measured": [
+      0.3213272947029765,
+      0.32142720000000014
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

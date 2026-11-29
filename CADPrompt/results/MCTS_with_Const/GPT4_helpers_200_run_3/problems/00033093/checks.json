@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular plate with holes.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has overall dimensions 1.16102 x 0.0729 x 1.5 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are two holes with diameter 0.072899 units cut from the plate.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Each hole has a diameter of 0.072899 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899
+    },
+    {
+      "id": 6,
+      "intent": "Both holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7e61b46506664cc585629ad304dc7b5652f79f6873a819e24f10ebb2bcba4ca",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular plate with holes.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has overall dimensions 1.16102 x 0.0729 x 1.5 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are two holes with diameter 0.072899 units cut from the plate.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Each hole has a diameter of 0.072899 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.072899
+    },
+    {
+      "id": 6,
+      "intent": "Both holes are through holes.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

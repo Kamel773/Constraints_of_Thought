@@ -1,0 +1,32 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "The heart-shaped object must be a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Create a single 2D sketch that combines a circle and the specified polygon to form the profile of the heart shape.",
+      "Reason": "Combining the circle and polygon into one 2D sketch ensures that the heart shape is a single, continuous profile, which is necessary to later produce a solid part as required."
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD body",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Extrude the combined 2D heart-shaped profile by 0.1875 units to create a 3D solid.",
+      "Reason": "Extruding the single, continuous profile forms a valid 3D CAD body, satisfying the requirement for a solid part and ensuring geometric validity."
+    },
+    {
+      "id": 3,
+      "intent": "The heart shape must include a circle with diameter 0.374906 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.374906,
+      "Step": "Draw a circle with a diameter of 0.374906 units centered at (0.187453, 0.562688) to form part of the heart shape profile.",
+      "Reason": "Including a circle of the specified diameter in the correct location ensures the heart shape meets the dimensional constraint and is consistent with the intended geometry for subsequent 3D operations."
+    }
+  ],
+  "checks_sha256": "e984a254ccf269231766526e0916787124f60ca3e0e6cc464bca26015cbd0aa0"
+}

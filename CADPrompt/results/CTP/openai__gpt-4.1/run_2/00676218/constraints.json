@@ -1,0 +1,21 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two square prisms of heights 0.023438 units; the lower with side 1.5 units and the upper with side 1.5 - 2 * 0.05625 units, both centered and stacked vertically.",
+  "state_parameters": [
+    "base_side",
+    "top_margin",
+    "prism_height"
+  ],
+  "hard_constraints": [
+    "base_side = 1.5",
+    "top_margin = 0.05625",
+    "prism_height = 0.023438",
+    "lower_square_side = base_side",
+    "upper_square_side = base_side - 2 * top_margin",
+    "both squares are centered at the origin in the XY plane",
+    "lower prism: square profile of side lower_square_side extruded along +Z by prism_height from Z=0",
+    "upper prism: square profile of side upper_square_side extruded along +Z by prism_height from Z=prism_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

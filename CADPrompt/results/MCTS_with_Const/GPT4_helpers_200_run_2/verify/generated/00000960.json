@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face of the first rectangle must have dimensions 0.75 units by 0.75 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.75
+    ],
+    "measured": [
+      0.06250020000000023,
+      0.2812572000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face of the second rectangle must have dimensions 0.281257 units by 0.0625 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.281257,
+      0.0625
+    ],
+    "measured": [
+      0.06250020000000023,
+      0.2812572000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The height (step) between the top of the first rectangle and the top of the second rectangle must be 0.00195 units.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.00195,
+    "measured": 0.000975,
+    "suspicious": "",
+    "message": ""
+  }
+]

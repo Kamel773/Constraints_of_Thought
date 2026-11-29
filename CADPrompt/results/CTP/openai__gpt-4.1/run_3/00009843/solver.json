@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length L1=1.40217 and width W1=0.062517 centered at origin; Extrude to height H=0.75 to create base prism; On top face, sketch rectangle of length L2=1.27174 and width W2=0.103421 centered; Extrude upward by H=0.75 to create second prism; On top face, sketch isosceles trapezoid with base B3=1.33696, top T3=(1.33696-0.04)=1.29696 (delta=0.04), height H3=0.75, vertical, base centered, with side edge angle 72 degrees; Extrude upward by H3=0.75 to create trapezoidal prism.",
+  "final_answer": "import cadquery as cq; L1=1.40217; W1=0.062517; H=0.75; L2=1.27174; W2=0.103421; B3=1.33696; delta=0.04; T3=B3-delta; H3=0.75; result=cq.Workplane('XY').rect(L1,W1,center=True).extrude(H).faces('>Z').workplane().rect(L2,W2,center=True).extrude(H).faces('>Z').workplane().polyline([(-B3/2, -H3/2), (B3/2, -H3/2), (T3/2, H3/2), (-T3/2, H3/2), (-B3/2, -H3/2)]).close().extrude(H3); result.val().exportStl('CTP.stl')"
+}

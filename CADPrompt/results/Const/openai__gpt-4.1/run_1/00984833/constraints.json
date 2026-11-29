@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base rectangle sketch for the lower tier with specified length and width.",
+      "constraint": "rectangle.length == 0.475652 \u2227 rectangle.width == 0.049547"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to form the lower tier with the specified height.",
+      "constraint": "extrude.height == 0.317101"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the upper rectangle sketch for the second tier with the same length and a narrower width, centered on the base.",
+      "constraint": "upper_rectangle.length == 0.475652 \u2227 upper_rectangle.width == 0.198188 \u2227 center(upper_rectangle, base_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the upper rectangle upward from the top face of the lower tier by the same height.",
+      "constraint": "upper_extrude.height == 0.317101 \u2227 start_face(upper_extrude) == top_face(lower_tier)"
+    }
+  ]
+}

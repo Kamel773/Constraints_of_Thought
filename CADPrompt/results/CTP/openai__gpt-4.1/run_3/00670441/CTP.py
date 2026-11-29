@@ -1,0 +1,1 @@
+import cadquery as cq; import math; side_length=1.00328; n=8; height=0.271665; rotation_z=22.4; rotation_x=-90; tx,ty,tz=-0.176576,0,0.286546; R=side_length/(2*math.sin(math.pi/n)); result=cq.Workplane('XY').polygon(n,R).extrude(height).rotate((0,0,0),(0,0,1),rotation_z).rotate((0,0,0),(1,0,0),rotation_x).translate((tx,ty,tz)); result.val().exportStl('CTP.stl')

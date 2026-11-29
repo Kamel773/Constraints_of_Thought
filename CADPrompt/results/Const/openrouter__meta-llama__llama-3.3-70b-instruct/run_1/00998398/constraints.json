@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the parameters of the irregular pentagon",
+      "constraint": "top_height == 0.204477 \u2227 mid_length == 0.234841 \u2227 bottom_length == 0.11742 \u2227 mid_height == 0.280088 \u2227 bottom_height == 0.279461 \u2227 mid_shift == 0.004644 \u2227 bottom_shift == 0.002349"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the top vertex of the irregular pentagon",
+      "constraint": "top_vertex == (0, top_height)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the middle left vertex of the irregular pentagon",
+      "constraint": "mid_left_vertex == (-mid_length/2 + mid_shift, 0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the bottom left vertex of the irregular pentagon",
+      "constraint": "bottom_left_vertex == (-bottom_length/2 + bottom_shift, -bottom_height)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the bottom right vertex of the irregular pentagon",
+      "constraint": "bottom_right_vertex == (bottom_length/2 + bottom_shift, -bottom_height)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create the middle right vertex of the irregular pentagon",
+      "constraint": "mid_right_vertex == (mid_length/2 + mid_shift, 0)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Define the bottom edge of the pentagon",
+      "constraint": "bottom_edge == distance(bottom_left_vertex, bottom_right_vertex)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Sketch the irregular pentagon",
+      "constraint": "pentagon == polygon([top_vertex, mid_left_vertex, bottom_left_vertex, bottom_right_vertex, mid_right_vertex])"
+    },
+    {
+      "step_id": 9,
+      "intent": "Extrude the pentagon to form the 3D prism",
+      "constraint": "prism == extrude(pentagon, 0.75 * 2)"
+    }
+  ]
+}

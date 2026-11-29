@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.55102 and length 1.5, Extrude to height 0.08347, Sketch square of size 0.438776, Extrude to height 0.280162, Place on right edge of rectangle, Sketch square of size 0.331633, Extrude to height 0.127551, Place on left edge of rectangle",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(1.5, 0.55102).extrude(08347).faces(\"<Z\").workplane().rect(0.438776, 0.438776).extrude(0.280162).translate((0.75 - 0.219388, 0, 0.08347)).union(cq.Workplane(\"XY\").rect(1.5, 0.55102).extrude(08347).faces(\"<Z\").workplane().rect(0.331633, 0.331633).extrude(0.127551).translate((-0.75 + 0.1658165, 0, 0.08347))); result.val().exportStl(\"CTP.stl\")"
+}

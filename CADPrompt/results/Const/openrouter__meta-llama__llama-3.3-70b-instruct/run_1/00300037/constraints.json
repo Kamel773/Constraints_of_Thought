@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a U-shaped sketch on the X-Y plane with given dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.199115 \u2227 plane == X-Y"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the U-shaped sketch along the Z-axis by a specified distance.",
+      "constraint": "extrude_distance == 0.165929 \u2227 axis == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a square sketch for the left corner with specified dimensions.",
+      "constraint": "side_length_left == 0.126106 \u2227 side_length_right == 0.225664 \u2227 position == bottom_left"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a square sketch for the right corner with the same dimensions as the left.",
+      "constraint": "side_length_left == 0.126106 \u2227 side_length_right == 0.225664 \u2227 position == bottom_right"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude both square sketches along the Z-axis to match the U-shaped object's height.",
+      "constraint": "extrude_distance_squares == 0.165929 \u2227 axis == Z"
+    },
+    {
+      "step_id": 6,
+      "intent": "Overlap the left square with the U's bottom left corner and the right square with the U's bottom right corner.",
+      "constraint": "overlap_left == true \u2227 overlap_right == true"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the outer profile of the bucket by drawing a base circle.",
+      "constraint": "circle.diameter == 0.503822 \u2227 circle.center == (0,0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer circle vertically to form the outer cylinder of the bucket.",
+      "constraint": "extrude(circle, height=0.75, direction=+Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the inner profile to define the hollow by drawing a smaller concentric circle on the top face.",
+      "constraint": "inner_circle.diameter == 0.426316 \u2227 inner_circle.center == (0,0) \u2227 inner_circle.coplanar_to(top_face_of_outer_cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create the hollow space by extruding the inner circle downward into the cylinder, but not all the way through.",
+      "constraint": "extrude(inner_circle, height=0.710526, direction=-Z) \u2227 hollow_depth < outer_cylinder_height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner (hollow) extrusion from the outer cylinder to form a bucket shell.",
+      "constraint": "bucket == outer_cylinder - inner_hollow"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create a horizontal rod by sketching a circle profile for the rod.",
+      "constraint": "rod_circle.diameter == 0.05921 \u2227 rod_circle.center == (0,0)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the rod's circle profile horizontally to form the cylindrical rod, ensuring it is longer than the bucket's diameter.",
+      "constraint": "extrude(rod_circle, height=0.631579, direction=+X)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Position the rod so it passes through the bucket near the top, with a margin from the top edge.",
+      "constraint": "rod.axis == X \u2227 rod.center.Z == (outer_cylinder_height - 0.049342) \u2227 rod.center.Y == 0 \u2227 rod passes through bucket"
+    },
+    {
+      "step_id": 9,
+      "intent": "Assemble the final object by uniting the bucket and the rod.",
+      "constraint": "final_object == union(bucket, rod)"
+    }
+  ]
+}

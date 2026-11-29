@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylindrical 3D object with a diameter of 0.955953 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.955953
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder has a width of 0.295686 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.295686
+    },
+    {
+      "id": 3,
+      "intent": "Cut out a small isosceles trapezium from the top of the circle with base length 0.163062 units, top length equal to the base, and height equal to (diameter - 0.698688)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures removal of a trapezium of specified size and position from the cylinder's top"
+    },
+    {
+      "id": 4,
+      "intent": "Result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Resulting solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "70ef06b127a124f065d496577b50a0ac34e6fb489260b38f8f03a2dc7963d8b4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a cylindrical 3D object with a diameter of 0.955953 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.955953
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder has a width of 0.295686 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.295686
+    },
+    {
+      "id": 3,
+      "intent": "Cut out a small isosceles trapezium from the top of the circle with base length 0.163062 units, top length equal to the base, and height equal to (diameter - 0.698688)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures removal of a trapezium of specified size and position from the cylinder's top"
+    },
+    {
+      "id": 4,
+      "intent": "Result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Resulting solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

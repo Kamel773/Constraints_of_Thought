@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define base_length = 0.3, top_length = 0.225, trapezium_height = 0.1875, extrusion_length = 0.75; Compute base_y = -trapezium_height/2, top_y = +trapezium_height/2; Compute base_x1 = -base_length/2, base_x2 = +base_length/2, top_x1 = -top_length/2, top_x2 = +top_length/2; Create a 2D polyline connecting points (base_x1, base_y), (base_x2, base_y), (top_x2, top_y), (top_x1, top_y), and close; Extrude the 2D sketch along the Z axis by extrusion_length to form a solid prism; Export as STL.",
+  "final_answer": "import cadquery as cq;base_length=0.3;top_length=0.225;trapezium_height=0.1875;extrusion_length=0.75;base_y=-trapezium_height/2;top_y=trapezium_height/2;base_x1=-base_length/2;base_x2=base_length/2;top_x1=-top_length/2;top_x2=top_length/2;profile=[(base_x1,base_y),(base_x2,base_y),(top_x2,top_y),(top_x1,top_y)];result=cq.Workplane('XY').polyline(profile).close().extrude(extrusion_length);result.val().exportStl('CTP.stl')"
+}

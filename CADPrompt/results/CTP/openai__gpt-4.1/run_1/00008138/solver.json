@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set outer_diameter=0.07812, inner_diameter=0.046741, height=0.75; Compute outer_radius=outer_diameter/2, inner_radius=inner_diameter/2; Create a solid cylinder of radius outer_radius and height height centered on the XY plane; Create a hollow by cutting a concentric inner cylinder of radius inner_radius and same height; Translate the resulting hollow cylinder along the Z-axis by height/2 to center it vertically.",
+  "final_answer": "import cadquery as cq; outer_diameter=0.07812; inner_diameter=0.046741; height=0.75; outer_radius=outer_diameter/2; inner_radius=inner_diameter/2; result=cq.Workplane('XY').circle(outer_radius).extrude(height).cut(cq.Workplane('XY').circle(inner_radius).extrude(height)).translate((0,0,height/2)); result.val().exportStl('CTP.stl')"
+}

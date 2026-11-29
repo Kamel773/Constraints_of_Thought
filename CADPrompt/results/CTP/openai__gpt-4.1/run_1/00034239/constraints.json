@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length 1.5, width 1.2, and height 0.15, centered at the origin, with a central through-hole of diameter 0.675, and two smaller through-holes of diameter 0.1968 each, positioned symmetrically to the left and right of the central hole, each spaced 0.033 from the left and right prism edges along the length axis.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "large_hole_diameter",
+    "small_hole_diameter",
+    "edge_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 1.2",
+    "height = 0.15",
+    "large_hole_diameter = 0.675",
+    "large_hole_radius = large_hole_diameter / 2",
+    "small_hole_diameter = 0.1968",
+    "small_hole_radius = small_hole_diameter / 2",
+    "edge_offset = 0.033",
+    "prism is centered at (0, 0, 0.075)",
+    "large_hole center = (0, 0)",
+    "large_hole is a through-hole (extruded through entire height)",
+    "small_hole_1 center = (-(length/2 - edge_offset - small_hole_radius), 0)",
+    "small_hole_2 center = (+(length/2 - edge_offset - small_hole_radius), 0)",
+    "both small holes are through-holes (extruded through entire height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

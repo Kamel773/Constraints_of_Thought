@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a right triangular base in the ZX plane.",
+      "constraint": "base_width == 0.75 \u2227 base_height == 0.75 \u2227 orientation == ZX"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the triangular base to a specified thickness.",
+      "constraint": "thickness == 0.03 \u2227 extrusion_axis == Y"
+    },
+    {
+      "step_id": 3,
+      "intent": "Center the triangular prism along the Y-axis.",
+      "constraint": "center_x == 0 \u2227 center_z == 0 \u2227 center_y == 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Generate the CAD object using CADQuery with specified dimensions and orientation.",
+      "constraint": "cad_query == True \u2227 dimensions == [0.75, 0.75, 0.03] \u2227 orientation == ZX"
+    }
+  ]
+}

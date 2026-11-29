@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane().cylinder(0.02262 / 2, 0.75).faces('>Z').hole(0.015476 / 2).faces('<Z').hole(0.015476 / 2, 0.123228).hole(0.015476 / 2, 0.06399); result = result.rotate((0, 0, 0), (0, 0, 1), 90).translate((0, 0, -0.75 / 2)); result.val().exportStl('CTP.stl')

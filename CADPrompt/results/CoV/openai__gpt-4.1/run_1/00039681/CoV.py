@@ -1,0 +1,1 @@
+import cadquery as cq; outer_diam = 1.0; pipe1_height = 0.242143; pipe2_height = 0.321568; hole1_diam = 0.332143; hole2_diam = 0.728571; pipe1 = cq.Workplane('XY').circle(outer_diam/2).circle(hole1_diam/2).extrude(pipe1_height); pipe2 = pipe1.faces('>Z').workplane().circle(outer_diam/2).circle(hole2_diam/2).extrude(pipe2_height); result = pipe2; result.val().exportStl('CoV.stl')

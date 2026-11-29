@@ -1,0 +1,19 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a sliced cylinder with diameter 0.375 units and height 0.691189 units, then remove approximately one-third of the cylinder by slicing it with a plane defined by a chord of length 0.208765 units at the top, extending down to the opposite edge at the base.",
+  "state_parameters": [
+    "diameter",
+    "height",
+    "chord_length_top"
+  ],
+  "hard_constraints": [
+    "diameter = 0.375",
+    "radius = diameter / 2",
+    "height = 0.691189",
+    "cylinder axis is aligned with Z-axis, centered at origin",
+    "cutting plane passes through: (A) point at base (x1, y1, 0), (B) point at top (x2, y2, height), (C) another point at base (x3, y3, 0), where (x2, y2) are separated from (x1, y1) by chord_length_top = 0.208765 on the top circle, and (x3, y3) is diametrically opposite to (x1, y1) on the base",
+    "after slicing, only the portion of the cylinder on the side with the longer arc (approximately two-thirds of the cylinder) is retained"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

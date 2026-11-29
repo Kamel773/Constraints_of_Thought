@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with a length of 0.00875, width of 0.74801, height of 0.03125, and a rectangular cutout of width 0.1625 and height 0.0125 positioned 0.01875 from the left edge at the bottom right.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "cutout_width",
+    "cutout_height",
+    "cutout_offset_left"
+  ],
+  "hard_constraints": [
+    "base_length = 0.00875",
+    "base_width = 0.74801",
+    "base_height = 0.03125",
+    "base profile is a rectangle of base_length x base_width",
+    "solid is extruded in Z direction by base_height",
+    "cutout_width = 0.1625",
+    "cutout_height = 0.0125",
+    "cutout_offset_left = 0.01875",
+    "cutout is a rectangle cut through entire base_height",
+    "cutout's lower left corner is at (cutout_offset_left, 0, 0) relative to the base solid",
+    "cutout is located at the bottom face (z=0)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

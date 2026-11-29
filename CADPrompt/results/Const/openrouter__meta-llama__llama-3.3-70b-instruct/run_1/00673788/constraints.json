@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base plate with dimensions 1.5 by 1.5 units.",
+      "constraint": "width == 1.5 \u2227 height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base plate to a height of 0.09375 units.",
+      "constraint": "extrusion_height == 0.09375 \u2227 base == square_base"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions of the large right triangle to be cut out.",
+      "constraint": "triangle_base == 1.125 \u2227 triangle_height == 1.3125"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the right triangle at the bottom-right corner of the square for cutting.",
+      "constraint": "triangle_corner == square_corner \u2227 triangle_alignment == bottom_right"
+    },
+    {
+      "step_id": 5,
+      "intent": "Cut out the large right triangle from the extruded square.",
+      "constraint": "cut_operation == subtract \u2227 tool == triangle \u2227 workpiece == extruded_square"
+    }
+  ]
+}

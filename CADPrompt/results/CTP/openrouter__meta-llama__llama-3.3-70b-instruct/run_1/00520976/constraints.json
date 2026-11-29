@@ -1,0 +1,21 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a 3D object with a square base and a smaller square subtracted from its top-right corner",
+  "state_parameters": [
+    "base_width",
+    "base_height",
+    "base_extrude_height",
+    "small_square_size",
+    "small_square_extrude_depth"
+  ],
+  "hard_constraints": [
+    "base_width = 0.75",
+    "base_height = 0.75",
+    "base_extrude_height = 0.25",
+    "small_square_size = base_width / 5",
+    "small_square_extrude_depth = 0.5",
+    "small_square_position = (base_width - small_square_size, base_height - small_square_size, base_extrude_height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

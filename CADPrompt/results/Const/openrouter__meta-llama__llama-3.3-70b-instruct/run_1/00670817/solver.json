@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Draw a sketch of a circle with a specified diameter\nresult = cq.Workplane(\"XY\").circle(1.5 / 2).extrude(0.113636)\n\n# Step 2 & 3: Extrude the circle vertically to form a solid cylinder and create a circular hole at the center of the cylinder\nresult = result.faces(\"<Z\").hole(0.738636 / 2)\n\n# Save the output as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

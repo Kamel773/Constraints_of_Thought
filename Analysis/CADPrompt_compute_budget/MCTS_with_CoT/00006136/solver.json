@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Define triangle vertices: origin (0,0), base (1.04094,0), height (0,0.465517)\ntriangle_pts = [(0,0), (1.04094,0), (0,0.465517)]\nresult = (\n    cq.Workplane('XY')\n    .polyline(triangle_pts)\n    .close()\n    .extrude(0.75)\n)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a valid part",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a large cylinder with a diameter of 0.059646 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.059646,
+    "measured": [
+      0.059646,
+      0.059646
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create a large cylinder with a height of 0.750036 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.750036,
+    "measured": [
+      3.750198739050379
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Create a smaller cylinder with a diameter that is half of the first cylinder",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.029823,
+    "measured": [
+      0.059646,
+      0.059646
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Create a smaller cylinder with a length that is five times the length of the first cylinder",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 3.75018,
+    "measured": [
+      3.750198739050379
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

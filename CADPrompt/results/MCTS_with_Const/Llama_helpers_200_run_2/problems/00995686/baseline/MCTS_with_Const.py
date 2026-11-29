@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane('XY').cylinder(0.3513375, 0.75).faces('+Z').fillet(0.049281) - cq.Workplane('XY').cylinder(0.30245625, 0.75)).cut(cq.Workplane('XY').box(0.702675, 0.702675, 0.75, centered=(True, True, False))); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: solid_count, because the model should be a single solid
+result = (cq.Workplane('XY').rect(0.35, 0.05).extrude(0.725) + cq.Workplane('XY').rect(0.35, 0.05).extrude(0.725).translate((1.175, 0, 0)) + cq.Workplane('XY').rect(1.175, 0.3).extrude(0.025).translate((0,0.025, 0))).union().val(); result.exportStl("MCTS_with_Const.stl")

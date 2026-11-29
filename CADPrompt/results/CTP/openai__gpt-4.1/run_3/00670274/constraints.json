@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length 0.333015, width 0.908225, and height 0.006055, with four square cutouts of size 0.090822 x 0.090822 at each corner, each cut through the full height.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_size"
+  ],
+  "hard_constraints": [
+    "length = 0.333015",
+    "width = 0.908225",
+    "height = 0.006055",
+    "cutout_size = 0.090822",
+    "main solid is a rectangular prism of size length x width x height, centered at the origin",
+    "each cutout is a square prism of size cutout_size x cutout_size x height",
+    "cutouts are positioned at (\u00b1(length/2 - cutout_size/2), \u00b1(width/2 - cutout_size/2), 0), i.e., one at each corner of the top face",
+    "each cutout is subtracted from the main solid, fully spanning the height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

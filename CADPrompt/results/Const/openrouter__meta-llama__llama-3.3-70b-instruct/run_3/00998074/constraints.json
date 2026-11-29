@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a circle with a specified diameter",
+      "constraint": "diameter == 0.358436"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a long thin rectangle with specified dimensions",
+      "constraint": "length == 0.192347 \u2227 width == 0.592709 \u2227 height == 7 * width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangle at the edge of the circle with a specified overlap",
+      "constraint": "aligned(rectangle, circle) \u2227 overlap == 0.02193"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small circular hole near the top edge of the rectangle",
+      "constraint": "hole_diameter == 0.052367 \u2227 distance_from_edge == 0.048552"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure the sketch forms a closed area",
+      "constraint": "closed_area == True"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the sketch to a specified depth",
+      "constraint": "extrude_depth == 0.029536"
+    }
+  ]
+}

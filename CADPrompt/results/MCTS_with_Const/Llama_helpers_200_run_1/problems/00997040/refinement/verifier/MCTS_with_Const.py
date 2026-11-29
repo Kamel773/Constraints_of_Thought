@@ -1,0 +1,13 @@
+import cadquery as cq; result = (cq.Workplane("XY") # I disagree with check: overall_dims_any_orientation, as the width is not 0.75 units but 0.042 units
+   .rect(0.042, 0.75)
+   .extrude(0.84)
+   .faces("<Z")
+   .workplane(centerOption="CenterOfMass")
+   .moveTo(-0.021, 0)
+   .rect(0.021, 0.021)
+   .cutThruAll()
+   .workplane(offset=0.021)
+   .moveTo(-0.0096, 0)
+   .rect(0.0192, 0.0192)
+   .cutThruAll()
+).val(); result.exportStl("MCTS_with_Const.stl")

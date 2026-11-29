@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The triangle's base is 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the base of the triangle directly, as it's a feature of a triangular prism and not a circular or cylindrical feature."
+    },
+    {
+      "id": 4,
+      "intent": "The triangle's height is 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Similar to the base, no helper directly measures the height of the triangular feature of the prism."
+    },
+    {
+      "id": 5,
+      "intent": "The prism is extruded to a thickness of 0.03 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.03
+    },
+    {
+      "id": 6,
+      "intent": "The triangle is oriented in the ZX plane and centered along the Y-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "While orientation and position are crucial, the helpers provided do not directly address the orientation in a specific plane or the centering along an axis for a triangular prism."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8f440c558a43e38de68d1e9438f1070bff5871378a71021c9ad87a4b8edbd60c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The triangle's base is 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the base of the triangle directly, as it's a feature of a triangular prism and not a circular or cylindrical feature."
+    },
+    {
+      "id": 4,
+      "intent": "The triangle's height is 0.75 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Similar to the base, no helper directly measures the height of the triangular feature of the prism."
+    },
+    {
+      "id": 5,
+      "intent": "The prism is extruded to a thickness of 0.03 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.03
+    },
+    {
+      "id": 6,
+      "intent": "The triangle is oriented in the ZX plane and centered along the Y-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "While orientation and position are crucial, the helpers provided do not directly address the orientation in a specific plane or the centering along an axis for a triangular prism."
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rounded square with a length of 0.74999 units and a width of 0.73843 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.74999,
+        0.73843
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude it to a height of 0.11078 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.11078
+    },
+    {
+      "id": 3,
+      "intent": "Apply a fillet of 0.038 units on the edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures fillet radius on edges"
+    },
+    {
+      "id": 4,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The solid must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "b69611e289a68b84a4c1281834b80c2e23bd1b840a564aa23eabd15681bd2462",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rounded square with a length of 0.74999 units and a width of 0.73843 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.74999,
+        0.73843
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Extrude it to a height of 0.11078 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.11078
+    },
+    {
+      "id": 3,
+      "intent": "Apply a fillet of 0.038 units on the edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper directly measures fillet radius on edges"
+    },
+    {
+      "id": 4,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The solid must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

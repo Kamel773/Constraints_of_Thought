@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped tag by joining a rectangle and a semi-circle, extruding it, and cutting a centered hole at the semi-circle.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "semi_diameter",
+    "extrude_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.75",
+    "rect_width = 0.75",
+    "semi_diameter = 0.75",
+    "extrude_height = 0.16071",
+    "hole_diameter = semi_diameter / 2.8",
+    "hole_diameter = 0.267857",
+    "rectangle and semi-circle are aligned so that the bottom edge of the rectangle coincides with the diameter of the semi-circle",
+    "semi-circle is tangent to and centered on the bottom edge of the rectangle",
+    "the composite U-shaped sketch is fully closed",
+    "hole is a cylinder of diameter hole_diameter and height extrude_height",
+    "hole is centered at the center of the semi-circle",
+    "extrusion is perpendicular to the sketch plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

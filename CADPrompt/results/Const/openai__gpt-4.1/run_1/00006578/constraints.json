@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism as the base.",
+      "constraint": "length == 1.5 \u2227 width == 1.02857 \u2227 height == 0.17143"
+    },
+    {
+      "step_id": 2,
+      "intent": "Identify the top face of the rectangular prism for hole placement.",
+      "constraint": "top_face == face_at_z_max(prism)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define hole diameter per requirements.",
+      "constraint": "hole_diameter == 0.095635"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define inset distances for hole placement from length and width edges.",
+      "constraint": "inset_x == 0.263507 \u2227 inset_y == 0.219429"
+    },
+    {
+      "step_id": 5,
+      "intent": "Locate first hole near the top-left corner (min x, max y) with specified inset.",
+      "constraint": "hole1_center.x == inset_x \u2227 hole1_center.y == width - inset_y \u2227 hole1_center.z == height"
+    },
+    {
+      "step_id": 6,
+      "intent": "Locate second hole near the top-right corner (max x, max y) with specified inset.",
+      "constraint": "hole2_center.x == length - inset_x \u2227 hole2_center.y == width - inset_y \u2227 hole2_center.z == height"
+    },
+    {
+      "step_id": 7,
+      "intent": "Locate third hole near the bottom-left corner (min x, min y) with specified inset.",
+      "constraint": "hole3_center.x == inset_x \u2227 hole3_center.y == inset_y \u2227 hole3_center.z == height"
+    },
+    {
+      "step_id": 8,
+      "intent": "Locate fourth hole near the bottom-right corner (max x, min y) with specified inset.",
+      "constraint": "hole4_center.x == length - inset_x \u2227 hole4_center.y == inset_y \u2227 hole4_center.z == height"
+    },
+    {
+      "step_id": 9,
+      "intent": "Create four cylindrical holes with the specified diameter at each computed center, through the entire height.",
+      "constraint": "\u2200i\u2208{1,2,3,4}, hole_i: diameter == hole_diameter \u2227 axis == -z \u2227 depth == height \u2227 center == holei_center"
+    },
+    {
+      "step_id": 10,
+      "intent": "Subtract the four holes from the base prism.",
+      "constraint": "final_object == base_prism \u00005 hole1, hole2, hole3, hole4"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a base sketch of a rectangle with a length of 0.66788 units and a width of 0.75 units centered at the origin in the XY plane.\nresult = cq.Workplane(\"XY\").rect(0.66788, 0.75, centered=True)\n\n# Extrude the sketch to a height of 0.32847 units to create the three-dimensional rectangular solid.\nresult = result.extrude(0.32847)\n\n# The positioning is implicitly handled by the centered=True argument in the rect method\n\n# Export the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

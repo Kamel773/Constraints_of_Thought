@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.9\nwidth = 1.5\nheight = 0.75\nhole_diameter = 0.45\noffset = 0.075\nhole_x = -offset\nhole_y = 0\nresult = cq.Workplane(\"XY\").rect(length, width).extrude(height).faces(\">Z\").workplane(centerOption=\"CenterOfBoundBox\").hole(hole_diameter, depth=height, center=(hole_x, hole_y))\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Upright columns are twice the width (0.416667 units) of the horizontal section (0.083333 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can specifically measure the width of legs versus the horizontal section in a U-shaped sketch."
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the U-shaped sketch to a height of 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 5,
+      "intent": "Create a small circular hole with a diameter of 0.1375 units at the center of the horizontal surface",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The hole is centered on the horizontal surface",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 7,
+      "intent": "The hole has a diameter of 0.1375 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.1375
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "363ab191e4bad33e15e7598ff9e514e4fb2f572c42036b230b10dd9fd6eac78f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Upright columns are twice the width (0.416667 units) of the horizontal section (0.083333 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can specifically measure the width of legs versus the horizontal section in a U-shaped sketch."
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the U-shaped sketch to a height of 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 5,
+      "intent": "Create a small circular hole with a diameter of 0.1375 units at the center of the horizontal surface",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The hole is centered on the horizontal surface",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 7,
+      "intent": "The hole has a diameter of 0.1375 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.1375
+    }
+  ],
+  "lint_rejections": []
+}

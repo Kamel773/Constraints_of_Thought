@@ -1,0 +1,1 @@
+import cadquery as cq; length = 1.5; width = 0.73113; depth = 0.00472; p1 = (-length/2, -width/2, 0); p2 = (length/2, -width/2, 0); p3 = (0, width/2, 0); result = (cq.Workplane("XY").polyline([p1, p2, p3, p1]).close().extrude(depth)); result.val().exportStl("MCTS_with_Const.stl")

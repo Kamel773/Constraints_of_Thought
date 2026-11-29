@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow right-angled triangular prism resembling a pool rack with base 0.037173, height 0.759401, and thickness 0.015931",
+  "state_parameters": [
+    "base_length",
+    "triangle_height",
+    "wall_thickness",
+    "extrude_thickness"
+  ],
+  "hard_constraints": [
+    "base_length = 0.037173",
+    "triangle_height = 0.759401",
+    "wall_thickness = 0.015931",
+    "extrude_thickness = wall_thickness",
+    "triangle is right-angled, with right angle at (0,0)",
+    "triangle vertices: A = (0, 0), B = (base_length, 0), C = (0, triangle_height)",
+    "triangle is hollow: subtract an inner right-angled triangle from the outer, offsetting all sides inward by wall_thickness",
+    "sketch is extruded perpendicular to the triangle plane by extrude_thickness"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

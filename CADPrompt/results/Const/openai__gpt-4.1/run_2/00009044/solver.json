@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create the main cylinder\ncylinder_height = 0.375\ncylinder_diameter = 1.5\nmain_cylinder = (\n    cq.Workplane(\"XY\")\n    .circle(cylinder_diameter / 2)\n    .extrude(cylinder_height)\n)\n\n# Step 2: Create the central cutout cylinder (through-hole)\ncutout_diameter = 0.237219\ncutout_cylinder = (\n    cq.Workplane(\"XY\")\n    .circle(cutout_diameter / 2)\n    .extrude(cylinder_height)\n)\n\n# Step 3: Subtract the cutout from the main cylinder\nfinal_object = main_cylinder.cut(cutout_cylinder)\n\n# Export the result as STL\nfinal_object.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangle's dimensions to represent the plate.",
+      "constraint": "length == 1.5 \u2227 width == 1.0 * (2/3) \u2227 width \u2248 1.37143"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to create a 3D base plate of given thickness.",
+      "constraint": "extrude_height == 0.078171"
+    },
+    {
+      "step_id": 3,
+      "intent": "Identify the front profile (face) of the extruded plate for groove placement.",
+      "constraint": "select_face == 'front' \u2227 face_normal == -Z"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch a smaller rectangle on the front face to form the groove, with specified length and matching plate height.",
+      "constraint": "groove_length == 0.085714 \u2227 groove_height == 0.078171"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the groove rectangle so its left edge is 0.685714 units from the left edge of the plate.",
+      "constraint": "groove_left_offset == 0.685714 \u2227 align_vertically_center(groove, plate)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtractively extrude the groove rectangle through the entire depth of the plate to create a slot.",
+      "constraint": "cut_depth == plate_length \u2227 extrude_direction == +X"
+    }
+  ]
+}

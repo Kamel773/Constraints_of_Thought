@@ -1,0 +1,1 @@
+import cadquery as cq; pipe = cq.Workplane("XY").rect(0.1875, 0.1875).rect(0.159375, 0.159375).extrude(0.75); result = pipe.rotate((1, 0, 0), (0, 0, 0), 90); result.val().exportStl("MCTS_with_CoT.stl")

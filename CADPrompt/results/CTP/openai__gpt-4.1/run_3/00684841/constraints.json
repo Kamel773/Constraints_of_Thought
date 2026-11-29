@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow, curved 3D sector by sweeping a minor sector of a circle (outer radius = outer_radius) along a rectangular path (path_width by path_length), subtracting a slightly smaller sector (inner radius = inner_radius) to create the hollow, then translate and rotate the result.",
+  "state_parameters": [
+    "outer_radius",
+    "inner_radius",
+    "sector_angle",
+    "path_width",
+    "path_length",
+    "path_center_x",
+    "path_center_y",
+    "final_translate_x",
+    "final_translate_y",
+    "final_translate_z",
+    "final_rotate_angle"
+  ],
+  "hard_constraints": [
+    "outer_radius = 0.18",
+    "inner_radius = 0.18 - epsilon (epsilon > 0, epsilon << 0.18, e.g., epsilon = 0.0005)",
+    "sector_angle = minor (sector is a small angle, e.g., 30 degrees, must specify value to uniquely define shape)",
+    "outer sector and inner sector are both centered at (0, 0) on the XZ plane",
+    "extrude the outer sector profile along a path defined by a rectangle of width = path_width = 0.0075 and length = path_length = 0.750037, centered at (path_center_x, path_center_y) = (-0.00375, 0) in the XY plane",
+    "the sweep path lies in the XY plane",
+    "subtract (cut) the inner sector from the solid, using the same sweep path, to create a hollow shell",
+    "translate the resulting solid by (final_translate_x, final_translate_y, final_translate_z) = (0.180047, -0.375015, 0)",
+    "rotate the resulting solid 180 degrees about the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

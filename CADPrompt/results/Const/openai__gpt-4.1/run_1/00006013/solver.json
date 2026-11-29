@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define rectangle dimensions\nlength = 0.42\nwidth = 0.75\n\n# Step 2: Define extrusion height\nextrude_height = 0.015\n\n# Create the rectangle and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(width, length)\n    .extrude(extrude_height)\n)\n\n# Export as STL\nresult.val().exportStl(\"Const.stl\")"
+}

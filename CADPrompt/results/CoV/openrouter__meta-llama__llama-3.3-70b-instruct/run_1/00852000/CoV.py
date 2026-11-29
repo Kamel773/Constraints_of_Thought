@@ -1,0 +1,10 @@
+import cadquery as cq
+result = cq.Workplane("XY").box(0.830095, 0.830095, 0.1703531)
+result = result.faces("<Z").workplane().rect(0.676879/2, 0.676879/2).extrude(-0.105467)
+result = result.faces("<Z").workplane().circle(0.327945/2).extrude(0.105467)
+small_circle = cq.Workplane("XY").circle(0.25606/2).extrude(0.094448)
+result = result.union(small_circle.translate((0.830095/2-0.25606/2, 0.830095/2-0.25606/2, 0.1703531-0.094448)))
+result = result.union(small_circle.translate((-0.830095/2+0.25606/2, 0.830095/2-0.25606/2, 0.1703531-0.094448)))
+result = result.union(small_circle.translate((0.830095/2-0.25606/2, -0.830095/2+0.25606/2, 0.1703531-0.094448)))
+result = result.union(small_circle.translate((-0.830095/2+0.25606/2, -0.830095/2+0.25606/2, 0.1703531-0.094448)))
+result.val().exportStl("CoV.stl")

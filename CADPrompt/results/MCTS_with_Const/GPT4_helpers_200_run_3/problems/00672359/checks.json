@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square has sides of 0.32592 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a square edge on a non-top face."
+    },
+    {
+      "id": 4,
+      "intent": "The right-angle triangle's legs match the square's side length (0.32592 units).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures triangle leg lengths attached to the main shape."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The entire sketch is extruded by 0.023387 units.",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.023387
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.023387]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "4fc0353811a1c00cebb10217241c8ac8ef4a9f96916c8e9f9185df5575fa91dd",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square has sides of 0.32592 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the length of a square edge on a non-top face."
+    },
+    {
+      "id": 4,
+      "intent": "The right-angle triangle's legs match the square's side length (0.32592 units).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures triangle leg lengths attached to the main shape."
+    }
+  ],
+  "lint_rejections": []
+}

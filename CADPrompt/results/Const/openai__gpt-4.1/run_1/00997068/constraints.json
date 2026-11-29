@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangular base to the specified dimensions.",
+      "constraint": "length == 0.00875 \u2227 width == 0.74801 \u2227 height == 0.03125"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a 2D rectangle sketch for the base on the XY plane.",
+      "constraint": "sketch.rectangle(length=0.00875, width=0.74801) \u2227 plane == XY"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the sketch to form the solid base.",
+      "constraint": "extrude.height == 0.03125 \u2227 extrude.direction == Z"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the small rectangular cutout with specified width and height.",
+      "constraint": "cutout.width == 0.1625 \u2227 cutout.height == 0.0125"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the cutout 0.01875 units from the left edge (along X), at the bottom (Y = -width/2).",
+      "constraint": "cutout.left_edge_offset == 0.01875 \u2227 cutout.bottom_edge_align == base.bottom"
+    },
+    {
+      "step_id": 6,
+      "intent": "Align the cutout so that its width runs along the X-axis and height along the Y-axis.",
+      "constraint": "aligned(cutout.width, X) \u2227 aligned(cutout.height, Y)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure the cutout is approximately 1/4th the length of the base.",
+      "constraint": "abs(cutout.width - (base.length / 4)) <= 0.00001"
+    },
+    {
+      "step_id": 8,
+      "intent": "Extrude the cutout through the full height of the base for subtraction.",
+      "constraint": "cutout.extrude.height == base.height \u2227 cutout.extrude.direction == Z"
+    },
+    {
+      "step_id": 9,
+      "intent": "Subtract the extruded cutout from the base to create the final object.",
+      "constraint": "final_object == base - cutout"
+    }
+  ]
+}

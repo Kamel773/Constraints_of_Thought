@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid upside-down table with a U-shaped cross-section, where the vertical legs are twice as thick as the horizontal top, extruded to a specified height, and with a centered circular hole on the horizontal top.",
+  "state_parameters": [
+    "leg_width",
+    "top_thickness",
+    "extrude_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "leg_width = 0.416667",
+    "top_thickness = 0.083333",
+    "leg_width = 2 * top_thickness",
+    "extrude_height = 0.475",
+    "hole_diameter = 0.1375",
+    "U-shaped sketch is centered at the origin in the XY plane",
+    "horizontal section (table top) is at the bottom of the U shape (i.e., lowest Y coordinate in sketch)",
+    "vertical legs extend upward (positive Y) from the ends of the horizontal section",
+    "the U shape is extruded along the Z axis by extrude_height",
+    "the circular hole is centered on the top face of the extruded U at (0, 0, extrude_height)",
+    "hole has diameter = hole_diameter and passes fully through the top thickness"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

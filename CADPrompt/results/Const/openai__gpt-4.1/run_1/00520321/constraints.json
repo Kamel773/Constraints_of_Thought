@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism to form the main body of the lego block.",
+      "constraint": "length == 1.23418 \u2227 width == 0.617188 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define cylinder dimensions for the underside connectors.",
+      "constraint": "cyl_diameter == 0.380469 \u2227 cyl_height == 0.140625"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the two cylinders symmetrically along the length, at the bottom face of the prism, centered along the width.",
+      "constraint": "for each cylinder: center_y == 0 \u2227 center_z == -0.75/2 - 0.140625/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Set the horizontal (lengthwise) positions of the cylinders with the specified edge padding.",
+      "constraint": "cylinder_centers_x == [\u22120.61709 + 0.118359 + 0.380469/2, +0.61709 \u2212 0.118359 \u2212 0.380469/2]"
+    },
+    {
+      "step_id": 5,
+      "intent": "Unite the two cylinders to the prism to form the final lego-like block.",
+      "constraint": "union(prism, cylinders)"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylindrical ring with height h, outer diameter d_outer, and a central hole of diameter d_inner = d_outer - 2 * thickness; extrude along the x-axis and position so the ring's center is aligned with the midpoint of its height.",
+  "state_parameters": [
+    "h",
+    "d_outer",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "h = 0.00656",
+    "d_outer = 1.5",
+    "thickness = 0.203459",
+    "d_inner = d_outer - 2 * thickness",
+    "ring is a cylinder with outer diameter d_outer and height h",
+    "central hole is a cylinder concentric with ring, diameter d_inner, through entire height",
+    "ring is extruded along the x-axis",
+    "ring positioned so its center (axis) aligns with the midpoint along the height direction"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

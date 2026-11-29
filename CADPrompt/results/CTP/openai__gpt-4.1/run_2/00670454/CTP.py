@@ -1,0 +1,1 @@
+import cadquery as cq; l=1.125; w=1.5; h=0.039474; hd=0.059211; hr=hd/2; hil=0.108553; hiw=0.098684; holes=[ (-(l/2)+hil, (w/2)-hiw), (-(l/2)+hil, -(w/2)+hiw) ]; result = cq.Workplane('XY').rect(l,w).extrude(h).faces('>Z').workplane().pushPoints(holes).hole(hd, h); result.val().exportStl('CTP.stl')

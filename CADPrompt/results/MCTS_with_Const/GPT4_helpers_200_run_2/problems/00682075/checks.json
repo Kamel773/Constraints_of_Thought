@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model consists of a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has dimensions of 0.75 units in length and 0.5 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the dimensions of a specific step's face, only for the overall or top face"
+    },
+    {
+      "id": 4,
+      "intent": "The second step rectangle has dimensions of 0.5 units in length and 0.5 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the dimensions of a specific step's face, only for the overall or top face"
+    },
+    {
+      "id": 5,
+      "intent": "The third step rectangle has dimensions of 0.25 units in length and 0.5 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The 3-step pedestal is extruded by 0.25 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "The model is translated to (0.375, -0.25, -0.020659)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify absolute or relative model position after translation"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "1d0196d186b773d31a4a8626f698814b7f013f3d4528b02559820c4da26fee05",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model consists of a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has dimensions of 0.75 units in length and 0.5 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the dimensions of a specific step's face, only for the overall or top face"
+    },
+    {
+      "id": 4,
+      "intent": "The second step rectangle has dimensions of 0.5 units in length and 0.5 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to check the dimensions of a specific step's face, only for the overall or top face"
+    },
+    {
+      "id": 5,
+      "intent": "The third step rectangle has dimensions of 0.25 units in length and 0.5 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The 3-step pedestal is extruded by 0.25 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.25
+      ]
+    },
+    {
+      "id": 7,
+      "intent": "The model is translated to (0.375, -0.25, -0.020659)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify absolute or relative model position after translation"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane to define the base sketch of the trapezoid, Step 2: Use the rectangle method to sketch the trapezoid shape with specific dimensions, Step 3: Extrude the sketch to form the solid trapezoid, Step 4: Create a new workplane to define the trapezoidal hole, Step 5: Sketch the hole with an offset of 0.047166 units from the edges of the original trapezoid, Step 6: Extrude the hole through the trapezoid to create the final 3D object with a trapezoidal recess",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.75, 0.340821).extrude(0.031444); hole = cq.Workplane(\"XY\").rect(0.75 - 2 * 0.047166, 0.340821 - 2 * 0.047166).extrude(0.031444); result = result.cut(hole); result.val().exportStl(\"CoV.stl\")"
+}

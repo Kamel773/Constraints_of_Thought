@@ -1,0 +1,35 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two right trapezoidal prisms with specified base, top, height, and width, then attach the second to one side of the first with correct alignment",
+  "state_parameters": [
+    "base1",
+    "top1",
+    "height1",
+    "width1",
+    "base2",
+    "top2",
+    "height2",
+    "width2",
+    "attach_face",
+    "translation_vector",
+    "rotation_angle"
+  ],
+  "hard_constraints": [
+    "base1 = 1.11043",
+    "top1 = 0.55953",
+    "height1 = 0.625913",
+    "width1 = 1.0011",
+    "base2 = 1.27908",
+    "top2 = 0.619642",
+    "height2 = 0.75",
+    "width2 = 0.201835",
+    "prism1 is a right trapezoidal prism extruded along width1, profile in XY-plane, base1 along X, height1 along Y",
+    "prism2 is a right trapezoidal prism extruded along width2, profile in XY-plane, base2 along X, height2 along Y",
+    "attach_face = one side face of prism1 parallel to extrusion direction",
+    "prism2 is translated and rotated to align its base face flush against attach_face of prism1",
+    "prism2 is oriented so that its larger base matches the corresponding dimension of prism1's attach_face",
+    "result is the union of prism1 and prism2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

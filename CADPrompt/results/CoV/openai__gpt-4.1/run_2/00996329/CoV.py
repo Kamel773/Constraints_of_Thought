@@ -1,0 +1,1 @@
+import cadquery as cq;width=0.333333;height=0.083333;length=0.666667;result=(cq.Workplane('XY').rect(width,height,centered=False).rect(height,length,centered=False).combine().extrude(height));result.val().exportStl('CoV.stl')

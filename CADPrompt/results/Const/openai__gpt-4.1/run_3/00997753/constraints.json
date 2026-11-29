@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square with rounded corners to define the outer profile of the baking mold.",
+      "constraint": "profile.shape == square \u2227 profile.center == (0,0) \u2227 profile.length == 1.5 \u2227 profile.width == 1.5 \u2227 profile.corner_fillet_radius == 0.157235"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer profile to create the solid body of the mold.",
+      "constraint": "extrusion.profile == profile \u2227 extrusion.height == 0.655147 \u2227 extrusion.direction == +Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the extrusion, sketch an inner square (also with filleted corners) that will form the hollow region.",
+      "constraint": "inner_sketch.face == top_face(extrusion) \u2227 inner_sketch.shape == square \u2227 inner_sketch.center == (0,0) \u2227 inner_sketch.length == 1.44759 \u2227 inner_sketch.width == 1.44759 \u2227 inner_sketch.corner_fillet_radius == 0.13103"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude-cut the inner sketch downward through the entire mold height to create the hollow cavity.",
+      "constraint": "cut.profile == inner_sketch \u2227 cut.depth == -0.655147 \u2227 cut.start_face == top_face(extrusion) \u2227 cut.direction == -Z"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the entire object upward so its vertical center is at z=0.",
+      "constraint": "translate.vector == (0, 0, 0.655147/2)"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndef generate_model(length, width, extrusion_depth):\n    # Create a new CadQuery object\n    result = cq.Workplane(\"XY\").tag(\"base\")\n\n    # Draw the triangle\n    result = (\n        result\n        .moveTo(-length/2, -width/2)\n        .lineTo(length/2, -width/2)\n        .lineTo(0, width/2)\n        .close()\n    )\n\n    # Extrude the triangle\n    result = result.extrude(extrusion_depth)\n\n    return result\n\n# Define the dimensions of the triangle\nlength = 1.5\nwidth = 0.73113\nextrusion_depth = 0.00472\n\n# Generate the model\nmodel = generate_model(length, width, extrusion_depth)\n\n# Save the model as an STL file\nmodel.val().exportStl(\"Const.stl\")"
+}

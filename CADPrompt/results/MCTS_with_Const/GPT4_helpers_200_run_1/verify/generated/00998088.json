@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is a valid solid",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Main rectangle has overall dimensions 1.5 x 0.413793 x 0.031034 units",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.413793,
+      0.031034
+    ],
+    "measured": [
+      1.5256058736992646,
+      0.42954430225419865,
+      0.06375089805316367
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Two rectangular cutouts are placed symmetrically and aligned with main rectangle edges",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can verify the symmetry or edge alignment of cutouts"
+  },
+  {
+    "id": 5,
+    "intent": "Cutouts have fillets of 0.025 units at two corners each",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check for fillet radius or specific corner filleting on cutouts"
+  }
+]

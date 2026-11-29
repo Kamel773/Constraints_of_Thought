@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED: Cylinder has a specified width; the original request and my code match in using the provided diameter to define the cylinder.
+result = (cq.Workplane("XY").cylinder(0.325804, 0.651607 / 2).faces(">Z").workplane().center(0.651607 / 2, 0).rect(0.201998, 0.839006).extrude(0.065161)); result.val().exportStl("MCTS_with_Const.stl")

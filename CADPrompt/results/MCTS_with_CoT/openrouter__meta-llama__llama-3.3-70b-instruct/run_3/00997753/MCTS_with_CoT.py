@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").rect(1.5, 1.5).extrude(0.655147)).fillet(0.157235); inner_square = (cq.Workplane("XY").rect(1.44759, 1.44759).extrude(0.655147)).fillet(0.13103); result = result.cut(inner_square); result = result.translate((0, 0, -0.655147/2)); result.val().exportStl("MCTS_with_CoT.stl")

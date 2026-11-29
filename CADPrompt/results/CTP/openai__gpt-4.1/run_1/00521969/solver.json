@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Define parameters: length = 0.74999, width = 0.73843, height = 0.11078, fillet_radius = 0.038. 2. Create a 2D rectangle centered at the origin with dimensions length x width. 3. Apply a corner fillet of fillet_radius to all four corners of the rectangle. 4. Extrude the rounded rectangle profile perpendicular to its plane by height. 5. Apply a fillet of fillet_radius to all vertical and top/bottom horizontal edges of the resulting solid.",
+  "final_answer": "import cadquery as cq; length=0.74999; width=0.73843; height=0.11078; fillet_radius=0.038; result = cq.Workplane('XY').rect(length, width).vertices().fillet(fillet_radius).extrude(height).edges('|Z or <Z or >Z').fillet(fillet_radius); result.val().exportStl('CTP.stl')"
+}

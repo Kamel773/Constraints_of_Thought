@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a planar rectangle sketch as the base profile for the object.",
+      "constraint": "rectangle.length == 0.875 \u2227 rectangle.width == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Apply fillets to two corners on the same long edge of the rectangle to round them.",
+      "constraint": "fillet.radius == 0.25 \u2227 fillet.corners == select_corners(rectangle.long_edge[0], count=2)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the filleted rectangle profile to give the object thickness.",
+      "constraint": "extrude.height == 1.5 \u2227 extrude.direction == normal_to_sketch"
+    },
+    {
+      "step_id": 4,
+      "intent": "Determine which long edge has the two rounded corners to position holes accordingly.",
+      "constraint": "holes.edge == rectangle.long_edge[0] \u2227 holes.side == filleted_corners_side"
+    },
+    {
+      "step_id": 5,
+      "intent": "Calculate positions for two small, evenly-spaced circular holes, each near a filleted corner with padding applied.",
+      "constraint": "\u2200i\u2208{1,2}: hole[i].diameter == 0.3 \u2227 hole[i].center == (corner[i].x + sign*(0.639071), corner[i].y + sign*(0.639071)) \u2227 holes.spacing == even \u2227 hole[i].plane == rectangle.face"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut the two holes through the full extruded height of the object.",
+      "constraint": "\u2200i\u2208{1,2}: cut(hole[i], through_all == True)"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create base rectangle 0.75 x 0.5 on XY\nresult = cq.Workplane('XY').rect(0.75, 0.5).extrude(0.75)\n# Step 2: On top face, create rectangle 0.25 x 0.5, centered along width\ncutout = (\n    result.faces('>Z')\n    .workplane()\n    .center(0, 0)\n    .rect(0.25, 0.5)\n    .cutBlind(-0.25)\n)\ncutout.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

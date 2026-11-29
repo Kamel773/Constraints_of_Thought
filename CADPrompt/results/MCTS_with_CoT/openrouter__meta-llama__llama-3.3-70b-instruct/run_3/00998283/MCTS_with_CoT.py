@@ -1,0 +1,1 @@
+import cadquery as cq; trapezium = cq.Workplane('XY').moveTo(0.15, 0.09375).lineTo(0.15, -0.09375).lineTo(-0.15, -0.09375).lineTo(-0.15, 0.09375).close().extrude(0.75); result = trapezium; result.val().exportStl("MCTS_with_CoT.stl")

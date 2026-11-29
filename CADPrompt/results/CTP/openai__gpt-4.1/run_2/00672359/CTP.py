@@ -1,0 +1,1 @@
+import cadquery as cq; side_length=0.32592; extrude_height=0.023387; pts=[(0,0),(side_length,0),(side_length,side_length),(side_length,side_length+side_length),(0,side_length),(0,0)]; result=cq.Workplane('XY').polyline(pts).close().extrude(extrude_height); result.val().exportStl('CTP.stl')

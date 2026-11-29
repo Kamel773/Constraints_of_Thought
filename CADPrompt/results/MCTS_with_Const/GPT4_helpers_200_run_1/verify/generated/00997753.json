@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "intent": "The result must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The outer square must have a length and width of 1.5 units.",
+    "helper": "overall_dims_any_orientation",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      1.5,
+      0.655147
+    ],
+    "measured": [
+      1.5003175528950177,
+      1.5003175528950177,
+      0.5851390024291165
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top face (inner square) must have a length and width of 1.44759 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.44759,
+      1.44759
+    ],
+    "measured": [
+      1.4475902000000005,
+      1.4475902000000005
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The part must be centered vertically by half the height.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures vertical centering relative to the origin or construction plane."
+  }
+]

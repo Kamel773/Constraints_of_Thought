@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has a length of 0.345 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.345,
+        0.0024
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle has a width of 0.0024 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.345,
+        0.0024
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The added rod is a rectangular feature at a corner, pointing upwards, with height 0.75 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 6,
+      "intent": "The rod has a cross-section of 0.00375 units by 0.0075 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.00375,
+        0.0075
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6e7efef7888a115cc8f48790d748c51db861069f75810048432173f2820ef065",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has a length of 0.345 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.345,
+        0.0024
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The added rod is a rectangular feature at a corner, pointing upwards, with height 0.75 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 6,
+      "intent": "The rod has a cross-section of 0.00375 units by 0.0075 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.00375,
+        0.0075
+      ]
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The base rectangle has a width of 0.0024 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.345,
+          0.0024
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

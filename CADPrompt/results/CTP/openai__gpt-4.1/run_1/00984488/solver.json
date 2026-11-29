@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.86802 and height 0.86802 centered at (0,0); locate top edge at y=0.43401; sketch semi-circle of diameter 0.86802 with flat edge coincident with y=0.43401, center at (0,0.43401), arc extends upward; combine rectangle and semi-circle into single contiguous profile; extrude combined sketch by 0.152284 units to create solid.",
+  "final_answer": "import cadquery as cq; w=0.86802; h=0.86802; d=0.86802; extrude_h=0.152284; rect=cq.Workplane('XY').rect(w,h).close(); y_top=h/2; semi=cq.Workplane('XY').moveTo(0,y_top).threePointArc((w/2,y_top+d/2),(0,y_top+d)); semi_rev=cq.Workplane('XY').moveTo(0,y_top).threePointArc((-w/2,y_top+d/2),(0,y_top+d)); profile=cq.Workplane('XY').rect(w,h).moveTo(0,y_top).lineTo(w/2,y_top).threePointArc((0,y_top+d/2),(-w/2,y_top)).close(); result=profile.extrude(extrude_h); result.val().exportStl('CTP.stl')"
+}

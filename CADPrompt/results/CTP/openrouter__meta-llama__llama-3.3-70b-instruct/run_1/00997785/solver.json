@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch regular hexagon of side length 1.50001, Extrude to height 0.409382, Sketch square of side length 0.867904, Rotate square by 45 degrees, Extrude square to height 0.272921, Combine hexagonal base and square top",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polygon(6, 1.50001).extrude(0.409382).union(cq.Workplane('XY').rect(0.867904, 0.867904).rotate((0,0,1), 45).extrude(0.272921)); result.val().exportStl('CTP.stl')"
+}

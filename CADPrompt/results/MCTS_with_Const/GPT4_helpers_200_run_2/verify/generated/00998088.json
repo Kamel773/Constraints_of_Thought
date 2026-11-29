@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular 3D object with dimensions 1.5 x 0.413793 x 0.031034 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.413793,
+      0.031034
+    ],
+    "measured": [
+      1.5000002000000003,
+      0.41379320000000047,
+      0.031041729532595017
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Negatively extrude two small rectangles to create two cutouts with rounded edges at two corners, symmetrically placed and aligned with the edges",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to check for symmetrically placed cutout rectangles with two filleted corners"
+  },
+  {
+    "id": 3,
+    "intent": "Fillet radius at two corners of each cutout rectangle is 0.025 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure fillet radius on cutout corners"
+  },
+  {
+    "id": 4,
+    "intent": "The part is a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

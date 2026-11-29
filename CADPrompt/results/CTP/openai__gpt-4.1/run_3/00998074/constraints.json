@@ -1,0 +1,33 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid thermometer-like object by extruding a closed 2D profile composed of a circle and a long thin rectangle with a small hole near the rectangle's top edge.",
+  "state_parameters": [
+    "circle_diameter",
+    "circle_radius",
+    "rectangle_length",
+    "rectangle_width",
+    "rectangle_height",
+    "rectangle_overlap",
+    "hole_diameter",
+    "hole_radius",
+    "hole_edge_offset",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "circle_diameter = 0.358436",
+    "circle_radius = circle_diameter / 2",
+    "rectangle_length = 0.192347",
+    "rectangle_width = 0.592709",
+    "rectangle_height = 7 * rectangle_width",
+    "rectangle_bottom overlaps circle by rectangle_overlap",
+    "rectangle_overlap = 0.02193",
+    "rectangle is positioned tangentially to the circle with its bottom edge overlapping the circle boundary by rectangle_overlap",
+    "hole_diameter = 0.052367",
+    "hole_radius = hole_diameter / 2",
+    "hole_center is located on the rectangle midline, hole_edge_offset = 0.048552 units from the top edge of the rectangle",
+    "the 2D sketch forms a single closed profile suitable for extrusion",
+    "extrude_depth = 0.029536"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

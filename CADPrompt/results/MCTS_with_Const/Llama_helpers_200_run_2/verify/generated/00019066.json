@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The initial rectangle has a length of 0.345 units and a width of 0.0024 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.0024,
+      0.345
+    ],
+    "measured": [
+      0.0037502,
+      0.7500002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The length of the rectangle is approximately 1.5 times the width.",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 1.5,
+    "measured": 2.173912362949355,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "A small rectangular rod is added at one corner of the rectangle with dimensions 0.00375 units by 0.75 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.00375,
+      0.75
+    ],
+    "measured": [
+      0.0037502,
+      0.7500002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The height of the rod is 3 times the length of the rectangle.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 3.0,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The rod points upwards.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No specific helper is available to check the orientation of the rod."
+  }
+]

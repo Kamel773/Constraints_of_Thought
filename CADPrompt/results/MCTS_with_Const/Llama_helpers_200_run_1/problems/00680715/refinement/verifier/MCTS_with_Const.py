@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the checker on the cylinder_height check, as the provided code already correctly sets the height to 0.00656 units.
+outer_diameter = 1.5; height = 0.00656; hole_diameter = outer_diameter - 2 * 0.203459; result = (cq.Workplane("XY").circle(outer_diameter / 2).extrude(height).faces("+Z").workplane().circle(hole_diameter / 2).cutThruAll()); result = result.translate((0, 0, -height / 2)); result.val().exportStl("MCTS_with_Const.stl")

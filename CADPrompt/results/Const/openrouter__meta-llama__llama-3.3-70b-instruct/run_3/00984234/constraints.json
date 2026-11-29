@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch with specified dimensions.",
+      "constraint": "length == 0.982759 \u2227 width == 0.124138"
+    },
+    {
+      "step_id": 2,
+      "intent": "Cut out two small rectangles from the bottom left and right corners.",
+      "constraint": "small_length == 0.444828 \u2227 small_width == 0.124138 \u2227 aligned(small_rect, main_rect)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the sketch to form the 3D object with specified height.",
+      "constraint": "height == 0.827586 \u2227 extruded(sketch, height)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Translate the object to center it properly with respect to its width.",
+      "constraint": "translated(object, 0, 0, -0.5 * width) \u2227 centered(object, width)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Adjust the object's height by the specified amount.",
+      "constraint": "adjusted_height == height + 0.077586 \u2227 translated(object, 0, adjusted_height, 0)"
+    }
+  ]
+}

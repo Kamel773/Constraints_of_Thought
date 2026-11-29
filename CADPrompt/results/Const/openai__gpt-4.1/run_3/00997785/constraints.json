@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a regular hexagon as the base with a specified side length to define the foundation.",
+      "constraint": "polygon(sides=6, side_length=1.50001) \u2227 center == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagonal base to give it thickness and establish the first tier.",
+      "constraint": "extrude(height=0.409382, direction=+Z, profile=hexagon)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a square of specified side length, centered on the same axis as the hexagon, to form the upper tier.",
+      "constraint": "square(side_length=0.867904) \u2227 center == origin \u2227 plane == top_face(hexagon_extrusion)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Rotate the square by 45 degrees so its edges are not parallel to the hexagon's edges.",
+      "constraint": "rotate(square, angle=45\u00b0, axis=Z, center=origin)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rotated square upwards to create the tiered appearance.",
+      "constraint": "extrude(height=0.272921, direction=+Z, profile=rotated_square)"
+    }
+  ]
+}

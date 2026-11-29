@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part consists of a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The larger rectangle has a length of 0.416808 units and a width of 0.033235 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.033235,
+        0.416808
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The larger rectangle has a height of 0.75 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The smaller rectangle is positioned with a padding of 0.0065309 units from the base of the larger rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No direct helper available for measuring the gap between two features"
+    },
+    {
+      "id": 8,
+      "intent": "The smaller rectangle's length and width are approximately half that of the larger rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No direct helper available for comparing dimensions between features"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The smaller rectangle has a length of 0.211685 units and a width of 0.065736 units.",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "smaller"
+        },
+        "expected": [
+          0.065736,
+          0.211685
+        ],
+        "reason": "No direct helper available, would need additional context"
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "The smaller rectangle has a height of 0.411987 units.",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "smaller"
+        },
+        "expected": 0.411987,
+        "reason": "No direct helper available, would need additional context"
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "0ca95ecfc886543693acadb7ff0f9c5033a2c2c8977cd800303be5c3925f542d",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part consists of a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The larger rectangle has a length of 0.416808 units and a width of 0.033235 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.033235,
+        0.416808
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The larger rectangle has a height of 0.75 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The smaller rectangle is positioned with a padding of 0.0065309 units from the base of the larger rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No direct helper available for measuring the gap between two features"
+    },
+    {
+      "id": 8,
+      "intent": "The smaller rectangle's length and width are approximately half that of the larger rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No direct helper available for comparing dimensions between features"
+    }
+  ],
+  "lint_rejections": []
+}

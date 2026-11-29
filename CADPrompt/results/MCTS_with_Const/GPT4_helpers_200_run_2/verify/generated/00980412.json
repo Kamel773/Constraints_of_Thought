@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "The 3D part must have a single solid body.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The 3D part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The right-angled triangle's base is 0.037173 units and height is 0.759401 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.037173,
+      0.759401
+    ],
+    "measured": [
+      0.0371732,
+      0.7594011999999999
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The thickness of the extruded shape is 0.015931 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.015931,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The height of the triangle is more than twice its base.",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.759401,
+    "measured": 20.42872822355879,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The shape is a hollow right-angled triangle (rack-like, not solid).",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying the triangular rack is hollow; no helper measures wall thickness or internal cutouts of non-circular, non-rectangular shapes."
+  }
+]

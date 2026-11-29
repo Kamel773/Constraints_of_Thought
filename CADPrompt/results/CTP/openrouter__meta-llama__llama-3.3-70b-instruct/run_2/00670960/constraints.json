@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a thin rectangular plate with a slim, isosceles trapezium attached to it and extrude the sketch by a small amount",
+  "state_parameters": [
+    "length",
+    "width",
+    "trapezium_base_length",
+    "trapezium_angular_side_length",
+    "trapezium_base_angle",
+    "extrusion_height",
+    "trapezium_position_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.605769",
+    "trapezium_base_length = 0.375",
+    "trapezium_angular_side_length = 0.028846",
+    "trapezium_base_angle = 45",
+    "extrusion_height = 0.018035",
+    "trapezium_base_length = (2/3) * width",
+    "trapezium_position_offset = (width - trapezium_base_length) / 2 + 0.01",
+    "trapezium is attached to the shorter edge of the rectangle",
+    "trapezium is centered at (trapezium_position_offset, 0)",
+    "the entire sketch is extruded by extrusion_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

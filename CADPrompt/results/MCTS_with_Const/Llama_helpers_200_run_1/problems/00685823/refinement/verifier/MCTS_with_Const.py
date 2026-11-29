@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: circle_diameter and check: cylinder_height as the original code already matches the request on these points.
+result = (cq.Workplane("XY").rect(0.668421, 0.334211).moveTo(0.668421 - 0.2625/2, 0.334211 - 0.2625/2).circle(0.2625/2).extrude(0.668421) - cq.Workplane("XY").rect(0.668421, 0.334211).extrude(0.668421)); result.val().exportStl("MCTS_with_Const.stl")

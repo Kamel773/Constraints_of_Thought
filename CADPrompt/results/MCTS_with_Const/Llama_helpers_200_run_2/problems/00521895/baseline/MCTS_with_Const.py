@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").box(1, 0.75, 0.75).faces("+Z").hole(0.25, 0.75); result.val().exportStl("MCTS_with_Const.stl")

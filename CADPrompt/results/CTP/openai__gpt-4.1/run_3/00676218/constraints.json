@@ -1,0 +1,21 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two stacked squares with the same center: a base square with side 1.5 and height 0.023438, and a top square with side reduced by 0.1125 and the same height.",
+  "state_parameters": [
+    "base_side",
+    "top_margin",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "base_side = 1.5",
+    "top_margin = 0.05625",
+    "extrude_height = 0.023438",
+    "top_side = base_side - 2 * top_margin",
+    "base_square profile is centered at the origin",
+    "top_square profile is centered at the origin",
+    "top_square is positioned directly above base_square with coincident bottom and top faces",
+    "both squares are extruded in the positive Z direction by extrude_height"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

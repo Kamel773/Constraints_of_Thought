@@ -1,0 +1,20 @@
+{
+  "prompt_tokens": 4314,
+  "completion_tokens": 833,
+  "total_tokens": 5147,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "condition": "verifier",
+  "baseline_sha256": "f15adb6fd961b0aa8ede9d78490b2dc7ee04b477bdea0940a6508d01939e1af4",
+  "verification": {
+    "schema_version": 2,
+    "checks_sha256": "53b30c656e5ab997f602fb0c9024f61d6d3707c759aafde58bf4b510f6646330",
+    "helper_sha256": "125cbf3b3d9eed30c8b7fbe3aece4f6dc85073f7fc536abb4aa0b970275baf24",
+    "geometry_sha256": "f15adb6fd961b0aa8ede9d78490b2dc7ee04b477bdea0940a6508d01939e1af4"
+  },
+  "refinement_calls": 1,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_3\\problems\\00997065\\refinement\\verifier\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").rect(1.1056, 1.22951).edges(\"<Y\").fillet(0).faces(\">Z\").rect(1.76342, 0.368852).extrude(0.737704)).val(); result = cq.Workplane(\"XY\").rect(1.1056, 1.22951).edges(\"<X\").fillet(0).union(cq.Workplane(\"XY\").moveTo(-0.88171, 0.614755).rect(1.76342, 0.368852).moveTo(0, 0).rect(1.1056, 1.22951)).extrude(0.122951); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1238, in fillet\n    solid = self.findSolid()\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 747, in findSolid\n    raise ValueError(\n        \"Cannot find a solid {}in the parent chain\".format(message)\n    )\nValueError: Cannot find a solid on the stack or in the parent chain\n"
+}

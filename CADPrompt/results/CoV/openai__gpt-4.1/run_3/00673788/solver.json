@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base square sketch on the XY plane with dimensions 1.5 by 1.5 units, anchored at the origin. Step 2: Extrude the square sketch upward by 0.09375 units to create a rectangular block. Step 3: Sketch a right triangle on the bottom face of the block with its right angle at the bottom-right corner of the square (1.5, 0), one side along the bottom edge measuring 1.125 units to the left (ending at (0.375, 0)), and the other side along the right edge measuring 1.3125 units upward (ending at (1.5, 1.3125)). Step 4: Cut (extrude cut) this triangle through the block to remove it from the bottom-right corner.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).extrude(0.09375).faces('>Z').workplane(offset=-0.09375).polyline([(1.5,0),(0.375,0),(1.5,1.3125)]).close().cutThruAll(); result.val().exportStl('CoV.stl')"
+}

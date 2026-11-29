@@ -1,0 +1,39 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a four-tiered vertical stack: three hexagonal prisms with decreasing side lengths and heights, each rotated to misalign vertices, topped by a triangular prism with a specified effective radius, all centered about the Z axis.",
+  "state_parameters": [
+    "hex1_side_length",
+    "hex1_height",
+    "hex2_side_length",
+    "hex2_height",
+    "hex3_side_length",
+    "hex3_height",
+    "tri_effective_radius",
+    "tri_height",
+    "hex2_rotation_deg",
+    "hex3_rotation_deg",
+    "tri_rotation_deg"
+  ],
+  "hard_constraints": [
+    "hex1_side_length = 1.15342",
+    "hex1_height = 0.249723",
+    "hex2_side_length = 0.865066",
+    "hex2_height = 0.199778",
+    "hex3_side_length = 0.576711",
+    "hex3_height = 0.099889",
+    "tri_effective_radius = 0.228054",
+    "tri_height = 0.079911",
+    "hex1 base is a regular hexagon centered at the origin in XY plane, first vertex on +X axis",
+    "hex1 is extruded along +Z by hex1_height",
+    "hex2 base is a regular hexagon, side length hex2_side_length, centered at origin in XY plane, rotated by hex2_rotation_deg \u2260 0\u00b0 relative to hex1 (e.g., hex2_rotation_deg = 10\u00b0)",
+    "hex2 is extruded along +Z by hex2_height, base coincident with top of hex1",
+    "hex3 base is a regular hexagon, side length hex3_side_length, centered at origin in XY plane, rotated by hex3_rotation_deg \u2260 0\u00b0 and \u2260 hex2_rotation_deg relative to hex1 (e.g., hex3_rotation_deg = 20\u00b0)",
+    "hex3 is extruded along +Z by hex3_height, base coincident with top of hex2",
+    "triangle base is a regular triangle inscribed in a circle of radius tri_effective_radius, centered at origin in XY plane, rotated by tri_rotation_deg \u2260 0\u00b0, \u2260 hex2_rotation_deg, \u2260 hex3_rotation_deg (e.g., tri_rotation_deg = 30\u00b0)",
+    "triangle is extruded along +Z by tri_height, base coincident with top of hex3",
+    "No vertices of any shape coincide with the vertices of the shape(s) immediately below",
+    "All prisms are vertically aligned (centered at origin along Z)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

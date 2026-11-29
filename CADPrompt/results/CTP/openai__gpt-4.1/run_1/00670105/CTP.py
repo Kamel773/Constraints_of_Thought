@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.477273; rect_height=0.2727275; triangle_base=0.204545; prism_width=0.75; xL=length/2; xT=triangle_base/2; h=((xL-xT)**2)**0.5; pts=[(-xL,0),(xL,0),(xL,rect_height),(xT,rect_height),(0,rect_height+h),(-xT,rect_height),(-xL,rect_height)]; result=cq.Workplane('XY').polyline(pts).close().extrude(prism_width); result.val().exportStl('CTP.stl')

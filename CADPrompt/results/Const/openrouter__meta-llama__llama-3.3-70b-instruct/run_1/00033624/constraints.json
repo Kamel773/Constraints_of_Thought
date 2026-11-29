@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.21429 \u2227 width == 0.75 \u2227 height == 0.21429"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular base plate.",
+      "constraint": "extruded_shape == rect_base_extrude"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the diameter and position of the first cylindrical hole.",
+      "constraint": "hole1_diameter == 0.05371 \u2227 hole1_center_x == 0.048699 + 0.05371/2 \u2227 hole1_center_y == 0.75/2 \u2227 hole1_center_z == 0.21429/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the diameter and position of the second cylindrical hole.",
+      "constraint": "hole2_diameter == 0.05371 \u2227 hole2_center_x == 0.21429 - 0.048699 - 0.05371/2 \u2227 hole2_center_y == 0.75/2 \u2227 hole2_center_z == 0.21429/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the first cylindrical hole.",
+      "constraint": "hole1 == cylinder(hole1_diameter/2, 0.21429) \u2227 aligned(hole1, hole1_center)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create the second cylindrical hole.",
+      "constraint": "hole2 == cylinder(hole2_diameter/2, 0.21429) \u2227 aligned(hole2, hole2_center)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the cylindrical holes from the extruded rectangular base plate.",
+      "constraint": "final_shape == extruded_shape - hole1 - hole2"
+    }
+  ]
+}

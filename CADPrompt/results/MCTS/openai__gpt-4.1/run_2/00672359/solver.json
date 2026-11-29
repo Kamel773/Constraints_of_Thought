@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nside = 0.32592      # Side length of the square\nextrude_height = 0.023387  # Extrusion height\n\n# Start a new workplane\nresult = (\n    cq.Workplane(\"XY\")\n    # Draw the square\n    .polyline([\n        (0, 0),\n        (side, 0),\n        (side, side),\n        (0, side),\n        (0, 0)\n    ])\n    # Draw the right triangle attached to the top edge\n    .polyline([\n        (0, side),\n        (side, side),\n        (side, side + side),      # vertical leg\n        (0, side),                # hypotenuse back to start\n    ])\n    .close()\n    # Extrude the composite profile\n    .extrude(extrude_height)\n)\n\n# Export to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

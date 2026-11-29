@@ -1,0 +1,20 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two stacked square prisms: the bottom prism with side length 1.5 and height 0.023438, and the top prism centered above it with side length reduced by 0.1125 (0.05625 per side) and height 0.023438.",
+  "state_parameters": [
+    "bottom_square_side",
+    "top_square_side",
+    "extrude_height",
+    "side_margin"
+  ],
+  "hard_constraints": [
+    "bottom_square_side = 1.5",
+    "side_margin = 0.05625",
+    "top_square_side = bottom_square_side - 2 * side_margin",
+    "extrude_height = 0.023438",
+    "both squares are centered at the origin in the XY plane",
+    "top square prism is positioned directly above the bottom square prism, with its base coincident with the top face of the bottom prism"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; square = cq.Workplane("XY").rect(0.32592, 0.32592).extrude(0.1); triangle = cq.Workplane("XY").moveTo(0, 0.32592).lineTo(0.32592, 0.32592).lineTo(0.32592, 0).close().extrude(0.1); combined = square.union(triangle); result = combined; result.val().exportStl("MCTS_with_CoT.stl")

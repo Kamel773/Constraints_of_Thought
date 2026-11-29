@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Check the overall dimensions of the rectangular prism",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1,
+      0.75,
+      0.75
+    ],
+    "measured": [
+      1.0000002000000003,
+      0.7500002000000002,
+      0.750077904499796
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Check the diameter of the hollow cylinder",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.5,
+    "measured": [
+      0.5,
+      0.5
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Check the height of the hollow cylinder",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [
+      0.375155608999592
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Check the top face dimensions of the rectangular prism",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1,
+      0.75
+    ],
+    "measured": [
+      0.7500002000000002,
+      1.0000002000000003
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Check if there is a hole on top of the rectangular prism",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Check the offset of the hole from the top center of the rectangular prism",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.01,
+    "measured": 1.1796323719991697e-15,
+    "suspicious": "",
+    "message": ""
+  }
+]

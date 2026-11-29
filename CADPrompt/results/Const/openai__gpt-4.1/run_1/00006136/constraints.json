@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D sketch plane to construct the triangle.",
+      "constraint": "workplane == 'XY'"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw the base edge of the right triangle starting at the origin along the X axis.",
+      "constraint": "start_point == (0, 0) \u2227 end_point == (1.04094, 0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw the height edge perpendicular to the base, forming a right angle at the origin.",
+      "constraint": "second_point == (0, 0.465517) \u2227 angle(base, height_edge) == 90\u00b0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Close the triangle by connecting the top of the height to the end of the base.",
+      "constraint": "third_point == (1.04094, 0) \u2227 close_loop == True"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the right triangle profile to create a 3D solid.",
+      "constraint": "extrude_distance == 0.75 \u2227 extrusion_direction == 'Z+'"
+    }
+  ]
+}

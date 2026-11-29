@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the length of the rectangle.\nlength = 0.66788\n# Define the width of the rectangle.\nwidth = 0.75\n# Define the extrusion height of the rectangle.\nheight = 0.32847\n# Center the rectangle at the origin in the XY plane.\ncenter_x = 0\ncenter_y = 0\n\n# Create an extruded rectangle using CADQuery.\nresult = (cq.Workplane(\"XY\")\n           .rect(length, width, centered=True)\n           .extrude(height)\n           )\n\n# Export the result as an STL file.\nresult.val().exportStl(\"Const.stl\")"
+}

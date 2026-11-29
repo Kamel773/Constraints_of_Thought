@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Define a rectangle with dimensions 0.525 units in length, 0.75 units in width, and 0.1125 units in height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the base rectangle dimensions directly"
+  },
+  {
+    "id": 4,
+    "intent": "Create a sketch of an isosceles trapezium where the longer base is equal to the rectangle's length and the shorter base is 0.3 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking trapezium dimensions directly"
+  },
+  {
+    "id": 5,
+    "intent": "Extrude this entire sketch by the width of the rectangle (0.75 units) to form the 3D object",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.525,
+      0.75,
+      0.75
+    ],
+    "measured": [
+      0.6375203833494463,
+      0.7500203833494462,
+      0.7500102916747232
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Adjust the position of the trapezium to align properly with the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking alignment directly"
+  }
+]

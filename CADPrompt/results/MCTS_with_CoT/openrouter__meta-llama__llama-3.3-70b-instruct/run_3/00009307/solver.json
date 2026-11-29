@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; table_length = 1.5; table_width = 0.32143; table_height = 0.064286; leg_length = 0.064286; leg_width = 0.32143; leg_height = 0.47129; table = cq.Workplane('XY').rect(table_length, table_width).extrude(table_height); leg1 = cq.Workplane('XY').rect(leg_length, leg_width).extrude(table_height).translate([(table_length / 3) - (leg_length / 2), (table_width / 2) - (leg_width / 2), 0]); leg2 = cq.Workplane('XY').rect(leg_length, leg_width).extrude(table_height).translate([(-table_length / 3) + (leg_length / 2), (table_width / 2) - (leg_width / 2), 0]); result = table.union(leg1).union(leg2); result.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

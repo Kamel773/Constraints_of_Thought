@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer cylinder of the ring",
+      "constraint": "outer_diameter == 1.5 \u2227 height == 0.01463"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the inner cylinder of the ring",
+      "constraint": "inner_diameter == 1.45232 \u2227 height == 0.01463"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the ring by subtracting the inner cylinder from the outer cylinder",
+      "constraint": "ring == outer_cylinder - inner_cylinder"
+    },
+    {
+      "step_id": 4,
+      "intent": "Specify the CADQuery code to generate the ring",
+      "constraint": "cq.Workplane(\"XY\").circle(outer_diameter/2).extrude(height) - cq.Workplane(\"XY\").circle(inner_diameter/2).extrude(height)"
+    }
+  ]
+}

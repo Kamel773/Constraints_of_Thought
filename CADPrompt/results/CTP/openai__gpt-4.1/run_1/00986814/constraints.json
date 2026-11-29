@@ -1,0 +1,35 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid of length rect_length = 0.25, width rect_width = 0.75, height rect_height = 0.02, with two cylinders each of diameter cyl_diameter = 0.07 and height cyl_height = 0.04, positioned next to each other on one end face of the rectangle.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "cyl_diameter",
+    "cyl_radius",
+    "cyl_height",
+    "cyl_center1_x",
+    "cyl_center1_y",
+    "cyl_center2_x",
+    "cyl_center2_y"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.25",
+    "rect_width = 0.75",
+    "rect_height = 0.02",
+    "cyl_diameter = 0.07",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_height = 0.04",
+    "the rectangle solid's bottom face lies on the XY plane, centered at the origin",
+    "the two cylinder bases are on the top face (Z = rect_height) of the rectangle",
+    "both cylinders are placed on one end (X = -rect_length/2) of the rectangle",
+    "cyl_center1_x = -rect_length/2 + cyl_radius + 0.01",
+    "cyl_center2_x = -rect_length/2 + 3*cyl_radius + 0.01",
+    "cyl_center1_y = 0",
+    "cyl_center2_y = 0",
+    "the axes of both cylinders are parallel to the Z axis",
+    "the cylinders do not intersect each other"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: holes_on_top, the original code already had two cylindrical holes
+result = cq.Workplane("XY").rect(0.21429, 0.75).extrude(0.21429); hole1 = cq.Workplane("XY").circle(0.05371/2).extrude(-0.21429); hole2 = hole1.translate((0.21429 - 2 * 0.048699, 0, 0)); result = result.cut(hole1.translate((0.048699, 0.75/2, 0))); result = result.cut(hole2.translate((0.048699, 0.75/2, 0))); result.val().exportStl("MCTS_with_Const.stl")

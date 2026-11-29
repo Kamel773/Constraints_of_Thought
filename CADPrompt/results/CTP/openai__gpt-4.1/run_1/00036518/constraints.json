@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid sliced cylinder with diameter 0.375 units, height 0.691189 units, and a planar cut removing approximately one-third of the cylinder, where the cutting plane starts at one point on the base, passes to a point on the top offset by 0.208765 units along the top circle's circumference, and cuts down to the diametrically opposite point at the base.",
+  "state_parameters": [
+    "diameter",
+    "radius",
+    "height",
+    "cut_length_top"
+  ],
+  "hard_constraints": [
+    "diameter = 0.375",
+    "radius = diameter / 2",
+    "height = 0.691189",
+    "cylinder axis is aligned with the Z axis and centered at the origin",
+    "cutting plane passes through three points: (1) point A at (radius, 0, 0) on the base (z=0), (2) point B at a top circle location offset by arc length cut_length_top = 0.208765 units from point A (z=height), and (3) point C at the diametrically opposite base point (-radius, 0, 0) (z=0)",
+    "the final object is the portion of the cylinder on one side of the cutting plane that retains approximately two-thirds of the original volume",
+    "object is rotated and translated for proper orientation if required"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

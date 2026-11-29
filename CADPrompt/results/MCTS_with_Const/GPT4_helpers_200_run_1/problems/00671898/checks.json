@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base of the profile must have a total length of 0.676776 units in the x direction.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.676776,
+      "reason": "No helper specifically checks the length of a non-rectangular profile's base edge."
+    },
+    {
+      "id": 4,
+      "intent": "The profile must be extruded by 0.75 units along the y-axis to form the 3D object.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper measures the extrusion length or the bounding box in the extrusion direction unless overall_dims is justified, but overall part size is not fully specified."
+    },
+    {
+      "id": 5,
+      "intent": "The object must be translated by -0.349931 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": -0.349931,
+      "reason": "No helper checks translation/position relative to the origin."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "a5819d8648d3b47dfc41ead9cacabb43bf09059058f5d70bc495be7f66163a27",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base of the profile must have a total length of 0.676776 units in the x direction.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.676776,
+      "reason": "No helper specifically checks the length of a non-rectangular profile's base edge."
+    },
+    {
+      "id": 4,
+      "intent": "The profile must be extruded by 0.75 units along the y-axis to form the 3D object.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.75,
+      "reason": "No helper measures the extrusion length or the bounding box in the extrusion direction unless overall_dims is justified, but overall part size is not fully specified."
+    },
+    {
+      "id": 5,
+      "intent": "The object must be translated by -0.349931 units along the x-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": -0.349931,
+      "reason": "No helper checks translation/position relative to the origin."
+    }
+  ],
+  "lint_rejections": []
+}

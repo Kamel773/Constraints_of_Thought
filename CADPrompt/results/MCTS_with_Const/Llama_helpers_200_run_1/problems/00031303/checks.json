@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The U-shaped figure has a base with a length and width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length and width of the base of the U-shaped figure"
+    },
+    {
+      "id": 4,
+      "intent": "The semi-circle at the bottom of the U-shaped figure has a diameter of 0.75 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The extruded height of the U-shaped figure is 0.16071 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The circular cutout has a diameter of 0.1875 * 0.75 = 0.1875 units is incorrect, it should be 0.267857 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.267857,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The circular cutout has the same height as the U-shaped figure, which is 0.16071 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0e2a582e1c456e2225e0040fc6f9e85c27295b8cd0f38641999e13b1b2d771f1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The U-shaped figure has a base with a length and width of 0.75 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length and width of the base of the U-shaped figure"
+    },
+    {
+      "id": 4,
+      "intent": "The semi-circle at the bottom of the U-shaped figure has a diameter of 0.75 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The extruded height of the U-shaped figure is 0.16071 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.16071,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The circular cutout has a diameter of 0.1875 * 0.75 = 0.1875 units is incorrect, it should be 0.267857 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.267857,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 7,
+        "intent": "The circular cutout has the same height as the U-shaped figure, which is 0.16071 units",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.16071,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+import cadquery as cq; first_trapezoid = (cq.Workplane("XY")
+                  .polyline([(0, 0), (1.11043, 0), (1.27908, -0.625913), (0.619642, -0.625913)])
+                  .close()
+                  .extrude(1.0011)); second_trapezoid = (cq.Workplane("XY")
+                  .polyline([(0, 0), (1.27908, 0), (1.27908, -0.75), (0.619642, -0.75)])
+                  .close()
+                  .extrude(0.201835)); second_trapezoid = second_trapezoid.translate((0, 0.5 * (1.0011 - 0.201835), 0)); result = first_trapezoid.union(second_trapezoid); result.val().exportStl("MCTS_with_Const.stl")

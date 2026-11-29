@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid 3D object.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the trapezoid are 0.75 x 0.340821 x 0.031444 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.340821,
+        0.031444
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoid base has a right margin of 0.16366 units and a left margin of 0.117823 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the margin distances on the trapezoid base."
+    },
+    {
+      "id": 5,
+      "intent": "There is a trapezoidal hole with each edge offset by 0.047166 units from the corresponding outer edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the per-edge offset of a non-circular (trapezoidal) hole."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezoidal hole is a through hole (recess goes through the full height).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures through holes for non-circular shapes."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "142b38e49eff739eeead09342a9a10126dcd1d8c140bcc24f598df0cddc607e2",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid 3D object.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions of the trapezoid are 0.75 x 0.340821 x 0.031444 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.340821,
+        0.031444
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The trapezoid base has a right margin of 0.16366 units and a left margin of 0.117823 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the margin distances on the trapezoid base."
+    },
+    {
+      "id": 5,
+      "intent": "There is a trapezoidal hole with each edge offset by 0.047166 units from the corresponding outer edge.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the per-edge offset of a non-circular (trapezoidal) hole."
+    },
+    {
+      "id": 6,
+      "intent": "The trapezoidal hole is a through hole (recess goes through the full height).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures through holes for non-circular shapes."
+    }
+  ],
+  "lint_rejections": []
+}

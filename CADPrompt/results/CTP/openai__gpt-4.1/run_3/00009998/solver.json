@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at (0,0) with length=0.333333 and width=0.066667; extrude rectangle in positive Z by rect_height=0.083333 to create prism; select top face at Z=0.083333; on this face, at (x,y) = ((0.333333/2)-0.022222, 0), draw circle of radius 0.022222 and extrude in positive Z by cyl_height=0.666667 to create cylinder; combine prism and cylinder as a single solid.",
+  "final_answer": "import cadquery as cq; length=0.333333; width=0.066667; rect_height=0.083333; cyl_radius=0.022222; cyl_height=0.666667; result = cq.Workplane('XY').rect(length, width).extrude(rect_height).faces('>Z').workplane().center((length/2)-cyl_radius, 0).circle(cyl_radius).extrude(cyl_height); result.val().exportStl('CTP.stl')"
+}

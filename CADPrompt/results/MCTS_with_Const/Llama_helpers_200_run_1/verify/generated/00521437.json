@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The plate has the specified dimensions.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.03547,
+      1.27689,
+      0.14188
+    ],
+    "measured": [
+      0.03547020000000012,
+      1.2768902000000002,
+      0.14188020000000012
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The holes have the specified dimensions.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.5677508,
+      0.03547
+    ],
+    "measured": [
+      0.03547020000000011,
+      1.2768902000000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The holes are positioned with the specified padding.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the padding between the holes."
+  },
+  {
+    "id": 6,
+    "intent": "The holes do not touch each other or the edges of the plate.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to verify the holes' position relative to the plate's edges."
+  },
+  {
+    "id": 7,
+    "intent": "The part is translated to the specified position.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the translation of the part."
+  },
+  {
+    "id": 8,
+    "intent": "The part is centered with an offset in the y-direction.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to verify the centering and offset of the part."
+  },
+  {
+    "id": 9,
+    "intent": "The part is centered in the z-direction based on the height of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to verify the centering of the part in the z-direction."
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single 3D plate (solid).",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The solid model must be valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle in the sketch must have a width of approximately 1.30586 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 1.30586,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the width of a rectangular feature in a composite solid."
+  },
+  {
+    "id": 4,
+    "intent": "The rectangle in the sketch must have a height of approximately 0.616516 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": 0.616516,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the height of a rectangular feature in a composite solid."
+  },
+  {
+    "id": 5,
+    "intent": "The isosceles triangle on top must increase the total height to approximately 1.25576 units.",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1.30586,
+      1.25576,
+      0.023051
+    ],
+    "measured": [
+      1.2557602000000005,
+      1.3058602000000006,
+      0.023051200000000497
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Small triangles must be cut from the bottom-left and bottom-right corners, each with base about 0.019678 units and height about 0.101205 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      [
+        0.019678,
+        0.101205
+      ],
+      [
+        0.019678,
+        0.101205
+      ]
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the size or presence of cutout triangles in corners."
+  },
+  {
+    "id": 7,
+    "intent": "The entire sketch must be extruded upwards by 0.023051 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.023051,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The 3D object must be rotated by -90 degrees around the Z-axis.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": -90,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the rotation of a part about an axis."
+  },
+  {
+    "id": 9,
+    "intent": "The center of the object must be positioned at approximately (0.605354, -0.75, 0).",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      0.605354,
+      -0.75,
+      0
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the absolute position of the part's center in space."
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "The object must be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangle (before extrusion) must have a length of 1.49973 units and width of 0.16071 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": [
+      1.49973,
+      0.16071
+    ],
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures length and width of a 2D sketch or non-top face; overall_dims is only for the whole part, and top_face_dims would include the semi-circular ends."
+  },
+  {
+    "id": 4,
+    "intent": "Semi-circular ends are added to the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly measures the presence or size of semi-circular ends on a profile."
+  },
+  {
+    "id": 5,
+    "intent": "The object is extruded by 0.05357 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.05357,
+    "measured": [
+      0.05362015156064908,
+      0.05362015156064908,
+      0.05359517640196058,
+      0.05359517640196058
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "There are two holes with a diameter of 0.080357 units",
+    "helper": "holes_on_top",
+    "status": "PASS",
+    "expected": 2,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Each hole is positioned near the center of a semi-circular end",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the location of holes relative to semi-circular ends or their centering on those features."
+  }
+]

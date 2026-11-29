@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.16102 \u2227 width == 0.0729 \u2227 height == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the position of the left hole from the left edge of the rectangle.",
+      "constraint": "left_hole_distance_from_left_edge == 0.252909"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the position of the right hole from the right edge of the rectangle.",
+      "constraint": "right_hole_distance_from_right_edge == 0.127776"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the vertical position of both holes from the top of the rectangle.",
+      "constraint": "holes_distance_from_top == 0.595655"
+    },
+    {
+      "step_id": 5,
+      "intent": "Specify the diameter of the holes.",
+      "constraint": "hole_diameter == 0.072899"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut out the left hole from the rectangular plate, considering its position and diameter.",
+      "constraint": "cut_out_left_hole(length, width, height, left_hole_distance_from_left_edge, holes_distance_from_top, hole_diameter)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Cut out the right hole from the rectangular plate, considering its position and diameter.",
+      "constraint": "cut_out_right_hole(length, width, height, right_hole_distance_from_right_edge, holes_distance_from_top, hole_diameter)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Ensure the holes are parallel to each other and symmetric about the rectangle's centerline.",
+      "constraint": "aligned(left_hole, right_hole) \u2227 symmetric(left_hole, right_hole, rectangle_centerline)"
+    }
+  ]
+}

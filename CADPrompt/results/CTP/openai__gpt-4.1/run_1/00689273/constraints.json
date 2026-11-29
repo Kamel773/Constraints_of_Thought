@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a short, wide cylinder with diameter cyl_diameter and width cyl_width, and attach a rectangular block with width block_width, height block_height, and length block_length, centered and slightly raised above the top of the cylinder",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_radius",
+    "cyl_width",
+    "block_width",
+    "block_height",
+    "block_length",
+    "block_offset_z"
+  ],
+  "hard_constraints": [
+    "cyl_diameter = 0.651607",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_width = 0.325804",
+    "cylinder axis is along the Z axis and center is at (0, 0, 0)",
+    "block_width = 0.201998",
+    "block_height = 0.065161",
+    "block_length = 0.839006",
+    "block is a rectangular prism, long axis (block_length) is aligned with X axis",
+    "block is centered at (0, 0, cyl_width/2 + block_height/2 + block_offset_z)",
+    "block_offset_z >= 0 (block is slightly raised above the cylinder's top face)",
+    "block_width is centered on Y axis",
+    "block extends symmetrically about the X axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

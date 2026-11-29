@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; import numpy as np\n# Create a new workplane\nworkplane = cq.Workplane('XY')\n# Define the points for the spline curve\npoints = [(0, 0), (0.024896, 0), (0.024896, 0.752339)]\n# Create a spline curve through the points\nspline = workplane.spline(points)\n# Add a straight line to the end of the spline curve\nstraight_line = spline.lineTo(0.024896, 0.752339 + 0.1)\n# Combine the spline curve and straight line into a single wire\nwire = workplane.wire(straight_line)\n# Extrude the wire to a depth of 0.018672 units\nresult = workplane.extrude(wire, 0.018672)\n# Add fillets to the corners of the L-shaped object\nresult = result.fillet(0.001)\n# Export the final solid as an STL file\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

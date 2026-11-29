@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the circle_diameter check because the original code correctly calculates the radius of the circle
+result = (cq.Workplane("XY").rect(0.75, 0.375).extrude(0.015611) - cq.Workplane("XY").moveTo(0.75 - 0.09375 / 2 - 0.015625, 0.375 - 0.09375 / 2 - 0.015625).circle(0.09375 / 2).extrude(0.015611)); result.val().exportStl("MCTS_with_Const.stl")

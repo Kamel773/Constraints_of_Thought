@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the circle_diameter check, the original model already matches the request on this point
+result = cq.Workplane("XY").circle(0.75).extrude(0.26068).cut(cq.Workplane("XY").circle(0.75 - 0.013033 / 2).extrude(0.26068)); result.val().exportStl("MCTS_with_Const.stl")

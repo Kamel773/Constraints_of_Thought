@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ndef create_model():\n    # Create a circular sketch with a radius of 0.75 units.\n    circle = cq.Workplane(\"XY\").circle(0.75).extrude(0.20923)\n    \n    # The circle is centered by default, so no additional positioning is needed.\n    return circle\n\n# Create the model and export it to an STL file.\nresult = create_model().val()\nresult.exportStl(\"MCTS.stl\")"
+}

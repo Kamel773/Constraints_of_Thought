@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a square base by sketching a rectangle on the XZ plane with dimensions 0.307377 units by 0.307377 units, centered at the origin. Step 2: Extrude this square upward along the Y-axis by 0.012295 units to form the base. Step 3: On top of the base, sketch a smaller rectangle centered at the same location, with a length of 0.307377 units (along X) and a width of 0.184426 units (along Z). Step 4: Extrude this smaller rectangle upward along the Y-axis by 0.737705 units to form the main pillar body. Step 5: Combine both features into a single solid.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XZ').rect(0.307377, 0.307377).extrude(0.012295).faces('>Y').workplane().rect(0.307377, 0.184426).extrude(0.737705); result.val().exportStl('CoV.stl')"
+}

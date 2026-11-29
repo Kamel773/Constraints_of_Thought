@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw the base circle for the cylinder to define its outer profile.",
+      "constraint": "circle(diameter == 1.5) \u2227 center == origin"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base circle upwards to create a solid cylinder of the desired height.",
+      "constraint": "extrude(height == 0.381001, direction == +Z)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a smaller concentric circle at the center to define the hole.",
+      "constraint": "circle(diameter == 0.060198) \u2227 center == origin \u2227 plane == cylinder_top_face"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut the inner circle as a through-hole along the cylinder's axis.",
+      "constraint": "extrude(height == -0.381001, direction == -Z, mode == 'cut')"
+    }
+  ]
+}

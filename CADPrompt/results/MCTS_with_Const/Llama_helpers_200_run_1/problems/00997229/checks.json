@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The CAD object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The length of the rectangle is 0.848067 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper for the length of a specific feature like the rectangle in this context"
+    },
+    {
+      "id": 4,
+      "intent": "The width of the rectangle is 0.197368 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper for the width of a specific feature like the rectangle in this context"
+    },
+    {
+      "id": 5,
+      "intent": "One circle has a diameter of 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The other circle has a diameter of 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There is a hole with a diameter of 0.094737 units in the smaller circle",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "There is a hole with a diameter of 0.094737 units in the larger circle",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "cf7b57b10f6a85744b6aaa2d9778febf08a43ded46603c17889f1291ccf6b433",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The CAD object is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The length of the rectangle is 0.848067 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper for the length of a specific feature like the rectangle in this context"
+    },
+    {
+      "id": 4,
+      "intent": "The width of the rectangle is 0.197368 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper for the width of a specific feature like the rectangle in this context"
+    },
+    {
+      "id": 5,
+      "intent": "One circle has a diameter of 0.157782 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.157782,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The other circle has a diameter of 0.196626 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196626,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "There is a hole with a diameter of 0.094737 units in the smaller circle",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.094737
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 8,
+        "intent": "There is a hole with a diameter of 0.094737 units in the larger circle",
+        "helper": "through_hole",
+        "args": {
+          "diameter": 0.094737
+        },
+        "expected": true,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

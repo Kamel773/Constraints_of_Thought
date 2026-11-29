@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Create outer cylinder: Sketch circle of radius d_outer/2 at origin, extrude along Z to height h. 2. Hollow cylinder: Cut inner cylinder of radius (d_outer/2)-t_wall, height h, centered at origin, axis Z. 3. Close bottom: On bottom face (Z=0), add circular face of radius d_outer/2. 4. Create central hole: Cut cylinder of diameter d_hole (radius d_hole/2), depth hole_depth, axis Z, centered at origin, starting from Z=0.",
+  "final_answer": "import cadquery as cq;h=0.75;d_outer=0.533654;t_wall=0.017308;d_hole=0.090144;hole_depth=0.034616;result=cq.Workplane('XY').circle(d_outer/2).extrude(h).faces('>Z').end().faces('<Z').workplane().circle((d_outer/2)-t_wall).extrude(h).cutThruAll().faces('<Z').workplane().circle(d_outer/2).extrude(0.0001).union(cq.Workplane('XY').circle(d_outer/2).extrude(0.0001)).faces('<Z').workplane().circle(d_hole/2).cutBlind(-hole_depth);result.val().exportStl('CTP.stl')"
+}

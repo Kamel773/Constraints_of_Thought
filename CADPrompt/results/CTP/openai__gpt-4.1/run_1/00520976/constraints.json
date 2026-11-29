@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a square of side length base_size along the Z-axis by height, then remove a chunk by extruding a square of side length chunk_size positioned such that its top-right corner coincides with the top-right corner of the base square, negatively along the Z-axis by chunk_depth.",
+  "state_parameters": [
+    "base_size",
+    "height",
+    "chunk_size",
+    "chunk_depth"
+  ],
+  "hard_constraints": [
+    "base_size = 0.75",
+    "height = 0.25",
+    "chunk_size = 0.15",
+    "chunk_depth = 0.5",
+    "base_square corners: (0,0), (base_size,0), (base_size,base_size), (0,base_size) in the X-Y plane at Z=0",
+    "base_square is extruded from Z=0 to Z=height",
+    "chunk_square corners: (base_size - chunk_size, base_size - chunk_size), (base_size, base_size - chunk_size), (base_size, base_size), (base_size - chunk_size, base_size) in the X-Y plane at Z=height",
+    "chunk_square is extruded negatively along the Z-axis by chunk_depth",
+    "chunk_square top-right corner coincides with base_square top-right corner at (base_size, base_size)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

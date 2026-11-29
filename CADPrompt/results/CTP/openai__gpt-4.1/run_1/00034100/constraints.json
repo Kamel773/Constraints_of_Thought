@@ -1,0 +1,37 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular block with a through hole and a thin slit, based on precise dimensions and positions.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_top_offset",
+    "hole_depth",
+    "slit_width",
+    "slit_depth"
+  ],
+  "hard_constraints": [
+    "block_length = 0.47368",
+    "block_width = 0.31579",
+    "block_height = 0.75",
+    "hole_diameter = 0.196206",
+    "hole_radius = hole_diameter / 2",
+    "hole_top_offset = 0.146132",
+    "hole_center_x = block_length / 2",
+    "hole_center_y = block_width / 2",
+    "hole_center_z = block_height - hole_top_offset",
+    "hole_depth = block_height - hole_top_offset",
+    "cylindrical hole axis is parallel to Z and centered on (hole_center_x, hole_center_y)",
+    "cylindrical hole starts at z = hole_center_z and extends downward by hole_depth, fully through the block",
+    "slit_width = 0.007895",
+    "slit_depth = 0.196132",
+    "slit extends from the top surface (z = block_height) down to z = block_height - slit_depth",
+    "slit is positioned tangentially to the hole at the point closest to the nearest short edge (y = 0)",
+    "slit is centered on the hole's center in X and extends from the hole's outer circumference (y = hole_center_y - hole_radius) to the block's short edge (y = 0)",
+    "slit is a rectangular cut of width = slit_width and depth = slit_depth, oriented along the Y axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

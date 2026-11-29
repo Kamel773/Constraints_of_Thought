@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a U-shaped sketch for the table base",
+      "constraint": "width_horizontal == 0.083333 \u2227 width_vertical == 2 * width_horizontal \u2227 height == 0.083333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the U-shaped sketch to form the table",
+      "constraint": "extrude_height == 0.475 \u2227 aligned(extrusion, sketch)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small circular hole at the center of the table",
+      "constraint": "hole_diameter == 0.1375 \u2227 centered(hole, table_surface) \u2227 perpendicular(hole, table_surface)"
+    }
+  ]
+}

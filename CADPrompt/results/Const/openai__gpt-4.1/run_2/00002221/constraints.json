@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first rectangle to serve as the base (floor) of the structure.",
+      "constraint": "length == 0.75 \u2227 width == 0.0625 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second rectangle (wall) with the same dimensions as the first.",
+      "constraint": "length == 0.75 \u2227 width == 0.0625 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 3,
+      "intent": "Orient the second rectangle so that it is perpendicular to the first, forming a right angle.",
+      "constraint": "angle_between(rectangle_1, rectangle_2) == 90\u00b0 \u2227 shared_length_edge(rectangle_1, rectangle_2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the long edge (0.75 units) of both rectangles so they touch along their entire length.",
+      "constraint": "edge_length(rectangle_1, shared_edge) == 0.75 \u2227 edge_length(rectangle_2, shared_edge) == 0.75 \u2227 coincident(shared_edge_rectangle_1, shared_edge_rectangle_2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second rectangle such that its bottom face is flush against the side face of the first rectangle, forming the wall/floor intersection.",
+      "constraint": "face(rectangle_2, bottom) == face(rectangle_1, side) \u2227 no_overlap_except_at_shared_edge(rectangle_1, rectangle_2)"
+    }
+  ]
+}

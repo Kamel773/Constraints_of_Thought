@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.75 and width 0.28043, Extrude to height 0.02045, Sketch centered rectangle of length 0.318403 and width 0.157741 offset by 0.021963 along width, Cut rectangle from solid, Rotate entire part by -90 degrees around x-axis, Translate to center and align properly",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.28043).extrude(0.02045).faces('>Z').rect(0.318403, 0.157741, center=True).translate((0, 0.021963, 0)).cutThruAll().rotate((1, 0, 0), -90).translate((-0.375, -0.140215, -0.010225)); result.val().exportStl('CTP.stl')"
+}

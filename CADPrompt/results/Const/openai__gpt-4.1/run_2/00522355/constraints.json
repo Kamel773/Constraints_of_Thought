@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large hollow cylinder as the main body with specified height and outer diameter.",
+      "constraint": "type == cylinder \u2227 height == 0.75 \u2227 outer_diameter == 0.533654 \u2227 axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the cylinder by subtracting an inner coaxial cylinder with wall thickness.",
+      "constraint": "inner_diameter == outer_diameter - 2 * wall_thickness \u2227 wall_thickness == 0.017308 \u2227 aligned(inner_cylinder, outer_cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a circular base at the bottom to close off the hollow cylinder.",
+      "constraint": "base_circle_diameter == inner_diameter \u2227 base_thickness is minimal (default) \u2227 positioned_at(bottom_face, cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut a tiny hollow circular hole in the center of the bottom base with specific diameter and depth.",
+      "constraint": "hole_diameter == 0.090144 \u2227 hole_depth == 0.034616 \u2227 centered_on(base_circle) \u2227 axis == Z"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The height of the triangle is more than twice its base",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 0.759401
+    },
+    {
+      "id": 4,
+      "intent": "Base length of the triangle is 0.037173 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.037173,
+      "reason": "No helper measures a single triangle edge length; overall_dims would be incorrect for a non-rectangular triangle"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the triangle sketch to a thickness of 0.015931 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.015931
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "aab1b989bf5dde0e17794916e591f2f62ba8b03db4c66af0deaa9337c671b83e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Produce a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The height of the triangle is more than twice its base",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 0.759401
+    },
+    {
+      "id": 4,
+      "intent": "Base length of the triangle is 0.037173 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.037173,
+      "reason": "No helper measures a single triangle edge length; overall_dims would be incorrect for a non-rectangular triangle"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude the triangle sketch to a thickness of 0.015931 units",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.015931
+    }
+  ],
+  "lint_rejections": []
+}

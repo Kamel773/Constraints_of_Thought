@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create an extruded rectangle for the upper part of the workbench.",
+      "constraint": "length == 1.05974 \u2227 width == 0.362338 \u2227 depth == 0.362338"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the inside of the rectangle.",
+      "constraint": "inner_length == 0.954546 \u2227 inner_width == 0.261039 \u2227 inner_depth == 0.314632 \u2227 aligned(inner_rect, outer_rect) \u2227 contained(inner_rect, outer_rect)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a leg for the left side of the workbench.",
+      "constraint": "leg_length == 0.041039 \u2227 leg_width == 0.136796 \u2227 leg_height == 0.314632 \u2227 positioned(leg, left_side) \u2227 perpendicular(leg, upper_surface)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a leg for the right side of the workbench.",
+      "constraint": "leg_length == 0.041039 \u2227 leg_width == 0.136796 \u2227 leg_height == 0.314632 \u2227 positioned(leg, right_side) \u2227 perpendicular(leg, upper_surface)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add a rod connecting the bottom of the left and right leg.",
+      "constraint": "rod_diameter == 0.108522 \u2227 rod_length == distance(left_leg, right_leg) \u2227 positioned(rod, near_bottom) \u2227 connected(rod, left_leg) \u2227 connected(rod, right_leg)"
+    }
+  ]
+}

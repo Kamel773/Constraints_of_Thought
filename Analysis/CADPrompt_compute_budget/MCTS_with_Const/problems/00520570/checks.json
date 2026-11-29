@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D isosceles trapezoid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Top face has width of 1.04978 meters and length of 0.012814 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Base width is 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.767871,
+      "reason": "No helper for measuring the width of the bottom (base) face"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Trapezoid height is 0.576632 meters",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.576632
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.576632]"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "Trapezoid length is 0.012814 meters",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          0.012814,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, 0.012814, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "eaa253ccc153cb79320eae2b2fdefc30a788c97026e385fc4fb50faa63db3ef3",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D isosceles trapezoid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Top face has width of 1.04978 meters and length of 0.012814 meters",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.04978,
+        0.012814
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Base width is 0.767871 meters",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.767871,
+      "reason": "No helper for measuring the width of the bottom (base) face"
+    }
+  ],
+  "lint_rejections": []
+}

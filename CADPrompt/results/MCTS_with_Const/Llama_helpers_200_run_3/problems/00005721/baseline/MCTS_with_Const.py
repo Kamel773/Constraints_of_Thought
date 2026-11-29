@@ -1,0 +1,1 @@
+import cadquery as cq; import math; result = (cq.Workplane('XY').polygon(3, 1.5)).close().fillet(0.73113/2).extrude(0.00472); angle = math.acos((0.73113**2 + 1.5**2- (1.5-0.73113)**2)/(2*0.73113*1.5)); result = result.rotate((0,0,0), (0,0,1), -angle/2).translate((0,0,-0.00472/2)); result.val().exportStl("MCTS_with_Const.stl")

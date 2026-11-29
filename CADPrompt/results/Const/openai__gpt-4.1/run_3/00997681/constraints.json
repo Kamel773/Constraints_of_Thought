@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define a 2D rectangle profile for the base with specified dimensions.",
+      "constraint": "length == 0.058594 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Identify the two corners on one of the longer (width) edges to be filleted.",
+      "constraint": "corners_to_fillet == [corner1, corner2] \u2227 corner1.edge == width_edge \u2227 corner2.edge == width_edge \u2227 on_same_length_edge(corner1, corner2)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the fillet radius as the difference between height and 0.1875 units.",
+      "constraint": "fillet_radius == height - 0.1875 \u2227 height == 0.216797 \u2227 fillet_radius > 0"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply the calculated fillet radius to the identified two corners.",
+      "constraint": "fillet(corner1, fillet_radius) \u2227 fillet(corner2, fillet_radius)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the modified 2D profile to the specified height to create the 3D object.",
+      "constraint": "extrude(profile, height) \u2227 height == 0.216797"
+    }
+  ]
+}

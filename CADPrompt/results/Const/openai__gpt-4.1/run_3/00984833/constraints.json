@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the base rectangular prism to serve as the lower tier.",
+      "constraint": "length == 0.475652 \u2227 width == 0.049547 \u2227 height == 0.317101"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second rectangular prism for the upper tier with same length but smaller width.",
+      "constraint": "length == 0.475652 \u2227 width == 0.198188 \u2227 height == 0.317101"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the second (upper) rectangle so that it is centered in X and Y above the base rectangle.",
+      "constraint": "center(top_rectangle) == center(base_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the upper rectangle directly on top of the base rectangle.",
+      "constraint": "bottom(top_rectangle) == top(base_rectangle)"
+    }
+  ]
+}

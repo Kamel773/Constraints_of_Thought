@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.375 \u2227 height == 0.015611"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the position of the top right corner of the rectangle.",
+      "constraint": "corner_x == length - 0.015625 \u2227 corner_y == width - 0.015625"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a small circular hole in the top right corner with specified diameter and padding.",
+      "constraint": "hole_diameter == 0.09375 \u2227 hole_center_x == corner_x \u2227 hole_center_y == corner_y \u2227 hole_z == height/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform a subtraction operation to create the hole in the rectangular base plate.",
+      "constraint": "result == rectangle - cylinder(hole_diameter/2, height) at (hole_center_x, hole_center_y, hole_z)"
+    }
+  ]
+}

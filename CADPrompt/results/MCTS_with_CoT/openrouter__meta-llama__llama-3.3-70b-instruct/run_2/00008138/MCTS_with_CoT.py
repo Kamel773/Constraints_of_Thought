@@ -1,0 +1,1 @@
+import cadquery as cq; outer_cylinder = cq.Workplane('XY').circle(0.07812 / 2).extrude(0.75); inner_cylinder = cq.Workplane('XY').circle(0.046741 / 2).extrude(0.75); hollow_cylinder = outer_cylinder.cut(inner_cylinder); result = hollow_cylinder.translate((0, 0, 0.75 / 2)); result.val().exportStl("MCTS_with_CoT.stl")

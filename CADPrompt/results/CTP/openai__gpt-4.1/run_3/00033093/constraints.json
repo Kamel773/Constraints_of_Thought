@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with specified length, width, and height, and cut two symmetric holes of a given diameter at precise offsets from the edges and top face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "left_hole_offset",
+    "right_hole_offset",
+    "hole_top_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.16102",
+    "width = 0.0729",
+    "height = 1.5",
+    "hole_diameter = 0.072899",
+    "left_hole_offset = 0.252909",
+    "right_hole_offset = 0.127776",
+    "hole_top_offset = 0.595655",
+    "plate is a rectangular solid with length along X, width along Y, and height along Z",
+    "plate lower-left corner at (0, 0, 0)",
+    "left hole center at (left_hole_offset, width/2, height - hole_top_offset)",
+    "right hole center at (length - right_hole_offset, width/2, height - hole_top_offset)",
+    "both holes are through-holes normal to the top face (Z direction)",
+    "hole radius = hole_diameter / 2"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

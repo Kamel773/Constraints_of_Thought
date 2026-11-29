@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch the rectangle on the XY plane, centered at the origin\nlength = 0.59437\nwidth = 0.44577\nheight = 0.37148\n\n# Make rectangle centered at origin, then extrude upward\npart = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n    # Step 3: Move so that the base is at Z=0 (align base with origin)\n    .translate((0, 0, height/2))\n)\n\n# Export to STL\npart.val().exportStl(\"MCTS.stl\")\n"
+}

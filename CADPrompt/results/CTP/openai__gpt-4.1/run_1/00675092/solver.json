@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define base=0.75, height=0.75, thickness=0.03; Sketch a right triangle in the ZX plane with points at (0,0,0), (base,0,0), (0,0,height); Extrude the triangle profile symmetrically along the Y-axis by thickness; Translate the solid along the Y-axis by -thickness/2 to center its centroid at y=0.",
+  "final_answer": "import cadquery as cq;base=0.75;height=0.75;thickness=0.03;result=cq.Workplane('ZX').polyline([(0,0),(base,0),(0,height)]).close().extrude(thickness, both=True).translate((0,0,-thickness/2));result.val().exportStl('CTP.stl')"
+}

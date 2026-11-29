@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer cylinder to set its main geometry.",
+      "constraint": "cylinder_outer.diameter == 0.07812 \u2227 cylinder_outer.height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the inner cylinder to form the hollow section.",
+      "constraint": "cylinder_inner.diameter == 0.046741 \u2227 cylinder_inner.height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the inner cylinder concentrically with the outer cylinder.",
+      "constraint": "center(cylinder_inner) == center(cylinder_outer)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the inner cylinder from the outer to make it hollow.",
+      "constraint": "hollow_cylinder == cylinder_outer - cylinder_inner"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the hollow cylinder along Z by half its height to center it vertically.",
+      "constraint": "translate(hollow_cylinder, z=0.75/2)"
+    }
+  ]
+}

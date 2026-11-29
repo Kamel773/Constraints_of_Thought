@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D sketch of a square with sides of 1.5 units on the XY plane, centered at the origin. Step 2: Extrude the square sketch to a height of 0.1125 units to form a solid block. Step 3: On the top face of the extruded block, create a hole at the center with a diameter of 0.15 units, cutting through the entire height.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).extrude(0.1125).faces('>Z').workplane().hole(0.15); result.val().exportStl('CoV.stl')"
+}

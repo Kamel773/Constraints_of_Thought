@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular sketch with specified dimensions.",
+      "constraint": "length == 0.75 \u2227 width == 0.4"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular sketch to a specified height.",
+      "constraint": "height == 0.2375"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a circular hole at the center of the rectangle.",
+      "constraint": "diameter == 0.11875 \u2227 center == rectangle_center"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the hole is fully embedded within the rectangular object.",
+      "constraint": "hole_bottom >= rectangle_bottom \u2227 hole_top <= rectangle_top"
+    }
+  ]
+}

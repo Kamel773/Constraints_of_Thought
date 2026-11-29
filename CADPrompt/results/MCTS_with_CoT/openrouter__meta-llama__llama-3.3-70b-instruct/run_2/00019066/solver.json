@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a rectangle with a length of 0.345 units and a width of 0.0024 units as the base of the object.\nbase = cq.Workplane('XY').rect(0.345, 0.0024)\n# Extrude the rectangle to a thickness of 0.0024 units to create the base solid.\nbase_solid = base.extrude(0.0024)\n# Add a small rectangular rod at one corner of the rectangle, pointing upwards, with dimensions 0.00375 units by 0.75 units by 0.0075 units.\nrod = cq.Workplane('XY').rect(0.00375, 0.75).extrude(0.0075)\n# Combine the base solid and the rod.\nresult = base_solid.union(rod.translate((0, 0, 0.0024)))\n# Export the final solid using.val().exportStl(\"MCTS_with_CoT.stl\").\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

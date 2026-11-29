@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.32143 and length 1.5, Extrude to height 0.064286, Sketch rectangle of width 0.32143 and length 0.064286, Extrude to height 0.47129, Position first leg at (0.5, 0, 0), Position second leg at (1.0, 0, 0), Union table and legs",
+  "final_answer": "import cadquery as cq; result = (cq.Workplane('XY').rect(1.5, 0.32143).extrude(0.064286) + cq.Workplane('XY').rect(0.064286, 0.32143).extrude(0.47129).translate((0.5, -0.160715, 0)) + cq.Workplane('XY').rect(0.064286, 0.32143).extrude(0.47129).translate((1.0, -0.160715, 0))); result.val().exportStl('CTP.stl')"
+}

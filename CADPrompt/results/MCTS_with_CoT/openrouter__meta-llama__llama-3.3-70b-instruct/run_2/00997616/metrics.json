@@ -1,0 +1,17 @@
+{
+  "prompt_tokens": 17616,
+  "completion_tokens": 2524,
+  "total_tokens": 20140,
+  "api_calls": 32,
+  "wall_clock_time": 83.42665675099994,
+  "rollouts_completed": 7,
+  "rollout_budget": 7,
+  "top_k": 2,
+  "step_max_tokens": 2000,
+  "evaluation_max_tokens": 5000,
+  "code_max_tokens": 3000,
+  "fix_max_tokens": 4000,
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "Traceback (most recent call last):\n  File \"/Users//Desktop/TMLR/CADPrompt/results/MCTS_with_CoT/openrouter__meta-llama__llama-3.3-70b-instruct/run_2/00997616/MCTS_with_CoT.py\", line 1, in <module>\n    import cadquery as cq; result = cq.Workplane('XY').rect(1.30586, 0.616516).extrude(1.25576); result = result.faces('+Z').wires().offset2D(-0.019678 / 2, False); result = result.edges('<<Z').fillet(0.019678 / 2); result = result.edges('<<X').fillet(0.019678 / 2); result = result.cut(cq.Workplane('XY', (0, -0.616516 / 2, 0)).moveTo(-1.30586 / 2 + 0.019678 / 2, 0).lineTo(-1.30586 / 2 + 0.019678 / 2, -0.101205).lineTo(-1.30586 / 2, -0.101205).close().extrude(-0.023051)); result = result.cut(cq.Workplane('XY', (0, -0.616516 / 2, 0)).moveTo(1.30586 / 2 - 0.019678 / 2, 0).lineTo(1.30586 / 2 - 0.019678 / 2, -0.101205).lineTo(1.30586 / 2, -0.101205).close().extrude(-0.023051)); result = result.rotate((0, 0, 1), -90).translate((0.605354, -0.75, 0)); result.val().exportStl(\"MCTS_with_CoT.stl\")\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 951, in edges\n    return self._selectObjects(\"Edges\", selector, tag)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 834, in _selectObjects\n    return self.newObject(self._filter(toReturn, selector))\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/cq.py\", line 844, in _filter\n    toReturn = selectorObj.filter(objs)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/selectors.py\", line 872, in filter\n    return self.mySelector.filter(objectList)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/selectors.py\", line 751, in filter\n    return self.mySelector.filter(objectList)\n  File \"/Users//Library/Python/3.9/lib/python/site-packages/cadquery/selectors.py\", line 293, in filter\n    raise ValueError(\"Can not return the Nth element of an empty list\")\nValueError: Can not return the Nth element of an empty list\n"
+}

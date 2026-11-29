@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the sketch upwards by 0.023051 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.023051,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Rotate the resulting 3D object by -90 degrees around the Z-axis and translate it to position the center at approximately (0.605354, -0.75, 0)",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for rotation and translation"
+  },
+  {
+    "id": 5,
+    "intent": "Initial rectangle dimensions",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.30586,
+      0.616516
+    ],
+    "measured": [
+      0.01967800000000075,
+      0.10120499999999999
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Total height after adding triangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the height of a complex shape"
+  },
+  {
+    "id": 7,
+    "intent": "Small triangles cut out from bottom corners",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the dimensions of small cut-out triangles"
+  },
+  {
+    "id": 8,
+    "intent": "Overall position after translation",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available for measuring the position of the part in 3D space"
+  }
+]

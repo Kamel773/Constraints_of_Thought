@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the inner circle diameter and height for the pipe.",
+      "constraint": "inner_diameter == 0.70248 \u2227 inner_height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the outer circle diameter and height for the flange.",
+      "constraint": "outer_diameter == 0.825 \u2227 outer_height == 0.01125"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a positive extrusion for the inner circle of the pipe.",
+      "constraint": "aligned(inner_circle, origin) \u2227 inner_circle_diameter == inner_diameter \u2227 inner_circle_height == inner_height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a negative extrusion for the outer circle to form the flange.",
+      "constraint": "aligned(outer_circle, origin) \u2227 outer_circle_diameter == outer_diameter \u2227 outer_circle_height == outer_height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Combine the inner and outer extrusions to form the hollow pipe with a flange.",
+      "constraint": "pipe == inner_extrusion - outer_extrusion \u2227 aligned(outer_extrusion, inner_extrusion)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the outer extrusion at the base of the inner extrusion to form the flange.",
+      "constraint": "positioned(outer_extrusion, inner_extrusion) \u2227 outer_extrusion_z == 0"
+    }
+  ]
+}

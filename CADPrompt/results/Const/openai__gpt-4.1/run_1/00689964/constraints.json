@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a regular hexagon to form the screw head, ensuring correct side length and centering.",
+      "constraint": "polygon_type == hexagon \u2227 side_length == 0.61859 \u2227 center == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the hexagonal sketch to form the 3D hex head of the screw.",
+      "constraint": "extrude_direction == normal_to_sketch_plane \u2227 extrude_distance == 0.214286"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a circle centered inside the existing hexagonal face to define the shaft's cross-section.",
+      "constraint": "circle_center == hexagon_center \u2227 circle_diameter == 0.321427"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the circular sketch outward from the hexagon face to form the screw shaft.",
+      "constraint": "extrude_start_face == hex_head_top_face \u2227 extrude_direction == same_as_previous \u2227 extrude_distance == 0.75025"
+    }
+  ]
+}

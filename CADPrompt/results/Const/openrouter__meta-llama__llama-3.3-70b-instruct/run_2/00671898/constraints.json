@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base length of the entire profile",
+      "constraint": "base_length == 0.676776"
+    },
+    {
+      "step_id": 2,
+      "intent": "Determine the dimensions and positions of the three triangles",
+      "constraint": "triangle1_peak == 0.102138 \u2227 triangle1_base_length == (base_length * 0.3) \u2227 triangle2_peak == 0.135891 \u2227 triangle2_base_length == (base_length * 0.4) \u2227 triangle3_peak == 0.089704 \u2227 triangle3_base_length == (base_length * 0.3) \u2227 trough1 == 0.059507 \u2227 trough2 == 0.05773"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the profile of the three connected triangles",
+      "constraint": "profile == triangle1 \u222a triangle2 \u222a triangle3 \u2227 aligned(triangle1, triangle2) \u2227 aligned(triangle2, triangle3) \u2227 connected(triangle1_base, triangle2_base) \u2227 connected(triangle2_base, triangle3_base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the profile to form the 3D object",
+      "constraint": "object == extrude(profile, 0.75)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the object along the x-axis",
+      "constraint": "translated_object == translate(object, -0.349931, 0, 0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Finalize the CAD model with the specified width",
+      "constraint": "final_model == translated_object \u2227 width == 0.20312"
+    }
+  ]
+}

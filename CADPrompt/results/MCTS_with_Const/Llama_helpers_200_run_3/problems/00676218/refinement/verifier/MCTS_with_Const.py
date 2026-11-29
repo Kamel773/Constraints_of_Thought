@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with check: cylinder_height, the original code had the correct height
+big_square = cq.Workplane("XY").rect(1.5, 1.5).extrude(0.023438); small_square = cq.Workplane("XY").center(1.5, 1.5).rect(1.5 - 0.05625 - 0.05625, 1.5 - 0.05625 - 0.05625).extrude(0.023438); result = big_square.cut(small_square); result.val().exportStl("MCTS_with_Const.stl")

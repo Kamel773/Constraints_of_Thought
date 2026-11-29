@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall part dimensions must be 1.5 units in length and width, and 0.0255 units in height",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5,
+      0.0255
+    ],
+    "measured": [
+      1.5000002000000001,
+      1.5000002000000001,
+      0.025500200000000296
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There must be a rectangular empty cutout in the center of the square, 0.12 x 0.24 units, through the whole height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for a through rectangular cutout; available helpers only support round holes"
+  }
+]

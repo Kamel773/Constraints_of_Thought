@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the base rectangle for the lower tier to define its footprint.",
+      "constraint": "length == 0.475652 \u2227 width == 0.049547"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to give it height and form the lower solid tier.",
+      "constraint": "extrude_height == 0.317101"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the upper rectangle, making it the same length but with a reduced width, and center it on the lower tier for the second tier's footprint.",
+      "constraint": "length == 0.475652 \u2227 width == 0.198188 \u2227 centered(upper_rectangle, lower_tier)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the upper rectangle by the same height as the lower tier, stacking it on top and maintaining alignment.",
+      "constraint": "extrude_height == 0.317101 \u2227 base_of_upper_rectangle == top_face_of_lower_tier \u2227 aligned_centers(upper_rectangle, lower_tier)"
+    }
+  ]
+}

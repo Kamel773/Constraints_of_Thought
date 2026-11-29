@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Outer diameter of the hollow cylinder",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.702675,
+    "measured": [
+      0.702675,
+      0.702675,
+      0.604113,
+      0.604113
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Width of the hollow cylinder",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.75,
+      0.702675
+    ],
+    "measured": [
+      0.7024567959624239,
+      0.7026752000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Height of the hollow cylinder",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.75,
+    "measured": [
+      0.7502186040375765,
+      0.750187969193941
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Wall thickness of the hollow cylinder",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure wall thickness directly"
+  }
+]

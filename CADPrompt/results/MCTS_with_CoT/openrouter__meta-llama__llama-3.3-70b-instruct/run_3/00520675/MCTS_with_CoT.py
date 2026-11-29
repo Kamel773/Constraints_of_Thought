@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').cylinder(0.75, 0.6).faces('>Z').shell(-0.075).translate((0, 0, -0.3)); result.val().exportStl("MCTS_with_CoT.stl")

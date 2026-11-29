@@ -1,0 +1,38 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular block with a through hole and a slit as described.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "hole_offset_from_top",
+    "hole_position_x",
+    "hole_position_y",
+    "slit_width",
+    "slit_depth"
+  ],
+  "hard_constraints": [
+    "length = 0.47368",
+    "width = 0.31579",
+    "height = 0.75",
+    "hole_diameter = 0.196206",
+    "hole_radius = hole_diameter / 2",
+    "hole_offset_from_top = 0.146132",
+    "hole_position_x = length / 2",
+    "hole_position_y = width / 2",
+    "hole_top_z = height - hole_offset_from_top",
+    "hole_bottom_z <= 0",
+    "slit_width = 0.007895",
+    "slit_depth = 0.196132",
+    "slit_position_x = hole_position_x",
+    "slit_position_y = hole_position_y",
+    "slit_extends_from_top_surface",
+    "slit_orientation = along width direction, from hole edge to nearest (shorter) rectangle edge",
+    "slit_start_z = height",
+    "slit_end_z = height - slit_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

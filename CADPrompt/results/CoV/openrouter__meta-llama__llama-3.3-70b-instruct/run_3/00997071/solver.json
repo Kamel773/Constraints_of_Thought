@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a main rectangle with dimensions 0.636792 units in length and 0.56638 units in width on the XY plane. Step 2: Add two smaller rectangles, each with dimensions 0.636792 + 0.113207*2 units in length and 0.141509 units in width, positioned symmetrically on either side of the main rectangle, connected at the center of its longer edges. Step 3: Extrude this combined shape to a height of 0.099057 units. Step 4: Cut a circular hole with a diameter of 0.318396 units through the center of the extruded object.",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").box(0.636792, 0.56638, 0.099057).faces(\"+Z\").rect(0.636792 + 0.113207*2, 0.141509).extrude(0.099057).union(cq.Workplane(\"XY\").box(0.636792, 0.56638, 0.099057).faces(\"-Z\").rect(0.636792 + 0.113207*2, 0.141509).extrude(0.099057)); result = result.cut(cq.Workplane(\"XY\").circle(0.318396/2).extrude(0.099057)); result.val().exportStl(\"CoV.stl\")"
+}

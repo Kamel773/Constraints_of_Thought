@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle with center at origin, width=0.375, length=0.75; Extrude rectangle in +Z direction to height=0.015611; Select top face; Cut through-hole with diameter=0.09375 at position (0.75/2-0.015625, 0.375/2-0.015625) parallel to Z axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75,0.375).extrude(0.015611).faces('>Z').workplane().pushPoints([(0.75/2-0.015625,0.375/2-0.015625)]).hole(0.09375); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Sketch a right triangle with base 0.75 and height 0.75 in the ZX plane\ntriangle_points = [(0, 0), (0.75, 0), (0, 0.75)]\ntriangle_wire = cq.Workplane(\"XZ\").polyline(triangle_points).close()\n# Step 2: Extrude the triangle by 0.03 units along the Y-axis\nprism = triangle_wire.extrude(0.03, both=False)\n# Step 3: Translate the prism along Y to center it at Y=0\nprism = prism.translate((0, -0.03/2, 0))\nprism.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

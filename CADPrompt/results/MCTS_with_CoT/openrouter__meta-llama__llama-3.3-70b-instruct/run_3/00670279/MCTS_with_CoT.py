@@ -1,0 +1,1 @@
+import cadquery as cq; ring = cq.Workplane('XY').circle(1.5 / 2).extrude(0.26068); hole = cq.Workplane('XY').circle((1.5 - 0.013033 - 0.013033) / 2).extrude(0.26068); result = ring.cut(hole); result = result.translate((0, 0, 0)); result.val().exportStl("MCTS_with_CoT.stl")

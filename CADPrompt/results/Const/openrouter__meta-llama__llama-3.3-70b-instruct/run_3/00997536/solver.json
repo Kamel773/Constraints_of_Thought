@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a sketch of a circle for the cylindrical object\nouter_diameter = 0.988192\nheight = 0.75\ninner_diameter = 0.79436\nsides = 8\n\ncylinder = (cq.Workplane(\"XY\")\n              .circle(outer_diameter / 2)\n              .extrude(height)\n              )\n\n# Step 2 & 3: Create a sketch of a regular octagon for the hole and center it\noctagon = (cq.Workplane(\"XY\")\n             .polygon(sides, inner_diameter / 2)\n             )\n\n# Step 4 & 5: Negatively extrude the octagonal sketch to create the hole within the cylinder\nresult = (cylinder\n          - octagon.extrude(height)\n          )\n\n# Save the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

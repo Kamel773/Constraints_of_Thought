@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The outer diameter must be 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 4,
+      "intent": "The height of the ring must be 0.26068 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.26068
+    },
+    {
+      "id": 5,
+      "intent": "There must be a through hole with a diameter of 1.5 - 0.013033*2 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.5
+      },
+      "expected": false,
+      "reason": "The requested hole diameter is not the full outer diameter; must calculate reduced diameter."
+    },
+    {
+      "id": 6,
+      "intent": "There must be a through hole with a diameter of 1.5 - 0.013033*2 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.473934
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4b790b4157a1dd8425a51927821593299355ddba7893437d09000dbfe0354c83",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The outer diameter must be 1.5 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 1.5
+    },
+    {
+      "id": 4,
+      "intent": "The height of the ring must be 0.26068 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.26068
+    },
+    {
+      "id": 5,
+      "intent": "There must be a through hole with a diameter of 1.5 - 0.013033*2 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.5
+      },
+      "expected": false,
+      "reason": "The requested hole diameter is not the full outer diameter; must calculate reduced diameter."
+    },
+    {
+      "id": 6,
+      "intent": "There must be a through hole with a diameter of 1.5 - 0.013033*2 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 1.473934
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

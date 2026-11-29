@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow rectangular pipe with outer width 0.06, outer length 0.06, extrusion height 0.75, and wall thickness 0.0045.",
+  "state_parameters": [
+    "outer_width",
+    "outer_length",
+    "height",
+    "wall_thickness"
+  ],
+  "hard_constraints": [
+    "outer_width = 0.06",
+    "outer_length = 0.06",
+    "height = 0.75",
+    "wall_thickness = 0.0045",
+    "inner_width = outer_width - 2 * wall_thickness",
+    "inner_length = outer_length - 2 * wall_thickness",
+    "both outer and inner rectangles are centered at the origin in the XY plane",
+    "pipe is formed by extruding the rectangular ring (outer minus inner) along the Z axis by height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

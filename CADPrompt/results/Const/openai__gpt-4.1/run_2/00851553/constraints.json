@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main top surface of the workbench as a rectangular solid.",
+      "constraint": "length == 1.05974 \u2227 width == 0.362338 \u2227 height == 0.362338"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the center by removing a smaller rectangular prism from the main top, representing the workbench opening.",
+      "constraint": "cut(inner_rect) \u2227 inner_rect.length == 0.954546 \u2227 inner_rect.width == 0.261039 \u2227 inner_rect.height == 0.314632 \u2227 centered(inner_rect, main_top)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add the left leg of the workbench by placing a rectangular prism beneath the left edge of the top surface.",
+      "constraint": "left_leg.length == 0.041039 \u2227 left_leg.width == 0.136796 \u2227 left_leg.height == 0.314632 \u2227 left_leg.x == main_top.x - (main_top.length/2) + (left_leg.length/2) \u2227 left_leg.y == main_top.y \u2227 left_leg.z == -(main_top.height/2 + left_leg.height/2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add the right leg symmetrically on the opposite side beneath the right edge of the top surface.",
+      "constraint": "right_leg.length == 0.041039 \u2227 right_leg.width == 0.136796 \u2227 right_leg.height == 0.314632 \u2227 right_leg.x == main_top.x + (main_top.length/2) - (right_leg.length/2) \u2227 right_leg.y == main_top.y \u2227 right_leg.z == -(main_top.height/2 + right_leg.height/2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add a cylindrical rod that connects the bottoms of the left and right legs for stability.",
+      "constraint": "rod.diameter == 0.108522 \u2227 rod.length == distance(left_leg, right_leg) \u2227 rod.z == min(left_leg.z, right_leg.z) - (left_leg.height/2) + (rod.diameter/2) \u2227 aligned(rod.axis, X) \u2227 rod.y == main_top.y"
+    }
+  ]
+}

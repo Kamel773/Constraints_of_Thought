@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square is 0.75 units by 0.75 units and 0.25 units high.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A 0.15 x 0.15 chunk is removed at the top-right corner, with the top-right corners touching.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check for a subtracted square feature at an offset with shared corners; requires feature position and negative extrusion check."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "37219d351dac4d28ca6ad2d858e9989fba2bb3b3e0159c6eeff6754bead00df1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base square is 0.75 units by 0.75 units and 0.25 units high.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "A 0.15 x 0.15 chunk is removed at the top-right corner, with the top-right corners touching.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check for a subtracted square feature at an offset with shared corners; requires feature position and negative extrusion check."
+    }
+  ],
+  "lint_rejections": []
+}

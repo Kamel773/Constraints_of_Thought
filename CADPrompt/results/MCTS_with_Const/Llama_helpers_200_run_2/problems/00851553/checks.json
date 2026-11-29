@@ -1,0 +1,160 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The workbench is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The workbench is a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the workbench has the specified dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05974,
+        0.362338
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The workbench has a hollow interior",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check if the interior is hollow, but we can infer it from the dimensions of the cut-out rectangle"
+    },
+    {
+      "id": 5,
+      "intent": "The cut-out rectangle has the specified dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the dimensions of the cut-out rectangle, but we can infer it from the overall dimensions and the top face dimensions"
+    },
+    {
+      "id": 6,
+      "intent": "The legs have the specified dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the dimensions of the legs, but we can infer it from the overall dimensions and the top face dimensions"
+    },
+    {
+      "id": 7,
+      "intent": "The legs are centered and perpendicular to the top surface",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the position and orientation of the legs"
+    },
+    {
+      "id": 8,
+      "intent": "The rod connecting the legs has the specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.108522,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The rod connecting the legs has the specified length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the length of the rod, as it depends on the distance between the legs, which is not explicitly stated"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0b2795fe76f1e2d35a20143ab99333763bdeb67e2e1a81fae76a06b41a6a8d20",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The workbench is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The workbench is a valid CAD model",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the workbench has the specified dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05974,
+        0.362338
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The workbench has a hollow interior",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check if the interior is hollow, but we can infer it from the dimensions of the cut-out rectangle"
+    },
+    {
+      "id": 5,
+      "intent": "The cut-out rectangle has the specified dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the dimensions of the cut-out rectangle, but we can infer it from the overall dimensions and the top face dimensions"
+    },
+    {
+      "id": 6,
+      "intent": "The legs have the specified dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the dimensions of the legs, but we can infer it from the overall dimensions and the top face dimensions"
+    },
+    {
+      "id": 7,
+      "intent": "The legs are centered and perpendicular to the top surface",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the position and orientation of the legs"
+    },
+    {
+      "id": 8,
+      "intent": "The rod connecting the legs has the specified diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.108522,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "The rod connecting the legs has the specified length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no direct helper to check the length of the rod, as it depends on the distance between the legs, which is not explicitly stated"
+    }
+  ],
+  "lint_rejections": []
+}

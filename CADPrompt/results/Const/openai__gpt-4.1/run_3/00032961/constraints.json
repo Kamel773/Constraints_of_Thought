@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangle for the brace plate as the core profile.",
+      "constraint": "rectangle.length == 1.49973 \u2227 rectangle.width == 0.16071"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add semi-circular ends to each short side of the rectangle to form a rounded plate.",
+      "constraint": "semicircle.radius == 0.080355 \u2227 semicircle.center aligned with each rectangle.short_edge_center"
+    },
+    {
+      "step_id": 3,
+      "intent": "Combine the rectangle and two semi-circular ends into a single 2D profile.",
+      "constraint": "profile == union(rectangle, semicircle_left, semicircle_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the 2D profile to create a 3D plate of specified thickness.",
+      "constraint": "extrusion.height == 0.05357 \u2227 extrusion.profile == profile"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create two holes with specified diameter, one near the center of each semi-circular end.",
+      "constraint": "hole.diameter == 0.080357 \u2227 hole.center == semicircle.center \u2227 num_holes == 2"
+    },
+    {
+      "step_id": 6,
+      "intent": "Subtract the holes from the extruded plate to complete the brace connector.",
+      "constraint": "final_object == difference(extruded_plate, holes)"
+    }
+  ]
+}

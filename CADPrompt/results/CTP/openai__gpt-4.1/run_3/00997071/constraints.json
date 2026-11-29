@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular puzzle piece with two symmetric protruding rectangles on the longer sides and a centered through-hole.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "protrusion_length",
+    "protrusion_width",
+    "extrude_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "main_length = 0.636792",
+    "main_width = 0.56638",
+    "protrusion_length = main_length + 2*0.113207",
+    "protrusion_width = 0.141509",
+    "main rectangle centered at (0,0)",
+    "protruding rectangles centered on the midpoints of the longer (main_length) edges of the main rectangle, extending outwards, and symmetric about the main rectangle center",
+    "extrude_height = 0.099057",
+    "hole_diameter = 0.318396",
+    "circular hole centered at (0,0), normal to extrusion direction, through entire extrude_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

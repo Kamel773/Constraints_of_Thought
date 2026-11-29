@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the FAIL check for the tiny hollow circle diameter, and the UNVERIFIED checks for wall thickness and depth of the tiny hollow circle
+result = (cq.Workplane("XY").circle(0.266827).extrude(0.75) - cq.Workplane("XY").circle(0.249519).extrude(0.75)).faces("<Z").circle(0.266827).extrude(-0.034616) - cq.Workplane("XY").circle(0.045072).extrude(-0.034616); result.val().exportStl("MCTS_with_Const.stl")

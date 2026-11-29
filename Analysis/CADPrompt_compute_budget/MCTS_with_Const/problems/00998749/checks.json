@@ -1,0 +1,174 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has a width of 0.440093 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The base rectangle has a height of 0.143395 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The base is extruded to a depth of 0.143395 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.143395
+    },
+    {
+      "id": 6,
+      "intent": "The wall's outer dimensions match the base (0.440093 x 0.143395 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify wall's outer dimensions independent from the whole part or top face."
+    },
+    {
+      "id": 7,
+      "intent": "The wall's inner rectangle has a width of 0.382387 units and a length of 0.721321 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring inner opening size of a hollow feature."
+    },
+    {
+      "id": 8,
+      "intent": "The inside corners of the wall have a radius of 0.017381 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring fillet or chamfer radius on an internal corner."
+    },
+    {
+      "id": 9,
+      "intent": "The walls are extruded upwards by 0.131228 units above the base",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.131228
+    },
+    {
+      "id": 10,
+      "intent": "The final box is translated to (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring part translation or specific origin location."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "daae200bf6826139baed95352b241a2b2b243db337978cfe63cce6679f7a4e03",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle has a width of 0.440093 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.440093,
+        0.143395
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The base is extruded to a depth of 0.143395 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.143395
+    },
+    {
+      "id": 6,
+      "intent": "The wall's outer dimensions match the base (0.440093 x 0.143395 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to verify wall's outer dimensions independent from the whole part or top face."
+    },
+    {
+      "id": 7,
+      "intent": "The wall's inner rectangle has a width of 0.382387 units and a length of 0.721321 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring inner opening size of a hollow feature."
+    },
+    {
+      "id": 8,
+      "intent": "The inside corners of the wall have a radius of 0.017381 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring fillet or chamfer radius on an internal corner."
+    },
+    {
+      "id": 9,
+      "intent": "The walls are extruded upwards by 0.131228 units above the base",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.131228
+    },
+    {
+      "id": 10,
+      "intent": "The final box is translated to (length/2 - 0.030417, width/2 - 0.030417 + 0.001564, height/2)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring part translation or specific origin location."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The base rectangle has a height of 0.143395 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.440093,
+          0.143395
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

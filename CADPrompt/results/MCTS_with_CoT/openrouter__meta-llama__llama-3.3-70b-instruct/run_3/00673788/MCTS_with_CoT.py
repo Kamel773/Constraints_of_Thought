@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).extrude(0.09375); triangle = cq.Workplane('XY').polyline([(0, 0), (1.125, 0), (0, 1.3125)]).close().extrude(-0.09375); result = result.cut(triangle.translate((0.375, 0, 0))); result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create a cylinder (aligned with Z axis by default), centered at the origin\ncyl = (\n    cq.Workplane(\"XY\")\n    .circle(1.5/2)\n    .extrude(0.440903, both=True)\n)\n\n# Step 2: Rotate the cylinder 90 degrees about Y to align its axis with X\ncyl = cyl.rotate((0,0,0), (0,1,0), 90)\n\n# Step 3: The center remains at the origin after rotation\n\n# Export as STL\ncyl.val().exportStl(\"MCTS.stl\")\n"
+}

@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a long rectangular solid with two smaller extruded square pads symmetrically positioned on the centers of the rectangle's shorter edges.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "square_width",
+    "square_length",
+    "square_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.647727",
+    "rect_width = 0.051136",
+    "rect_height = 0.025568",
+    "square_width = rect_width",
+    "square_length = rect_length / 16",
+    "square_height = rect_height / 3",
+    "rectangular base profile is centered at the origin in the XY plane",
+    "rectangle is extruded along positive Z by rect_height",
+    "two square pads are positioned with their centers at (0, rect_width/2, rect_height) and (0, -rect_width/2, rect_height)",
+    "each square pad's center is aligned with the center of the corresponding short edge of the rectangle",
+    "square pads are extruded normal to the rectangle's top face by square_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

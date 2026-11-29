@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with the specified length, width, and height.",
+      "constraint": "length == 0.333015 \u2227 width == 0.908225 \u2227 height == 0.006055"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the size of the square cutouts to be used at each corner.",
+      "constraint": "cutout_length == 0.090822 \u2227 cutout_width == 0.090822 \u2227 cutout_depth == height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first square cutout at the bottom-left corner of the rectangle (minimum x, minimum y).",
+      "constraint": "cutout1.center_x == length/2 - cutout_length/2 \u2227 cutout1.center_y == width/2 - cutout_width/2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second square cutout at the bottom-right corner of the rectangle (maximum x, minimum y).",
+      "constraint": "cutout2.center_x == -(length/2 - cutout_length/2) \u2227 cutout2.center_y == width/2 - cutout_width/2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the third square cutout at the top-left corner of the rectangle (minimum x, maximum y).",
+      "constraint": "cutout3.center_x == length/2 - cutout_length/2 \u2227 cutout3.center_y == -(width/2 - cutout_width/2)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the fourth square cutout at the top-right corner of the rectangle (maximum x, maximum y).",
+      "constraint": "cutout4.center_x == -(length/2 - cutout_length/2) \u2227 cutout4.center_y == -(width/2 - cutout_width/2)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract all four square cutouts from the main rectangle to complete the object.",
+      "constraint": "final_object == base_rectangle - (cutout1 \u222a cutout2 \u222a cutout3 \u222a cutout4)"
+    }
+  ]
+}

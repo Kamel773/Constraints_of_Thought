@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an irregular hexagonal tile by starting with a rectangle of length box_length = 0.043025 and width box_width = 0.985934, cutting off the top two corners such that the remaining top edge length is (box_length - 1.19693), and the width of each cut from the side edges is (box_width - 0.563939)/2, then extruding the resulting hexagonal profile by tile_thickness = 1.39258.",
+  "state_parameters": [
+    "box_length",
+    "box_width",
+    "corner_cut_height",
+    "corner_cut_width",
+    "tile_thickness"
+  ],
+  "hard_constraints": [
+    "box_length = 0.043025",
+    "box_width = 0.985934",
+    "corner_cut_height = 1.19693",
+    "corner_cut_width = (box_width - 0.563939)/2",
+    "remaining_top_edge_length = box_length - corner_cut_height",
+    "Each top corner of the rectangle is cut off by a straight line starting from the top edge, leaving a central segment of length remaining_top_edge_length, and extending down and inward by corner_cut_width from each upper vertex",
+    "The resulting hexagonal profile is extruded perpendicular to its plane by tile_thickness = 1.39258"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

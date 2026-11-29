@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Create a square base on the X-Z plane with specified dimensions.\nresult = cq.Workplane(\"XZ\").rect(0.307377, 0.307377)\n\n# Step 2: Extrude the square base along the Y-axis by a specified amount.\nresult = result.extrude(0.012295)\n\n# Step 3: Sketch a smaller rectangle centered at the same location as the square base.\nsmaller_rect = cq.Workplane(\"XZ\").rect(0.184426, 0.307377).center(0.307377/2, 0.307377/2)\n\n# Step 4: Extrude the smaller rectangle along the Y-axis to form the main body of the pillar.\nsmaller_rect_extruded = smaller_rect.extrude(0.737705)\n\n# Combine the two extrusions\nresult = result.union(smaller_rect_extruded)\n\n# Save the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

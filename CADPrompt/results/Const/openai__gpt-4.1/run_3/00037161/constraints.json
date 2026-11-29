@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.5 \u2227 height == 0.0255"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a smaller rectangle to be subtracted for the central cutout.",
+      "constraint": "length == 0.12 \u2227 width == 0.24 \u2227 height == 0.0255"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the smaller rectangle centrally within the base square.",
+      "constraint": "center(small_rectangle) == center(base_square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the smaller rectangle from the base square to create a central rectangular hole.",
+      "constraint": "final_object == base_square \u2212 small_rectangle"
+    }
+  ]
+}

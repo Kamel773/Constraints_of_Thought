@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer rectangle's cross-section to set the external pipe dimensions.",
+      "constraint": "outer_width == 0.06 \u2227 outer_length == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the extrusion height to set the total pipe length.",
+      "constraint": "extrude_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the inner rectangle's size by subtracting twice the padding from each exterior dimension.",
+      "constraint": "inner_width == outer_width - 2 * 0.0045 \u2227 inner_length == outer_length - 2 * 0.0045"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the centers of the inner and outer rectangles to ensure uniform wall thickness.",
+      "constraint": "center(outer_rectangle) == center(inner_rectangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a hollow pipe by subtracting the inner rectangle (cut) from the extruded outer rectangle (solid).",
+      "constraint": "pipe == extrude(outer_rectangle, extrude_height) - extrude(inner_rectangle, extrude_height)"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.017559 \u2227 height == 0.546823"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the diameter of the circular holes.",
+      "constraint": "hole_diameter == 0.301003"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the first hole near the top left corner of the rectangle.",
+      "constraint": "hole1_x == 0.446488 \u2227 hole1_y == 0.050167"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the spacing between subsequent holes along the rectangle's length.",
+      "constraint": "hole_spacing == hole_diameter + 0.050167"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second and third holes symmetrically along the length of the rectangle.",
+      "constraint": "hole2_x == hole1_x + hole_spacing \u2227 hole3_x == hole2_x + hole_spacing \u2227 hole2_y == hole1_y \u2227 hole3_y == hole1_y"
+    },
+    {
+      "step_id": 6,
+      "intent": "Cut out the three circular holes from the rectangle.",
+      "constraint": "cut(hole1) \u2227 cut(hole2) \u2227 cut(hole3)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the final part 180 degrees around the Z-axis for correct orientation.",
+      "constraint": "rotate(180, Z_axis)"
+    }
+  ]
+}

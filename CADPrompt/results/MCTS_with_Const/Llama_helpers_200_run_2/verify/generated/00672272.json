@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Rectangle length",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.051136,
+      0.647727
+    ],
+    "measured": [
+      0.05113620000000001,
+      0.6477272000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Rectangle height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.025568,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Small square length",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for the length of a specific feature, but we can check its dimensions and position indirectly"
+  },
+  {
+    "id": 6,
+    "intent": "Small square height",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.008523,
+    "measured": 0.017045,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Small square position",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.003074,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.051136; found 0"
+  }
+]

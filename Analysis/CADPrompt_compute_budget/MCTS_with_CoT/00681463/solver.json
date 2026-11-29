@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.5\nwidth = 0.004152\nheight = 0.720946\nfillet_radius = 0.077855\n# Step 1: Create the 2D rectangle\nwp = cq.Workplane('XY').rect(length, width)\n# Step 2: Extrude to the required height\nsolid = wp.extrude(height)\n# Step 3: Fillet the two long (lengthwise) edges\n# The long edges are parallel to the X axis and are the longest edges on the side faces\n# Find all vertical edges along the length\nedges_to_fillet = solid.edges('|Z').filter(lambda e: cq.Vector(1,0,0).isParallelTo(e.direction(), 1e-6))\nresult = solid.edges(edges_to_fillet).fillet(fillet_radius)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

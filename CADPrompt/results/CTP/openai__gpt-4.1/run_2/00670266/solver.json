@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Define parameters: length=l=1.08869, width=w=0.870954, height=h=0.108869, fillet_radius=fr=0.217746, hole_diameter=hd=0.195965, hole_offset_left=hol=0.228625; 2. Compute rectangle lower-left at (0,0), upper-right at (l,w), center at (l/2, w/2); 3. Sketch rectangle from (0,0) to (l,w); 4. Apply fillet of radius fr to only top corners at (0,w) and (l,w); 5. Extrude shape in +Z to height h; 6. Compute hole center: x = hol+hd/2, y = w-fr; 7. Cut through-hole: cylinder of diameter hd at (x, y, h/2), normal (0,0,1), extrude through all.",
+  "final_answer": "import cadquery as cq; l=1.08869; w=0.870954; h=0.108869; fr=0.217746; hd=0.195965; hol=0.228625; hole_cx=hol+hd/2; hole_cy=w-fr; result=cq.Workplane('XY').rect(l,w).vertices(lambda v: (abs(v.Y-w)<1e-6) and (abs(v.X)<1e-6 or abs(v.X-l)<1e-6)).fillet(fr).extrude(h).faces('>Z').workplane().center(hole_cx-l/2, hole_cy-w/2).hole(hd); result.val().exportStl('CTP.stl')"
+}

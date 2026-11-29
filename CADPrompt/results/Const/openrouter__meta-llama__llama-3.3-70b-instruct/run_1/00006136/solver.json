@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a right triangle base with specified dimensions\nbase_length = 1.04094\nbase_height = 0.465517\nright_triangle_base = cq.Workplane(\"XY\").polygon(3, (base_length, base_height), forConstruction=True)\n\n# Extrude the right triangle shape to form a 3D object\nextrusion_height = 0.75\nextruded_shape = right_triangle_base.extrude(extrusion_height)\n\n# Align the extruded shape to maintain right triangle properties\naligned_extruded_shape = extruded_shape.faces(\"<Z\").fillet(0.1)\n\n# Export the final solid object as STL\nresult = aligned_extruded_shape.val()\nresult.exportStl(\"Const.stl\")"
+}

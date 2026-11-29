@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first extruded rectangle with specified dimensions.",
+      "constraint": "length == 0.0625 \u2227 width == 0.75 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second extruded rectangle with the same dimensions as the first.",
+      "constraint": "length == 0.0625 \u2227 width == 0.75 \u2227 height == 0.0034"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the second rectangle perpendicular to the first rectangle.",
+      "constraint": "perpendicular(rectangle1, rectangle2) \u2227 aligned(edge1, edge2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Connect the two rectangles along their elongated edges to form a right angle.",
+      "constraint": "connected(edge1, edge2) \u2227 right_angle(rectangle1, rectangle2)"
+    }
+  ]
+}

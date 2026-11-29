@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base square by sketching a 0.75 unit by 0.75 unit square on the XY plane, anchored at the origin. Step 2: Extrude this square along the Z-axis by 0.25 units to form the main body. Step 3: At the top-right corner of the original square (position (0.375, 0.375, 0.25)), sketch a smaller square of 0.15 units by 0.15 units such that its top-right corner coincides with that of the base. Step 4: Negatively extrude (cut) this smaller square downward by 0.5 units to remove material from the main body, creating the missing chunk effect.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.75).extrude(0.25).faces('+Z').workplane(origin=(0.375-0.15,0.375-0.15,0)).center(0.15/2,0.15/2).rect(0.15,0.15).cutBlind(-0.5); result.val().exportStl('CoV.stl')"
+}

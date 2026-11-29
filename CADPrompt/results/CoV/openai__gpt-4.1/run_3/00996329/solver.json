@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D sketch of an L-shape on the XY plane by drawing two rectangles: one vertical (width 0.083333, length 0.666667) and one horizontal (width 0.333333, height 0.083333), sharing a corner at the origin. Step 2: Union the two rectangles to form the L-shaped profile. Step 3: Extrude the L-shaped profile in the Z direction by 0.083333 units (the bracket's height) to create the 3D bracket. Step 4: Export the resulting solid to STL as 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = (cq.Workplane('XY').rect(0.083333,0.666667).rect(0.333333,0.083333).combine().extrude(0.083333)); result.val().exportStl('CoV.stl')"
+}

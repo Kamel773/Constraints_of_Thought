@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; length = 0.333015; width = 0.908225; height = 0.006055; cutout_size = 0.090822; result = (cq.Workplane('XY').rect(length, width).extrude(height) - cq.Workplane('XY').rect(cutout_size, cutout_size).extrude(height).translate((0, 0, 0)) - cq.Workplane('XY').rect(cutout_size, cutout_size).extrude(height).translate((length - cutout_size, 0, 0)) - cq.Workplane('XY').rect(cutout_size, cutout_size).extrude(height).translate((0, width - cutout_size, 0)) - cq.Workplane('XY').rect(cutout_size, cutout_size).extrude(height).translate((length - cutout_size, width - cutout_size, 0))); result.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

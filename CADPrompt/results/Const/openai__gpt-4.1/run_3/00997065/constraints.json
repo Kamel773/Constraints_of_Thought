@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main square profile as the base of the object.",
+      "constraint": "square.length == 1.1056 \u2227 square.width == 1.22951"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a small rectangle for the left edge extension, centered vertically on the square's left edge.",
+      "constraint": "rect_left.length == 1.76342 \u2227 rect_left.width == 0.368852 \u2227 rect_left.height == 2 \u00d7 0.368852 \u2227 center_y(rect_left) == center_y(square) \u2227 align_left(rect_left, square)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small rectangle for the right edge extension, centered vertically on the square's right edge.",
+      "constraint": "rect_right.length == 1.76342 \u2227 rect_right.width == 0.368852 \u2227 rect_right.height == 2 \u00d7 0.368852 \u2227 center_y(rect_right) == center_y(square) \u2227 align_right(rect_right, square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Merge the left and right rectangles with the main square to form a single closed 2D profile.",
+      "constraint": "closed_profile == union(square, rect_left, rect_right)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed 2D profile to form the final 3D object.",
+      "constraint": "extrude_depth == 0.122951"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; import math; result = cq.Workplane('XY').cylinder(0.375, 1.5/2).faces('>Z').workplane().hole(0.1875).faces('>Z').workplane().polarArray(0.24375, 0, 360, 3).hole(0.1125); result.val().exportStl('CoV.stl')

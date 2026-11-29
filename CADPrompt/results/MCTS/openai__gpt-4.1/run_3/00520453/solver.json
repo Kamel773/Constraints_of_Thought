@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nbase_length = 0.95149\nheight = 0.15482\nextrude_depth = 0.11183\n\n# Calculate triangle points (isosceles, base on X-axis, centered at origin)\nhalf_base = base_length / 2.0\n# Vertices: left base, right base, apex\nt1 = (-half_base, 0)\nt2 = (half_base, 0)\nt3 = (0, height)\n\n# Sketch the triangle on the XY plane and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .polyline([t1, t2, t3, t1])\n    .close()\n    .extrude(extrude_depth)\n)\n\n# The base is already flat on the XY plane by construction\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

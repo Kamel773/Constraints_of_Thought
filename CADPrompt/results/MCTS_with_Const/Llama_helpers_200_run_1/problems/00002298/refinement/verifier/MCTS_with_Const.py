@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with check: overall_dims, the issue is likely due to the order of dimensions in the box function
+result = (cq.Workplane('XY').box(0.75, 0.28043, 0.02045).faces('+Z').rect(0.318403, 0.157741, centered=[True, True]).cutThruAll()).translate(cq.Vector(0, 0.021963, 0)).rotate(cq.Vector(0,0,0), cq.Vector(1,0,0), -90).val(); result.exportStl("MCTS_with_Const.stl")

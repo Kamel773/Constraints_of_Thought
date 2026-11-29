@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Draw a regular hexagon with side length 1.50001 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.50001,
+      "reason": "No helper exists to check the side length of a hexagon; overall or bounding dimensions do not guarantee regularity or exact side length."
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the hexagon to a height of 0.409382 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.409382
+    },
+    {
+      "id": 5,
+      "intent": "Draw a square with side length 0.867904 units centered on the same point as the hexagon",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.867904,
+        0.867904
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Rotate the square by 45 degrees so its edges are not parallel to the hexagon",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check the orientation of the square relative to the hexagon."
+    },
+    {
+      "id": 7,
+      "intent": "Extrude the square upwards by 0.272921 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.272921
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "67ecb5054ba11fc49177205c753d6838192295dcca320f39b99091e25064c873",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Draw a regular hexagon with side length 1.50001 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.50001,
+      "reason": "No helper exists to check the side length of a hexagon; overall or bounding dimensions do not guarantee regularity or exact side length."
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the hexagon to a height of 0.409382 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.409382
+    },
+    {
+      "id": 5,
+      "intent": "Draw a square with side length 0.867904 units centered on the same point as the hexagon",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.867904,
+        0.867904
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "Rotate the square by 45 degrees so its edges are not parallel to the hexagon",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check the orientation of the square relative to the hexagon."
+    },
+    {
+      "id": 7,
+      "intent": "Extrude the square upwards by 0.272921 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.272921
+    }
+  ],
+  "lint_rejections": []
+}

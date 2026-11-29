@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set d1 = 0.38527, h1 = 0.256849, d2 = 0.256849, h2 = 0.493151; Compute r1 = d1/2, r2 = d2/2; Create first cylinder with radius r1 and height h1, base centered at (0,0,0), axis along +Z; Create second cylinder with radius r2 and height h2, base centered at (0,0,0), axis along +Z; Union both cylinders to form the result.",
+  "final_answer": "import cadquery as cq; d1=0.38527; h1=0.256849; d2=0.256849; h2=0.493151; r1=d1/2; r2=d2/2; result = cq.Workplane('XY').circle(r1).extrude(h1).union(cq.Workplane('XY').circle(r2).extrude(h2)); result.val().exportStl('CTP.stl')"
+}

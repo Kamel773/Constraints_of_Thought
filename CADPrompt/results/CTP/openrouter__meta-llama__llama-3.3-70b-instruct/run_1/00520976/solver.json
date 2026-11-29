@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch square of width 0.75, Sketch square of width 0.75/5, Extrude first square to height 0.25, Position second square at (0.75 - 0.75/5, 0.75 - 0.75/5, 0.25), Negatively extrude second square by 0.5, Subtract second extruded square from first extruded square",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.75).extrude(0.25).faces('>Z').rect(0.15, 0.15, center=True).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

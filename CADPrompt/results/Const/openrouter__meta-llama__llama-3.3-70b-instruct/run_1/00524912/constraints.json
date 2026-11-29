@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a larger rectangular base plate in the X-Y plane.",
+      "constraint": "length == 0.416808 \u2227 width == 0.033235 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a smaller rectangular hinge in the Y-Z plane, centered at the same point as the larger rectangle.",
+      "constraint": "hinge_length == 0.211685 \u2227 hinge_width == 0.065736 \u2227 hinge_height == 0.411987 \u2227 centered(hinge, larger_rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Rotate the smaller rectangle 90 degrees around the Z-axis to align with the larger rectangle's edge.",
+      "constraint": "rotated(hinge, 90, Z_axis) \u2227 aligned(hinge, larger_rectangle_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Translate the smaller rectangle to connect at one edge to the larger rectangle with a specified padding.",
+      "constraint": "translated(hinge, padding == 0.0065309, larger_rectangle_base) \u2227 connected(hinge, larger_rectangle_edge)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Verify the smaller rectangle's dimensions are approximately half that of the larger rectangle.",
+      "constraint": "hinge_length \u2248 0.5 * larger_rectangle_length \u2227 hinge_width \u2248 0.5 * larger_rectangle_width"
+    }
+  ]
+}

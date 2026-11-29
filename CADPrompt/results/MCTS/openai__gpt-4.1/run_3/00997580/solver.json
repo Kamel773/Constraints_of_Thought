@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nbase_length = 1.125\nbase_width = 1.5\nbase_height = 0.06\nslot_length = 0.3825\nslot_width = 0.7575\nslot_depth = 0.03\n\n# 1. Create the base rectangle and extrude\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(base_length, base_width)\n    .extrude(base_height)\n)\n\n# 2. On the top face, sketch the slot and cut it\nresult = (\n    result.faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(slot_length, slot_width)\n    .cutBlind(-slot_depth)\n)\n\n# Export the result to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

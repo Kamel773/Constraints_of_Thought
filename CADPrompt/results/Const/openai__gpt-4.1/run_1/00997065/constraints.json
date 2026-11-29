@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main square profile as the base of the object.",
+      "constraint": "square.length == 1.1056 \u2227 square.width == 1.22951 \u2227 center(square) == (0,0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a small rectangle for the left edge, centered on the square's horizontal centerline.",
+      "constraint": "left_rect.length == 1.76342 \u2227 left_rect.width == 0.368852 \u2227 left_rect.height == 2 \u00d7 left_rect.width \u2227 center_y(left_rect) == 0 \u2227 left(left_rect) == left(square)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small rectangle for the right edge, centered on the square's horizontal centerline.",
+      "constraint": "right_rect.length == 1.76342 \u2227 right_rect.width == 0.368852 \u2227 right_rect.height == 2 \u00d7 right_rect.width \u2227 center_y(right_rect) == 0 \u2227 right(right_rect) == right(square)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the main square and the two side rectangles into a single closed sketch.",
+      "constraint": "closed_sketch == union(square, left_rect, right_rect)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed sketch to form the final 3D object.",
+      "constraint": "extrude_depth == 0.122951 \u2227 solid == extrude(closed_sketch, extrude_depth)"
+    }
+  ]
+}

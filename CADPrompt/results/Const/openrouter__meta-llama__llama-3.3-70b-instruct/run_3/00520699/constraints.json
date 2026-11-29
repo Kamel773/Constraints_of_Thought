@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a circle for the base of the thermometer",
+      "constraint": "diameter == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to form a small cylinder",
+      "constraint": "height == 0.0375 \u2227 aligned(cylinder, circle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions of the rectangular thermometer body",
+      "constraint": "length == 0.691425 \u2227 width == 0.093715 \u2227 height == 0.02625"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the rectangle at the top edge of the circle",
+      "constraint": "aligned(rectangle, circle) \u2227 touching(top_edge, circle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rectangle to form the thermometer body",
+      "constraint": "extruded(rectangle) \u2227 height < 0.0375"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire assembly for proper orientation",
+      "constraint": "rotated(assembly, orientation)"
+    }
+  ]
+}

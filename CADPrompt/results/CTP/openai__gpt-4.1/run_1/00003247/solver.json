@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.7 and length 0.3 centered on XY plane; Extrude rectangle symmetrically by height 0.3 along Z axis; Prism is axis-aligned and centered at origin; Resulting solid is a rectangular prism of required dimensions.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').center(0,0).rect(0.7,0.3).extrude(0.3, both=True); result.val().exportStl('CTP.stl')"
+}

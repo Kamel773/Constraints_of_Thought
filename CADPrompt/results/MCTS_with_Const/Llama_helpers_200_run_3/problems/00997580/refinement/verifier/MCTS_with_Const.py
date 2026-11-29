@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the top_face_dims check as my original model had the correct dimensions, but the slot was not centered
+result = (cq.Workplane("XY").rect(1.125, 1.5).extrude(0.06) - cq.Workplane("XY").moveTo(0.375, 0.375).rect(0.3825, 0.7575).extrude(-0.03)); result.val().exportStl("MCTS_with_Const.stl")

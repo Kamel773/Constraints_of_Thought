@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nlength = 0.66788  # X direction\nwidth = 0.75      # Y direction\nheight = 0.32847  # Z extrusion\n\n# Step 1: Create a centered rectangle in the XY plane\nrect_profile = (\n    cq.Workplane(\"XY\")\n    .center(0, 0)  # Explicitly center at origin (default)\n    .rect(length, width, centered=True)\n)\n\n# Step 2: Extrude the rectangle along Z to create the solid\nresult = rect_profile.extrude(height)\n\n# Export to STL\nresult.val().exportStl(\"Const.stl\")\n"
+}

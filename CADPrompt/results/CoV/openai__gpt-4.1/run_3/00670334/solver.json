@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base rectangle sketch on the XY plane with a length of 0.75 units and a width of 0.4 units centered at the origin. Step 2: Extrude the rectangle sketch upward to a height of 0.2375 units to form the solid base. Step 3: Add a circular hole at the center of the top face (origin) with a diameter of 0.11875 units by cutting through the entire thickness.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.4).extrude(0.2375).faces('>Z').workplane().hole(0.11875); result.val().exportStl('CoV.stl')"
+}

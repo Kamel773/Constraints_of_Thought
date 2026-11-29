@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a rectangle with the given length and width on the XY plane\nlength = 0.59437\nwidth = 0.44577\nheight = 0.37148\n\n# Centered rectangle at origin on XY\nworkpiece = (\n    cq.Workplane(\"XY\")\n    .rect(length, width, centered=True)\n    .extrude(height)\n)\n\n# Step 3: Ensure the base lies on the XY plane (already the case after extrude)\n# (Nothing extra needed since extrusion is upwards from XY plane)\n\n# Export the result as STL\nworkpiece.val().exportStl(\"MCTS.stl\")\n"
+}

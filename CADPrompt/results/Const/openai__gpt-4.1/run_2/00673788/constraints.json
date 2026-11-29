@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with given dimensions for the main body.",
+      "constraint": "width == 1.5 \u2227 length == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base to the specified thickness to form a 3D plate.",
+      "constraint": "height == 0.09375"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define a right triangle for the cutout, with the right angle at the bottom-right corner of the square, and legs along the bottom and right edges.",
+      "constraint": "triangle_leg1 == 1.125 \u2227 triangle_leg2 == 1.3125 \u2227 right_angle_corner == (1.5, 0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the triangle so its legs are colinear with the square's bottom and right edges, touching the bottom-right corner.",
+      "constraint": "triangle_leg1 along x-axis from (1.5,0) to (1.5-1.125,0) \u2227 triangle_leg2 along y-axis from (1.5,0) to (1.5,0+1.3125)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the triangle cutout through the full thickness of the plate to create the void.",
+      "constraint": "triangle_extrude_height == 0.09375 \u2227 subtract(triangle, square_plate)"
+    }
+  ]
+}

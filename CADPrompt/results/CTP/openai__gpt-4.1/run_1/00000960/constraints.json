@@ -1,0 +1,31 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid consisting of a large rectangular prism with length rect1_length = 0.75, width rect1_width = 0.75, and height rect1_height = 0.00195, and a smaller rectangular prism with length rect2_length = 0.281257, width rect2_width = 0.0625, and height rect2_height = 0.00195, positioned so that its left edge is coincident with the right edge of the first rectangle and its bottom edge is aligned halfway up the height of the first rectangle.",
+  "state_parameters": [
+    "rect1_length",
+    "rect1_width",
+    "rect1_height",
+    "rect2_length",
+    "rect2_width",
+    "rect2_height"
+  ],
+  "hard_constraints": [
+    "rect1_length = 0.75",
+    "rect1_width = 0.75",
+    "rect1_height = 0.00195",
+    "rect2_length = 0.281257",
+    "rect2_width = 0.0625",
+    "rect2_height = 0.00195",
+    "rect1 and rect2 are both rectangular prisms",
+    "rect1 is axis-aligned and its bottom face is at z = 0",
+    "rect2 is axis-aligned and its bottom face is at z = 0",
+    "rect1 is positioned with its lower left corner at (0, 0, 0)",
+    "rect2's left face is coplanar with rect1's right face at x = rect1_length",
+    "rect2's bottom edge is positioned at y = rect1_width / 2",
+    "rect2's bottom face is at z = 0",
+    "rect2 extends in the positive x direction from x = rect1_length to x = rect1_length + rect2_length",
+    "rect2 extends in the positive y direction from y = rect1_width / 2 to y = rect1_width / 2 + rect2_width"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

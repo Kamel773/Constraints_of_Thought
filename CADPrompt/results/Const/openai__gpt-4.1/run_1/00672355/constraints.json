@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a base circle to define the footprint of the cylinder.",
+      "constraint": "diameter == 0.95 \u2227 center == (0, 0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle vertically to form the main cylinder body.",
+      "constraint": "extrude_height == 0.475 \u2227 extrusion_axis == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the cylinder, define a rectangle centered at the cylinder's axis.",
+      "constraint": "rectangle_center == (0, 0, 0.475) \u2227 rectangle_width == 0.76 \u2227 rectangle_length == 0.7 \u2227 plane == top_face(cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the rectangle is thin in the vertical direction.",
+      "constraint": "rectangle_height == 0.0275"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rectangle vertically upwards from the top face to create a raised feature.",
+      "constraint": "extrude_rectangle_height == 0.2375 \u2227 extrusion_axis == Z \u2227 start_plane == top_face(cylinder)"
+    }
+  ]
+}

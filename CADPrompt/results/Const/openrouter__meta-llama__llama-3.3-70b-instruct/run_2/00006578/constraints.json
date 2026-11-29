@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular prism with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 1.02857 \u2227 height == 0.17143"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the position of the first hole near the top-left corner.",
+      "constraint": "hole1_x == 0.263507 \u2227 hole1_y == 0.219429"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the position of the second hole near the top-right corner.",
+      "constraint": "hole2_x == (1.5 - 0.263507) \u2227 hole2_y == 0.219429"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the position of the third hole near the bottom-left corner of the top face.",
+      "constraint": "hole3_x == 0.263507 \u2227 hole3_y == (1.02857 - 0.219429)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Define the position of the fourth hole near the bottom-right corner of the top face.",
+      "constraint": "hole4_x == (1.5 - 0.263507) \u2227 hole4_y == (1.02857 - 0.219429)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Specify the diameter of all holes.",
+      "constraint": "hole_diameter == 0.095635"
+    },
+    {
+      "step_id": 7,
+      "intent": "Create the four holes in the top face of the rectangular prism.",
+      "constraint": "aligned(hole1, top_face) \u2227 aligned(hole2, top_face) \u2227 aligned(hole3, top_face) \u2227 aligned(hole4, top_face)"
+    }
+  ]
+}

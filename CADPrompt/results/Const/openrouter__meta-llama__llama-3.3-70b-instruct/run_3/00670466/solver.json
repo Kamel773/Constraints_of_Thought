@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the base length of the isosceles triangle\nbase_length = 0.150756\n\n# Define the height of the isosceles triangle\nheight = 1.5\n\n# Define the extrusion height for the 3D object\nextrusion_height = 0.188445\n\n# Create an isosceles triangle with the given base and height\ntriangle = cq.Workplane('XY').polygon(3, base_length, False)\n\n# Extrude the triangle to form a 3D object\ntriangle = triangle.extrude(extrusion_height)\n\ntriangle.val().exportStl(\"Const.stl\")"
+}

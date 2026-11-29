@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a rectangle with length 0.345 units and width 0.0024 units, where the length is approximately 1.5 times the width",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.345,
+      0.0024
+    ],
+    "measured": [
+      0.0037502000000000923,
+      0.007500200000000111
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Add a rectangular rod at one corner with height 0.75 units, which is 3 times the length of the rectangle",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": 0.375,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The added rod at the corner has a cross-section of 0.00375 units by 0.0075 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.00375,
+      0.0075
+    ],
+    "measured": [
+      0.0037502000000000923,
+      0.007500200000000111
+    ],
+    "suspicious": "",
+    "message": ""
+  }
+]

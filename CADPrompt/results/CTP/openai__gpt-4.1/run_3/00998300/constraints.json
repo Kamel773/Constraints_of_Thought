@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a skewed T-shaped solid by combining a tall vertical rectangular prism and a shorter horizontal rectangular prism extruded perpendicularly, positioned near the top of the vertical prism.",
+  "state_parameters": [
+    "vertical_length",
+    "vertical_width",
+    "vertical_height",
+    "horizontal_length",
+    "horizontal_width",
+    "horizontal_height",
+    "offset_from_top"
+  ],
+  "hard_constraints": [
+    "vertical_length = 0.036",
+    "vertical_width = 0.0135",
+    "vertical_height = 0.9",
+    "horizontal_length = 0.24",
+    "horizontal_width = 0.0135",
+    "horizontal_height = 0.036",
+    "horizontal prism's width is equal to vertical prism's width",
+    "horizontal prism is extruded perpendicular to the vertical prism (along X if vertical is along Z)",
+    "bottom face of horizontal prism is positioned at vertical_height - offset_from_top = 0.9 - 0.15 = 0.75 meters above the base of the vertical prism",
+    "horizontal prism is centered on the Y axis of the vertical prism",
+    "horizontal prism passes through and is symmetrically aligned with the front face of the vertical prism",
+    "both prisms are solid and unioned to form a single T-shaped object"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

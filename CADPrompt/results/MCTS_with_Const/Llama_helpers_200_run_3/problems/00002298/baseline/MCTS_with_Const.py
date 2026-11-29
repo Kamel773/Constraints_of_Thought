@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").box(0.75, 0.28043, 0.02045).faces("+Z").workplane().rect(0.318403, 0.157741).extrude(-0.02045)).translate((0, 0.021963, 0)).rotate(cq.Vector(1, 0, 0), 90); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch circle of diameter d1=0.567213 centered at (0,0); 2. Extrude sketch by h1=0.5625 along +Z to create base cylinder; 3. On top face, sketch circle of diameter d2=0.266022 centered at (0,0); 4. Extrude this circle by h2=0.1875 along +Z to create top cylinder; 5. Result is a solid consisting of a larger base cylinder with a coaxial smaller top cylinder.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.567213/2).extrude(0.5625).faces('>Z').workplane().circle(0.266022/2).extrude(0.1875); result.val().exportStl('CTP.stl')"
+}

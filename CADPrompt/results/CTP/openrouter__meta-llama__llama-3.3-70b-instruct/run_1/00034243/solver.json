@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder of diameter 1.5 and height 0.1, Cut four centered cylinders of diameter 0.1124 positioned symmetrically in a square layout around the center of the main cylinder, each offset from the center by the calculated distance, Rotate the entire configuration by 45 degrees around the Z-axis, Rotate the part 90 degrees around the Y-axis, Adjust the position to center the part properly in the 3D space",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(0.75).extrude(0.1).faces(\"<Z\").workplane().circle(0.0562).extrude(-0.1).moveTo(-0.359, -0.359).circle(0.0562).extrude(-0.1).moveTo(0.359, -0.359).circle(0.0562).extrude(-0.1).moveTo(0.359, 0.359).circle(0.0562).extrude(-0.1); result = result.rotate((0, 0, 1), 45).rotate((0, 1, 0), 90); result.val().exportStl(\"CTP.stl\")"
+}

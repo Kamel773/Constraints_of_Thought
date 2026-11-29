@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The initial rectangle has a length of 0.345 units and a width of 0.0024 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0024,
+        0.345
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The length of the rectangle is approximately 1.5 times the width.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "A small rectangular rod is added at one corner of the rectangle with dimensions 0.00375 units by 0.75 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.00375,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The height of the rod is 3 times the length of the rectangle.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 3.0,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The rod points upwards.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No specific helper is available to check the orientation of the rod."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6e7efef7888a115cc8f48790d748c51db861069f75810048432173f2820ef065",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The initial rectangle has a length of 0.345 units and a width of 0.0024 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.0024,
+        0.345
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The length of the rectangle is approximately 1.5 times the width.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "A small rectangular rod is added at one corner of the rectangle with dimensions 0.00375 units by 0.75 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.00375,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "The height of the rod is 3 times the length of the rectangle.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 3.0,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The rod points upwards.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No specific helper is available to check the orientation of the rod."
+    }
+  ],
+  "lint_rejections": []
+}

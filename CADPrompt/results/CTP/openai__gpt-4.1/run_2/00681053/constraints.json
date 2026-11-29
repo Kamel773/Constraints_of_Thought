@@ -1,0 +1,22 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two rectangular solids, each with length length = 0.46077, width = 0.75, and height = 0.048077, joined along one edge at an obtuse angle to simulate an open book with a single shared edge (the spine).",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "spine_angle"
+  ],
+  "hard_constraints": [
+    "length = 0.46077",
+    "width = 0.75",
+    "height = 0.048077",
+    "Each rectangle is a solid with dimensions (length, width, height)",
+    "Rectangles are positioned so that one lengthwise edge of each rectangle coincides exactly along a common axis (the spine)",
+    "The dihedral angle between the planes of the two rectangles (spine_angle) > 180 degrees (obtuse, e.g., spine_angle = 210 degrees)",
+    "The rectangles do not overlap except at the spine edge",
+    "Result is a single compound formed by the union of the two rectangles at the shared edge"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.767871, Sketch rectangle of width 1.04978, Loft rectangles to height 0.576632, Cut centered rectangle of length 0.012814, Rotate for proper orientation, Translate for centering",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.767871, 0.012814).loft(cq.Workplane().rect(1.04978, 0.012814), False); result = result.rotate((0, 0, 0), (0, 1, 0), 90).translate((0, 0, 0.576632 / 2)); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the trapezoidal face to match the specified base, top, and height.",
+      "constraint": "base_length == 1.49593 \u2227 top_length == 0.910569 \u2227 face_height == 0.382114"
+    },
+    {
+      "step_id": 2,
+      "intent": "Center the trapezoidal face at the origin and shift it along the x-axis by 0.026423 units for positioning.",
+      "constraint": "center(trapezoid, origin) \u2227 translate_x(trapezoid, 0.026423)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the positioned trapezoidal face symmetrically along the y-axis to achieve the specified prism width.",
+      "constraint": "extrude(trapezoid, width == 0.589754, symmetric=True, direction==y)"
+    }
+  ]
+}

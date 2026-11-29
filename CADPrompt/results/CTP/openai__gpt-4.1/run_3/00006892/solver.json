@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define length l=1.5, width w=0.52105, height h=0.15789; Compute semi_circle_diameter d=(l/2)+(2*0.067116)=0.7500+0.134232=0.884232; Compute semi_circle_radius r=d/2=0.442116; Create a box centered at (0,0,0) with size (l,w,h); On the (-l/2,0,0) face (the center of the long length x height face at x=-0.75), sketch a semi-circle of diameter d, with the flat edge along Z (from z= -d/2 to z= d/2), centered at (y=0, z=0); Extrude the semi-circle along Y by w to cut through the box; Subtract the extrusion from the box; Export result to STL.",
+  "final_answer": "import cadquery as cq; l=1.5; w=0.52105; h=0.15789; d=(l/2)+(2*0.067116); r=d/2; box=cq.Workplane('XY').box(l,w,h,center=True); semi_cut=cq.Workplane('YZ').center(-l/2,0).moveTo(0,-r).threePointArc((r,0),(0,r)).lineTo(0,-r).close().extrude(w, both=False); result=box.cut(semi_cut); result.val().exportStl('CTP.stl')"
+}

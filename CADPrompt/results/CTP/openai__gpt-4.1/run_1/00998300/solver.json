@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.0135 and length 0.036 centered on XY; Extrude rectangle by 0.9 along Z to form vertical solid; Sketch rectangle of width 0.0135 and length 0.24 centered on XY; Extrude horizontal rectangle by 0.036 along X to form horizontal solid; Position horizontal solid so its width aligns with vertical solid's width, center horizontally on vertical solid, and set its bottom face 0.15 below the top of the vertical solid; Fuse the two solids into one.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.036,0.0135).extrude(0.9); horiz = cq.Workplane('XY').rect(0.24,0.0135).extrude(0.036); horiz = horiz.translate((0,0,(0.9-0.15)-(0.0135/2))); horiz = horiz.rotate((0,0,0),(0,1,0),90); horiz = horiz.translate((0,0.0135/2,0)); result = result.union(horiz); result.val().exportStl('CTP.stl')"
+}

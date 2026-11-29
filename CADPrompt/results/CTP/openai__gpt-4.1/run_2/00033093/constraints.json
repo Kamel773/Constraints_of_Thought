@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with length length, width width, and height height, with two symmetric parallel holes of diameter hole_diameter passing through the plate; the left hole is offset hole_left_offset from the left edge and the right hole is offset hole_right_offset from the right edge, both are offset hole_top_offset from the top edge.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_left_offset",
+    "hole_right_offset",
+    "hole_top_offset"
+  ],
+  "hard_constraints": [
+    "length = 1.16102",
+    "width = 0.0729",
+    "height = 1.5",
+    "hole_diameter = 0.072899",
+    "hole_radius = hole_diameter / 2",
+    "hole_left_offset = 0.252909",
+    "hole_right_offset = 0.127776",
+    "hole_top_offset = 0.595655",
+    "rectangular plate profile is located such that lower left corner is at (0, 0)",
+    "plate is extruded in +Z direction by height",
+    "left hole center at (hole_left_offset, width - hole_top_offset) on the top face",
+    "right hole center at (length - hole_right_offset, width - hole_top_offset) on the top face",
+    "both holes are through all (height) and normal to the plate"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

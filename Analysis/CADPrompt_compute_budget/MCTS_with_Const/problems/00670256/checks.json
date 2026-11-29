@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The pipe is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The pipe has overall dimensions 0.1875 x 0.75 x 0.1875 units after rotation",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.1875,
+        0.75,
+        0.1875
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The wall thickness is 0.014063 units on all sides",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure rectangular wall thickness"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "365540aabf732a5734f9dfed146bf6892d8b9d402106be47d7878b81326386f1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The pipe is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The pipe has overall dimensions 0.1875 x 0.75 x 0.1875 units after rotation",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.1875,
+        0.75,
+        0.1875
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The wall thickness is 0.014063 units on all sides",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to directly measure rectangular wall thickness"
+    }
+  ],
+  "lint_rejections": []
+}

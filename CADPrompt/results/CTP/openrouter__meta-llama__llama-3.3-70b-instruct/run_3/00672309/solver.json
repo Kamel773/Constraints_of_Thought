@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cylinder of height 0.6 and diameter 1.498046, Cut centered cylinder of radius 0.748126/2, Sketch rectangle of width 1.498046/2 and length 0.188827, Extrude to height 0.6, Translate rectangle to outer edge of cylinder with padding 0.142454, Union cylinder and rectangle, Subtract circular hole from cylinder",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().cylinder(0.6, 0.749023, True).faces('<Z').hole(0.374063).workplane().moveTo(0.749023/2 + 0.142454, 0).rect(0.188827, 0.749023/2).extrude(0.6); result.val().exportStl('CTP.stl')"
+}

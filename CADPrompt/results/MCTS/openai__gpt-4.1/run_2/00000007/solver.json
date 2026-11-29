@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a circle with a radius of 0.75 units on the XY plane\nresult = (\n    cq.Workplane(\"XY\")\n    .circle(0.75)\n    # Step 2: Extrude the circular sketch upward by 0.20923 units\n    .extrude(0.20923)\n)\n# Step 3: Ensure the extruded solid is oriented so its base lies flat on the XY plane (default behavior)\n\n# Export the result as an STL file\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid with length length = 0.875, width width = 0.15, and height height = 1.5, with two corners on the same long edge filleted with fillet_radius = 0.25, and two circular holes of diameter hole_diameter = 0.3 positioned near the filleted corners on the same face, each hole center offset by hole_offset = -0.639071 units in both the length and height directions from the respective rectangle corner.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "fillet_radius",
+    "hole_diameter",
+    "hole_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.875",
+    "width = 0.15",
+    "height = 1.5",
+    "fillet_radius = 0.25",
+    "rectangle is oriented such that length is along X and width along Y, bottom face at Z = 0",
+    "two fillets of radius = fillet_radius applied to the two corners on the same long edge (e.g., at (length/2, width/2) and (length/2, -width/2))",
+    "solid is created by extruding the filleted rectangle profile by height along Z",
+    "number of holes = 2",
+    "hole_diameter = 0.3",
+    "hole_radius = hole_diameter / 2",
+    "both holes are located on the large face at Z = 0, on the same long edge as the fillet corners",
+    "hole centers are offset from the respective filleted corners by (hole_offset, hole_offset) in the negative X and positive/negative Y directions",
+    "hole_offset = -0.639071",
+    "holes are through holes (go through the entire height)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Create a cylinder with diameter=outer_diameter and height=height, centered at the origin, axis along Z. 2. Cut a concentric cylinder (hole) of diameter=hole_diameter and height=height through the center along the Z axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(1.5/2).extrude(0.09494).faces('>Z').workplane(centerOption='CenterOfMass').hole(0.93038, 0.09494); result.val().exportStl('CTP.stl')"
+}

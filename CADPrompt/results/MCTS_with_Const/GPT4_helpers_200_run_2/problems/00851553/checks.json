@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid (manifold) solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the upper part is a rectangle with length approximately 1.05974 units and width about 0.362338 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05974,
+        0.362338
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The upper part is extruded to a depth equal to the width, 0.362338 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.362338
+    },
+    {
+      "id": 5,
+      "intent": "A smaller rectangle is cut out from the center, dimensions approximately 0.954546 units by 0.261039 units, depth 0.314632 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.954546,
+        0.261039,
+        0.314632
+      ],
+      "reason": "No helper directly measures the size and depth of a central cutout feature."
+    },
+    {
+      "id": 6,
+      "intent": "Each leg is a rectangle 0.041039 by 0.136796 units, extruded to a height of 0.314632 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.041039,
+        0.136796,
+        0.314632
+      ],
+      "reason": "No helper directly measures dimensions of non-top rectangular extrusions (legs)."
+    },
+    {
+      "id": 7,
+      "intent": "A cylindrical rod connects the legs near their bottom ends, diameter approximately 0.108522 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.108522
+    },
+    {
+      "id": 8,
+      "intent": "The connecting rod's height (length along Z) is equal to the distance between the legs.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": "equal to distance between legs",
+      "reason": "No helper directly measures the span or placement of a non-through cylindrical rod between two features."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "0b2795fe76f1e2d35a20143ab99333763bdeb67e2e1a81fae76a06b41a6a8d20",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid (manifold) solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The top face of the upper part is a rectangle with length approximately 1.05974 units and width about 0.362338 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.05974,
+        0.362338
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The upper part is extruded to a depth equal to the width, 0.362338 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.362338
+    },
+    {
+      "id": 5,
+      "intent": "A smaller rectangle is cut out from the center, dimensions approximately 0.954546 units by 0.261039 units, depth 0.314632 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.954546,
+        0.261039,
+        0.314632
+      ],
+      "reason": "No helper directly measures the size and depth of a central cutout feature."
+    },
+    {
+      "id": 6,
+      "intent": "Each leg is a rectangle 0.041039 by 0.136796 units, extruded to a height of 0.314632 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.041039,
+        0.136796,
+        0.314632
+      ],
+      "reason": "No helper directly measures dimensions of non-top rectangular extrusions (legs)."
+    },
+    {
+      "id": 7,
+      "intent": "A cylindrical rod connects the legs near their bottom ends, diameter approximately 0.108522 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.108522
+    },
+    {
+      "id": 8,
+      "intent": "The connecting rod's height (length along Z) is equal to the distance between the legs.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": "equal to distance between legs",
+      "reason": "No helper directly measures the span or placement of a non-through cylindrical rod between two features."
+    }
+  ],
+  "lint_rejections": []
+}

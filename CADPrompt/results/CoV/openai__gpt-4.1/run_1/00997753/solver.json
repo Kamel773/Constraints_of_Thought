@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of a square with side length 1.5 units and round its corners with a fillet radius of 0.157235 units on the XY plane, centered at the origin. Step 2: Extrude this sketch upward by 0.655147 units to form the base of the mold. Step 3: On the top face of the extruded solid, sketch a smaller square centered at the same point, with side length 1.44759 units and corner fillets of radius 0.13103 units. Step 4: Cut (negatively extrude) this inner square downward by 0.655147 units to hollow out the mold. Step 5: Translate the entire object upward by 0.655147/2 units to ensure it is vertically centered at the origin.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.5, 1.5).fillet(0.157235).extrude(0.655147).faces('>Z').workplane().rect(1.44759, 1.44759).fillet(0.13103).cutBlind(-0.655147).translate((0,0,0.655147/2)); result.val().exportStl('CoV.stl')"
+}

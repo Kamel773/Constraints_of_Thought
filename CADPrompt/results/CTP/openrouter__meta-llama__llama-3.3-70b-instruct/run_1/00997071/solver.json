@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.636792 and width 0.56638, Sketch two smaller rectangles of length 0.636792 + 0.113207*2 and width 0.141509, Position smaller rectangles symmetrically on either side of main rectangle, connected at center of its longer edges, Combine sketches into single shape, Extrude to height 0.099057, Cut centered cylinder of radius 0.318396/2",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.636792, 0.56638).faces(\"<Z\").fillet(0.01).workplane(offset=0.099057).rect(0.636792 + 0.113207*2, 0.141509).moveTo(-0.636792/2 - 0.113207, 0).rect(0.636792 + 0.113207*2, 0.141509).moveTo(0.636792/2 + 0.113207, 0).rect(0.636792 + 0.113207*2, 0.141509).combine().extrude(0.099057).faces(\"<Z\").hole(diameter=0.318396); result.val().exportStl(\"CTP.stl\")"
+}

@@ -1,0 +1,16 @@
+from cadquery import cq
+
+tot = (cq.Workplane("XY")
+    .moveTo(0, 0)
+    .lineTo(0.725228, 0)
+    .lineTo(0.932436, 0.725228/4 + 0.0155)
+    .lineTo(1.05676, 0.725228/2)
+    .lineTo(0.932436, 0.725228 - (0.725228/4 + 0.0155))
+    .lineTo(0.725228, 0.725228)
+    .lineTo(0, 0.725228)
+    .close()
+    .extrude(0.103604)
+    .translate((0, 0, 0))
+    .rotate((0, 0, 0), (0, 0, 1), 0)
+)
+tot.val().exportStl("ToT.stl")

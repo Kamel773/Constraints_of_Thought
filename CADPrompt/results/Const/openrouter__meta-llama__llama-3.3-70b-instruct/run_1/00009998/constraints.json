@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.333333 \u2227 width == 0.066667 \u2227 height == 0.083333"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the relationship between the length and the width of the rectangle.",
+      "constraint": "length \u2248 5 * width"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a cylinder with a specified radius and height.",
+      "constraint": "radius == 0.022222 \u2227 height == 0.666667"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the relationship between the radius of the cylinder and the width of the rectangle.",
+      "constraint": "radius \u2248 width / 3"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the cylinder on one side of the rectangle, close to the edge and protruding from the top surface.",
+      "constraint": "aligned(cylinder, rectangle) \u2227 distance(cylinder_edge, rectangle_edge) \u2248 0 \u2227 cylinder_top > rectangle_top"
+    }
+  ]
+}

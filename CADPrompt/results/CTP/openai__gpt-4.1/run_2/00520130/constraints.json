@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a rectangular prism with a central body and two grooved protruding rectangles on opposite sides.",
+  "state_parameters": [
+    "main_length",
+    "main_width",
+    "main_height",
+    "groove_length",
+    "groove_width",
+    "groove_height"
+  ],
+  "hard_constraints": [
+    "main_length = 1.05",
+    "main_width = 0.375",
+    "main_height = 0.9",
+    "groove_length = 0.6",
+    "groove_width = 0.15",
+    "groove_height = 0.9",
+    "main_rectangle is centered at the origin in the X-Y plane",
+    "main_rectangle is extruded along the positive Z-axis by main_height",
+    "left_groove_rectangle is attached to the left (minimum X) face of the main_rectangle, centered on that face in Y and Z",
+    "right_groove_rectangle is attached to the right (maximum X) face of the main_rectangle, centered on that face in Y and Z",
+    "each groove_rectangle has its length (groove_length) along the X direction and width (groove_width) along the Y direction",
+    "each groove_rectangle is extruded outward from the main_rectangle along the negative X direction (for left) or positive X direction (for right) by groove_length",
+    "both groove_rectangles are extruded to groove_height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

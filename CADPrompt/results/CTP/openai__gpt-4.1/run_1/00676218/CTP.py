@@ -1,0 +1,1 @@
+import cadquery as cq; bottom_square_side=1.5; side_margin=0.05625; extrude_height=0.023438; top_square_side=bottom_square_side-2*side_margin; result = cq.Workplane('XY').rect(bottom_square_side, bottom_square_side).extrude(extrude_height).faces('>Z').workplane().rect(top_square_side, top_square_side).extrude(extrude_height); result.val().exportStl('CTP.stl')

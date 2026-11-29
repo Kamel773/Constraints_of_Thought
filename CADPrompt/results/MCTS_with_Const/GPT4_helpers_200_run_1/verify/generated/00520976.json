@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base square in the X-Y plane is 0.75 units by 0.75 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.75
+    ],
+    "measured": [
+      0.7500002,
+      0.7500002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The base is extruded along Z to a height of 0.25 units.",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.25,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 5,
+    "intent": "A smaller square, 0.15 units by 0.15 units, is cut at the top-right corner so their top-right corners touch.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can verify a negative extrude (cut) at a specific corner with a given size and alignment."
+  }
+]

@@ -1,0 +1,19 @@
+from cadquery import cq
+
+# Sketch a square in the X-Y plane with dimensions 0.75 units by 0.75 units
+base_square = cq.Workplane("XY").rect(0.75, 0.75)
+
+# Extrude the square along the Z-axis to a height of 0.25 units
+base_extrude = base_square.extrude(0.25)
+
+# Sketch another square at the top-right corner of the original square with dimensions approximately 0.15 units by 0.15 units
+small_square = cq.Workplane("XY").rect(0.15, 0.15).translate((0.75 - 0.15, 0.75 - 0.15, 0))
+
+# Negatively extrude this smaller square by 0.5 units
+small_extrude = small_square.extrude(-0.5)
+
+# Combine the two shapes
+result = base_extrude.union(small_extrude)
+
+# Save the result as an STL file
+result.val().exportStl("CoT.stl")

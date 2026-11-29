@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at (0,0) with length=1 and width=0.75; Extrude rectangle along +Z by height=0.75; Sketch circle at (0,0) with diameter=0.5; Extrude circle along +Z by height=0.75; Cut cylinder from prism to create hole.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1,0.75,forConstruction=False).extrude(0.75).faces('>Z').workplane(centerOption='CenterOfMass').center(0,0).hole(0.5,0.75); result.val().exportStl('CTP.stl')"
+}

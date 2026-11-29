@@ -1,0 +1,15 @@
+{
+  "prompt_tokens": 3315,
+  "completion_tokens": 897,
+  "total_tokens": 4212,
+  "api_calls": 4,
+  "rollouts_completed": 0,
+  "stage": "generate",
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+  "max_workers": 20,
+  "execution_attempts": 4,
+  "execution_repair_calls": 3,
+  "status": "failed",
+  "error": "RuntimeError: Traceback (most recent call last):\n  File \"Users\\\\Desktop\\TMLR\\CADPrompt\\results\\MCTS_with_Const\\helpers_200_run_1\\problems\\00998356\\baseline\\MCTS_with_Const.py\", line 1, in <module>\n    import cadquery as cq; result = (cq.Workplane(\"XY\").moveTo(-0.595715, 0).lineTo(0.595715, 0).lineTo(0, 0.85714).close()).extrude(0.085714); result = result.edges(\"<Z\").fillet(0.01); result = result.edges(\">Z\").fillet(0.01); result = result.faces(\"<Z\").fillet(0.01); cylindrical_hole = result.faces(\"<Z\").hole(0.047143, 0.085714); rectangular_section = result.faces(\">\").rect(0.119143, 0.085714, center=True).cutThruAll(); result = result.cut(cylindrical_hole); result = result.cut(rectangular_section); result.val().exportStl(\"MCTS_with_Const.stl\")\n                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\cq.py\", line 1244, in fillet\n    s = solid.fillet(radius, edgeList)\n  File \"Users\\\\AppData\\Local\\anaconda3\\Lib\\site-packages\\cadquery\\occ_impl\\shapes.py\", line 3987, in fillet\n    return self.__class__(fillet_builder.Shape())\n                          ~~~~~~~~~~~~~~~~~~~~^^\nOCP.OCP.Standard.Standard_Failure: There are no suitable edges for chamfer or fillet\n",
+  "wall_clock_time": 79.84744100000535
+}

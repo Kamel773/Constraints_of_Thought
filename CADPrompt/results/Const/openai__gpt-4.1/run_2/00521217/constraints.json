@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main large cylinder as the base feature.",
+      "constraint": "diameter == 0.059646 \u2227 height == 0.750036"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the main cylinder to its full height.",
+      "constraint": "extrude(height == 0.750036)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a smaller, longer cylinder for the bottom extension.",
+      "constraint": "diameter == 0.029823 \u2227 height == 3.75018"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place the smaller cylinder so that its top face is coincident with the bottom face of the large cylinder and both axes are aligned.",
+      "constraint": "coincident(top_face(small_cylinder), bottom_face(large_cylinder)) \u2227 aligned(axis(small_cylinder), axis(large_cylinder))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Fuse the two cylinders into a single solid.",
+      "constraint": "union(large_cylinder, small_cylinder)"
+    }
+  ]
+}

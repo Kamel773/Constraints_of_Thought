@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a circle to represent the bulb of the thermometer.",
+      "constraint": "diameter(circle) == 0.15"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the circle to create a short cylinder for the bulb.",
+      "constraint": "height(extrusion) == 0.0375 \u2227 base_shape == circle"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a rectangle to form the stem of the thermometer, ensuring its length extends from the top edge of the bulb.",
+      "constraint": "length(rectangle) == 0.691425 \u2227 width(rectangle) == 0.093715"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the rectangle so that its width is centered on the circle and its bottom edge is tangent to the top of the cylinder.",
+      "constraint": "center_y(rectangle) == center_y(circle) \u2227 bottom(rectangle) == top(circle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the rectangle to a height slightly less than the cylinder, forming the stem.",
+      "constraint": "height(extrusion) == 0.02625 \u2227 height(extrusion) < 0.0375"
+    },
+    {
+      "step_id": 6,
+      "intent": "Fuse the extruded rectangle and cylinder to make a single thermometer-shaped solid.",
+      "constraint": "boolean_union(cylinder, rectangle)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the entire assembly for proper thermometer orientation (e.g., so the stem is horizontal or vertical as desired).",
+      "constraint": "apply_rotation(assembly, axis, angle) \u2227 axis \u2208 {X, Y, Z} \u2227 angle \u2208 \u211d"
+    }
+  ]
+}

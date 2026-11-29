@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Box dimensions\nlength = 0.70588\nwidth = 0.40809\nheight = 0.22059\nfillet_radius = 0.08\n\n# 1. Create the box (centered at origin)\nbox = cq.Workplane(\"XY\").box(length, width, height, centered=(True, True, False))\n\n# 2. Apply fillet to all four vertical edges\n# Vertical edges are parallel to Z, so select edges where the direction is (0,0,1)\nbox = box.edges('|Z').fillet(fillet_radius)\n\n# 3. Translate so that base is centered at the origin (box is already centered at XY, base at Z=0)\n# No further translation needed since base is at Z=0 and centered at (0,0)\n\n# Export to STL\nbox.val().exportStl(\"MCTS.stl\")\n"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; outer_diam = 1.0; small_hole_diam = 0.332143; large_hole_diam = 0.728571; h1 = 0.242143; h2 = 0.321568; result = cq.Workplane('XY').circle(outer_diam/2).circle(small_hole_diam/2).extrude(h1).faces('>Z').workplane().circle(outer_diam/2).circle(large_hole_diam/2).extrude(h2); result.val().exportStl('CoV.stl')

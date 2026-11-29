@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=0.668421, width=0.334211, height=0.668421, diameter=0.2625, radius=diameter/2=0.13125. Sketch rectangle with lower-left at (0,0), upper-right at (length,width). Sketch circle of radius=0.13125 centered at (length,width) so that its quarter overlaps the rectangle's top-right corner. Subtract the circle from the rectangle sketch to remove the quarter-circle at the top-right. Extrude the resulting profile to height=0.668421.",
+  "final_answer": "import cadquery as cq; length=0.668421; width=0.334211; height=0.668421; diameter=0.2625; radius=diameter/2; result = cq.Workplane('XY').rect(length, width).vertices((1,1)).hole(diameter).extrude(height); result.val().exportStl('CTP.stl')"
+}

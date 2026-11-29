@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch external rectangle centered at origin with width=0.06 and length=0.06; Extrude this rectangle along Z by height=0.75; Sketch internal rectangle centered at origin with width=(0.06-2*0.0045)=0.051 and length=(0.06-2*0.0045)=0.051; Extrude internal rectangle along Z by height=0.75; Subtract internal extrusion from external extrusion to form a hollow rectangular pipe.",
+  "final_answer": "import cadquery as cq;result = cq.Workplane('XY').rect(0.06,0.06).extrude(0.75).cut(cq.Workplane('XY').rect(0.051,0.051).extrude(0.75));result.val().exportStl('CTP.stl')"
+}

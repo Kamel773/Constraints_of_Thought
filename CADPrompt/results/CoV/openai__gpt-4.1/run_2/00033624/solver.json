@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base rectangle by making a box on the XY plane with a length of 0.21429 units (X), width of 0.75 units (Y), and height of 0.21429 units (Z), centered at the origin. Step 2: Locate the centers for the two cylindrical holes on the top face (XY plane at Z=+0.107145, which is half the height), each positioned along the X axis at a distance of 0.048699 units from each end (i.e., at X = -0.21429/2 + 0.048699 and X = +0.21429/2 - 0.048699, Y=0). Step 3: Drill (cut) two holes of diameter 0.05371 units through the entire height at the calculated positions. Step 4: Export the final solid as 'CoV.stl'.",
+  "answer": "import cadquery as cq; length=0.21429; width=0.75; height=0.21429; hole_dia=0.05371; edge_pad=0.048699; x1=-length/2+edge_pad; x2=length/2-edge_pad; y=0; result = cq.Workplane('XY').box(length, width, height).faces('>Z').workplane().pushPoints([(x1, y), (x2, y)]).hole(hole_dia); result.val().exportStl('CoV.stl')"
+}

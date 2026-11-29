@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D rhombus sketch on the XY plane by defining a closed polyline with diagonals along the X and Y axes, using length 0.375 units (long diagonal, X-axis) and width 0.11438 units (short diagonal, Y-axis). Step 2: Close the polyline to form the rhombus profile. Step 3: Extrude the rhombus profile along the Z-axis to a height of 0.75 units. Step 4: Export the resulting solid as an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; rh_length=0.375; rh_width=0.11438; height=0.75; pts=[(rh_length/2,0),(0,rh_width/2),(-rh_length/2,0),(0,-rh_width/2)]; result = cq.Workplane('XY').polyline(pts).close().extrude(height); result.val().exportStl('CoV.stl')"
+}

@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a 2D sketch composed of a rectangle and an attached isosceles trapezium, with specific dimensions.",
+  "state_parameters": [
+    "rectangle_length",
+    "rectangle_width",
+    "trapezium_base_length",
+    "trapezium_top_length",
+    "trapezium_height",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "rectangle_length = 0.120604",
+    "rectangle_width = 0.051687",
+    "trapezium_base_length = rectangle_width",
+    "trapezium is isosceles (non-parallel sides equal length)",
+    "trapezium is attached by its base to one of the shorter edges (width) of the rectangle, sharing a full edge",
+    "all 2D profiles are coplanar and joined prior to extrusion",
+    "extrude_height = 0.75"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

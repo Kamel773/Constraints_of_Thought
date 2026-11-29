@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a U-shaped clamping bracket with a base length of base_length, inner width of u_width, wall thickness of wall_thickness, a closing bar of close_bar_width, base height of base_height, and total height of total_height",
+  "state_parameters": [
+    "base_length",
+    "u_width",
+    "wall_thickness",
+    "close_bar_width",
+    "base_height",
+    "total_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "u_width = 0.3",
+    "wall_thickness = (close_bar_width - u_width) / 2",
+    "close_bar_width = u_width + 0.45",
+    "base_height = 0.15",
+    "total_height = 0.45",
+    "U-shape has two parallel side walls of wall_thickness at each side of the base",
+    "U-shape base is a rectangle of length base_length and width u_width",
+    "side walls rise vertically from base_height to total_height",
+    "closing bar is a rectangle of width close_bar_width spanning the open end of the U at height total_height",
+    "all features are aligned and share a common bottom face",
+    "all walls and closing bar are solid, with no gaps"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

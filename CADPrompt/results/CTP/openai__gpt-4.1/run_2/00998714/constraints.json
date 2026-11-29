@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a downward-pointing equilateral triangular prism with side_length 0.929516, a semicircular cutout of diameter 0.619677 at the bottom vertex, and extrude to height 0.3",
+  "state_parameters": [
+    "side_length",
+    "cutout_diameter",
+    "cutout_radius",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "side_length = 0.929516",
+    "triangle is equilateral",
+    "triangle points downward",
+    "cutout_diameter = (2/3) * side_length = 0.619677",
+    "cutout_radius = cutout_diameter / 2 = 0.3098385",
+    "semicircular cutout is centered at the bottom vertex of the triangle and tangent to both adjacent edges",
+    "extrude_height = 0.3"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

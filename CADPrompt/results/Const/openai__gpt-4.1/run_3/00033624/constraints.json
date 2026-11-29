@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the length, width, and height of the rectangular solid to serve as the base.",
+      "constraint": "length == 0.21429 \u2227 width == 0.75 \u2227 height == 0.21429"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a 3D rectangular box using the specified dimensions.",
+      "constraint": "box.length == length \u2227 box.width == width \u2227 box.height == height"
+    },
+    {
+      "step_id": 3,
+      "intent": "Determine the positions for the centers of the two cylindrical holes, ensuring padding from each end.",
+      "constraint": "hole1_center.x == padding \u2227 hole2_center.x == length - padding \u2227 \u2200i \u2208 {1,2}: hole_center[i].y == width / 2"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the diameter and axis of the holes so they pass vertically through the rectangle.",
+      "constraint": "\u2200i \u2208 {1,2}: hole[i].diameter == 0.05371 \u2227 hole[i].axis == vertical \u2227 hole[i].center.z == height / 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the two cylindrical holes from the rectangular base to complete the through-holes.",
+      "constraint": "\u2200i \u2208 {1,2}: cut(box, hole[i])"
+    }
+  ]
+}

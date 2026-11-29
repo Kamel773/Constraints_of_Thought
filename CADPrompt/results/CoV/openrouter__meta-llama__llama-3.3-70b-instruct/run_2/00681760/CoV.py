@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").box(0.525, 0.75,0.1125); trap = cq.Workplane("XY").moveTo(0, 0.3/2).lineTo(0.525, 0.3/2).lineTo(0.525, 0.75/2).lineTo(0, 0.75/2).close().extrude(0.75); result = result.union(trap); result = result.translate((0, -0.75/2 + 0.3/2, 0)); result.val().exportStl("CoV.stl")

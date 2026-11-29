@@ -1,0 +1,26 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid by extruding a rectangle of length length and width width to height rect_height, then attach a cylinder of radius cyl_radius and height cyl_height so that it protrudes from the top surface and its axis is aligned with the width edge at one end of the rectangle.",
+  "state_parameters": [
+    "length",
+    "width",
+    "rect_height",
+    "cyl_radius",
+    "cyl_height"
+  ],
+  "hard_constraints": [
+    "length = 0.333333",
+    "width = 0.066667",
+    "rect_height = 0.083333",
+    "cyl_radius = 0.022222",
+    "cyl_height = 0.666667",
+    "rectangle profile is centered at (0, 0)",
+    "rectangle is extruded along the Z axis by rect_height",
+    "cylinder axis is parallel to Z axis",
+    "cylinder base is tangent to the edge at y = width/2 of the rectangle and centered at x = length/2",
+    "cylinder base is located at (length/2, width/2 - cyl_radius, rect_height)",
+    "cylinder protrudes above the rectangle with its base coincident with the rectangle's top face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

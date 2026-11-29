@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main short cylinder as the base body.",
+      "constraint": "cylinder.height == 0.6 \u2227 cylinder.diameter == 1.498046"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a central hole through the cylinder.",
+      "constraint": "hole.diameter == 0.748126 \u2227 hole.height == cylinder.height \u2227 concentric(hole, cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the hole from the cylinder to make it hollow.",
+      "constraint": "body == cylinder - hole"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a small rectangular channel to attach to the cylinder's outer edge.",
+      "constraint": "channel.length == 0.188827 \u2227 channel.width == (cylinder.diameter / 2) \u2227 channel.height == cylinder.height"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the channel so it is tangent to the cylinder, with a padding of 0.142454 units from the edge.",
+      "constraint": "distance(channel.inner_face, cylinder.outer_surface) == 0.142454 \u2227 align(channel.center.y, cylinder.center.y) \u2227 align(channel.center.z, cylinder.center.z)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Union the channel to the main hollow cylinder to form the final object.",
+      "constraint": "final_object == body \u222a channel"
+    }
+  ]
+}

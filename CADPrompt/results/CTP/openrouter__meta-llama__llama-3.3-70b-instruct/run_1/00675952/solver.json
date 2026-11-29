@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of trapezoid with base length 1.49593 units, top length 0.910569 units, and height 0.382114 units, Sketch centered at origin, Shift sketch 0.026423 units along x-axis, Extrude sketch to width 0.589754 units",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(1.49593, 0.382114).extrude(0.589754).faces('>Z').rect(0.910569, 0.382114).extrude(-0.589754); result = result.translate((0.026423,0,0)); result.val().exportStl('CTP.stl')"
+}

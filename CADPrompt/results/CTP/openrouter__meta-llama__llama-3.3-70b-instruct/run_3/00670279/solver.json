@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create outer cylinder of radius 0.75, Cut centered cylinder of radius (1.5 - 2 * 0.013033) / 2 = 0.736984, Extrude along y-axis to height 0.26068",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.75).extrude(0.26068).cut(cq.Workplane('XY').circle(0.736984).extrude(0.26068)); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; trap = cq.Workplane('XY').moveTo(0.495408/2, 0.744939/2).lineTo(0.495408/2, -0.744939/2).lineTo(-0.148743/2, -0.744939/2).lineTo(-0.148743/2, 0.744939/2).close().extrude(0.233091); trap.val().exportStl('CoV.stl')

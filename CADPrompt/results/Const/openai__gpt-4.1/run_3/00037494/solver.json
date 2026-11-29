@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\nouter_dim = 0.23077  # Outer square side length\ninner_padding = 0.023077  # Padding from each side\nextrude_len = 0.75  # Extrusion length along Y-axis\ninner_dim = outer_dim - 2 * inner_padding  # Inner square side length\n\n# Step 1: Sketch outer square on XZ plane at origin\npipe = (\n    cq.Workplane('XZ')\n    .center(0, 0)\n    .rect(outer_dim, outer_dim)\n    .extrude(extrude_len, dir=(0,1,0))\n)\n\n# Step 3: Sketch inner square and cut out the hollow\npipe = (\n    pipe\n    .faces('>Y')  # Select the face at the positive Y end\n    .workplane(centerOption='CenterOfBoundBox')\n    .rect(inner_dim, inner_dim)\n    .extrude(-extrude_len, dir=(0,-1,0))\n)\n\n# Export to STL\npipe.val().exportStl(\"Const.stl\")"
+}

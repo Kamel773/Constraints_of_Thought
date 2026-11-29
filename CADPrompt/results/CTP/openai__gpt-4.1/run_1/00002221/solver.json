@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters L=0.0625, W=0.75, H=0.0034; Sketch rectangle R1 on XY plane with corners (0,0), (L,0), (L,W), (0,W); Extrude R1 along Z by H to form solid S1; Sketch rectangle R2 on YZ plane with corners (0,0), (0,W), (H,W), (H,0); Extrude R2 along X by L to form solid S2; Translate S2 by (0,0,0) so its face at (0,0,0)-(L,0,0) coincides with S1's bottom edge; Union S1 and S2 to produce final solid.",
+  "final_answer": "import cadquery as cq; L=0.0625; W=0.75; H=0.0034; S1 = cq.Workplane('XY').rect(L, W).extrude(H); S2 = cq.Workplane('YZ').rect(H, W).extrude(L).translate((0,0,0)); result = S1.union(S2); result.val().exportStl('CTP.stl')"
+}

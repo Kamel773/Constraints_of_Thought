@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane, Step 2: Draw two rectangles with dimensions 0.46077 units in length, 0.75 units in width, and 0.048077 units in height, Step 3: Position and orient the rectangles to form an obtuse angle, simulating an open book, Step 4: Extrude the sketch so that there is only one edge where the rectangles connect, Step 5: Use transformations to achieve the desired shape",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").rect(0.46077, 0.75).extrude(0.048077); result2 = result.translate((0, -0.75, 0)); result3 = result2.rotate((0, 0, 0), (0, 1, 0), 45); final_result = result.union(result3); final_result.val().exportStl(\"CoV.stl\")"
+}

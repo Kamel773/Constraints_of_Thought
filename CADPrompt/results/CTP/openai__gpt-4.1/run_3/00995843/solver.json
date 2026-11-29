@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch circle of diameter base_diameter centered at center_point; Extrude sketch upward by base_height to form base_cylinder; Select top face of base_cylinder; Sketch circle of diameter top_diameter centered at center_point on this face; Extrude this sketch upward by top_height to form top_cylinder; Combine both extrusions into single solid.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.567213/2).extrude(0.5625).faces('>Z').workplane().circle(0.266022/2).extrude(0.1875); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED checks for base length and height of the triangle as the original code already matches the request on these points.
+result = (cq.Workplane('XY').moveTo(0.475745, 0).lineTo(0.475745, 0.15482).lineTo(-0.475745, 0.15482).lineTo(-0.475745, 0).close().extrude(0.11183)); result.val().exportStl("MCTS_with_Const.stl")

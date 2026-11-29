@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a rectangle with dimensions 0.75 units by 0.0075 units, centered at the origin of the coordinate system.\nresult = cq.Workplane(\"XY\").rect(0.75, 0.0075).extrude(0.075)\n\n# Since the rectangle is already centered at the origin in the sketch, no additional positioning is needed after extrusion.\n\n# Export the result to an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

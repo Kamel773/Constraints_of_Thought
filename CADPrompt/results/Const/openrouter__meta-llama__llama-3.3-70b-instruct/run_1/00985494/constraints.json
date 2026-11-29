@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the base trapezium dimensions.",
+      "constraint": "base_length == 0.495408 \u2227 top_length == 0.148743 \u2227 height == 0.233091"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a trapezium base centered at the origin.",
+      "constraint": "centered(trapezium) \u2227 aligned(trapezium, X_axis) \u2227 aligned(trapezium, Y_axis)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the trapezium base to form the prism.",
+      "constraint": "extruded(trapezium, width == 0.744939) \u2227 aligned(prism, Z_axis)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Finalize the trapezoid prism with specified dimensions.",
+      "constraint": "prism_width == 0.744939 \u2227 prism_length == 0.495408 \u2227 prism_top_length == 0.148743 \u2227 prism_height == 0.233091"
+    }
+  ]
+}

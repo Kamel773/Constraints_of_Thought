@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\ndiameter = 0.374906\nheight = 0.1875\n\ncircle_center = (diameter/2, diameter*2 - 0.187124)\ncircle_radius = diameter/2\n\npolygon_pts = [\n    (0, 0),\n    (0, diameter),\n    ((diameter*0.7)+0.01883-0.0001, diameter)\n]\n\nwp = cq.Workplane(\"XY\")\ncircle = wp.moveTo(*circle_center).circle(circle_radius)\npolygon = wp.polyline(polygon_pts).close()\nheart_2d = circle.union(polygon)\n\nheart_3d = heart_2d.extrude(height)\n\nbbox = heart_3d.val().BoundingBox()\ncenter_z = (bbox.zmax + bbox.zmin) / 2\nheart_3d = heart_3d.translate((0, 0, -center_z))\n\nheart_3d.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

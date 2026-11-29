@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n\n# Parameters\nhex_side = 1.47802\nhex_sides = 6\nhex_height = 0.5\ncyl_diameter = 1.2\ncyl_radius = cyl_diameter / 2\ncyl_height = hex_height / 2  # 0.25 units\n\n# Calculate the distance from center to a vertex (circumradius) of hexagon\ncircumradius = hex_side / (2 * math.sin(math.pi / hex_sides))\n\n# 1. Sketch hexagon and extrude\nhexagon = (\n    cq.Workplane(\"XY\")\n    .polygon(hex_sides, 2 * circumradius)\n    .extrude(hex_height)\n)\n\n# 2. Sketch and extrude cylinder on top face\ncylinder = (\n    hexagon\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .circle(cyl_radius)\n    .extrude(cyl_height)\n)\n\n# 3. Export the result\ncylinder.val().exportStl(\"MCTS.stl\")"
+}

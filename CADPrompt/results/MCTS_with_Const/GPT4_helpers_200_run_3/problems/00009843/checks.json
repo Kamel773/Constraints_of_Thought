@@ -1,0 +1,133 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part should be valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The first rectangle must have dimensions 1.40217 units in length, 0.062517 units in width, and 0.75 units in height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the dimensions of a lower feature that is not the overall part or the top face."
+    },
+    {
+      "id": 4,
+      "intent": "The second rectangle on top must have dimensions 1.27174 units in length and 0.103421 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure a non-top, non-overall rectangle's dimensions."
+    },
+    {
+      "id": 5,
+      "intent": "The second rectangle must be 0.75 units in height above the first rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 7,
+      "intent": "The top trapezoid must have a height of 0.75 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 8,
+      "intent": "The top trapezoid's width is slightly longer than the width of the second rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to directly compare the width of the top feature with the width of a feature below it."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The top feature, a vertically opposite isosceles trapezoid, must have a base width of 1.33696 units and a top width slightly smaller than the base.",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          1.33696,
+          "less than 1.33696"
+        ],
+        "reason": "Helper can check the top face dimensions; note that the top width is slightly smaller than base."
+      },
+      "reason": "Invalid expected value for top_face_dims: [1.33696, 'less than 1.33696']"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "88f0894f6081a2cba6fcc388d65983e2d36978e206f63ee27fb4e9b40ecf76f4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part should be valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The first rectangle must have dimensions 1.40217 units in length, 0.062517 units in width, and 0.75 units in height.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify the dimensions of a lower feature that is not the overall part or the top face."
+    },
+    {
+      "id": 4,
+      "intent": "The second rectangle on top must have dimensions 1.27174 units in length and 0.103421 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to measure a non-top, non-overall rectangle's dimensions."
+    },
+    {
+      "id": 5,
+      "intent": "The second rectangle must be 0.75 units in height above the first rectangle.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 8,
+      "intent": "The top trapezoid's width is slightly longer than the width of the second rectangle.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to directly compare the width of the top feature with the width of a feature below it."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 7,
+        "intent": "The top trapezoid must have a height of 0.75 units.",
+        "helper": "step_height",
+        "args": {},
+        "expected": 0.75
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

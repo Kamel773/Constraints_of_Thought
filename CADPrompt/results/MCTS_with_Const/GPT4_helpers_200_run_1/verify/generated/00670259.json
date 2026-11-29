@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The pipe has an overall length of 0.06 meters, width of 0.06 meters, and extrusion height of 0.75 meters.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.06,
+      0.06,
+      0.75
+    ],
+    "measured": [
+      0.06000046666666652,
+      0.06000046666666652,
+      0.7500005333333332
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The inner pipe walls are offset by 0.0045 meters from the outer walls on all sides.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to directly check wall/padding thickness or inner offset for a rectangular pipe."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an irregular hexagonal tile with specific dimensions",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cut_width",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "length = 0.043025",
+    "width = 0.985934",
+    "height = 1.39258",
+    "cut_width = (width - 0.563939) / 2",
+    "top_edge_length = height - 1.19693",
+    "hexagon is formed by cutting off top two corners of the rectangle",
+    "cuts are made from the top edge of the rectangle, symmetrically from the center"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "irregular_hexagonal_tile"
+}

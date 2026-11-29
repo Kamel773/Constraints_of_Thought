@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Single solid pipe part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "First half hole diameter is approximately 0.332143 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.332143
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "First half height is 0.242143 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.242143
+    },
+    {
+      "id": 6,
+      "intent": "Second half hole diameter is approximately 0.728571 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.728571
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "Second half height is 0.321568 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.321568
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "Pipe has total height of 0.56371 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.56371
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.56371]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "b4e799d9b5238f6070dce0ad0119850c55575f9b3d2cede24e21474bf6ba14fe",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Single solid pipe part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 4,
+      "intent": "First half hole diameter is approximately 0.332143 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.332143
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "First half height is 0.242143 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.242143
+    },
+    {
+      "id": 6,
+      "intent": "Second half hole diameter is approximately 0.728571 units",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.728571
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "Second half height is 0.321568 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.321568
+    }
+  ],
+  "lint_rejections": []
+}

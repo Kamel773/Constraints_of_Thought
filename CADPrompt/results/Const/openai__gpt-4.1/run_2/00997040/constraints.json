@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a thin horizontal rectangle as the base profile with specified length, width, and minimal height.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.height == 0.0018 \u2227 rectangle.width == 0.042"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw a square above the base with side equal to half the rectangle's width, positioned so its bottom right corner aligns with the top right of the rectangle and its bottom left corner aligns with the rectangle's vertical center.",
+      "constraint": "square1.side == 0.021 \u2227 coincident(square1.bottom_right, rectangle.top_right) \u2227 square1.bottom_left.x == rectangle.center_x \u2227 square1.bottom_left.y == rectangle.top"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw a second, slightly smaller square above the first, with its bottom right corner aligned to the top right corner of the first square.",
+      "constraint": "square2.side == 0.0192 \u2227 coincident(square2.bottom_right, square1.top_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Form a closed profile by connecting all perimeter edges of the rectangle and both squares in order.",
+      "constraint": "closed(profile) \u2227 all_edges_connected(rectangle, square1, square2)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed 2D profile to a depth of 20 times the rectangle width.",
+      "constraint": "extrusion.depth == 20 \u00d7 rectangle.width \u2227 extrusion.depth == 0.84"
+    }
+  ]
+}

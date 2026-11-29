@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangular block by sketching a rectangle with length 1.09115 units and width 1.5 units on the XY plane, centered at the origin, and extrude it upwards by 0.361568 units. Step 2: On the top face of the block, sketch a circle with a diameter of 0.427203 units (radius 0.2136015 units), centered on the rectangle. Step 3: Extrude the circle upwards by 0.271176 units to form the cylinder on top of the block.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(1.09115, 1.5, 0.361568).faces('+Z').workplane(centerOption='CenterOfBoundBox').circle(0.427203/2).extrude(0.271176); result.val().exportStl('CoV.stl')"
+}

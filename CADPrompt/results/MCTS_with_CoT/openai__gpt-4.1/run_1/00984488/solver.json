@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nsquare_size = 0.86802\nextrude_height = 0.152284\nradius = square_size / 2\n# Draw square\nwp = cq.Workplane('XY').rect(square_size, square_size)\n# Draw semicircle on top edge\nwp = wp.moveTo(0, square_size / 2).threePointArc((radius, square_size / 2 + radius), (0, square_size / 2 + 2 * radius)).threePointArc((-radius, square_size / 2 + radius), (0, square_size / 2))\n# Close profile\nprofile = wp.close()\nresult = profile.extrude(extrude_height)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

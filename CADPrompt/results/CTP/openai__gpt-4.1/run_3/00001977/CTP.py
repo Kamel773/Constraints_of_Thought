@@ -1,0 +1,1 @@
+import cadquery as cq;base_len=0.20312;tri_height=0.20312;prism_height=0.75;rot_angle=-90;result=cq.Workplane('XY').polyline([(0,0),(base_len,0),(0,tri_height)]).close().extrude(prism_height).rotate((0,0,0),(0,1,0),rot_angle);result.val().exportStl('CTP.stl')

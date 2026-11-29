@@ -1,0 +1,37 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a complex part with a base box, a cylindrical shape, a connector box, and subtracted inner shapes, then add an arm and transform the assembly",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cylinder_diameter",
+    "cylinder_height",
+    "connector_diameter",
+    "connector_height",
+    "inner_cylinder_diameter",
+    "inner_box_dimensions",
+    "arm_points",
+    "rotation_angle",
+    "translation_vector"
+  ],
+  "hard_constraints": [
+    "length = 1.10769",
+    "width = 0.474725",
+    "height = 0.18989",
+    "cylinder_diameter = length / 2",
+    "cylinder_height = width",
+    "connector_diameter = cylinder_diameter",
+    "connector_height = cylinder_height / 2",
+    "inner_cylinder_diameter = 0.194358",
+    "inner_box_dimensions = inner_cylinder_diameter",
+    "arm_points = [(0, 0.316484), (-0.056, 0.483119), (length/2, 0.613244), (length/2, 0.434708)]",
+    "base_box is centered at the origin",
+    "cylinder is positioned on top of the base box, partially protruding",
+    "connector box is centered on top of the cylinder",
+    "inner cylinder and inner box are subtracted from the assembly, centered at the origin",
+    "arm is extruded along the width of the base box, rotated and translated to align with the assembly"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

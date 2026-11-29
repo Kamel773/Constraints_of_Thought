@@ -1,0 +1,1 @@
+import cadquery as cq; cylinder = cq.Workplane('XY').cylinder(0.468766, 0.65929); prism = cq.Workplane('XY').rect(1.5, 0.1875).extrude(0.075); result = cylinder.union(prism.translate((0, 0, 0.468766 + 0.075/2))); result.val().exportStl('CoV.stl')

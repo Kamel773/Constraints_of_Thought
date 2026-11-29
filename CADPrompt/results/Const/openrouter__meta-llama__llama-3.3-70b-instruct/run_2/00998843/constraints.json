@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of the base rectangle.",
+      "constraint": "length == 0.5 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle to form the lower block.",
+      "constraint": "height == 0.15"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of the upper rectangle.",
+      "constraint": "length == 0.5 \u2227 width == 0.35 \u2227 aligned(x, 0) \u2227 positioned(y, 0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the upper rectangle to form the smaller block on top.",
+      "constraint": "height == 0.15 \u2227 stacked(z, 0.15)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a circular hole through the center of the upper block.",
+      "constraint": "diameter == 0.2 \u2227 centered(x, y) \u2227 passesThrough(z, 0.3)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Adjust the position of the entire model to align with the origin.",
+      "constraint": "centered(x, y, z) \u2227 origin(0, 0, 0)"
+    }
+  ]
+}

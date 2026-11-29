@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D profile for the first right trapezoid to match its given base, top, and height.",
+      "constraint": "trapezoid1.base_length == 1.11043 \u2227 trapezoid1.top_length == 0.55953 \u2227 trapezoid1.height == 0.625913 \u2227 right_trapezoid(trapezoid1)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the first trapezoid profile to form a 3D prism of specified width.",
+      "constraint": "extrude(trapezoid1, width=1.0011)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the 2D profile for the second right trapezoid, which is larger and less thick than the first.",
+      "constraint": "trapezoid2.base_length == 1.27908 \u2227 trapezoid2.top_length == 0.619642 \u2227 trapezoid2.height == 0.75 \u2227 right_trapezoid(trapezoid2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the second trapezoid profile to a smaller width as specified.",
+      "constraint": "extrude(trapezoid2, width=0.201835)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second trapezoidal prism to attach along one side face of the first, such that its larger face aligns and it is properly oriented.",
+      "constraint": "attach_side(trapezoid2, trapezoid1) \u2227 align_face(longest_side(trapezoid2), corresponding_side(trapezoid1))"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate and rotate the second prism as needed to ensure correct alignment and attachment to the first.",
+      "constraint": "translate(trapezoid2, along=side_face(trapezoid1)) \u2227 rotate(trapezoid2, axis=side_normal(trapezoid1), angle=alignment_angle(trapezoid1, trapezoid2))"
+    }
+  ]
+}

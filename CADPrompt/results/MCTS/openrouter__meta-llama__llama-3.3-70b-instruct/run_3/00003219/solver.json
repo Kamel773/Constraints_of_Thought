@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a sketch of a circle with a radius of 0.27226 units\nresult = cq.Workplane(\"XY\").circle(0.27226).extrude(1.23718)\n\n# Position the cylinder to be centered at the origin\nresult = result.translate((0, 0, 0))\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

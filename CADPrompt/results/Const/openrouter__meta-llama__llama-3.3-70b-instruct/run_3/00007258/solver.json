@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the dimensions of the rectangular prism\nlength = 0.19091\nwidth = 0.01705\nheight = 0.75\n\n# Create a rectangular prism with the given dimensions\nprism = cq.Workplane(\"XY\").rect(length, width).extrude(height)\n\n# Position the prism such that its center aligns with the origin in 3D space\nprism = prism.translate((0, 0, -height/2))\n\n# Export the prism as an STL file\ncq.exporters.export(prism.val(), 'Const.stl')"
+}

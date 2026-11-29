@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular block with length 0.448905, width 0.75, and height 0.136861, featuring two symmetrical rectangular through-holes with rounded corners, each hole of length 0.328467 and width 0.229927, separated by 0.104015 along the width, and all features centered at the origin.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "hole_length",
+    "hole_width",
+    "hole_corner_radius",
+    "hole_separation"
+  ],
+  "hard_constraints": [
+    "block_length = 0.448905",
+    "block_width = 0.75",
+    "block_height = 0.136861",
+    "main_rectangle centered at (0, 0)",
+    "hole_length = 0.328467",
+    "hole_width = 0.229927",
+    "hole_corner_radius > 0",
+    "hole_separation = 0.104015",
+    "two holes centered on y = 0, at x = -(hole_length/2 + hole_separation/2), and x = +(hole_length/2 + hole_separation/2)",
+    "holes are through all (extruded through full block_height)",
+    "holes are subtracted from the block"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

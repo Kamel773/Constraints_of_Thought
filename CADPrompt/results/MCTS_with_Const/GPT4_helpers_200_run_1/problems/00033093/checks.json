@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular plate with holes",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The plate has overall dimensions 1.16102 x 0.0729 x 1.5 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are two holes of diameter 0.072899 units on the top face",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Both holes go all the way through the plate",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The left hole is 0.252909 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure distance of a hole from the left edge"
+    },
+    {
+      "id": 7,
+      "intent": "The right hole is 0.127776 units from the right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure distance of a hole from the right edge"
+    },
+    {
+      "id": 8,
+      "intent": "Both holes are 0.595655 units from the top of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure vertical offset of a hole from the top edge"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7e61b46506664cc585629ad304dc7b5652f79f6873a819e24f10ebb2bcba4ca",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular plate with holes",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The plate has overall dimensions 1.16102 x 0.0729 x 1.5 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.16102,
+        0.0729,
+        1.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are two holes of diameter 0.072899 units on the top face",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": 2
+    },
+    {
+      "id": 5,
+      "intent": "Both holes go all the way through the plate",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.072899
+      },
+      "expected": true
+    },
+    {
+      "id": 6,
+      "intent": "The left hole is 0.252909 units from the left edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure distance of a hole from the left edge"
+    },
+    {
+      "id": 7,
+      "intent": "The right hole is 0.127776 units from the right edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure distance of a hole from the right edge"
+    },
+    {
+      "id": 8,
+      "intent": "Both holes are 0.595655 units from the top of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure vertical offset of a hole from the top edge"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch the base rectangle to start the open box, ensuring width is about twice the height as specified.",
+      "constraint": "base.width == 0.440093 \u2227 base.length == 0.143395"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to set the base thickness (depth) of the box.",
+      "constraint": "extrude(base, distance=0.143395) \u2227 base.depth == 0.143395"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the base, sketch two concentric rectangles to represent the outer and inner boundaries of the box walls.",
+      "constraint": "outer_rect.width == 0.440093 \u2227 outer_rect.length == 0.143395 \u2227 inner_rect.width == 0.382387 \u2227 inner_rect.length == 0.121321 \u2227 concentric(outer_rect, inner_rect) \u2227 coplanar(top_face(base), outer_rect, inner_rect)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply a fillet or chamfer to the inside corners of the wall cutout for smoothness.",
+      "constraint": "fillet(inner_rect.corners, radius=0.017381)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the wall profile (area between rectangles) upwards to create the box walls.",
+      "constraint": "extrude(wall_profile, distance=0.131228) \u2227 wall_profile == (outer_rect - inner_rect)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire box to the specified center position.",
+      "constraint": "translate(box, vector=(0.721321/2 - 0.030417, 0.440093/2 - 0.030417 + 0.001564, (0.143395+0.131228)/2))"
+    }
+  ]
+}

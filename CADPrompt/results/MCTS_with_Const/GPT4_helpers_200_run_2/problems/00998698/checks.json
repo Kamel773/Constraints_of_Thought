@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The initial rectangle must be 0.5 units by 0.433013 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can directly measure the original sketch's rectangle dimensions after modification to an octagon."
+    },
+    {
+      "id": 4,
+      "intent": "The top surface must be an octagon cut from the rectangle corners.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying octagonal faces or their origin from a rectangle."
+    },
+    {
+      "id": 5,
+      "intent": "The octagonal surface must be extruded upwards by 0.125 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.125
+    },
+    {
+      "id": 6,
+      "intent": "There must be two large, regular hexagons with diameter 0.5 units on opposite ends of the octagonal surface.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.5
+    },
+    {
+      "id": 7,
+      "intent": "Each hexagonal column must be extruded outwards by 0.75 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 8,
+      "intent": "The two hexagonal columns must be the same size and symmetrically placed at opposite ends, perfectly aligned.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify symmetry, alignment, or that two features are identical."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "16ce749047b7879ec99685c9672fced61021c9233ae116f93374409cc733f948",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The initial rectangle must be 0.5 units by 0.433013 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can directly measure the original sketch's rectangle dimensions after modification to an octagon."
+    },
+    {
+      "id": 4,
+      "intent": "The top surface must be an octagon cut from the rectangle corners.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying octagonal faces or their origin from a rectangle."
+    },
+    {
+      "id": 5,
+      "intent": "The octagonal surface must be extruded upwards by 0.125 units.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.125
+    },
+    {
+      "id": 6,
+      "intent": "There must be two large, regular hexagons with diameter 0.5 units on opposite ends of the octagonal surface.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.5
+    },
+    {
+      "id": 7,
+      "intent": "Each hexagonal column must be extruded outwards by 0.75 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 8,
+      "intent": "The two hexagonal columns must be the same size and symmetrically placed at opposite ends, perfectly aligned.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to verify symmetry, alignment, or that two features are identical."
+    }
+  ],
+  "lint_rejections": []
+}

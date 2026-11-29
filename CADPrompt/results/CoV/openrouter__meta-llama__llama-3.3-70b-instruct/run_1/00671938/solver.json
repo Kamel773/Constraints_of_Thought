@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of two overlapping circles, each with a radius of half the diameter, Step 2: Position the first circle at coordinates (-0.09259, -0.022198) and the second circle at coordinates (0.082574, 0.01872) on the XY plane, Step 3: Extrude this sketch to the specified height of 0.75 units, Step 4: Use the XZ and YZ reference planes and anchor points to ensure correct positioning",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").move(-0.09259, -0.022198).circle(0.209616).move(0.082574 + 0.09259, 0.01872 + 0.022198).circle(0.209616); result = result.extrude(0.75); result.val().exportStl(\"CoV.stl\")"
+}

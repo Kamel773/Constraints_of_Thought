@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane().cylinder(0.27226, 1.23718); result.val().exportStl('CTP.stl')

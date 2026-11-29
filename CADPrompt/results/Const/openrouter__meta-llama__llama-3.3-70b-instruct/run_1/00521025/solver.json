@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a rectangular prism base\nprism_base = cq.Workplane(\"XY\").rect(1, 0.1).extrude(1.25)\n\n# Extrude the rectangular prism slightly\nextrusion = prism_base.faces(\"<Z\").workplane().rect(1, 0.1).extrude(0.1)\n\n# Create a rectangular hole within the prism\nhole = cq.Workplane(\"XY\").rect(0.5, 0.1).extrude(0.075)\n\n# Position the hole centered horizontally and near the bottom of the prism\nhole = hole.translate((0.25, 0.05, 0.25))\n\n# Cut the hole from the prism\nresult = extrusion.cut(hole)\n\n# Translate the entire structure for better positioning and visualization\nresult = result.translate((0.5, 0.5, 0.5))\n\n# Save the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

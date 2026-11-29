@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder to form the outer shell of the tube.",
+      "constraint": "cylinder(diameter == 0.75 \u2227 height == 1.5 \u2227 axis == Z)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Hollow out the cylinder by subtracting an inner cylinder to create the tube shape.",
+      "constraint": "cut(inner_cylinder: diameter == 0.3125 \u2227 height == 1.5 \u2227 axis == Z \u2227 concentric_with_outer)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Orient the hollow cylinder horizontally so that its axis aligns with the X-axis.",
+      "constraint": "rotate(axis == Y \u2227 angle == 90\u00b0)"
+    }
+  ]
+}

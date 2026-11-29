@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder as the base solid.",
+      "constraint": "diameter == 1.5 \u2227 height == 0.1 \u2227 axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the offset distance for the holes from the center, ensuring symmetric square placement and specified padding.",
+      "constraint": "offset == (0.75) - (0.1124/2) - 0.041187"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a small cylinder to represent one hole.",
+      "constraint": "diameter == 0.1124 \u2227 height == 0.1 \u2227 axis == Z"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position four identical holes in a square pattern around the main cylinder, centered and offset by the previously calculated amount on X and Y axes.",
+      "constraint": "\u2200i \u2208 {1,2,3,4}: center(hole_i) == (sx_i, sy_i, 0), where sx_i, sy_i \u2208 {\u00b1offset, \u00b1offset} and (|sx_i|,|sy_i|) == offset"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the four holes from the main cylinder to create through-holes.",
+      "constraint": "main_cylinder == main_cylinder - \u22c3_{i=1}^{4} hole_i"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the entire cylinder-with-holes by 45 degrees around the Z axis so the square pattern is diagonal.",
+      "constraint": "rotate_z(object, 45\u00b0)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the whole part 90 degrees around the Y axis to change its orientation as specified.",
+      "constraint": "rotate_y(object, 90\u00b0)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the part to center it in 3D space, ensuring its centroid is at the global origin.",
+      "constraint": "center_of_mass(object) == (0, 0, 0)"
+    }
+  ]
+}

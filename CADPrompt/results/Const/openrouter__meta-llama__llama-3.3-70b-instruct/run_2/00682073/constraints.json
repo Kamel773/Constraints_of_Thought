@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the initial rectangular block.",
+      "constraint": "length == 0.75 \u2227 width == 0.5 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the smaller rectangular cutout.",
+      "constraint": "cutout_length == 0.25 \u2227 cutout_width == 0.5 \u2227 cutout_height == 0.25"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cutout in the center of the block, aligned with the top edge.",
+      "constraint": "aligned(cutout, block_top) \u2227 centered(cutout, block)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the cutout to create the 'U' shape.",
+      "constraint": "extrusion_depth == -0.25 \u2227 boolean_op == subtract"
+    }
+  ]
+}

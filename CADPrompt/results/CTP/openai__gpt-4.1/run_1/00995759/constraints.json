@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid of length 0.75, width 0.5, and height 0.375, with a semi-circular cutout of diameter 0.5357 aligned on one long face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cutout_diameter",
+    "cutout_radius",
+    "cutout_depth"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.5",
+    "height = 0.375",
+    "cutout_diameter = 0.5357",
+    "cutout_radius = cutout_diameter / 2",
+    "cutout_depth = height",
+    "rectangular base is located such that its bottom face lies on the XY plane and its lower-left corner is at the origin",
+    "semi-circular cutout is sketched on the YZ plane at x = 0",
+    "flat edge of the semi-circle coincides with the x = 0 face of the rectangle",
+    "center of the semi-circle is positioned at (x=0, y=width/2, z=height/2)",
+    "negatively extrude the semi-circle into the solid a distance of cutout_depth along the x-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,20 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a right triangular prism with base 0.75, height 0.75, and thickness 0.03, with the triangular face in the ZX plane and prism centered along the Y-axis.",
+  "state_parameters": [
+    "base",
+    "triangle_height",
+    "thickness"
+  ],
+  "hard_constraints": [
+    "base = 0.75",
+    "triangle_height = 0.75",
+    "thickness = 0.03",
+    "triangular profile is a right triangle with legs of length base and triangle_height",
+    "triangle lies in the ZX plane",
+    "prism is created by extruding the triangle along the Y-axis by thickness",
+    "prism is centered along the Y-axis so that its centroid in Y is 0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

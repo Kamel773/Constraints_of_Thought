@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Outer square dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5
+    ],
+    "measured": [
+      1.5000002,
+      1.5000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Inner square dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for a smaller square inside another square"
+  },
+  {
+    "id": 5,
+    "intent": "Total height of the object",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.023438,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Check the reduction in dimensions for the inner square",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for the reduction in dimensions of the inner square"
+  },
+  {
+    "id": 7,
+    "intent": "Check the height of the top square above the level below it",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "The request implies two squares of the same height, not a step"
+  }
+]

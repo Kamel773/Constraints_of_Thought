@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The triangle has a length of 1.5 units and width of 0.73113 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.73113
+    ],
+    "measured": [
+      0.7311302000000001,
+      1.5000002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The triangle is extruded to a depth of 0.00472 units.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.73113,
+      0.00472
+    ],
+    "measured": [
+      1.5000002000000001,
+      0.7311302000000002,
+      0.009440200000000223
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The triangle is obtuse and scalene.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to verify obtuseness or that all sides are of different lengths."
+  },
+  {
+    "id": 6,
+    "intent": "The triangle is centered and oriented with one angle facing upwards.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper to verify orientation or centering of a non-symmetric triangle."
+  }
+]

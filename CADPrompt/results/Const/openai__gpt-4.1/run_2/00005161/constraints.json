@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first cylinder as the base with specified diameter and height.",
+      "constraint": "cylinder_1.diameter == 0.38527 \u2227 cylinder_1.height == 0.256849"
+    },
+    {
+      "step_id": 2,
+      "intent": "Align the first cylinder vertically so its base lies on the XY plane.",
+      "constraint": "base(cylinder_1) \u2286 XY_plane \u2227 axis(cylinder_1) == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a second cylinder with a smaller diameter but larger height than the first.",
+      "constraint": "cylinder_2.diameter == 0.256849 \u2227 cylinder_2.height == 0.493151 \u2227 cylinder_2.diameter < cylinder_1.diameter \u2227 cylinder_2.height > cylinder_1.height"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the second cylinder so that its base is concentric with and attached to the center of the first cylinder's base.",
+      "constraint": "center(base(cylinder_2)) == center(base(cylinder_1)) \u2227 base(cylinder_2) == base(cylinder_1)"
+    }
+  ]
+}

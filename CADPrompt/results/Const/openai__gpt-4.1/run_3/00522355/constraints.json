@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a large hollow cylinder as the main body.",
+      "constraint": "outer_diameter == 0.533654 \u2227 height == 0.75 \u2227 axis == Z \u2227 hollow == true \u2227 wall_thickness == 0.017308"
+    },
+    {
+      "step_id": 2,
+      "intent": "Close off the bottom of the hollow cylinder with a circular plate.",
+      "constraint": "plate_diameter == outer_diameter \u2227 plate_thickness minimal \u2227 plate_position == bottom_face(cylinder)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a tiny hollow circle (hole) at the center of the bottom plate.",
+      "constraint": "hole_diameter == 0.090144 \u2227 hole_depth == 0.034616 \u2227 hole_axis == Z \u2227 hole_center == center(bottom_face(cylinder))"
+    }
+  ]
+}

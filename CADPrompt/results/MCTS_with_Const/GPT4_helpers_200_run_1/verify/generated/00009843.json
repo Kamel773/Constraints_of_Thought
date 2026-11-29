@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "intent": "There must be one solid part.",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The first (bottom) rectangle must have length 1.40217, width 0.062517, and height 0.75 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper can check the dimensions of a specific lower feature; available helpers only check overall or top feature dimensions."
+  },
+  {
+    "id": 4,
+    "intent": "The second rectangle on top must have length 1.27174, width 0.103421, and height 0.75 units.",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": 1.5,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The top feature's width must be slightly longer than the second rectangle's width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures and compares the widths of two non-overall features."
+  }
+]

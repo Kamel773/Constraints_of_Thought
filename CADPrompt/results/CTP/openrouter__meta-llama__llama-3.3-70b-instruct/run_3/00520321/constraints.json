@@ -1,0 +1,26 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a Lego block shape with a rectangular prism and two short cylinders",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cylinder_height",
+    "cylinder_diameter",
+    "padding"
+  ],
+  "hard_constraints": [
+    "length = 1.23418",
+    "width = length / 2",
+    "height = 0.75",
+    "cylinder_height = 0.140625",
+    "cylinder_diameter = length / 4",
+    "padding = 0.118359",
+    "cylinders are parallel to each other",
+    "cylinders are positioned symmetrically at the bottom of the prism",
+    "cylinders are connected at the center of the prism",
+    "distance between cylinders = length - 2 * (cylinder_diameter / 2 + padding)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "lego_block"
+}

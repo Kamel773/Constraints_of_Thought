@@ -1,0 +1,1 @@
+import cadquery as cq; outer_pipe = cq.Workplane("XY").box(0.06, 0.06, 0.75); inner_pipe = cq.Workplane("XY").box(0.06 - 2*0.0045, 0.06 - 2*0.0045,0.75); result = outer_pipe - inner_pipe; result.val().exportStl("CoV.stl")

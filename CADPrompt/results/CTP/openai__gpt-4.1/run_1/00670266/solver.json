@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length l=1.08869 and width w=0.870954 on XY plane at origin; apply fillet of radius r=0.217746 to the two top corners at (0,w) and (l,w); extrude shape along Z by height h=0.108869; create through-hole by cutting a cylinder of radius cutout_radius=0.195965/2=0.0979825 at position (cutout_offset_from_left=0.228625, y=w-cutout_radius=0.870954-0.0979825=0.7729715) through the solid.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.08869,0.870954).vertices((cq.selectors.NearestToPointSelector((0,0.870954)),cq.selectors.NearestToPointSelector((1.08869,0.870954)))).fillet(0.217746).extrude(0.108869).faces('>Z').workplane(centerOption='CenterOfBoundBox').center(0.228625-1.08869/2,0.7729715-0.870954/2).hole(0.195965); result.val().exportStl('CTP.stl')"
+}

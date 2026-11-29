@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a thin rectangular plate with dimensions approximately 0.75 units in length and 0.605769 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.75,
+        0.605769
+      ],
+      "reason": "No helper measures the planar rectangle dimensions specifically; overall_dims is not allowed since the top feature changes the overall size."
+    },
+    {
+      "id": 2,
+      "intent": "Sketch a slim, isosceles trapezium with base about 0.375 units, attached to the shorter edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.375,
+      "reason": "No helper measures the length of a trapezium base or its attachment to a specific edge."
+    },
+    {
+      "id": 3,
+      "intent": "Angular sides of the trapezium should be about 0.028846 units in length with a base angle of approximately 45 degrees",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.028846,
+      "reason": "No helper measures the non-parallel side length or angle of a trapezium."
+    },
+    {
+      "id": 4,
+      "intent": "Center of the trapezium is slightly to the right of the center of the rectangle's shorter edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures relative horizontal offsets between two features."
+    },
+    {
+      "id": 6,
+      "intent": "The result is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Extrude entire sketch by approximately 0.018035 units to create a 3D object",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.018035
+        ],
+        "reason": ""
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.018035]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "e5ad7b911659c065b5e95f21e397f9f195476bb58f487b9a8ea7c73401e47be4",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a thin rectangular plate with dimensions approximately 0.75 units in length and 0.605769 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.75,
+        0.605769
+      ],
+      "reason": "No helper measures the planar rectangle dimensions specifically; overall_dims is not allowed since the top feature changes the overall size."
+    },
+    {
+      "id": 2,
+      "intent": "Sketch a slim, isosceles trapezium with base about 0.375 units, attached to the shorter edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.375,
+      "reason": "No helper measures the length of a trapezium base or its attachment to a specific edge."
+    },
+    {
+      "id": 3,
+      "intent": "Angular sides of the trapezium should be about 0.028846 units in length with a base angle of approximately 45 degrees",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.028846,
+      "reason": "No helper measures the non-parallel side length or angle of a trapezium."
+    },
+    {
+      "id": 4,
+      "intent": "Center of the trapezium is slightly to the right of the center of the rectangle's shorter edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures relative horizontal offsets between two features."
+    },
+    {
+      "id": 6,
+      "intent": "The result is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "The part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

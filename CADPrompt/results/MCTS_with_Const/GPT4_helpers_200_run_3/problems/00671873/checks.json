@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base level must have dimensions 0.75 units in length and 0.658737 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual base block dimensions; overall_dims would be incorrect for a stepped part."
+    },
+    {
+      "id": 4,
+      "intent": "The base level must have a height of 0.284211 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a non-top, non-step feature specifically."
+    },
+    {
+      "id": 5,
+      "intent": "The second step must have dimensions 0.347368 units in length and 0.658737 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.347368,
+        0.658737
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The second step must have a height of 0.135789 units above the base level.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.135789
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "c770c4181b7074959ccbc428c39374d62b2fdab3bb62c7f0066e9acf42988157",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base level must have dimensions 0.75 units in length and 0.658737 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures individual base block dimensions; overall_dims would be incorrect for a stepped part."
+    },
+    {
+      "id": 4,
+      "intent": "The base level must have a height of 0.284211 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the height of a non-top, non-step feature specifically."
+    },
+    {
+      "id": 5,
+      "intent": "The second step must have dimensions 0.347368 units in length and 0.658737 units in width.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.347368,
+        0.658737
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The second step must have a height of 0.135789 units above the base level.",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.135789
+    }
+  ],
+  "lint_rejections": []
+}

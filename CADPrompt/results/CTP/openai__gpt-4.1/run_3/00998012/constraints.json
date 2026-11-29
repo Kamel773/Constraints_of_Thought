@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid composed of a rectangular base block surmounted by an L-shaped block, with all specified dimensions and alignment, and centered vertically.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "l_arm1_length",
+    "l_arm1_height",
+    "l_arm2_length",
+    "l_extrude_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.9375",
+    "base_width = 1.5",
+    "base_height = 0.375",
+    "l_arm1_length = 0.234375",
+    "l_arm1_height = 0.328125",
+    "l_arm2_length = base_length",
+    "l_extrude_height = base_height",
+    "The base block is a rectangle of base_length x base_width extruded by base_height.",
+    "The L-shaped sketch consists of two rectangles: one of l_arm1_length x l_arm1_height, and one of l_arm2_length x l_arm1_height, joined at a common vertex to form an 'L'.",
+    "The L-shaped sketch is positioned on top of the base block, with its outer corner exactly coincident with one of the base block's top corners.",
+    "The L-shaped block is extruded upwards by l_extrude_height.",
+    "The entire composite structure is translated vertically by base_height/2 so that its centroid is on the XY plane."
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

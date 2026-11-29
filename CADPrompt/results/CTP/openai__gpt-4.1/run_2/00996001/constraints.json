@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid resembling an upside-down table by extruding a U-shaped sketch with specified column and horizontal widths, adding a centered circular hole on the top face.",
+  "state_parameters": [
+    "column_width",
+    "horizontal_width",
+    "extrude_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "column_width = 0.416667",
+    "horizontal_width = 0.083333",
+    "column_width = 2 * horizontal_width",
+    "extrude_height = 0.475",
+    "hole_diameter = 0.1375",
+    "U-shaped sketch is centered at the origin in the XY plane",
+    "extrusion is along the positive Z axis",
+    "circular hole is centered on the top horizontal face of the extruded U-shape",
+    "hole passes through the horizontal section only"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

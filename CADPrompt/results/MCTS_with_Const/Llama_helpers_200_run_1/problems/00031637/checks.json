@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Original prism dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.05964,
+        0.56859,
+        0.26362
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Cut-out prism length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the cut-out prism directly, as the length is a feature of a subtracted volume, not a standalone feature like a cylinder or a hole"
+    },
+    {
+      "id": 5,
+      "intent": "Cut-out prism width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "The width of the cut-out prism is the same as the original prism's width, which is already checked in overall_dims, and there's no direct helper to check the width of a subtracted volume"
+    },
+    {
+      "id": 6,
+      "intent": "Cut-out prism height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Similar to the length, the height of the cut-out prism is a feature of a subtracted volume, and there's no direct helper to measure it"
+    },
+    {
+      "id": 7,
+      "intent": "Cut-out prism position",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There's no helper to directly check the position of the cut-out prism relative to the original prism"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ecf0a188d703e156e2309ba150110cd3062feed31f233614b4a0b4f259d8a15c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Original prism dimensions",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.05964,
+        0.56859,
+        0.26362
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Cut-out prism length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the cut-out prism directly, as the length is a feature of a subtracted volume, not a standalone feature like a cylinder or a hole"
+    },
+    {
+      "id": 5,
+      "intent": "Cut-out prism width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "The width of the cut-out prism is the same as the original prism's width, which is already checked in overall_dims, and there's no direct helper to check the width of a subtracted volume"
+    },
+    {
+      "id": 6,
+      "intent": "Cut-out prism height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Similar to the length, the height of the cut-out prism is a feature of a subtracted volume, and there's no direct helper to measure it"
+    },
+    {
+      "id": 7,
+      "intent": "Cut-out prism position",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There's no helper to directly check the position of the cut-out prism relative to the original prism"
+    }
+  ],
+  "lint_rejections": []
+}

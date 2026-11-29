@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Define the 2D sketch plane (XY plane)\nwp = cq.Workplane(\"XY\")\n\n# Step 2-4: Draw the right triangle with base 1.04094 and height 0.465517, base starting at origin\n# The vertices are: (0,0), (1.04094,0), (0,0.465517)\ntriangle = (\n    wp.polyline([\n        (0, 0),                # Origin\n        (1.04094, 0),         # End of base\n        (0, 0.465517),        # Top of height\n        (0, 0)                # Close the loop\n    ]).close()\n)\n\n# Step 5: Extrude the triangle profile by 0.75 units along Z+\nsolid = triangle.extrude(0.75)\n\n# Export the solid as STL\nsolid.val().exportStl(\"Const.stl\")\n"
+}

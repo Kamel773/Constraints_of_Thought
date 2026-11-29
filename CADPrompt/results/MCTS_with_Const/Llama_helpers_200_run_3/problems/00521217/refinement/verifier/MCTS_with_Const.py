@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with check: cylinder_height for the large cylinder, as the height in the original code is correct for the smaller cylinder, not the large one
+result = (cq.Workplane("XY").circle(0.059646 / 2).extrude(3.75018).union(cq.Workplane("XY").circle(0.059646).extrude(0.750036).translate((0,0,-0.750036)))); result.val().exportStl("MCTS_with_Const.stl")

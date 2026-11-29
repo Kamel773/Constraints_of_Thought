@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").box(1.5, 1.02857, 0.17143).faces("+Z").hole(0.095635/2).hole(0.095635/2).hole(0.095635/2).hole(0.095635/2).translate((0.263507, 0.219429, 0)).hole(0.095635/2).translate((1.5 - 2 * 0.263507, 0, 0)).hole(0.095635/2).translate((-1.5 + 2 * 0.263507, 1.02857 - 2 * 0.219429, 0))); result.val().exportStl("MCTS_with_Const.stl")

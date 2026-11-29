@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch circle of diameter d1 centered at (0,0); Extrude to height h1 along Z to create lower cylinder; Move to plane at Z=h1; Sketch circle of diameter d2 centered at (0,0); Extrude to height h2 along Z to create upper cylinder; Solid is union of both cylinders.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.681818/2).extrude(0.681818).faces('>Z').workplane().circle(1.5/2).extrude(0.252273); result.val().exportStl('CTP.stl')"
+}

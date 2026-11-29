@@ -1,0 +1,158 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular plate.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has overall dimensions of 1.5 x 0.017559 x 0.546823 units.",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.5,
+        0.017559,
+        0.546823
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are three circular holes through the plate, each with a diameter of 0.301003 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.301003
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "Each circular hole has a diameter of 0.301003 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.301003
+    },
+    {
+      "id": 6,
+      "intent": "Each circular hole passes completely through the plate.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.301003
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "The first hole is positioned 0.446488 units from the left edge and 0.050167 units from the top edge of the plate.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from the left and top edges separately."
+    },
+    {
+      "id": 8,
+      "intent": "The three holes are aligned along the rectangle's length and spaced apart by 0.35117 units (hole diameter plus 0.050167) along that direction.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks hole-to-hole spacing or alignment along a specific axis."
+    },
+    {
+      "id": 9,
+      "intent": "The final part is rotated 180 degrees around the Z-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the part's rotation or orientation about the Z-axis."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "3ad0d090af91cf7215ea55ecaafdc22decb6a13416656535e444cf24760f187a",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular plate.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has overall dimensions of 1.5 x 0.017559 x 0.546823 units.",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        1.5,
+        0.017559,
+        0.546823
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are three circular holes through the plate, each with a diameter of 0.301003 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.301003
+      },
+      "expected": 3
+    },
+    {
+      "id": 5,
+      "intent": "Each circular hole has a diameter of 0.301003 units.",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.301003
+    },
+    {
+      "id": 6,
+      "intent": "Each circular hole passes completely through the plate.",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.301003
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "The first hole is positioned 0.446488 units from the left edge and 0.050167 units from the top edge of the plate.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures a hole's offset from the left and top edges separately."
+    },
+    {
+      "id": 8,
+      "intent": "The three holes are aligned along the rectangle's length and spaced apart by 0.35117 units (hole diameter plus 0.050167) along that direction.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks hole-to-hole spacing or alignment along a specific axis."
+    },
+    {
+      "id": 9,
+      "intent": "The final part is rotated 180 degrees around the Z-axis.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the part's rotation or orientation about the Z-axis."
+    }
+  ],
+  "lint_rejections": []
+}

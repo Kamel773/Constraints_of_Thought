@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid body.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded rectangle has dimensions 0.03547 x 1.27689 x 0.14188 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two rectangular holes are cut through the plate, each 0.03547 x 0.5677508 in size.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for rectangular hole count or size; holes_on_top only supports circular holes."
+    },
+    {
+      "id": 5,
+      "intent": "The holes are spaced apart by a padding of approximately 0.047292 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the distance between two rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The part is translated so it is centered with an offset of 0.111555 units in the y-direction and centered in z.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for checking specific translation or part origin offset."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4435b06aa52c9904644d0904a01e73ed44d874674b14f2311efd145abfa91c01",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid body.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded rectangle has dimensions 0.03547 x 1.27689 x 0.14188 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Two rectangular holes are cut through the plate, each 0.03547 x 0.5677508 in size.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for rectangular hole count or size; holes_on_top only supports circular holes."
+    },
+    {
+      "id": 5,
+      "intent": "The holes are spaced apart by a padding of approximately 0.047292 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the distance between two rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The part is translated so it is centered with an offset of 0.111555 units in the y-direction and centered in z.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for checking specific translation or part origin offset."
+    }
+  ],
+  "lint_rejections": []
+}

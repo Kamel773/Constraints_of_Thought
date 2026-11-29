@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block has a length of 0.5 units and a width of 0.5 units on top",
+      "helper": "top_face_dims",
+      "expected": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder has a height of 0.116667 units",
+      "helper": "cylinder_height",
+      "expected": 0.116667
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder has a diameter of 0.316667 units",
+      "helper": "circle_diameter",
+      "expected": 0.316667
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder is centered on the top surface of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.316667
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 7,
+      "intent": "The cavity has a length of 0.411666 units and a width of 0.411666 units",
+      "helper": "unsupported",
+      "reason": "No helper fits for measuring cavity dimensions directly"
+    },
+    {
+      "id": 8,
+      "intent": "The cavity has a depth of 0.533333 units - 0.05 units = 0.483333 units",
+      "helper": "unsupported",
+      "reason": "No helper fits for measuring cavity depth directly"
+    },
+    {
+      "id": 9,
+      "intent": "The rectangular block has a total height of 0.633333 units + 0.116667 units = 0.75 units",
+      "helper": "overall_dims",
+      "expected": [
+        0.5,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "id": 10,
+      "intent": "The base of the rectangle aligns with the ground plane",
+      "helper": "unsupported",
+      "reason": "No helper fits for measuring translation"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "6fff61527a27e65623556e705be49bd34dfb2aceea9140fda4cfbc0f6eb23504",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block has a length of 0.5 units and a width of 0.5 units on top",
+      "helper": "top_face_dims",
+      "expected": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder has a height of 0.116667 units",
+      "helper": "cylinder_height",
+      "expected": 0.116667
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder has a diameter of 0.316667 units",
+      "helper": "circle_diameter",
+      "expected": 0.316667
+    },
+    {
+      "id": 6,
+      "intent": "The cylinder is centered on the top surface of the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.316667
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 7,
+      "intent": "The cavity has a length of 0.411666 units and a width of 0.411666 units",
+      "helper": "unsupported",
+      "reason": "No helper fits for measuring cavity dimensions directly"
+    },
+    {
+      "id": 8,
+      "intent": "The cavity has a depth of 0.533333 units - 0.05 units = 0.483333 units",
+      "helper": "unsupported",
+      "reason": "No helper fits for measuring cavity depth directly"
+    },
+    {
+      "id": 9,
+      "intent": "The rectangular block has a total height of 0.633333 units + 0.116667 units = 0.75 units",
+      "helper": "overall_dims",
+      "expected": [
+        0.5,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "id": 10,
+      "intent": "The base of the rectangle aligns with the ground plane",
+      "helper": "unsupported",
+      "reason": "No helper fits for measuring translation"
+    }
+  ],
+  "lint_rejections": []
+}

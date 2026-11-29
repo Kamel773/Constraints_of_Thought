@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D profile of a long isosceles triangle with specified base and height.",
+      "constraint": "triangle.type == isosceles \u2227 base.length == 0.95149 \u2227 height == 0.15482"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the isosceles triangle in the XY plane with base aligned along the X-axis and centroid at the origin for symmetry.",
+      "constraint": "triangle.base \u22a5 Y-axis \u2227 centroid(triangle) == (0,0)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the triangle profile along the Z-axis to give it 3D thickness.",
+      "constraint": "extrusion.direction == Z \u2227 extrusion.length == 0.11183"
+    }
+  ]
+}

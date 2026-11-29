@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid resembling a corner brace plate connector: a rectangle of length plate_length = 1.49973 and width plate_width = 0.16071, with semi-circular ends (radius = plate_width/2), extruded by plate_thickness = 0.05357, and with two through holes (diameter = hole_diameter = 0.080357) centered on each semi-circular end.",
+  "state_parameters": [
+    "plate_length",
+    "plate_width",
+    "plate_thickness",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "plate_length = 1.49973",
+    "plate_width = 0.16071",
+    "plate_thickness = 0.05357",
+    "hole_diameter = 0.080357",
+    "main profile is a rectangle of length plate_length and width plate_width, centered at the origin, with semi-circular ends of radius plate_width/2 added to both short sides",
+    "profile is extruded along the Z axis by plate_thickness",
+    "a through hole of diameter hole_diameter is centered at (plate_length/2, 0, plate_thickness/2)",
+    "a through hole of diameter hole_diameter is centered at (-plate_length/2, 0, plate_thickness/2)",
+    "all holes are through the entire thickness of the plate"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

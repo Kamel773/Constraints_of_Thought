@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall part must be 0.75 units long, 0.5 units wide, 0.75 units tall",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.5,
+      0.75
+    ],
+    "measured": [
+      0.7500002000000001,
+      0.5000002000000001,
+      0.7500002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The cutout on top is 0.25 units long and 0.5 units wide, positioned in the middle and aligned with the top edge",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper for verifying position and dimensions of a rectangular cutout on the top face"
+  }
+]

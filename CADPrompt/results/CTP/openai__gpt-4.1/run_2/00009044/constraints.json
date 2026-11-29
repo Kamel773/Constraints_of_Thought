@@ -1,0 +1,22 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid cylinder with diameter 1.5 and height 0.375, with a centered through-hole of diameter 0.237219.",
+  "state_parameters": [
+    "cylinder_diameter",
+    "cylinder_height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "cylinder_diameter = 1.5",
+    "cylinder_height = 0.375",
+    "hole_diameter = 0.237219",
+    "cylinder_radius = cylinder_diameter / 2",
+    "hole_radius = hole_diameter / 2",
+    "cylinder axis is aligned with the Z axis",
+    "cylinder is centered at the origin",
+    "hole is centered on the cylinder axis",
+    "hole passes through the entire cylinder height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

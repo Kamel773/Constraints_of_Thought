@@ -1,0 +1,22 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid resembling an open book by connecting two rectangular prisms of length book_length = 0.46077, width book_width = 0.75, and height book_thickness = 0.048077 at a common edge, forming an obtuse dihedral angle book_angle > 180 degrees between their top faces.",
+  "state_parameters": [
+    "book_length",
+    "book_width",
+    "book_thickness",
+    "book_angle"
+  ],
+  "hard_constraints": [
+    "book_length = 0.46077",
+    "book_width = 0.75",
+    "book_thickness = 0.048077",
+    "Two rectangular prisms have dimensions: length = book_length, width = book_width, height = book_thickness",
+    "Rectangular prisms are joined along one lengthwise (book_length) edge only, sharing a common edge to simulate the spine",
+    "The dihedral angle between the top faces of the prisms at the shared edge is book_angle, where 180 deg < book_angle < 270 deg",
+    "The bottom faces of both prisms are coplanar along the spine edge; the prisms open away from each other at book_angle",
+    "The model is centered such that the spine edge lies at x = 0, y = 0, along the z = 0 plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

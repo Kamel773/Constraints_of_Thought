@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nouter_side = 1.5\nouter_fillet = 0.157235\nheight = 0.655147\ninner_side = 1.44759\ninner_fillet = 0.13103\n\n# 1. Sketch the outer square with filleted corners\nouter = (\n    cq.Workplane(\"XY\")\n    .rect(outer_side, outer_side)\n    .vertices()\n    .fillet(outer_fillet)\n    .extrude(height)\n)\n\n# 2. On the top face, sketch the inner square with filleted corners and cut it through\nmold = (\n    outer\n    .faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(inner_side, inner_side)\n    .vertices()\n    .fillet(inner_fillet)\n    .cutBlind(-height)\n)\n\n# 3. Center the object vertically\nmold = mold.translate((0, 0, height / 2))\n\n# Export to STL\nmold.val().exportStl(\"MCTS.stl\")"
+}

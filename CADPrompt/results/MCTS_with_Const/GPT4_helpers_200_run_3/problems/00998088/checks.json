@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular 3D object with length 1.5, width 0.413793, and extruded height 0.031034",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.413793,
+        0.031034
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Negatively extrude two small rectangles symmetrically placed and aligned with the edges of the main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the presence, shape, and placement of two cutout rectangles with filleted corners"
+    },
+    {
+      "id": 3,
+      "intent": "Round the edges of the cutout rectangles at two corners corresponding to the longer edge with a fillet radius of 0.025 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for fillet radius on internal cutout corners"
+    },
+    {
+      "id": 4,
+      "intent": "Ensure the part is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Ensure the part is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "acd7f094906a57f22843a64ffd74df65846401ca5149218f5ab06603012692af",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a rectangular 3D object with length 1.5, width 0.413793, and extruded height 0.031034",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.413793,
+        0.031034
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Negatively extrude two small rectangles symmetrically placed and aligned with the edges of the main rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the presence, shape, and placement of two cutout rectangles with filleted corners"
+    },
+    {
+      "id": 3,
+      "intent": "Round the edges of the cutout rectangles at two corners corresponding to the longer edge with a fillet radius of 0.025 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for fillet radius on internal cutout corners"
+    },
+    {
+      "id": 4,
+      "intent": "Ensure the part is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "Ensure the part is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

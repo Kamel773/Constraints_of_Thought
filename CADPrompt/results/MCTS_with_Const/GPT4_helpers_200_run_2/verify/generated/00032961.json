@@ -1,0 +1,61 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid object.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face must be a rectangle with semi-circular ends, overall length 1.49973 and width 0.16071.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.49973,
+      0.16071
+    ],
+    "measured": [
+      0.16071020000000022,
+      1.3390202000000002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The shape must be extruded by 0.05357 units.",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.05357,
+    "measured": [
+      0.05362015156064908,
+      0.05362015156064908
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "There must be two holes with diameter 0.080357 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  }
+]

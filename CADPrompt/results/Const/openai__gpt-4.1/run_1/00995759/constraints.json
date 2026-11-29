@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base profile of the object.",
+      "constraint": "length == 0.75 \u2227 width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to give the object its 3D height.",
+      "constraint": "extrude_height == 0.375"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a semi-circle for the cutout on one long edge of the top face.",
+      "constraint": "semi_circle.diameter == 0.5357 \u2227 semi_circle.flat_edge_aligned_with(long_side_of_rectangle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the semi-circle such that its flat edge is flush with the rectangle's long face.",
+      "constraint": "coincident(semi_circle.flat_edge, rectangle.long_face)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Negatively extrude the semi-circle profile through the solid to create the cutout.",
+      "constraint": "cut_extrude(semi_circle, direction == inward_from_long_face)"
+    }
+  ]
+}

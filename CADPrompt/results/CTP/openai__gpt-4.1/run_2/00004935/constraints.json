@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create two concentric cylinders: a base cylinder of diameter 1.5 and height 0.114796, and a top cylinder of diameter 1.17857 and height 0.306123, with the top cylinder placed on top of the base cylinder.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "top_diameter",
+    "top_height"
+  ],
+  "hard_constraints": [
+    "base_diameter = 1.5",
+    "base_height = 0.114796",
+    "top_diameter = 1.17857",
+    "top_height = 0.306123",
+    "base_radius = base_diameter / 2",
+    "top_radius = top_diameter / 2",
+    "base_cylinder: circle centered at (0, 0) with radius = base_radius, extruded along +Z by base_height",
+    "top_cylinder: circle centered at (0, 0) with radius = top_radius, extruded along +Z by top_height, positioned such that its base is translated along +Z by base_height",
+    "top_cylinder and base_cylinder are concentric along the Z axis"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

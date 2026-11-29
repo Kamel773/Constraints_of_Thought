@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create the base solid by sketching a rectangle of length 1.125 units and width 1.5 units on the XY plane, then extrude it to a height of 0.039474 units. Step 2: Add the first hole by positioning a circle with diameter 0.059211 units at (X = -0.5 * 1.125 + 0.108553, Y = +0.5 * 1.5 - 0.098684) on the top left corner and cut through the height. Step 3: Add the second hole by positioning a circle with the same diameter at (X = -0.5 * 1.125 + 0.108553, Y = -0.5 * 1.5 + 0.098684) on the bottom left corner and cut through the height.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.125, 1.5).extrude(0.039474).faces('>Z').workplane(origin=(0,0,0)).pushPoints([(-0.5*1.125+0.108553,0.5*1.5-0.098684),(-0.5*1.125+0.108553,-0.5*1.5+0.098684)]).hole(0.059211); result.val().exportStl('CoV.stl')"
+}

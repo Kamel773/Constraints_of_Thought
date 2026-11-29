@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the side length of the square\nside_length = 0.32592\n\n# Define the extrusion height\nextrusion_height = 0.023387\n\n# Create a square sketch as the base of the irregular rhombus\nsquare = cq.Workplane(\"XY\").rect(side_length, side_length)\n\n# Sketch a right-angle triangle to attach to the top of the square\ntriangle = cq.Workplane(\"XY\").moveTo(side_length, 0).lineTo(0, side_length).lineTo(0, 0).close()\n\n# Combine the square and triangle sketches\ncombined_sketch = square.union(triangle)\n\n# Extrude the combined sketch of the square and triangle to form the 3D object\nresult = combined_sketch.extrude(extrusion_height)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,29 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two concentric cylinders with a rectangular cutout",
+  "state_parameters": [
+    "diameter1",
+    "height1",
+    "diameter2",
+    "height2",
+    "length",
+    "width",
+    "padding"
+  ],
+  "hard_constraints": [
+    "diameter1 = 1.5",
+    "height1 = 0.06",
+    "diameter2 = 0.75",
+    "height2 = 0.375",
+    "length = 0.21",
+    "width = 0.45",
+    "padding = 0.12",
+    "radius1 = diameter1/2",
+    "radius2 = diameter2/2",
+    "cylinder1 is centered at the origin",
+    "cylinder2 is centered at the origin and coaxial with cylinder1",
+    "rectangle is centered at (radius1 - padding - length/2, 0, height1/2) and has dimensions length and width"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

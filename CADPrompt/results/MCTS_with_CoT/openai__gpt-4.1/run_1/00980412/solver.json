@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nbase = 0.037173\nheight = 0.759401\nthickness = 0.015931\nwall = 0.006\nouter_pts = [(0, 0), (base, 0), (0, height), (0, 0)]\ntri = cq.Workplane(\"XY\").polyline(outer_pts).close()\n# Offset inwards to create the inner profile\ninner_tri = tri.offset2D(-wall, kind='intersection')\n# Remove inner triangle to make hollow shape\nhollow_profile = tri.cut(inner_tri)\nsolid = hollow_profile.extrude(thickness)\nsolid.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

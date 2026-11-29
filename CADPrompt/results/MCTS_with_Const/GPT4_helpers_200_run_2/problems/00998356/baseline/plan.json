@@ -1,0 +1,33 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Sketch an isosceles triangle with a base length of 1.19143 units and a height of 0.85714 units on the XY plane.",
+      "Reason": "Creating the base triangle establishes a single continuous profile as the foundation for a single solid part, aligning with the intent and constraint."
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD object.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Round the two bottom corners of the sketched triangle with an inner radius of 0.094286 units and an outer diameter of 0.214604 units.",
+      "Reason": "Rounding the bottom corners modifies the base triangle while preserving a single continuous profile, ensuring the geometry remains valid and ready for further feature additions."
+    },
+    {
+      "id": 3,
+      "intent": "The base of the triangle has a length of approximately 1.19143 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 1.19143,
+      "reason": "No helper exists to directly measure the length of a triangle's base edge.",
+      "Step": "Trim the top vertex of the triangle by cutting a straight line parallel to the base at a height of 0.85714 units to create a flat edge near the top.",
+      "Reason": "Cutting off the top vertex at the specified height preserves the base length of 1.19143 units while adjusting the top geometry, ensuring the base dimension constraint remains satisfied."
+    }
+  ],
+  "checks_sha256": "48250e7fa694f2bb03ab95fa2678b05b00f84a72b5fb54d6a2e676d213f2af3c"
+}

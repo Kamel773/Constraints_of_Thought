@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define variables: length=0.333015, width=0.908225, height=0.006055, cutout_size=0.090822. Create a rectangular prism of size length x width x height, centered at origin. For each corner, calculate cutout center positions at (\u00b1(length/2 - cutout_size/2), \u00b1(width/2 - cutout_size/2), 0). At each position, create a square prism of cutout_size x cutout_size x height, centered at the cutout center, subtracting each from the main solid.",
+  "final_answer": "import cadquery as cq; length=0.333015; width=0.908225; height=0.006055; cutout_size=0.090822; main=cq.Workplane('XY').box(length,width,height,centered=(True,True,True)); cutouts=main.newObject([cq.Workplane('XY').center(xo,yo).rect(cutout_size,cutout_size).extrude(height) for xo in [length/2-cutout_size/2,-(length/2-cutout_size/2)] for yo in [width/2-cutout_size/2,-(width/2-cutout_size/2)]]); result=main.cut(cutouts.combine()); result.val().exportStl('CTP.stl')"
+}

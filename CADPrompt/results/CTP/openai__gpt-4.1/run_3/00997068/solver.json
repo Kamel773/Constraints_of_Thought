@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.00875 and height 0.74801 on XY plane at origin; Extrude sketch by 0.03125 along positive Z to form base solid; On bottom face, sketch rectangle for cutout: position left edge at X=0.01875, bottom edge at Y=0, width 0.1625, height 0.0125; Cut/extrude this rectangle upward through the full height 0.03125 to make the pocket.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.00875,0.74801).extrude(0.03125).faces('>Z').workplane(origin=(0,0,0)).transformed(offset=(0.01875+0.1625/2-0.00875/2, -0.74801/2+0.0125/2, 0)).rect(0.1625,0.0125).cutThruAll(); result.val().exportStl('CTP.stl')"
+}

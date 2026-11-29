@@ -1,0 +1,1 @@
+import cadquery as cq; outer_cylinder = cq.Workplane("XY").cylinder(0.375, 1.5); inner_cylinder = cq.Workplane("XY").cylinder(0.15625, 1.5); result = outer_cylinder.cut(inner_cylinder); result.val().exportStl("MCTS_with_Const.stl")

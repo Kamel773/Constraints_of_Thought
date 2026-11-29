@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the bottom edge of the isosceles trapezium to set its base and placement.",
+      "constraint": "bottom_edge.length == 0.628103 \u2227 bottom_edge.y == 0.0 \u2227 bottom_edge.center_x == 0.0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the height of the trapezium to specify the vertical distance between bottom and top edges.",
+      "constraint": "height(trapezium) == 0.722001"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the top edge of the trapezium with the specified length and horizontal offset.",
+      "constraint": "top_edge.length == 0.240157 \u2227 top_edge.y == 0.722001 \u2227 top_edge.center_x == 0.009237"
+    },
+    {
+      "step_id": 4,
+      "intent": "Ensure the trapezium is isosceles by equalizing the two non-parallel side lengths.",
+      "constraint": "distance(bottom_left, top_left) == distance(bottom_right, top_right)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Set the base angles of the trapezium to approximately 70 degrees for correct geometry.",
+      "constraint": "angle(bottom_edge, left_side) \u2248 70\u00b0 \u2227 angle(bottom_edge, right_side) \u2248 70\u00b0"
+    },
+    {
+      "step_id": 6,
+      "intent": "Close the trapezium by connecting all four vertices sequentially.",
+      "constraint": "polygon(trapezium) == [bottom_left, bottom_right, top_right, top_left]"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the trapezium sketch to create the 3D plate.",
+      "constraint": "extrude(trapezium, height=0.011084)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the extruded plate to the left to achieve proper centering.",
+      "constraint": "translate(plate, x = -0.018474)"
+    }
+  ]
+}

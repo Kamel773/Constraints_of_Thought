@@ -1,0 +1,1 @@
+import cadquery as cq; height = 0.75; diameter = 0.419231; radius = diameter / 2; result = (cq.Workplane("XY").move(-0.09259, -0.022198).circle(radius).extrude(height)).union(cq.Workplane("XY").move(0.175164, 0.040898).circle(radius).extrude(height)); result.val().exportStl("MCTS_with_Const.stl")

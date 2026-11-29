@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a ring with height h and outer diameter d_outer, an inner diameter d_inner = d_outer - 0.342858, with three holes of diameter d_hole = 0.105429 positioned at radius r_hole = d_outer/2 - (d_outer - d_inner)/4 from the center in a triangular arrangement, then rotate the result by -90 degrees around the Z-axis.",
+  "state_parameters": [
+    "h",
+    "d_outer",
+    "d_inner",
+    "d_hole",
+    "r_hole"
+  ],
+  "hard_constraints": [
+    "h = 0.010714",
+    "d_outer = 1.5",
+    "d_inner = d_outer - 0.342858",
+    "d_hole = 0.105429",
+    "ring axis is aligned with Z",
+    "make a solid ring: subtract inner cylinder (radius = d_inner/2, height = h) from outer cylinder (radius = d_outer/2, height = h), both centered at origin",
+    "place three holes of diameter d_hole through the ring, centers at (r_hole*cos(theta), r_hole*sin(theta), 0), theta in {0, 120, 240} degrees",
+    "r_hole = d_outer/2 - (d_outer - d_inner)/4",
+    "holes go through the full height (h) of the ring",
+    "rotate the final solid by -90 degrees around the Z axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.75 and height 0.5, Sketch square of size 0.25, Position square cutout at x=0.75/2-0.25/2 and y=0.5/2-0.25/2, Cut square from rectangle, Extrude resulting shape to depth 0.25",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(0.75, 0.5).cut(cq.Workplane().moveTo(0.75/2-0.25/2, 0.5/2-0.25/2).rect(0.25, 0.25)).extrude(0.25); result.val().exportStl('CTP.stl')"
+}

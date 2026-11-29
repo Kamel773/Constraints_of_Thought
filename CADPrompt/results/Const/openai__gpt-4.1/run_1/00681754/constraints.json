@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a rectangle to define the base of the block with the specified dimensions.",
+      "constraint": "length == 1.09115 \u2227 width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form the 3D block to the specified height.",
+      "constraint": "extrude_height == 0.361568"
+    },
+    {
+      "step_id": 3,
+      "intent": "Identify the top face of the block to use as the sketch plane for the cylinder.",
+      "constraint": "sketch_plane == top_face(block)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Sketch a circle centered on the top face; diameter is approximately 1/4th of the block's length.",
+      "constraint": "circle_center == center(top_face) \u2227 circle_diameter == 0.427203"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the circle upward to create the cylinder protrusion.",
+      "constraint": "cylinder_extrude_height == 0.271176"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; h=0.75; d_outer=0.85714; d_inner=0.535714; outer_radius=d_outer/2; inner_radius=d_inner/2; result=cq.Workplane('XY').cylinder(h,outer_radius).cut(cq.Workplane('XY').cylinder(h,inner_radius)); result.val().exportStl('CTP.stl')

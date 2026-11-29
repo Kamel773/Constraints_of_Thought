@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the key points of the irregular rhombus as the base sketch for the main body, using the provided coordinates.",
+      "constraint": "points == [(-0.215997, -0.071707), (0.055332, -0.127154), (0.296271, 0.1827), (0.000731, 0.120829)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a closed wire (polygon) connecting the four rhombus points to form the 2D sketch.",
+      "constraint": "closed_wire(rhombus_points) \u2227 num_vertices == 4"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the 2D rhombus sketch along the Z axis to form the main excavator body with the specified thickness.",
+      "constraint": "extrude(main_rhombus, height == 0.493701, direction == Z)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular prism representing the shovel arm, with precise dimensions.",
+      "constraint": "box(length == 0.1323, width == 0.78659, height == 0.203642)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Rotate the rectangular prism by -41.7 degrees around the Z axis to match the shovel arm's angle.",
+      "constraint": "rotate(prism, axis == Z, angle == -41.7\u00b0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the rotated prism to its target position, aligning its center to (0.223543, -0.361526, 0.301748).",
+      "constraint": "translate(prism, vector == (0.223543, -0.361526, 0.301748))"
+    },
+    {
+      "step_id": 7,
+      "intent": "Attach the rectangular prism to the center of the appropriate extruded edge of the rhombus body to form a unified shovel excavator model.",
+      "constraint": "union(main_rhombus_body, prism) \u2227 aligned(prism.center, rhombus_body.edge_center)"
+    }
+  ]
+}

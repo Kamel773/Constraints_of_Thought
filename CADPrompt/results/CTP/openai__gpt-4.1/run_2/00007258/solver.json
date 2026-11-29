@@ -1,0 +1,4 @@
+{
+  "reasoning": "Start with an empty workplane on the XY plane; sketch a rectangle with width=0.01705 and length=0.19091 centered at (0,0); extrude the rectangle symmetrically above and below the plane to height=0.75 so that the center of the prism is at (0,0,0); solid is complete.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.19091, 0.01705, 0.75, combine=True, centered=(True,True,True)); result.val().exportStl('CTP.stl')"
+}

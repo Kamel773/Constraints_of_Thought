@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle is 0.448905 units long and 0.75 units wide.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.448905,
+        0.75,
+        0.136861
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The block has two symmetrical rectangular holes with rounded corners, each approximately 0.328467 units in length and 0.229927 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for the size and rounded corners of rectangular holes."
+    },
+    {
+      "id": 5,
+      "intent": "The holes are symmetrically positioned about the vertical centerline, with a space of 0.104015 units between them.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for symmetry or spacing between two rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The block is extruded to a depth of 0.136861 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.136861
+    },
+    {
+      "id": 7,
+      "intent": "Each hole passes through the entire block (through hole).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for through rectangular holes."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "85bacd8cfbf9af2dca9ca1d0dc580641995953da38f4108f587f859b1aeb0b88",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangle is 0.448905 units long and 0.75 units wide.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.448905,
+        0.75,
+        0.136861
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The block has two symmetrical rectangular holes with rounded corners, each approximately 0.328467 units in length and 0.229927 units in width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for the size and rounded corners of rectangular holes."
+    },
+    {
+      "id": 5,
+      "intent": "The holes are symmetrically positioned about the vertical centerline, with a space of 0.104015 units between them.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for symmetry or spacing between two rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The block is extruded to a depth of 0.136861 units.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "z",
+        "den": "x"
+      },
+      "expected": 0.136861
+    },
+    {
+      "id": 7,
+      "intent": "Each hole passes through the entire block (through hole).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to check for through rectangular holes."
+    }
+  ],
+  "lint_rejections": []
+}

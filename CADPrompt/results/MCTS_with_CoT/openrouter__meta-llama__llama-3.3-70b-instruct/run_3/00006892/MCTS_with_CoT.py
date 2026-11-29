@@ -1,0 +1,1 @@
+import cadquery as cq; import numpy as np; result = cq.Workplane('XY').rect(1.5, 0.52105).extrude(0.15789); diameter = 1.701232; radius = diameter / 2; result = result.faces('>Z').workplane().moveTo(1.5 / 2 - radius, 0).circle(radius).cutThruAll(); result.val().exportStl("MCTS_with_CoT.stl")

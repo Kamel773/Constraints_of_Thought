@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle in XY plane centered at origin with length=0.9 and width=1.5; extrude rectangle along Z by height=0.75; locate hole center at (-(0.075), 0) in XY plane; cut through-hole using cylinder of diameter=0.45 (radius=0.225) along Z axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.9,1.5).extrude(0.75).faces('>Z').workplane(centerOption='CenterOfMass').transformed(offset=(-0.075,0,0)).hole(0.45,0.75); result.val().exportStl('CTP.stl')"
+}

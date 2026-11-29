@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first cylinder to define the main crescent body.",
+      "constraint": "diameter == 0.249945 \u2227 height == 0.75 \u2227 axis == Z"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a second cylinder for subtraction, matching the first cylinder's dimensions.",
+      "constraint": "diameter == 0.249945 \u2227 height == 0.75 \u2227 axis == Z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Translate the second cylinder along the Z-axis to offset it for crescent formation.",
+      "constraint": "translate_z(second_cylinder, 0.125404)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the second (offset) cylinder from the first to create the crescent shape.",
+      "constraint": "crescent = subtract(first_cylinder, second_cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate the crescent shape by half the width in the negative Y direction to center it.",
+      "constraint": "translate_y(crescent, -0.75 / 2)"
+    }
+  ]
+}

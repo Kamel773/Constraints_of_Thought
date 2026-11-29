@@ -1,0 +1,27 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a complex 3D object consisting of a U-shaped body with two overlapping square features at its bottom",
+  "state_parameters": [
+    "U_length",
+    "U_width",
+    "U_height",
+    "square_size_x",
+    "square_size_y",
+    "overlap_distance"
+  ],
+  "hard_constraints": [
+    "U_length = 0.75",
+    "U_width = 0.199115",
+    "U_height = 0.165929",
+    "square_size_x = 0.126106",
+    "square_size_y = 0.225664",
+    "square_position_left = (-U_length/2 + overlap_distance, -U_width/2, 0)",
+    "square_position_right = (U_length/2 - overlap_distance, -U_width/2, 0)",
+    "U_shape_center = (0, 0, 0)",
+    "U_extrusion_axis = (0, 0, 1)",
+    "square_extrusion_axis = (0, 0, 1)",
+    "overlap_distance = 0.01"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "complex_object"
+}

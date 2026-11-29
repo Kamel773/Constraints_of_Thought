@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the parameters\nnum_sides = 6\nside_length = 1.5\nextrusion_height = 0.016238\n\n# Create a hexagonal base plate\nhexagon = cq.Workplane('XY').polygon(num_sides, side_length)\n\n# Extrude the hexagonal base plate to form a 3D hexagonal prism\nprism = hexagon.extrude(extrusion_height)\n\n# Export the 3D hexagonal prism as an STL file\nprism.val().exportStl('Const.stl')"
+}

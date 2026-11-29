@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the points for the polyline resembling the letter 'h'.",
+      "constraint": "points == [(-0.05430806, 0.05735744), (-0.05430806, -0.05851911), (-0.04704762, -0.05851911), (-0.0383351, -0.00217813), (0.00232334, -0.00217813), (0.0116167, -0.06200412), (0.01742505, -0.06200412), (0.01452087, 0.01030982), (-0.02875133, 0.01030982), (-0.0450147, 0.05735744), (-0.05430806, 0.05735744)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a polyline using the defined points.",
+      "constraint": "polyline == Polyline(points)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Close the polyline to form a loop.",
+      "constraint": "loop == polyline.closed()"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the loop along the Z-axis by 0.1016 meters.",
+      "constraint": "extrusion == loop.extrude(0.1016)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Scale the entire object by a factor of 7.38186180173805.",
+      "constraint": "scaled_object == extrusion.scale(7.38186180173805)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the object by -90 degrees around the X-axis.",
+      "constraint": "rotated_x == scaled_object.rotateX(-90)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Rotate the object by -90 degrees around the Z-axis.",
+      "constraint": "final_object == rotated_x.rotateZ(-90)"
+    }
+  ]
+}

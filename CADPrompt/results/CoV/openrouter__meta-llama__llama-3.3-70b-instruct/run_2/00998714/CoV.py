@@ -1,0 +1,1 @@
+import cadquery as cq; triangle = cq.Workplane('XY').polygon(3, 0.929516); circle = cq.Workplane('XY').circle(0.619677/2).extrude(0.3); result = triangle.extrude(0.3) - circle; result.val().exportStl('CoV.stl')

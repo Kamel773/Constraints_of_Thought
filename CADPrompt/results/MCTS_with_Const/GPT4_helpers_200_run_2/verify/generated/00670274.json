@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Define a rectangle with a length of approximately 0.333015 units and width of approximately 0.908225 units, height 0.006055 units",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      0.333015,
+      0.908225,
+      0.006055
+    ],
+    "measured": [
+      0.33301520000000023,
+      0.9082252000000002,
+      0.006055200000000224
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Create four small square cutouts at each corner, each 0.090822 x 0.090822 units and as deep as the height of the rectangle",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper supports verifying the presence and dimensions of multiple non-circular cutouts at specific positions"
+  }
+]

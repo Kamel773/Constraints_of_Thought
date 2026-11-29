@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified length, width, and height to serve as the main body.",
+      "constraint": "length == 0.333015 \u2227 width == 0.908225 \u2227 height == 0.006055"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the dimensions for the square cutouts to be placed at each corner.",
+      "constraint": "cutout_length == 0.090822 \u2227 cutout_width == 0.090822 \u2227 cutout_depth == 0.006055"
+    },
+    {
+      "step_id": 3,
+      "intent": "Place a square cutout at the bottom-left corner of the rectangle (origin).",
+      "constraint": "cutout1.position == (\u2212(length/2)+(cutout_length/2), \u2212(width/2)+(cutout_width/2), 0) \u2227 aligned(cutout1, base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Place a square cutout at the bottom-right corner of the rectangle.",
+      "constraint": "cutout2.position == ((length/2)\u2212(cutout_length/2), \u2212(width/2)+(cutout_width/2), 0) \u2227 aligned(cutout2, base)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Place a square cutout at the top-left corner of the rectangle.",
+      "constraint": "cutout3.position == (\u2212(length/2)+(cutout_length/2), (width/2)\u2212(cutout_width/2), 0) \u2227 aligned(cutout3, base)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Place a square cutout at the top-right corner of the rectangle.",
+      "constraint": "cutout4.position == ((length/2)\u2212(cutout_length/2), (width/2)\u2212(cutout_width/2), 0) \u2227 aligned(cutout4, base)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract all four square cutouts from the main rectangular base to create the final geometry.",
+      "constraint": "final_object == base \u2212 (cutout1 \u222a cutout2 \u222a cutout3 \u222a cutout4)"
+    }
+  ]
+}

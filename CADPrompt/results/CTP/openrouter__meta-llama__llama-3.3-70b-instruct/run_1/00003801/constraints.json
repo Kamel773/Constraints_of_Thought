@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a cylinder with outer diameter 1.5 and height 0.09494, then create a central hole with diameter 0.93038",
+  "state_parameters": [
+    "outer_diameter",
+    "height",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "outer_diameter = 1.5",
+    "height = 0.09494",
+    "hole_diameter = 0.93038",
+    "outer_radius = outer_diameter / 2",
+    "hole_radius = hole_diameter / 2",
+    "cylinder is centered at the origin",
+    "hole is centered at the origin",
+    "hole is fully embedded within the cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "cylinder_with_hole"
+}

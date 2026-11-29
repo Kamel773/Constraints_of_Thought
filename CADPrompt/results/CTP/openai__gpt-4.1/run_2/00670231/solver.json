@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=0.9, width=1.5, height=0.75, hole_diameter=0.45, hole_radius=hole_diameter/2=0.225, hole_offset=0.075. Create a centered rectangle of size length x width at origin in XY plane. Extrude rectangle along Z axis by height. Position hole center at (-(hole_offset), 0) in XY plane. Cut a cylinder of radius hole_radius through the entire height along Z axis at this location.",
+  "final_answer": "import cadquery as cq; length=0.9; width=1.5; height=0.75; hole_diameter=0.45; hole_radius=hole_diameter/2; hole_offset=0.075; result=cq.Workplane('XY').rect(length, width).extrude(height).faces('>Z').workplane(centerOption='CenterOfMass').transformed(offset=(-hole_offset,0,0)).hole(hole_diameter,height); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,31 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid cinder block with two symmetric rounded-rectangle holes, extruded to a specified depth.",
+  "state_parameters": [
+    "block_length",
+    "block_width",
+    "block_height",
+    "hole_length",
+    "hole_width",
+    "hole_corner_radius",
+    "hole_spacing"
+  ],
+  "hard_constraints": [
+    "block_length = 0.448905",
+    "block_width = 0.75",
+    "block_height = 0.136861",
+    "hole_length = 0.328467",
+    "hole_width = 0.229927",
+    "hole_spacing = 0.104015",
+    "hole_corner_radius = min(hole_length, hole_width) * 0.1",
+    "the main rectangle is centered at the origin",
+    "the two holes are centered along the width (Y axis) of the block",
+    "the holes are positioned symmetrically about the X axis (vertical centerline), with the distance between their nearest edges along X equal to hole_spacing",
+    "the center-to-center distance between the holes along X is (hole_length + hole_spacing)",
+    "each hole is a rounded rectangle with specified hole_corner_radius at all corners",
+    "holes fully penetrate the block (extruded through block_height)",
+    "all features are aligned and coplanar on the top face"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

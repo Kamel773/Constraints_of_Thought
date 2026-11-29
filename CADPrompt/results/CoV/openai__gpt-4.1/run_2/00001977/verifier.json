@@ -1,0 +1,4 @@
+{
+  "verification": "The code creates a 2D right triangle with the specified base and height on the XY plane, extrudes it to the correct thickness (0.75 units), and rotates the result by -90 degrees around the Y-axis as required. The polyline definition is correct, and the extrusion and rotation follow the plan and object description precisely. The export command is also correct.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(0,0), (0.20312,0), (0,0.20312), (0,0)]).close().extrude(0.75).rotate((0,0,0),(0,1,0),-90); result.val().exportStl('CoV.stl')"
+}

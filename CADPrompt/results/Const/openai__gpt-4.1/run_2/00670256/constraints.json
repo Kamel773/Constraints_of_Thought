@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the outer rectangular profile for the pipe to define its full external size.",
+      "constraint": "length == 0.1875 \u2227 width == 0.1875"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the outer rectangle to set the pipe's total height.",
+      "constraint": "extrusion_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create the inner rectangular profile by offsetting the outer dimensions inward by the internal padding to define the hollow region.",
+      "constraint": "inner_length == (length - 2 \u00d7 0.014063) \u2227 inner_width == (width - 2 \u00d7 0.014063)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the inner rectangle through the full height to create the hollow inside.",
+      "constraint": "inner_extrusion_height == extrusion_height \u2227 aligned(inner, outer)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the inner extrusion from the outer to form the pipe with uniform thin walls.",
+      "constraint": "pipe == outer - inner"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the pipe 90 degrees around the x-axis to achieve the specified orientation.",
+      "constraint": "rotation(axis == x, angle == 90\u00b0)"
+    }
+  ]
+}

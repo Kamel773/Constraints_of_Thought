@@ -1,0 +1,35 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create two right trapezoidal prisms with specified dimensions and attach the second, larger and less extruded, prism to one side of the first with correct alignment",
+  "state_parameters": [
+    "trapezoid1_base_length",
+    "trapezoid1_top_length",
+    "trapezoid1_height",
+    "trapezoid1_width",
+    "trapezoid2_base_length",
+    "trapezoid2_top_length",
+    "trapezoid2_height",
+    "trapezoid2_width",
+    "attachment_side",
+    "trapezoid2_translation",
+    "trapezoid2_rotation"
+  ],
+  "hard_constraints": [
+    "trapezoid1_base_length = 1.11043",
+    "trapezoid1_top_length = 0.55953",
+    "trapezoid1_height = 0.625913",
+    "trapezoid1_width = 1.0011",
+    "trapezoid2_base_length = 1.27908",
+    "trapezoid2_top_length = 0.619642",
+    "trapezoid2_height = 0.75",
+    "trapezoid2_width = 0.201835",
+    "Both prisms are right trapezoidal prisms (side faces perpendicular to base)",
+    "trapezoid1 and trapezoid2 have their base and top edges parallel",
+    "trapezoid2 is attached to one of the side faces (width face) of trapezoid1",
+    "trapezoid2 is positioned and oriented such that its base is flush and aligned with the corresponding face of trapezoid1",
+    "trapezoid2 is larger in base and top length than trapezoid1, and has a greater height, but is less extruded (trapezoid2_width < trapezoid1_width)",
+    "trapezoid2_translation and trapezoid2_rotation are chosen so that trapezoid2 aligns correctly with the side face of trapezoid1 and extends beyond the bounds of trapezoid1 in base and top length"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

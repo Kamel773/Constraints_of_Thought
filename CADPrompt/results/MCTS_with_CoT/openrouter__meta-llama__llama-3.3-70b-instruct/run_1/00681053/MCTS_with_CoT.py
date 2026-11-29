@@ -1,0 +1,1 @@
+import cadquery as cq; wp = cq.Workplane('XY'); rect1 = wp.rect(0.46077, 0.75).extrude(0.048077); rect2 = wp.rect(0.46077, 0.75).extrude(0.048077).translate((0.230385, 0, 0)).rotateAboutCenter((0, 0, 1), 45); result = rect1.union(rect2); result.val().exportStl("MCTS_with_CoT.stl")

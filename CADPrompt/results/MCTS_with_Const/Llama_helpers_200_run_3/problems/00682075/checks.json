@@ -1,0 +1,145 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base level rectangle dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Model height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.25
+      ],
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Model translation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Translation is not a feature that can be measured with the available helpers"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "Second step dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": [
+            0,
+            0,
+            0.25
+          ]
+        },
+        "expected": [
+          0.5,
+          0.5
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Third step dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": [
+            0,
+            0,
+            0.5
+          ]
+        },
+        "expected": [
+          0.25,
+          0.5
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "1d0196d186b773d31a4a8626f698814b7f013f3d4528b02559820c4da26fee05",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Base level rectangle dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Model height",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.5,
+        0.25
+      ],
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Model translation",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "Translation is not a feature that can be measured with the available helpers"
+    }
+  ],
+  "lint_rejections": []
+}

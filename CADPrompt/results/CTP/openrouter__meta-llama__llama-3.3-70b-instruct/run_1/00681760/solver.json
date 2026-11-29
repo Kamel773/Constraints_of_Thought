@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.525 and width 0.75, Sketch isosceles trapezium of longer base 0.525 and shorter base 0.3, Set trapezium height to 0.1125, Attach smaller base of trapezium to one of the longer edges of the rectangle, Translate trapezium to center it with the rectangle, Extrude entire sketch to height 0.75, Combine rectangle and trapezoidal prism to form solid",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.525, 0.75).extrude(0.1125).union(cq.Workplane('XY').moveTo(0.1125, 0).lineTo(0.4125, 0).lineTo(0.4125, 0.3).lineTo(0.1125, 0.3).close().extrude(0.75)); result.val().exportStl('CTP.stl')"
+}

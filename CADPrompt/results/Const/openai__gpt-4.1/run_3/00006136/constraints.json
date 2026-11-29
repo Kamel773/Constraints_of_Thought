@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the 2D profile of a right triangle in the XY-plane with the specified base and height.",
+      "constraint": "triangle.vertices == [(0,0), (1.04094,0), (0,0.465517)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Ensure the triangle is a right triangle with the right angle at the origin.",
+      "constraint": "angle_at((0,0)) == 90\u00b0"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the right triangle profile along the Z-axis to create a 3D solid.",
+      "constraint": "extrude(triangle, distance=0.75, direction==Z+)"
+    }
+  ]
+}

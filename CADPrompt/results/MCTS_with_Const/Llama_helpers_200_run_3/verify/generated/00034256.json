@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the 3D object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Base length of the U-shaped sketch",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the base length of the U-shaped sketch directly"
+  },
+  {
+    "id": 4,
+    "intent": "Width of the U-shaped sketch",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the width of the U-shaped sketch directly"
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the sketch to form a 3D object with a base height of 0.15 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.15,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Additional elements extending up to 0.45 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.3,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 7,
+    "intent": "Close the open part of the U-shape with a rectangle wider than the U's width by 0.45 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the width of the rectangle directly"
+  }
+]

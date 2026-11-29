@@ -1,0 +1,113 @@
+[
+  {
+    "id": 1,
+    "intent": "The object should be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The object should be a valid CAD model.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base of the object should have a length of 0.448905 units and a width of 0.75 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.75,
+      0.448905
+    ],
+    "measured": [
+      0.44890520000000006,
+      0.7500002000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The object should have a height of 0.136861 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.136861,
+    "measured": [
+      0.116867119020544,
+      0.006996938442712208,
+      0.11686711902054399,
+      0.0069969384427122205,
+      0.010006223626075946,
+      0.010006223626075963,
+      0.010006223626075936,
+      0.010006223626075963,
+      0.010006223626075936,
+      0.010006223626075946,
+      0.0069969384427122205,
+      0.01000622362607595,
+      0.01000622362607595,
+      0.01000622362607595,
+      0.01000622362607595,
+      0.01000622362607595,
+      0.01000622362607595,
+      0.006996938442712208,
+      0.11686711902054399,
+      0.116867119020544,
+      0.11686722362607599,
+      0.11686722362607599,
+      0.11686722362607599,
+      0.11686722362607599
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The holes should have dimensions of approximately 0.328467 units in length and 0.229927 units in width.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper available for measuring the dimensions of rectangular holes."
+  },
+  {
+    "id": 6,
+    "intent": "The holes should have rounded corners.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper available for checking the type of corner a hole has."
+  },
+  {
+    "id": 7,
+    "intent": "The holes should be symmetrically positioned about the vertical centerline of the rectangle, with a space of 0.104015 units between them.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper available for measuring the position and spacing of multiple holes."
+  },
+  {
+    "id": 8,
+    "intent": "The object should have an aspect ratio of height to width of approximately 1:2 for the width of the base and the height implied by the depth of extrusion.",
+    "helper": "aspect_ratio",
+    "status": "FAIL",
+    "expected": 0.5,
+    "measured": 0.18250535290862416,
+    "suspicious": "",
+    "message": ""
+  }
+]

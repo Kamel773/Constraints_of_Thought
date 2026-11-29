@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq; length = 1.05964; width = 0.56859; height = 0.26362; cut_length = length / 4; cut_height = height * 3 / 4; result = cq.Workplane('XY').box(length, width, height).cut(cq.Workplane('XY').rect(width, cut_length).extrude(cut_height).translate((length - cut_length, 0, height / 2 - cut_height / 2))); result.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch outer circle of diameter d_outer at (0,0); sketch inner circle of diameter d_inner concentric; subtract inner from outer to make hollow profile; extrude profile along Z to height h; sketch circle of diameter d_cut on YZ plane at x=0, centered at z=h/2, y=0; extrude cut cylinder along X direction to fully intersect main cylinder; subtract positive half-space (x>0) of cut cylinder from main cylinder to remove semi-circular section.",
+  "final_answer": "import cadquery as cq; h=0.75; d_outer=0.078575; d_inner=0.058318; d_cut=0.078654; result=cq.Workplane('XY').circle(d_outer/2).circle(d_inner/2).extrude(h).cut(cq.Workplane('YZ').center(0,h/2,0).circle(d_cut/2).extrude(0.1)); result.val().exportStl('CTP.stl')"
+}

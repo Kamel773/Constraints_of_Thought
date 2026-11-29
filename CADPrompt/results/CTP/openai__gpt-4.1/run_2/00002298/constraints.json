@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with length L = 0.75 units, width W = 0.28043 units, and height H = 0.02045 units, with a centered cut-out of length l_cut = 0.318403 units and width w_cut = 0.157741 units, positioned such that the cut-out is centered along L and offset by d_offset = 0.021963 units above the midpoint of W, then rotate the part by -90 degrees about the x-axis and center it in 3D space.",
+  "state_parameters": [
+    "L",
+    "W",
+    "H",
+    "l_cut",
+    "w_cut",
+    "d_offset"
+  ],
+  "hard_constraints": [
+    "L = 0.75",
+    "W = 0.28043",
+    "H = 0.02045",
+    "l_cut = 0.318403",
+    "w_cut = 0.157741",
+    "d_offset = 0.021963",
+    "outer_rectangular_prism: length = L, width = W, height = H, centered at (0, 0, 0)",
+    "cut-out_rectangular_prism: length = l_cut, width = w_cut, height = H + \u03b5 (fully cuts through), positioned so that its center x = 0, center y = d_offset, center z = 0",
+    "subtract cut-out from outer prism",
+    "entire result rotated by -90 degrees about x-axis passing through origin",
+    "final result is centered at (0, 0, 0)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

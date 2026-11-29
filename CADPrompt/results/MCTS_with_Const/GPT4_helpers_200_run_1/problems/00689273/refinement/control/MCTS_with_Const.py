@@ -1,0 +1,13 @@
+import cadquery as cq
+cyl_dia = 0.651607
+cyl_ht = 0.325804
+block_len = 0.839006
+block_wid = 0.201998
+block_ht = 0.065161
+result = cq.Workplane('XY').circle(cyl_dia/2).extrude(cyl_ht)
+block_center_x = (cyl_dia/2) + (block_len/2)
+block_center_y = 0
+block_center_z = cyl_ht + 0.1 * block_ht
+block = cq.Workplane('XY').center(block_center_x, block_center_y).transformed(offset=(0, 0, block_center_z)).box(block_len, block_wid, block_ht, centered=(True, True, False))
+result = result.union(block)
+result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the U-shaped sketch",
+      "constraint": "width_horizontal == 0.083333 \u2227 width_vertical == 2 * width_horizontal"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a U-shaped sketch with the given dimensions",
+      "constraint": "sketch == U_shape(width_horizontal, width_vertical)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the U-shaped sketch to form the inverted table",
+      "constraint": "height == 0.475 \u2227 object == extrude(sketch, height)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Define the dimensions of the circular hole",
+      "constraint": "diameter_hole == 0.1375 \u2227 radius_hole == diameter_hole / 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a circular hole at the center of the horizontal surface",
+      "constraint": "hole == cylinder(radius_hole, height) \u2227 aligned(hole, object)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the inverted table and the circular hole using Boolean operations",
+      "constraint": "final_object == object - hole"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a whistle-like solid by combining a short, wide cylinder with a centered, narrow, slightly raised rectangular block extruding from the cylinder's top curved surface.",
+  "state_parameters": [
+    "cyl_diameter",
+    "cyl_width",
+    "rect_width",
+    "rect_height",
+    "rect_length",
+    "rect_vertical_offset"
+  ],
+  "hard_constraints": [
+    "cyl_diameter = 0.651607",
+    "cyl_radius = cyl_diameter / 2",
+    "cyl_width = 0.325804",
+    "cylinder axis is along Z, center at (0,0,0)",
+    "rect_width = 0.201998",
+    "rect_height = 0.065161",
+    "rect_length = 0.839006",
+    "rect block is centered along X and Y relative to cylinder",
+    "rect block's bottom face is offset above cylinder's top face by rect_vertical_offset > 0",
+    "rect block's length (along Y) is aligned so that it extends symmetrically from the cylinder's curved surface outwards",
+    "rect block is attached to the top curved surface of the cylinder, at the sector centered on +Y axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

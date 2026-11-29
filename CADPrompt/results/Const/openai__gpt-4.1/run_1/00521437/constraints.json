@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base rectangle to serve as the plate with the specified dimensions.",
+      "constraint": "length == 0.03547 \u2227 width == 1.27689 \u2227 height == 0.14188"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base rectangle along the z-axis to form a thin plate.",
+      "constraint": "extrude(direction == z, distance == 0.14188)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the dimensions of the two rectangular holes to be cut through the plate.",
+      "constraint": "hole_length == 0.03547 \u2227 hole_width == 0.5677508 \u2227 hole_height == 0.094585"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the two rectangular holes symmetrically along the y-axis with a padding of 0.047292 units between them, ensuring they do not touch each other or the plate edges.",
+      "constraint": "spacing_between_holes == 0.047292 \u2227 min_edge_distance > 0 \u2227 hole_centers_y == \u00b1((hole_width/2) + (spacing_between_holes/2))"
+    },
+    {
+      "step_id": 5,
+      "intent": "Align both holes centrally along the x-axis and fully through the z-axis of the plate.",
+      "constraint": "hole_centers_x == 0 \u2227 hole_depth == plate_height \u2227 aligned_z(hole, plate)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the two rectangular holes negatively through the plate to create cutouts.",
+      "constraint": "cut(type == subtract, shape == rectangle, direction == -z, depth == plate_height)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire part so that it is centered in x and z, and offset by 0.111555 units along the y-axis.",
+      "constraint": "translate(x == 0, y == 0.111555, z == -plate_height/2)"
+    }
+  ]
+}

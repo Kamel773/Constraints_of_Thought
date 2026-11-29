@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a hollow cylinder with an outer diameter of 0.702675 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.702675
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder has a wall thickness of 0.049281 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures wall thickness of a hollow cylinder"
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder has a width (height) of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 6,
+      "intent": "Remove a box-shaped sector from the cylinder to create a missing segment",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures whether a box-shaped sector was cut from a cylinder"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "497a3f3a98af17673c4c1146d77086312955d536afff1d506ebffe16f1440009",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Ensure the result is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Create a hollow cylinder with an outer diameter of 0.702675 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.702675
+    },
+    {
+      "id": 4,
+      "intent": "The cylinder has a wall thickness of 0.049281 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper directly measures wall thickness of a hollow cylinder"
+    },
+    {
+      "id": 5,
+      "intent": "The cylinder has a width (height) of 0.75 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    },
+    {
+      "id": 6,
+      "intent": "Remove a box-shaped sector from the cylinder to create a missing segment",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures whether a box-shaped sector was cut from a cylinder"
+    }
+  ],
+  "lint_rejections": []
+}

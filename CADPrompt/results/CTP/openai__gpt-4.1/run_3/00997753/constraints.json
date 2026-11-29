@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square baking mold by extruding a square with rounded corners, hollowing it with a slightly smaller square with rounded corners, and centering vertically.",
+  "state_parameters": [
+    "outer_length",
+    "outer_width",
+    "outer_fillet_radius",
+    "mold_height",
+    "inner_length",
+    "inner_width",
+    "inner_fillet_radius",
+    "vertical_translation"
+  ],
+  "hard_constraints": [
+    "outer_length = 1.5",
+    "outer_width = 1.5",
+    "outer_fillet_radius = 0.157235",
+    "mold_height = 0.655147",
+    "outer square profile is centered at the origin",
+    "extrude outer profile by mold_height along +Z",
+    "inner_length = 1.44759",
+    "inner_width = 1.44759",
+    "inner_fillet_radius = 0.13103",
+    "inner square profile is centered at the origin, on top face of the outer extrusion",
+    "negatively extrude inner profile by mold_height along -Z to hollow the mold",
+    "translate entire object along Z by mold_height / 2 so center is at Z=0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

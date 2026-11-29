@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create two shapes that touch each other",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "First shape is a large cube with dimensions 0.747683 units for length, width, and height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of an internal cube feature; overall_dims is only for the whole part"
+    },
+    {
+      "id": 4,
+      "intent": "Second shape is a right triangular prism, base and height 0.498375 units, extrusion length equal to the cube's length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions or position of a triangular prism feature"
+    },
+    {
+      "id": 5,
+      "intent": "Triangular prism is 1/4th the size of the cube",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the size ratio between two features"
+    },
+    {
+      "id": 6,
+      "intent": "Triangular prism is positioned so two of its edges align with the edges of the cube",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks alignment of prism edges with cube edges"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "203ef0d028fbc095f9dda5f4f670837ab8a593c0bc6c7283e78cbf4d2ceb09dc",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create two shapes that touch each other",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "First shape is a large cube with dimensions 0.747683 units for length, width, and height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of an internal cube feature; overall_dims is only for the whole part"
+    },
+    {
+      "id": 4,
+      "intent": "Second shape is a right triangular prism, base and height 0.498375 units, extrusion length equal to the cube's length",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions or position of a triangular prism feature"
+    },
+    {
+      "id": 5,
+      "intent": "Triangular prism is 1/4th the size of the cube",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks the size ratio between two features"
+    },
+    {
+      "id": 6,
+      "intent": "Triangular prism is positioned so two of its edges align with the edges of the cube",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper checks alignment of prism edges with cube edges"
+    }
+  ],
+  "lint_rejections": []
+}

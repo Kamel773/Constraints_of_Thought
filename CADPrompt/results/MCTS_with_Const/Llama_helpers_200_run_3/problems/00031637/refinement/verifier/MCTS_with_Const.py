@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the check: overall_dims, the original code had the correct dimensions but the extrusion was incorrect
+result = (cq.Workplane('XY').box(1.05964, 0.56859, 0.26362).faces('>X').rect(0.206758, 0.56859).extrude(-0.186082)); result.val().exportStl("MCTS_with_Const.stl")

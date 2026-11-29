@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped base has a length of 0.75 units and width of 0.3 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the length and width of an internal U-shaped base feature"
+    },
+    {
+      "id": 4,
+      "intent": "Extrusion height of base is 0.15 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15
+    },
+    {
+      "id": 6,
+      "intent": "Closing rectangle is wider than U's width by 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring width difference between two connected features"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Additional elements extend total height up to 0.45 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.45
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.45]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "9198c295832077fc7f6c77ecfd53036154678af4c32df801978dbc0ef6486260",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Part must be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped base has a length of 0.75 units and width of 0.3 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying the length and width of an internal U-shaped base feature"
+    },
+    {
+      "id": 4,
+      "intent": "Extrusion height of base is 0.15 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15
+    },
+    {
+      "id": 6,
+      "intent": "Closing rectangle is wider than U's width by 0.45 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring width difference between two connected features"
+    }
+  ],
+  "lint_rejections": []
+}

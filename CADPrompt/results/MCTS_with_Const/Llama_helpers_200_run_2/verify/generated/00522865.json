@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a rectangular base with specified dimensions",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      1.2,
+      0.147638
+    ],
+    "measured": [
+      1.5000002000000003,
+      1.2000002000000003,
+      0.2362212000000005
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Cut out a rectangular hollow in the base",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for a hollow with specific dimensions"
+  },
+  {
+    "id": 3,
+    "intent": "Add a second rectangle on top of the base",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.25274,
+      0.982742
+    ],
+    "measured": [
+      0.059055200000000224,
+      0.11811020000000025
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Add a third rectangle on top of the second rectangle",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.059055,
+      0.11811
+    ],
+    "measured": [
+      0.059055200000000224,
+      0.11811020000000025
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Position the third rectangle at specified distances",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for positioning with specific distances"
+  },
+  {
+    "id": 6,
+    "intent": "Mirror the third rectangle on the opposite side",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for mirroring a feature"
+  },
+  {
+    "id": 7,
+    "intent": "Translate the entire assembly to center the base vertically",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for translating the assembly"
+  },
+  {
+    "id": 8,
+    "intent": "Ensure the model is a single solid",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "Ensure the model is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

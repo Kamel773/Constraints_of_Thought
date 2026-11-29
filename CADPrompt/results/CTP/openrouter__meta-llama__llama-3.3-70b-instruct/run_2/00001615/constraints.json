@@ -1,0 +1,23 @@
+{
+  "task_type": "modify_shape",
+  "intent": "Create a cylinder with a height of 1.5 units and a diameter of 0.6 units, then cut a rectangular portion out of the top",
+  "state_parameters": [
+    "height",
+    "diameter",
+    "cut_length",
+    "cut_width",
+    "cut_height"
+  ],
+  "hard_constraints": [
+    "height = 1.5",
+    "diameter = 0.6",
+    "radius = diameter/2",
+    "cut_length = diameter/4",
+    "cut_width = diameter",
+    "cut_height = height/5",
+    "cylinder is centered at the origin",
+    "cut starts from the top center of the cylinder and extends downwards"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

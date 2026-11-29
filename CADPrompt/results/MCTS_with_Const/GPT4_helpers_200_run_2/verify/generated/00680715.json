@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single cylindrical ring part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Part should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Ring has a height of 0.00656 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.00656,
+    "measured": [
+      1.5000002000000003,
+      1.0930822000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Ring has an outer diameter of 1.5 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.5,
+    "measured": [
+      1.5,
+      1.5,
+      1.0930819999999999,
+      1.0930819999999999
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Ring has a central hole with a diameter of 1.093082 units",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Hole is centered in the ring",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.015,
+    "measured": null,
+    "suspicious": "",
+    "message": "No planar +Z face; top-face convention is not applicable"
+  },
+  {
+    "id": 7,
+    "intent": "Ring is extruded along the x-axis and positioned so center aligns with midpoint of its height",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to verify orientation or specific axis alignment"
+  }
+]

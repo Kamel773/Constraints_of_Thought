@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Sketch a right triangle with base and height 0.20312 units on the XY plane\nbase = 0.20312\nheight = 0.20312\ntriangle = (\n    cq.Workplane(\"XY\")\n    .polyline([(0, 0), (base, 0), (0, height), (0, 0)])\n    .close()\n)\n# Step 2: Extrude the triangle to a height of 0.75 units\nextruded = triangle.extrude(0.75)\n# Step 3: Rotate the extruded triangle by -90 degrees around the Y-axis\nrotated = extruded.rotate((0,0,0), (0,1,0), -90)\nrotated.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The extruded tile must have an overall length of 0.043025 units in X, width of 0.985934 units in Y, and height of 1.39258 units in Z.",
+    "helper": "overall_dims",
+    "status": "FAIL",
+    "expected": [
+      0.043025,
+      0.985934,
+      1.39258
+    ],
+    "measured": [
+      0.9859342000000001,
+      0.21099770000000023,
+      1.3925802
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The top two corners of the rectangle must be cut off to form an irregular hexagon.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to specifically validate the presence and geometry of two corner cuts forming an irregular hexagon."
+  },
+  {
+    "id": 5,
+    "intent": "The width of each top cut from the side edges must be half the difference between the box width and 0.563939 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper exists to measure the width of the top cuts from the side edges."
+  }
+]

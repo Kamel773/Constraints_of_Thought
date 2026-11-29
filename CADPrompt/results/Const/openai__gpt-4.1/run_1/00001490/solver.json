@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create the main cylinder body\ncylinder_radius = 0.75\ncylinder_height = 0.48649\nmain_cylinder = cq.Workplane(\"XY\").circle(cylinder_radius).extrude(cylinder_height)\n\n# Step 2: Create the central hole (cutout)\nhole_diameter = 0.243243243243244\nhole_radius = hole_diameter / 2\nhole_height = cylinder_height  # Hole passes through the entire cylinder\nhole = cq.Workplane(\"XY\").circle(hole_radius).extrude(hole_height)\n\n# Step 3: Subtract the hole from the cylinder\ndonut = main_cylinder.cut(hole)\n\n# Export the result as STL\ndonut.val().exportStl(\"Const.stl\")"
+}

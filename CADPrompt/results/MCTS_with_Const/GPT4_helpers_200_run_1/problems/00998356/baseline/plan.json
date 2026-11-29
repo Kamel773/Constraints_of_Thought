@@ -1,0 +1,34 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Sketch an isosceles triangle with a base length of 1.19143 units and a height of 0.85714 units on the XY plane.",
+      "Reason": "Creating the initial triangle sketch establishes the primary 2D profile for the solid body and ensures the model will be a single, unified part."
+    },
+    {
+      "id": 2,
+      "intent": "The solid must be a valid CAD model.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Round the two bottom corners of the triangle sketch with fillets sized to match an inner radius of 0.094286 units and an outer diameter of 0.214604 units.",
+      "Reason": "Applying these fillets ensures the model's corners are geometrically valid and match the specified curvature, contributing to a manufacturable and unified solid."
+    },
+    {
+      "id": 3,
+      "intent": "Add holes near each triangle corner with a diameter of 0.094286 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.094286
+      },
+      "expected": 3,
+      "Step": "Sketch a circular hole with a diameter of 0.094286 units near each of the three triangle corners on the 2D profile.",
+      "Reason": "Adding circular holes at each triangle corner fulfills the requirement for three holes and prepares the sketch for further solid operations, while maintaining geometric validity."
+    }
+  ],
+  "checks_sha256": "454022ea9112369754aea0bea43fbca262d5b0bda93e67a1a5f0967d2f10ba05"
+}

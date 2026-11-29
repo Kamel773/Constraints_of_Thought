@@ -1,0 +1,1 @@
+import cadquery as cq; length = 0.058594; width = 0.75; height = 0.216797; t = 0.01; wp = cq.Workplane('XY'); rect = wp.rect(length, width); filleted_rect = rect.fillet(t); result = filleted_rect.extrude(height); result.val().exportStl("MCTS_with_CoT.stl")

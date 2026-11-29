@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered solid with a regular hexagonal base (side_length = 1.50001, height = 0.409382) and a square tier (side_length = 0.867904, height = 0.272921) centered and rotated 45 degrees on top.",
+  "state_parameters": [
+    "hex_side_length",
+    "hex_height",
+    "square_side_length",
+    "square_height"
+  ],
+  "hard_constraints": [
+    "hex_side_length = 1.50001",
+    "hex_height = 0.409382",
+    "square_side_length = 0.867904",
+    "square_height = 0.272921",
+    "hexagon is regular and centered at the origin in the XY plane",
+    "hexagon is extruded along +Z from z=0 to z=hex_height",
+    "square is centered at the origin in the XY plane",
+    "square is rotated 45 degrees about Z axis relative to the base axes",
+    "square is placed on top of the hexagonal prism, base of square at z=hex_height",
+    "square is extruded along +Z from z=hex_height to z=hex_height+square_height",
+    "resulting object is a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

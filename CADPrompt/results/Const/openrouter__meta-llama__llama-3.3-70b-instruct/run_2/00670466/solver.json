@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Define the base length and height of the triangle\nbase_length = 0.150756\nheight = 1.5\n\n# Calculate the x-coordinate of the third vertex to form an isosceles triangle\nx3 = base_length / 2\n\n# Define the vertices of the triangle\nvertex1 = (0, 0)\nvertex2 = (base_length, 0)\nvertex3 = (x3, height)\n\n# Create a CadQuery sketch\nsketch = cq.Sketch()\n\n# Add the triangle to the sketch\nsketch.segment(vertex1, vertex2)\nsketch.segment(vertex2, vertex3)\nsketch.segment(vertex3, vertex1)\nsketch.close()\n\n# Define the extrude height\nextrude_height = 0.188445\n\n# Extrude the sketch to form a 3D object\nresult = sketch.extrude(extrude_height)\n\n# Export the result as an STL file\nresult.val().exportStl(\"Const.stl\")"
+}

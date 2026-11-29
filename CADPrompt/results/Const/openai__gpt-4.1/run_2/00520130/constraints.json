@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle in the X-Y plane to serve as the main base.",
+      "constraint": "length == 1.05 \u2227 width == 0.375 \u2227 plane == XY"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle along the Z-axis to set the thickness of the base.",
+      "constraint": "extrude_direction == +Z \u2227 extrusion_height == 0.9"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a smaller rectangle on the left face to form the first groove.",
+      "constraint": "sketch_plane == left_face_of_base \u2227 length == 0.6 \u2227 width == 0.15 \u2227 centered_on_face_height \u2227 flush_with_left_edge"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the left sketch outward to form the protruding groove.",
+      "constraint": "extrude_direction == -X \u2227 extrusion_height == 0.9"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch another smaller rectangle on the right face to form the second groove.",
+      "constraint": "sketch_plane == right_face_of_base \u2227 length == 0.6 \u2227 width == 0.15 \u2227 centered_on_face_height \u2227 flush_with_right_edge"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the right sketch outward to form the second protruding groove.",
+      "constraint": "extrude_direction == +X \u2227 extrusion_height == 0.9"
+    }
+  ]
+}

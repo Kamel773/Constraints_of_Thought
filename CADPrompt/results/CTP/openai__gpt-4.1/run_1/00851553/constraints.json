@@ -1,0 +1,41 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a hollow rectangular box (workbench top) with extruded legs and a connecting cylindrical rod.",
+  "state_parameters": [
+    "top_length",
+    "top_width",
+    "top_depth",
+    "inner_length",
+    "inner_width",
+    "inner_depth",
+    "leg_length",
+    "leg_width",
+    "leg_height",
+    "rod_diameter",
+    "rod_length",
+    "rod_offset_from_bottom"
+  ],
+  "hard_constraints": [
+    "top_length = 1.05974",
+    "top_width = 0.362338",
+    "top_depth = top_width",
+    "outer_box_extruded along Z by top_depth, centered at origin",
+    "inner_length = 0.954546",
+    "inner_width = 0.261039",
+    "inner_depth = 0.314632",
+    "hollow_cutout is a rectangle centered on XY plane, extruded along Z by inner_depth, subtracted from main box",
+    "leg_length = 0.041039",
+    "leg_width = 0.136796",
+    "leg_height = 0.314632",
+    "two legs placed symmetrically along X at (\u00b1(top_length/2 - leg_length/2), 0, -(top_depth/2 + leg_height/2)), extruded along Z by leg_height",
+    "legs are centered in Y, and their top faces are flush with bottom of workbench top",
+    "rod_diameter = 0.108522",
+    "rod_radius = rod_diameter / 2",
+    "rod_length = distance between inner faces of the two legs along X",
+    "rod is a cylinder of length rod_length and diameter rod_diameter, centered in Y, positioned along X between the two legs, with its axis parallel to X",
+    "rod_offset_from_bottom = rod_radius + 0.01",
+    "rod center in Z is at -(top_depth/2 + leg_height) + rod_offset_from_bottom"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.042 and height 0.0018, Sketch square of side length 0.021 on top of rectangle, Sketch smaller square of side length 0.0192 on top of square, Extrude sketch to depth 0.84, Form closed shape",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.042, 0.0018).extrude(0.021).union(cq.Workplane('XY').rect(0.021, 0.021).translate((0.021/2, 0.0018))).union(cq.Workplane('XY').rect(0.0192, 0.0192).translate((0.021/2, 0.0018 + 0.021))).extrude(0.84); result.val().exportStl('CTP.stl')"
+}

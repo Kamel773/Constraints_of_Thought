@@ -1,0 +1,1 @@
+import cadquery as cq; import numpy as np; rhombus = cq.Workplane("XY").polyline(np.array([[0, 0], [0.375, 0], [0.375 + 0.11438 / 2, 0.11438 / 2], [0.11438 / 2, 0.11438 / 2], [0, 0]])).close().extrude(0.75); result = rhombus.fillet(0.01); result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a cylinder with specified dimensions",
+      "constraint": "height == 0.375 \u2227 diameter == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the small circular cutout dimensions",
+      "constraint": "cutout_diameter == 0.237219"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the cutout at the center of the cylinder",
+      "constraint": "aligned(cutout, cylinder) \u2227 centered(cutout, cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Perform the circular cutout on the cylinder",
+      "constraint": "cylinder - cutout"
+    }
+  ]
+}

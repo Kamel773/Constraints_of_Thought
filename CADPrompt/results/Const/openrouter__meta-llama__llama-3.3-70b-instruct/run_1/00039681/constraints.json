@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a cross-section for the first half of the pipe with a smaller hole diameter",
+      "constraint": "circle_diameter == 0.332143"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the cross-section to a height of 0.242143 units for the first half of the pipe",
+      "constraint": "height == 0.242143 \u2227 aligned(extrusion, sketch_normal)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a cross-section for the second half of the pipe with a larger hole diameter at the end of the first half",
+      "constraint": "circle_diameter == 0.728571 \u2227 coincident(sketch_center, end_face_center)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the cross-section to a height of 0.321568 units for the second half of the pipe",
+      "constraint": "height == 0.321568 \u2227 aligned(extrusion, sketch_normal) \u2227 joined(extrusion, first_half)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Ensure total pipe height is 0.56371 units",
+      "constraint": "total_height == 0.56371 \u2227 equal(sum_of_extrusions, total_height)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.9375 and width 1.5, Extrude to height 0.375, Sketch L-shape with arm length 0.234375 and arm height 0.328125, Position L-shape on top of rectangle, Extrude L-shape upwards, Translate entire structure vertically by half the height of the base block",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.9375, 1.5).extrude(0.375).faces('>Z').workplane().rect(0.234375, 0.328125).extrude(0.375).union(cq.Workplane('XY').rect(0.9375, 1.5).extrude(0.375)).translate((0, 0, -0.1875)); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.05 and width 0.375, Extrude to height 0.9, Sketch rectangle of length 0.6 and width 0.15, Attach to left and right sides, Extrude to height 0.9 in opposite direction, Combine shapes",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.05, 0.375).extrude(0.9) - cq.Workplane('XY').moveTo(-0.525, -0.1875).rect(0.6, 0.15).extrude(-0.9) - cq.Workplane('XY').moveTo(0.525, -0.1875).rect(0.6, 0.15).extrude(-0.9); result.val().exportStl('CTP.stl')"
+}

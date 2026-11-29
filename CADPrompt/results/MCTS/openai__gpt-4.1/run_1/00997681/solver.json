@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Parameters\ndim_length = 0.058594   # along X (shorter side)\ndim_width = 0.75        # along Y (longer side)\ndim_height = 0.216797   # along Z\nfillet_radius = dim_height - 0.1875\n\n# Start a 2D sketch on the XY plane\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(dim_length, dim_width)\n    # Select the two corners on one of the longer edges (Y = +width/2)\n    .vertices(\n        \"|Y\"  # Vertices at both ends of the Y axis\n    )\n    .filter(lambda v: abs(v.Y - (dim_width/2)) < 1e-6) # Only vertices at Y = +width/2\n    .fillet(fillet_radius)\n    .extrude(dim_height)\n)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

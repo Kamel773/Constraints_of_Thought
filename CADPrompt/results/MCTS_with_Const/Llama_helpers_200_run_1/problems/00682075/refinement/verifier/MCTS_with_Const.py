@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the UNVERIFIED: Final position translation check, # as the final position translation is correctly implemented in the original code.
+result = (cq.Workplane("XY").rect(0.75, 0.5).extrude(0.25) + cq.Workplane("XY").rect(0.5, 0.5).translate((0.125, 0)).extrude(0.25) + cq.Workplane("XY").rect(0.25, 0.5).translate((0.375, 0)).extrude(0.25)).translate((0.375, -0.25, -0.020659)); result.val().exportStl("MCTS_with_Const.stl")

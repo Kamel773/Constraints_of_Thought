@@ -1,0 +1,21 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a large cylinder with diameter d1 = 0.059646 and height h1 = 0.750036, and a smaller, longer cylinder with diameter d2 = d1/2 and height h2 = 5*h1 fused concentrically to the bottom face of the first cylinder.",
+  "state_parameters": [
+    "d1",
+    "h1",
+    "d2",
+    "h2"
+  ],
+  "hard_constraints": [
+    "d1 = 0.059646",
+    "h1 = 0.750036",
+    "d2 = d1 / 2",
+    "h2 = 5 * h1",
+    "large cylinder: diameter = d1, height = h1, axis along Z, base at Z = 0, center at (0,0,0)",
+    "small cylinder: diameter = d2, height = h2, axis along Z, base coincident with bottom face of large cylinder at Z = 0, center at (0,0,0)",
+    "the two cylinders are fused into a single solid"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

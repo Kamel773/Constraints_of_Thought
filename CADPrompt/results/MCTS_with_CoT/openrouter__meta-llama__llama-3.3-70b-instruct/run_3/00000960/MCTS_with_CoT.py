@@ -1,0 +1,1 @@
+import cadquery as cq; base = cq.Workplane('XY').box(0.75,0.75, 0.00195); smaller_rect = cq.Workplane('XY').box(0.281257,0.0625, 0.00195); positioned_smaller_rect = smaller_rect.translate((0.75, 0, 0.00195 / 2)); result = base.union(positioned_smaller_rect); result.val().exportStl("MCTS_with_CoT.stl")

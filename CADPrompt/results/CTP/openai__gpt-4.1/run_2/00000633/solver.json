@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle centered at (0,0) with length=0.75 and width=0.1875 on XY plane; Extrude rectangle along Z axis by height=0.00391; On top face (Z=0.00391), locate center at (0,0); Cut a through hole by extruding a circle of diameter=0.12512 normal to Z axis through the block.",
+  "final_answer": "import cadquery as cq; length=0.75; width=0.1875; height=0.00391; hole_diameter=0.12512; result = cq.Workplane('XY').rect(length, width).extrude(height).faces('>Z').workplane().hole(hole_diameter); result.val().exportStl('CTP.stl')"
+}

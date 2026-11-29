@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a workplane on the XY plane to define the base of the cylinder, Step 2: Draw a circle with an outer diameter of 0.75 units on the workplane, Step 3: Extrude the circle along the Z axis by 1.5 units to create the outer cylinder, Step 4: Draw another circle with an inner diameter of 0.3125 units on the workplane, Step 5: Extrude the inner circle along the Z axis by 1.5 units to create the inner hole, Step 6: Subtract the inner hole from the outer cylinder to create the hollow cylinder",
+  "answer": "import cadquery as cq; result = cq.Workplane(\"XY\").circle(0.375).extrude(1.5) - cq.Workplane(\"XY\").circle(0.15625).extrude(1.5); result.val().exportStl(\"CoV.stl\")"
+}

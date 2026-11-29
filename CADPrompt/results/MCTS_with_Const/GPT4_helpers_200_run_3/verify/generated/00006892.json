@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular prism has a length of 1.5 units, a width of 0.52105 units, and a height of 0.15789 units.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      0.52105,
+      0.15789
+    ],
+    "measured": [
+      1.5002345578513143,
+      0.5212845578513143,
+      0.1581245578513143
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "A semi-circle cutout has a diameter of approximately 1.701232 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 1.701232,
+    "measured": [
+      1.701232,
+      1.701232
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The semi-circle cutout is extruded through the full height of the prism.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.15789,
+    "measured": [
+      0.09831618298904819
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The semi-circle cutout is centered on one of the longer faces of the prism.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper directly determines that the cutout is centered on the face."
+  }
+]

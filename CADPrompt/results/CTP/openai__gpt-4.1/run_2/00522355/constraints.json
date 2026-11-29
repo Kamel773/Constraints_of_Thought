@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a large hollow cylinder with a height of height, outer diameter of outer_diameter, and wall thickness of wall_thickness, extruded along the Z-axis; cap the bottom with a solid circular face; then cut a concentric cylindrical hole of diameter hole_diameter and depth hole_depth from the center of the bottom face.",
+  "state_parameters": [
+    "height",
+    "outer_diameter",
+    "wall_thickness",
+    "hole_diameter",
+    "hole_depth"
+  ],
+  "hard_constraints": [
+    "outer_radius = outer_diameter / 2",
+    "inner_radius = outer_radius - wall_thickness",
+    "height = 0.75",
+    "outer_diameter = 0.533654",
+    "wall_thickness = 0.017308",
+    "cylinder is hollow: remove material with radius = inner_radius along full height",
+    "cylinder is centered at (0, 0, 0)",
+    "bottom face is capped with a solid circle at z = 0",
+    "hole_diameter = 0.090144",
+    "hole_radius = hole_diameter / 2",
+    "hole_depth = 0.034616",
+    "hole is a cylinder centered at (0, 0, 0) and extends from z = 0 to z = -hole_depth",
+    "all features are concentric and aligned along the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

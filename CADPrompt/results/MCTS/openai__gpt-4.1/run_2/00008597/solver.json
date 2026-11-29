@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch a square with sides of 1.5 units on the XY plane, centered on the origin\nlength = 1.5\nwidth = 1.5\nheight = 0.75\n\n# Create the square on the XY plane, centered\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(length, width, centered=True)\n    .extrude(height)\n)\n\n# Export the solid as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

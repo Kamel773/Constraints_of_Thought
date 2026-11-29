@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a long rectangle with length 0.21429 units, width 0.75 units, and height 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create two cylindrical holes each with a diameter of 0.05371 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 3,
+      "intent": "Each hole is positioned with a padding of 0.048699 units from the edge of the rectangle to the center",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 0.5,
+      "reason": "unsupported: the correct helper would check the distance from the hole center to the nearest edge, but only a 'centered' check is available"
+    },
+    {
+      "id": 4,
+      "intent": "Each hole passes through the part",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The result is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The result is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca40b51059e63ac5b2378738b2e55bc67b3ca6475a259023a46f62ca7d3cf048",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a long rectangle with length 0.21429 units, width 0.75 units, and height 0.21429 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.21429,
+        0.75,
+        0.21429
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Create two cylindrical holes each with a diameter of 0.05371 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 2
+    },
+    {
+      "id": 3,
+      "intent": "Each hole is positioned with a padding of 0.048699 units from the edge of the rectangle to the center",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": 0.5,
+      "reason": "unsupported: the correct helper would check the distance from the hole center to the nearest edge, but only a 'centered' check is available"
+    },
+    {
+      "id": 4,
+      "intent": "Each hole passes through the part",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.05371
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The result is a single valid solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 6,
+      "intent": "The result is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

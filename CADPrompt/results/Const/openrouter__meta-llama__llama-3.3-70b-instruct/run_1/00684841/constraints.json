@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of a minor sector of a circle with a radius of 0.18 units on the XZ plane.",
+      "constraint": "radius == 0.18 \u2227 plane == XZ \u2227 sector_angle > 0 \u2227 sector_angle < 360"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketch along a path defined by a rectangle with dimensions 0.0075 by 0.750037 units, centered at (-0.00375, 0) on the XY plane.",
+      "constraint": "rect_width == 0.0075 \u2227 rect_height == 0.750037 \u2227 rect_center == (-0.00375, 0) \u2227 plane == XY \u2227 extrude_path == rect"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a sketch of another sector, centered at the same point, but with a marginally smaller radius of 0.18 units.",
+      "constraint": "radius == 0.18 \u2227 plane == XZ \u2227 sector_angle > 0 \u2227 sector_angle < 360 \u2227 center == (-0.00375, 0)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the second sketch through the original object to cut out the inside, leaving a small sector from a hollow cylinder.",
+      "constraint": "extrude_type == negative \u2227 extrude_object == original_object \u2227 extrude_path == second_sketch"
+    },
+    {
+      "step_id": 5,
+      "intent": "Adjust the final object's position by translating it to (0.180047, -0.375015, 0).",
+      "constraint": "translation_vector == (0.180047, -0.375015, 0) \u2227 object_position == translation_vector"
+    },
+    {
+      "step_id": 6,
+      "intent": "Rotate the final object 180 degrees around the Z-axis.",
+      "constraint": "rotation_axis == Z \u2227 rotation_angle == 180 \u2227 object_orientation == rotation_axis \u2227 object_rotation == rotation_angle"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the rectangular table top with specified dimensions.",
+      "constraint": "length(table_top) == 1.20302 \u2227 width(table_top) == 0.55872 \u2227 height(table_top) == 0.020134"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create one table leg as a square prism with specified cross-section and height.",
+      "constraint": "length(leg) == 0.060403 \u2227 width(leg) == 0.060403 \u2227 height(leg) == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the four legs at each corner of the table top, flush with the bottom face.",
+      "constraint": "\u2200i \u2208 {1,2,3,4}: aligned(bottom_face(leg_i), bottom_face(table_top)) \u2227 distance(center_x(leg_i), edge_x(table_top)) == \u00b1(length(table_top)/2 - length(leg)/2) \u2227 distance(center_y(leg_i), edge_y(table_top)) == \u00b1(width(table_top)/2 - width(leg)/2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the table top and legs into a single solid object.",
+      "constraint": "union(table_top, \u22c3_{i=1}^4 leg_i)"
+    }
+  ]
+}

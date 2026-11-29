@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq = cq()\n\n# Step 1: Sketch a circle with a radius of 0.27226 units to serve as the base of the cylinder.\nresult = cq.Workplane('XY').circle(0.27226).extrude(1.23718)\n\n# Step 2 & 3: The extrude function in step 1 already creates the cylinder. \n#             To position the cylinder at the origin, we don't need any additional steps as the default is (0,0).\n\n# Export the result to an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

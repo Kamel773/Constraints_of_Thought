@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a solid cylinder to serve as the main body.",
+      "constraint": "diameter == 1.5 \u2227 height == 0.09494 \u2227 axis == vertical"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a concentric cylindrical hole through the main body to form the central opening.",
+      "constraint": "hole.diameter == 0.93038 \u2227 hole.height == 0.09494 \u2227 center(hole, main_body)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Subtract the central hole from the main body to create the final part.",
+      "constraint": "final_part == main_body \u2212 hole"
+    }
+  ]
+}

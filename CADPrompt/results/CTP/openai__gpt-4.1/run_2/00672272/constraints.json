@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular solid of length rect_length, width rect_width, and height rect_height, with two small square prisms (each of width rect_width, length square_length, height square_height) extruded and positioned symmetrically at the centers of the two short edges of the main rectangle.",
+  "state_parameters": [
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "square_length",
+    "square_height"
+  ],
+  "hard_constraints": [
+    "rect_length = 0.647727",
+    "rect_width = 0.051136",
+    "rect_height = 0.025568",
+    "square_length = rect_length / 16",
+    "square_height = rect_height / 3",
+    "Each square prism has width = rect_width and length = square_length",
+    "First square prism is centered on the midpoint of one short (rect_width) edge of the rectangle's top face",
+    "Second square prism is centered on the midpoint of the opposite short (rect_width) edge of the rectangle's top face",
+    "All prisms have their bottom faces coplanar with the bottom face of the main rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

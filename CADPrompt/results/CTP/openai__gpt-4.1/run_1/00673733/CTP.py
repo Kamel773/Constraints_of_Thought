@@ -1,0 +1,1 @@
+import cadquery as cq; diameter=0.249945; radius=diameter/2; width=0.75; z_offset=0.125404; result = cq.Workplane('XY').circle(radius).extrude(width).cut(cq.Workplane('XY').circle(radius).extrude(width).translate((0,0,z_offset))).translate((0,-width/2,0)); result.val().exportStl('CTP.stl')

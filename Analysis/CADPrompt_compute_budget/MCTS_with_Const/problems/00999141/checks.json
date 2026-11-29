@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the shape is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded plate has a height of 0.011084 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.011084
+    },
+    {
+      "id": 5,
+      "intent": "The top edge is horizontally shifted by 0.009237 units from the center of the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the horizontal offset between top and bottom edges of a trapezium"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The top face of the plate is a trapezium with a width of 0.240157 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.240157
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.240157]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "d696cef2ac030b713277a9088361b4a73e14c4fa46dfd6a08b0b733a5d746d56",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the shape is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded plate has a height of 0.011084 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.011084
+    },
+    {
+      "id": 5,
+      "intent": "The top edge is horizontally shifted by 0.009237 units from the center of the bottom edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures the horizontal offset between top and bottom edges of a trapezium"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a workplane to define the base of the cylinder\nworkplane = cq.Workplane(\"XY\")\n\n# Define the cylinder's dimensions, including its height and radius\nheight = 1.23718\nradius = 0.27226\n\ncylinder = workplane.circle(radius).extrude(height)\n\n# Save the solid object as an STL file\ncylinder.val().exportStl(\"Const.stl\")"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; base_side=1.5; top_margin=0.05625; prism_height=0.023438; lower_square_side=base_side; upper_square_side=base_side-2*top_margin; result=cq.Workplane('XY').rect(lower_square_side,lower_square_side).extrude(prism_height).faces('>Z').workplane().rect(upper_square_side,upper_square_side).extrude(prism_height); result.val().exportStl('CTP.stl')

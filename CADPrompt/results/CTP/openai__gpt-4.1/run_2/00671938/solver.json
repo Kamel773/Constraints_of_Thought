@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: height = 0.75, diameter = 0.419231, radius = diameter / 2 = 0.2096155; Sketch two circles on the XY plane: first at center (-0.09259, -0.022198), second at center (0.082574, 0.01872), both with radius 0.2096155; Union the two circles into a single 2D profile; Extrude the resulting 2D sketch along the z-axis by 0.75 units to form a solid.",
+  "final_answer": "import cadquery as cq; height=0.75; diameter=0.419231; radius=diameter/2; c1=(-0.09259, -0.022198); c2=(0.082574, 0.01872); result = cq.Workplane('XY').moveTo(*c1).circle(radius).moveTo(*c2).circle(radius).union().extrude(height); result.val().exportStl('CTP.stl')"
+}

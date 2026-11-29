@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by extruding a rectangular profile with dimensions length = 0.982759 units and width = 0.124138 units, with two rectangles of length = 0.444828 units and width = 0.124138 units removed from the bottom left and bottom right corners, extruded by height = 0.827586 units, and then translated to center it with respect to width and offset in height by 0.077586 units.",
+  "state_parameters": [
+    "length",
+    "width",
+    "cut_length",
+    "extrude_height",
+    "height_offset"
+  ],
+  "hard_constraints": [
+    "length = 0.982759",
+    "width = 0.124138",
+    "cut_length = 0.444828",
+    "extrude_height = 0.827586",
+    "height_offset = 0.077586",
+    "main rectangle profile: lower left at (0, 0), upper right at (length, width)",
+    "remove rectangle from bottom left: lower left at (0, 0), upper right at (cut_length, width)",
+    "remove rectangle from bottom right: lower left at (length - cut_length, 0), upper right at (length, width)",
+    "profile is extruded by extrude_height along the Z axis",
+    "final solid is translated so that its center in width (Y axis) is at Y = 0, and then shifted in height (Z axis) by height_offset"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

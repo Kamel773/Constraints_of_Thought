@@ -1,0 +1,1 @@
+import cadquery as cq; rect = cq.Workplane("XY").rect(1.49973, 0.16071); semi_circular_ends = rect.fillet(0.080357); base_solid = semi_circular_ends.extrude(0.05357); holes = base_solid.faces("+Z").workplane().center(0.749865, 0.080357).hole(0.080357 / 2, 0.08); result = holes; result.val().exportStl("MCTS_with_CoT.stl")

@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with specified dimensions and two symmetric holes offset from the centerline, positioned precisely from the edges and top face.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "left_hole_offset_from_left",
+    "right_hole_offset_from_right",
+    "hole_offset_from_top"
+  ],
+  "hard_constraints": [
+    "length = 1.16102",
+    "width = 0.0729",
+    "height = 1.5",
+    "hole_diameter = 0.072899",
+    "left_hole_center_x = -length/2 + left_hole_offset_from_left",
+    "right_hole_center_x = length/2 - right_hole_offset_from_right",
+    "left_hole_offset_from_left = 0.252909",
+    "right_hole_offset_from_right = 0.127776",
+    "hole_center_y = width/2 - hole_offset_from_top",
+    "hole_offset_from_top = 0.595655",
+    "both holes pass through the entire height of the plate (hole_depth = height)",
+    "rectangular plate is centered at the origin in XY, with base at Z=0 and top at Z=height",
+    "holes are parallel to the Z axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

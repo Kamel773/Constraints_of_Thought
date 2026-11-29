@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncq.reset_seed()\n\n# Create a cylinder with a specified diameter\nresult = (cq.Workplane(\"XY\").circle(1.27949 / 2).extrude(10))\n\n# Define the dimensions of the empty rectangle\nrectangle = (cq.Workplane(\"XY\").rect(0.787604, 0.506095).extrude(-1))\n\n# Position the rectangle at the center of the cylinder\ncombined = result.faces(\"<Z\").workplane().place(rectangle)\n\n# Combine the cylinder and rectangle to form the final object\nfinal_object = combined.combine().val()\n\n# Export the final object as an STL file\nfinal_object.exportStl(\"Const.stl\")"
+}

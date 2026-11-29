@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the diameter of the large circle to set a primary reference.",
+      "constraint": "diameter(large_circle) == 0.485133"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the diameter of the small circle to establish the secondary reference.",
+      "constraint": "diameter(small_circle) == 0.157385"
+    },
+    {
+      "step_id": 3,
+      "intent": "Calculate the separation between the circle centers to match the chain length minus the radii.",
+      "constraint": "distance(center(large_circle), center(small_circle)) == 0.993343 - (0.485133/2 + 0.157385/2)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align both circles horizontally so their centers share the same y-coordinate.",
+      "constraint": "center(large_circle).y == center(small_circle).y"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the large circle at the origin for reference.",
+      "constraint": "center(large_circle) == (0, 0)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Place the small circle to the right of the large circle, at the computed center distance.",
+      "constraint": "center(small_circle).x == 0.993343 - (0.485133/2 + 0.157385/2) \u2227 center(small_circle).y == 0"
+    },
+    {
+      "step_id": 7,
+      "intent": "Draw two lines tangent to both circles (upper and lower) to connect them and form a closed chain link profile.",
+      "constraint": "tangent(line_1, large_circle) \u2227 tangent(line_1, small_circle) \u2227 tangent(line_2, large_circle) \u2227 tangent(line_2, small_circle) \u2227 lines(line_1, line_2) connect circles to form closed shape"
+    },
+    {
+      "step_id": 8,
+      "intent": "Form a closed 2D profile by merging the two circles and the two tangent lines.",
+      "constraint": "closed_profile == union(arc(large_circle, tangent_points), line_1, arc(small_circle, tangent_points), line_2)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Extrude the closed profile to give the object thickness, representing the width of the chain.",
+      "constraint": "extrude(closed_profile, distance=0.243343)"
+    }
+  ]
+}

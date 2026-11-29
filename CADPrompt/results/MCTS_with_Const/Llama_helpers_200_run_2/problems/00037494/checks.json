@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the outer square 0.75 units along the Y-axis",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create a square with dimensions 0.23077 by 0.23077 units on top",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.23077,
+        0.23077
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Center the hole in the outer square",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.18462
+      },
+      "expected": 0.023077,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Create a hole with a square cross-section of dimensions 0.18462 by 0.18462 units",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "hole"
+        },
+        "expected": [
+          0.18462,
+          0.18462
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "e736a47afcdad76a223d4d846d22d09abfbf79bbbd58b927b4b1af5aaec1f427",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the outer square 0.75 units along the Y-axis",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create a square with dimensions 0.23077 by 0.23077 units on top",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.23077,
+        0.23077
+      ],
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Center the hole in the outer square",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.18462
+      },
+      "expected": 0.023077,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

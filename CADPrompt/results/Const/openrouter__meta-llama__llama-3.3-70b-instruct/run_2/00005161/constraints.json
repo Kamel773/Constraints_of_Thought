@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the first cylinder with specified base diameter and height",
+      "constraint": "cylinder1_diameter == 0.38527 \u2227 cylinder1_height == 0.256849"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create the second cylinder with specified diameter and height",
+      "constraint": "cylinder2_diameter == 0.256849 \u2227 cylinder2_height == 0.493151"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the second cylinder to the center of the first cylinder's base",
+      "constraint": "aligned(cylinder2_base, cylinder1_base_center) \u2227 connected(cylinder2_base, cylinder1_base)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the two cylinders into a single 3D CAD object",
+      "constraint": "object == union(cylinder1, cylinder2)"
+    }
+  ]
+}

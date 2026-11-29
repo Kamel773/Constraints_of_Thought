@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch a closed polyline in the X-Y plane using the given points to form an 'h' shape. 2. Extrude the closed profile along the positive Z-axis by 0.1016 meters to create a solid. 3. Uniformly scale the resulting solid by a factor of 7.38186180173805 in all directions. 4. Rotate the scaled solid by -90 degrees about the global X-axis. 5. Rotate the result by -90 degrees about the global Z-axis.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').polyline([(-0.05430806,0.05735744),(-0.05430806,-0.05851911),(-0.04704762,-0.05851911),(-0.0383351,-0.00217813),(0.00232334,-0.00217813),(0.0116167,-0.06200412),(0.01742505,-0.06200412),(0.01452087,0.01030982),(-0.02875133,0.01030982),(-0.0450147,0.05735744),(-0.05430806,0.05735744)]).close().extrude(0.1016).scale(7.38186180173805).rotate((0,0,0),(1,0,0),-90).rotate((0,0,0),(0,0,1),-90); result.val().exportStl('CTP.stl')"
+}

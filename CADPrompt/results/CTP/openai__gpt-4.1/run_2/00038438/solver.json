@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters length=0.375, width=0.11438, height=0.75; Compute vertices of a rhombus centered at the origin with diagonals aligned to X and Y axes: (\u00b1length/2,0), (0,\u00b1width/2); Create a polyline through these four points and close the loop to form the rhombus in the XY plane; Extrude the rhombus profile perpendicular to the XY plane by height=0.75 to form a prism; Export the result as STL.",
+  "final_answer": "import cadquery as cq; length=0.375; width=0.11438; height=0.75; pts=[(length/2,0),(0,width/2),(-length/2,0),(0,-width/2)]; result=cq.Workplane('XY').polyline(pts+[pts[0]]).close().extrude(height); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The pentagon-like shape is defined by the listed vertex coordinates and top two edges are split into two at an obtuse angle very close to 180 degrees.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can check for specific vertex coordinates or edge breakdowns/angles."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The pentagon-like shape is extruded to a height of 0.103604 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.103604
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [None, None, 0.103604]"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "The pentagon-like shape has a length of 0.725228 units.",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          0.725228,
+          null,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [0.725228, None, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "f64f94f5a7ae09e6d97aebb726758e74f4d8d9081308062cf57f9a9eba8c29fe",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object is a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The pentagon-like shape is defined by the listed vertex coordinates and top two edges are split into two at an obtuse angle very close to 180 degrees.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper can check for specific vertex coordinates or edge breakdowns/angles."
+    }
+  ],
+  "lint_rejections": []
+}

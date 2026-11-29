@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create the main cylinder\nmain_cylinder = cq.Workplane(\"XY\").circle(1.5 / 2).extrude(0.375)\n# Step 2: Cut the centered hole\nresult = main_cylinder.faces(\"<Z\").workplane(centerOption=\"CenterOfMass\").hole(0.237219)\n# Step 3: Export the result\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

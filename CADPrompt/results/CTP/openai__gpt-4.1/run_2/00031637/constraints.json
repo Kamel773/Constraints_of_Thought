@@ -1,0 +1,23 @@
+{
+  "task_type": "modify_shape",
+  "intent": "Create a rectangular prism with length L, width W, height H, then cut a smaller rectangular prism from the right side with length L_cut = L/4, width W, and height H_cut = 3*H/4",
+  "state_parameters": [
+    "L",
+    "W",
+    "H",
+    "L_cut",
+    "H_cut"
+  ],
+  "hard_constraints": [
+    "L = 1.05964",
+    "W = 0.56859",
+    "H = 0.26362",
+    "L_cut = L/4",
+    "H_cut = 3*H/4",
+    "Base prism is a rectangular solid with dimensions L x W x H, with one corner at the origin and aligned along the axes",
+    "Cut-out prism has dimensions L_cut x W x H_cut",
+    "Cut-out is positioned flush with the right face (x = L - L_cut to x = L), spans full width (y = 0 to y = W), and full height H_cut (z = 0 to z = H_cut)"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

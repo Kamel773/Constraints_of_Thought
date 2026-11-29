@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 1.5\nwidth = 1.02857\nheight = 0.17143\nhole_diameter = 0.095635\ninset_length = 0.263507\ninset_width = 0.219429\nhole_positions = [\n    ( length/2 - inset_length,  width/2 - inset_width),  # Top right\n    ( length/2 - inset_length, -width/2 + inset_width),  # Bottom right\n    (-length/2 + inset_length,  width/2 - inset_width),  # Top left\n    (-length/2 + inset_length, -width/2 + inset_width)   # Bottom left\n]\nresult = cq.Workplane(\"XY\").box(length, width, height)\ntop_face = result.faces(\">Z\")\nfor x, y in hole_positions:\n    top_face = top_face.workplane(centerOption=\"CenterOfBoundBox\").pushPoints([(x, y)]).hole(hole_diameter)\nresult = top_face\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

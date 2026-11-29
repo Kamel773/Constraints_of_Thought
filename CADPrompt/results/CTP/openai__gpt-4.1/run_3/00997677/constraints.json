@@ -1,0 +1,31 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an inverted table-like solid consisting of a rectangular base and two symmetric rectangular columns extruded from its surface, with precise positioning and translation so the columns' bases align with the bottom of the base.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_thickness",
+    "column_length",
+    "column_width",
+    "column_height",
+    "column_margin"
+  ],
+  "hard_constraints": [
+    "base_length = 1.5",
+    "base_width = 0.75",
+    "base_thickness = 0.034954",
+    "column_length = 0.35911",
+    "column_width = 0.581568",
+    "column_height = 0.699153",
+    "column_margin = 0.055864",
+    "base_rectangle centered at (0, 0) in XY plane",
+    "base extruded along +Z by base_thickness",
+    "two columns: each is a rectangle (column_length x column_width) extruded by column_height",
+    "columns positioned symmetrically along X at X = +((base_length/2) - (column_length/2) - column_margin) and X = -((base_length/2) - (column_length/2) - column_margin)",
+    "columns centered along Y (Y=0)",
+    "columns' bases initially start at Z = base_thickness (on top of the base)",
+    "translate entire assembly along -Z by column_height so that the bottom faces of the columns are at Z = 0 and the base lies above"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

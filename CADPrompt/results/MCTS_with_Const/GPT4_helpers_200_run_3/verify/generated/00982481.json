@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a cylinder with a height of 0.681818 units",
+    "helper": "cylinder_height",
+    "status": "PASS",
+    "expected": 0.681818,
+    "measured": [
+      0.6820301213065676,
+      0.2527394269987757
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Create a cylinder with a diameter of 0.681818 units",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.681818,
+    "measured": [
+      0.681818,
+      0.681818,
+      1.5,
+      1.5
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a circle with a diameter of 1.5 units near the top and extrude it",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.5
+    ],
+    "measured": [
+      1.499533973001225,
+      1.5000002000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the top circle to form a cylindrical segment with a height of 0.252273 units",
+    "helper": "step_height",
+    "status": "FAIL",
+    "expected": 0.252273,
+    "measured": 0.5931820000000001,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The part should be a single solid",
+    "helper": "solid_count",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": 2,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The part should be a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

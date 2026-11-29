@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single 3D object",
+    "helper": "solid_count",
+    "status": "ERROR",
+    "expected": 1,
+    "measured": null,
+    "suspicious": "",
+    "message": "ValueError: Invalid model result: Expected a CadQuery Workplane or Shape, got bool"
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "ERROR",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "ValueError: Invalid model result: Expected a CadQuery Workplane or Shape, got bool"
+  },
+  {
+    "id": 3,
+    "intent": "Extrude the U-shaped sketch to a height of 0.475 units",
+    "helper": "cylinder_height",
+    "status": "ERROR",
+    "expected": 0.475,
+    "measured": null,
+    "suspicious": "",
+    "message": "ValueError: Invalid model result: Expected a CadQuery Workplane or Shape, got bool"
+  },
+  {
+    "id": 4,
+    "intent": "Create a U-shaped sketch with upright columns twice the width of the horizontal section",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the width ratio of the U-shaped sketch"
+  },
+  {
+    "id": 5,
+    "intent": "Create a small circular hole with a diameter of 0.1375 units at the center of the horizontal surface",
+    "helper": "through_hole",
+    "status": "ERROR",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "ValueError: Invalid model result: Expected a CadQuery Workplane or Shape, got bool"
+  },
+  {
+    "id": 6,
+    "intent": "Ensure the circular hole is centered at the top surface",
+    "helper": "hole_offset_from_top_center",
+    "status": "ERROR",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "ValueError: Invalid model result: Expected a CadQuery Workplane or Shape, got bool"
+  }
+]

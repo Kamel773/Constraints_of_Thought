@@ -1,0 +1,24 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a pentagonal prism with a base where the lower part is a rectangle of height rect_height and length rect_length, and the top part is an isosceles triangle with base tri_base, all extruded to prism_width",
+  "state_parameters": [
+    "rect_height",
+    "rect_length",
+    "tri_base",
+    "prism_width"
+  ],
+  "hard_constraints": [
+    "rect_height = 0.2727275",
+    "rect_length = 0.477273",
+    "tri_base = 0.204545",
+    "prism_width = 0.75",
+    "pentagonal profile lower part is a rectangle of width=rect_length and height=rect_height",
+    "triangle isosceles, attached centrally atop the rectangle with base=tri_base aligned to the rectangle's top edge",
+    "the triangle's apex is centered above the rectangle",
+    "the pentagonal profile is fully defined by the rectangle and attached isosceles triangle",
+    "profile is extruded normal to its plane by prism_width",
+    "profile is centered at the origin in the XY plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

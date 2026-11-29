@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has length 0.051687 units and width 0.120604 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying both rectangle length and width when not overall part size"
+    },
+    {
+      "id": 4,
+      "intent": "Trapezium base matches rectangle's shorter edge: 0.051687 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the base of an attached trapezium feature"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Total object is extruded to a height of 0.75 units",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          null,
+          0.75
+        ],
+        "reason": "Only the Z (height) is specified for the overall object"
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, None, 0.75]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "15fc75a5d13619a55a6dcd48aad70eaf7f90c949f9c9187d9116b81643d40c92",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has length 0.051687 units and width 0.120604 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for verifying both rectangle length and width when not overall part size"
+    },
+    {
+      "id": 4,
+      "intent": "Trapezium base matches rectangle's shorter edge: 0.051687 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper for measuring the base of an attached trapezium feature"
+    }
+  ],
+  "lint_rejections": []
+}

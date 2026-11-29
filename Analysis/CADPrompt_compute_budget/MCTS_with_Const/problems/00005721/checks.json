@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single obtuse scalene triangle part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Model has a length of 1.5 units and a width of 0.73113 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.73113
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the triangle to a depth of 0.00472 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.00472
+    },
+    {
+      "id": 5,
+      "intent": "Triangle is obtuse and scalene",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can check triangle angles or side lengths to verify obtuse/scalene geometry"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "2fa0f0a6c50937fce0f25677c49b4a799876deb38dc5a8f6b11c761248872583",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single obtuse scalene triangle part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Model has a length of 1.5 units and a width of 0.73113 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.73113
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Extrude the triangle to a depth of 0.00472 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.00472
+    },
+    {
+      "id": 5,
+      "intent": "Triangle is obtuse and scalene",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper can check triangle angles or side lengths to verify obtuse/scalene geometry"
+    }
+  ],
+  "lint_rejections": []
+}

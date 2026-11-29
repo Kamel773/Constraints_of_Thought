@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create two concentric cylinders, a base cylinder with diameter 1.5 and height 0.114796, and a top cylinder with diameter 1.17857 and height 0.306123, stacked so their axes coincide and the top cylinder sits directly atop the base cylinder.",
+  "state_parameters": [
+    "base_diameter",
+    "base_height",
+    "top_diameter",
+    "top_height"
+  ],
+  "hard_constraints": [
+    "base_diameter = 1.5",
+    "base_radius = base_diameter / 2",
+    "base_height = 0.114796",
+    "top_diameter = 1.17857",
+    "top_radius = top_diameter / 2",
+    "top_height = 0.306123",
+    "base_cylinder is a solid of revolution of a circle with base_radius extruded along the Z axis by base_height",
+    "top_cylinder is a solid of revolution of a circle with top_radius extruded along the Z axis by top_height",
+    "center of base_cylinder and top_cylinder coincide in XY plane (both centered at origin)",
+    "top_cylinder is positioned such that its bottom face is flush with the top face of base_cylinder (translated along Z by base_height)",
+    "the final object is the union of base_cylinder and top_cylinder"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

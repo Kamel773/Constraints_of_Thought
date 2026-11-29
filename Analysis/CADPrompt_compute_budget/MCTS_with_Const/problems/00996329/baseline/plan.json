@@ -1,0 +1,23 @@
+{
+  "optimal_path": [
+    {
+      "id": 1,
+      "intent": "Bracket is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "Step": "Create a single solid 2D sketch of an L-shape with the specified width, height, and length dimensions.",
+      "Reason": "This step lays out the base geometry for the bracket as a unified sketch, ensuring the bracket will be one solid part as required."
+    },
+    {
+      "id": 2,
+      "intent": "Bracket is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "Step": "Extrude the 2D L-shaped sketch to the required bracket thickness to form a single solid body.",
+      "Reason": "Extruding the L-shaped sketch creates a valid three-dimensional solid, ensuring the bracket is a solid part as intended and meeting the validity constraint."
+    }
+  ],
+  "checks_sha256": "e43e9f9aa668b0ffe679db8ed150767e68bd3b28137080fa83cd315c49fd5712"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncylinder = cq.Workplane(\"XY\").circle(0.3).extrude(1.5)\nrectangular_prism = cq.Workplane(\"XY\").rect(0.235, 0.6).extrude(0.292)\nresult = cylinder.cut(rectangular_prism)\nresult.val().exportStl(\"MCTS.stl\")"
+}

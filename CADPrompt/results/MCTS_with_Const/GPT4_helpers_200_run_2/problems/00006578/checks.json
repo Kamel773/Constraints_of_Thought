@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular prism.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are 1.5 units length, 1.02857 units width, 0.17143 units height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.02857,
+        0.17143
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are four holes on the top face with diameter 0.095635 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.095635
+      },
+      "expected": 4
+    },
+    {
+      "id": 5,
+      "intent": "Each hole is inset from the nearest edge by 0.263507 units along length and 0.219429 units along width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper verifies hole offsets from edges; closest is hole offset from center, which does not apply."
+    },
+    {
+      "id": 6,
+      "intent": "The top face has rectangular dimensions 1.5 x 1.02857 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.02857
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4b96801c77f365523819591d8757534c04ddb98b33bb02581d6fe64f6c3de295",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid rectangular prism.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The overall dimensions are 1.5 units length, 1.02857 units width, 0.17143 units height.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.02857,
+        0.17143
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There are four holes on the top face with diameter 0.095635 units.",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.095635
+      },
+      "expected": 4
+    },
+    {
+      "id": 5,
+      "intent": "Each hole is inset from the nearest edge by 0.263507 units along length and 0.219429 units along width.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper verifies hole offsets from edges; closest is hole offset from center, which does not apply."
+    },
+    {
+      "id": 6,
+      "intent": "The top face has rectangular dimensions 1.5 x 1.02857 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.02857
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

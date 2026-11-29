@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has length 0.051687 units along one edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.051687,
+      "reason": "No helper measures an edge or feature's length except for overall_dims, which is for the whole part only"
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle has width 0.120604 units along the other edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.120604,
+      "reason": "No helper measures an edge or feature's width except for overall_dims, which is for the whole part only"
+    },
+    {
+      "id": 5,
+      "intent": "Isosceles trapezium base matches the shorter edge of the rectangle (0.051687 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.051687,
+      "reason": "No helper measures the base of a trapezium or matches it to a rectangle edge"
+    },
+    {
+      "id": 6,
+      "intent": "Trapezium is attached to the shorter edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures attachment or connection of features"
+    },
+    {
+      "id": 7,
+      "intent": "Extrude to a height of 0.75 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.051687,
+        0.120604,
+        0.75
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "15fc75a5d13619a55a6dcd48aad70eaf7f90c949f9c9187d9116b81643d40c92",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Rectangle has length 0.051687 units along one edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.051687,
+      "reason": "No helper measures an edge or feature's length except for overall_dims, which is for the whole part only"
+    },
+    {
+      "id": 4,
+      "intent": "Rectangle has width 0.120604 units along the other edge",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.120604,
+      "reason": "No helper measures an edge or feature's width except for overall_dims, which is for the whole part only"
+    },
+    {
+      "id": 5,
+      "intent": "Isosceles trapezium base matches the shorter edge of the rectangle (0.051687 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.051687,
+      "reason": "No helper measures the base of a trapezium or matches it to a rectangle edge"
+    },
+    {
+      "id": 6,
+      "intent": "Trapezium is attached to the shorter edge of the rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper measures attachment or connection of features"
+    },
+    {
+      "id": 7,
+      "intent": "Extrude to a height of 0.75 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.051687,
+        0.120604,
+        0.75
+      ]
+    }
+  ],
+  "lint_rejections": []
+}

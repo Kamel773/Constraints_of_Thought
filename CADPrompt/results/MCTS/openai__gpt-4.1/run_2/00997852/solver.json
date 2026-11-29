@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Sketch base rectangle on XY plane\nbase_length = 1.5\nbase_width = 0.153061\nbase_height = 0.918367\n\ntop_length = 1.43878\ntop_width = 0.841837  # This is actually the 'height' of the upper rectangle, so this is Y-dimension\nupper_tier_height = 0.229592\n\n# Create the base\nresult = (\n    cq.Workplane(\"XY\")\n    .rect(base_length, base_width)\n    .extrude(base_height)\n)\n\n# Step 3: Sketch the upper (smaller) rectangle centered on top face\n# Note: The top face is at Z = base_height\nresult = (\n    result.faces(\"+Z\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(top_length, top_width)\n    .extrude(upper_tier_height)\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

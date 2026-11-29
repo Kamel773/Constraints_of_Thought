@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base length of the right-angled triangle is 0.037173 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The height of the triangle is 0.759401 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The height of the triangle is more than twice its base",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 0.759401
+    },
+    {
+      "id": 6,
+      "intent": "The solid is extruded to a thickness of 0.015931 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401,
+        0.015931
+      ]
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "aab1b989bf5dde0e17794916e591f2f62ba8b03db4c66af0deaa9337c671b83e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base length of the right-angled triangle is 0.037173 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The height of the triangle is more than twice its base",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 0.759401
+    },
+    {
+      "id": 6,
+      "intent": "The solid is extruded to a thickness of 0.015931 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401,
+        0.015931
+      ]
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The height of the triangle is 0.759401 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.037173,
+          0.759401
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

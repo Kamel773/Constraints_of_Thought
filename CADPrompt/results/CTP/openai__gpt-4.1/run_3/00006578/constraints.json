@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with specified dimensions and four corner holes on the top face inset by defined distances.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_radius",
+    "inset_length",
+    "inset_width"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 1.02857",
+    "height = 0.17143",
+    "hole_diameter = 0.095635",
+    "hole_radius = hole_diameter / 2",
+    "inset_length = 0.263507",
+    "inset_width = 0.219429",
+    "rectangular prism is aligned with axes, centered at (0, 0, 0)",
+    "top face is at z = height / 2",
+    "four holes are located at (\u00b1(length/2 - inset_length), \u00b1(width/2 - inset_width), height/2)",
+    "holes are normal to the top face (drilled along -z direction)",
+    "holes have diameter = hole_diameter and pass through the entire height"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

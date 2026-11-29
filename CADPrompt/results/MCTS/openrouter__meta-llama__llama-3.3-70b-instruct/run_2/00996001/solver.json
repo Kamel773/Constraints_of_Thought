@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a 'U'-shaped sketch\nresult = (cq.Sketch()\n           .rect(0.083333, 0.475)\n           .vertices()\n           .fillet(0.025)\n           .wires()\n           .add(cq.Sketch().rect(0.416667, 0.475).wires())\n           )\n\n# Extrude the 'U'-shaped sketch to a height of 0.475 units\nresult = (cq.Workplane(\"XY\")\n           .placeSketch(result)\n           .extrude(0.475)\n           )\n\n# Create a small circular hole with a diameter of 0.1375 units at the center of the horizontal surface of the table\nresult = (result\n           .faces(\"<Z\")\n           .workplane(centerOption=\"CenterOfMass\")\n           .hole(0.06875)\n           )\n\n# Save the output as an STL file\nresult.val().exportStl(\"MCTS.stl\")"
+}

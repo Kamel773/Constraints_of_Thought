@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "intent": "Start with an extruded rectangle with a length of 1.5 units and a width of 0.55102 units, and an extrusion height of 0.08347 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      0.55102
+    ],
+    "measured": [
+      0.4387762,
+      0.4387762
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Extrude the rectangle by 0.08347 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.08347,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Place two extruded squares on the left and right side of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to directly check the placement of the squares on the left and right sides of the rectangle."
+  },
+  {
+    "id": 4,
+    "intent": "The square on the right should have dimensions of 0.438776 units by 0.438776 units.",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.438776,
+      0.438776
+    ],
+    "measured": [
+      0.4387762,
+      0.4387762
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The square on the right is extruded by 0.280162 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.280162,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The square on the left should have dimensions of 0.331633 units by 0.331633 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.331633,
+      0.331633
+    ],
+    "measured": [
+      0.4387762,
+      0.4387762
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The square on the left is extruded by 0.127551 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.127551,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The surface area of the square on the left is 75% smaller than the square on the right.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to directly compare the surface areas of the two squares."
+  },
+  {
+    "id": 9,
+    "intent": "The larger square on the right is extruded by twice the amount of the smaller square on the left.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": true,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper is available to directly compare the extrusion heights of the two squares."
+  },
+  {
+    "id": 10,
+    "intent": "The model is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 11,
+    "intent": "The model is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  }
+]

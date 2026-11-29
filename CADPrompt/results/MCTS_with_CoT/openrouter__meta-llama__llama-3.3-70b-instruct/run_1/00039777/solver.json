@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Create a 2D sketch of the pentagon-like shape\np = cq.Workplane('XY').polyline(\n    [(0, 0), (0.725228, 0), (0.932436, 0.725228/4 + 0.0155), \n     (1.05676, 0.725228/2), (0.932436, 0.725228 - (0.725228/4 + 0.0155)), \n     (0.725228, 0.725228), (0, 0.725228)]\n).close()\n# Extrude the 2D sketch to a height of 0.103604 units\nresult = p.extrude(0.103604)\n# Translate and rotate the extruded object for proper orientation\nresult = result.translate((0, 0, 0)).rotate((0, 0, 0), (0, 0, 1), 0)\n# Export the final solid as an STL file\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

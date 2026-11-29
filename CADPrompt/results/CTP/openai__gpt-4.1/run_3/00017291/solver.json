@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create cube by sketching a rectangle at (0,0) with width=cube_length and height=cube_width, extrude in Z by cube_height; Create right triangle at (0,0) with vertices (0,0), (prism_base_length,0), (0,prism_height); Extrude triangle in Y by prism_extrude_length; Position prism so its (0,0,0) vertex coincides with cube's (0,0,0) vertex, and prism is aligned such that its base runs along X, its height along Z, and its extrusion along Y (matching cube axes); Create a compound of cube and prism.",
+  "final_answer": "import cadquery as cq; cube=cq.Workplane('XY').box(0.747683,0.747683,0.747683,centered=(False,False,False)); tri_pts=[(0,0),(0.498375,0),(0,0.498375)]; prism=cq.Workplane('XY').polyline(tri_pts).close().extrude(0.747683, both=False); result=cq.Compound.makeCompound([cube.val(),prism.val()]); result.val().exportStl('CTP.stl')"
+}

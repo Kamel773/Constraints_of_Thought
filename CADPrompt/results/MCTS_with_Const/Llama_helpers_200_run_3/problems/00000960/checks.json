@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "First rectangle's dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "First rectangle's height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00195,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Second rectangle's position",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to check the position of the second rectangle relative to the first rectangle"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Second rectangle's dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "second rectangle"
+        },
+        "expected": [
+          0.281257,
+          0.0625
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "3816feb29331f5843bc63d5136392a5442f8f356b78f9398e1c9fd6faed77418",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "First rectangle's dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "First rectangle's height",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.00195,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Second rectangle's position",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to check the position of the second rectangle relative to the first rectangle"
+    }
+  ],
+  "lint_rejections": []
+}

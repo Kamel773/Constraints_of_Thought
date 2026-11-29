@@ -1,0 +1,27 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid by combining a rectangle and an isosceles trapezium and extruding the resulting profile to a height of 0.75 units",
+  "state_parameters": [
+    "rectangle_length",
+    "rectangle_width",
+    "trapezium_base",
+    "trapezium_top",
+    "trapezium_height",
+    "extrude_height"
+  ],
+  "hard_constraints": [
+    "rectangle_length = 0.120604",
+    "rectangle_width = 0.051687",
+    "trapezium_base = rectangle_width",
+    "trapezium_top > 0",
+    "trapezium_height > 0",
+    "isoceles trapezium: two non-parallel sides are equal",
+    "trapezium is coplanar with rectangle",
+    "trapezium_base is colinear and coincident with one short edge of rectangle",
+    "combined 2D profile is a single closed wire",
+    "extrude_height = 0.75",
+    "extrusion direction is normal to sketch plane"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

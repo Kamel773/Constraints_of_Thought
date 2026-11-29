@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid block with a hole",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block has overall dimensions 0.75 x 0.1875 x 0.00391 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.1875,
+        0.00391
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a circular hole in the center with diameter 0.12512 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.12512
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered in the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.12512
+      },
+      "expected": 0.0075
+    },
+    {
+      "id": 6,
+      "intent": "The circular hole goes through the block",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.12512
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "aed2ad067048b5f1bc9cd5eaf87714f7af37e5f7533a006d33b42767a370db32",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid block with a hole",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular block has overall dimensions 0.75 x 0.1875 x 0.00391 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.1875,
+        0.00391
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There is a circular hole in the center with diameter 0.12512 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.12512
+      },
+      "expected": 1
+    },
+    {
+      "id": 5,
+      "intent": "The circular hole is centered in the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.12512
+      },
+      "expected": 0.0075
+    },
+    {
+      "id": 6,
+      "intent": "The circular hole goes through the block",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.12512
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

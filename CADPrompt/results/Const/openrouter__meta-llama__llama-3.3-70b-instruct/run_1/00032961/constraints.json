@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base with specified dimensions.",
+      "constraint": "length == 1.49973 \u2227 width == 0.16071"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add semi-circular ends to the rectangle.",
+      "constraint": "radius == width / 2 \u2227 aligned(semi_circle, rectangle)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the shape to create a 3D object with specified thickness.",
+      "constraint": "thickness == 0.05357 \u2227 extruded_shape == rectangle_with_semi_circles"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a hole with specified diameter near the center of one semi-circular end.",
+      "constraint": "hole_diameter == 0.080357 \u2227 distance_to_center == radius - hole_diameter / 2 \u2227 aligned(hole, semi_circle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create another hole with the same specifications near the center of the other semi-circular end.",
+      "constraint": "hole_diameter == 0.080357 \u2227 distance_to_center == radius - hole_diameter / 2 \u2227 aligned(hole, semi_circle) \u2227 mirrored(hole, center_of_plate)"
+    }
+  ]
+}

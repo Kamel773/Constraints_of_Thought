@@ -1,0 +1,24 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a tiered rectangular object with a circular hole through the center of the upper section",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "upper_width",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "length = 0.5",
+    "width = 0.75",
+    "height = 0.15",
+    "upper_width = 0.35",
+    "hole_diameter = 0.2",
+    "hole_radius = hole_diameter / 2",
+    "upper_block_position = [0, (width - upper_width) / 2, height]",
+    "hole_position = [0, (upper_width / 2), height + height]",
+    "circular_hole_passes_through_both_blocks"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

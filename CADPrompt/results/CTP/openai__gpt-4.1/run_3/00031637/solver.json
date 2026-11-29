@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length=1.05964, width=0.56859, height=0.26362; Create main_prism: box(length, width, height) with lower-left-front corner at (0,0,0); Create cutout_prism: box(length/4, width, 3*height/4) with lower-left-front corner at (length-length/4, 0, 0); Subtract cutout_prism from main_prism using boolean difference; Export result as STL.",
+  "final_answer": "import cadquery as cq; length=1.05964; width=0.56859; height=0.26362; main_prism=cq.Workplane('XY').box(length, width, height, combine=True).translate((length/2, width/2, height/2)); cutout_prism=cq.Workplane('XY').box(length/4, width, 3*height/4, combine=True).translate((length-length/4/2, width/2, 3*height/8)); result=main_prism.cut(cutout_prism); result.val().exportStl('CTP.stl')"
+}

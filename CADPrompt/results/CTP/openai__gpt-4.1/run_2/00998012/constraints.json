@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular base block and extrude an L-shaped block on top, with precise alignment and centering.",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "base_height",
+    "l_arm1_length",
+    "l_arm1_height",
+    "l_arm2_length",
+    "l_extrude_height"
+  ],
+  "hard_constraints": [
+    "base_length = 0.9375",
+    "base_width = 1.5",
+    "base_height = 0.375",
+    "l_arm1_length = 0.234375",
+    "l_arm1_height = 0.328125",
+    "l_arm2_length = base_length",
+    "l_extrude_height = base_height",
+    "rectangular base block is created by extruding a rectangle of base_length x base_width by base_height along Z axis",
+    "L-shaped sketch is constructed with one arm of length l_arm1_length and height l_arm1_height, and the other arm of length l_arm2_length and width l_arm1_height",
+    "L-shaped sketch is placed on the top face of the base block, aligned with one corner (e.g., lower left when viewed from above)",
+    "L-shaped sketch is extruded upward by l_extrude_height",
+    "entire resulting structure is translated in Z by base_height / 2 to center vertically at Z=0"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

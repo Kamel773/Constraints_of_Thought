@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the five vertices of an irregular pentagon based on given parameters for a unique pentagon profile.",
+      "constraint": "vertices == [(0, 0.204477), (-0.1137765 + 0.004644, 0), (-0.05871 + 0.002349, -0.279461), (0.05871 + 0.002349, -0.279461), (0.1174205 + 0.004644, 0)]"
+    },
+    {
+      "step_id": 2,
+      "intent": "Ensure the bottom edge (between bottom left and bottom right vertices) is the shortest edge of the pentagon, satisfying the description.",
+      "constraint": "length(bottom_left, bottom_right) < length(any_other_edge)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a closed planar face by connecting the five vertices in the specified order for sketching.",
+      "constraint": "face == closed_polyline(vertices_order=[top, middle_left, bottom_left, bottom_right, middle_right])"
+    },
+    {
+      "step_id": 4,
+      "intent": "Calculate the overall pentagon height as the vertical distance from the bottommost to the topmost vertex, to determine extrusion scaling.",
+      "constraint": "pentagon_height == 0.204477 - (-0.279461)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the irregular pentagonal face to a depth of 0.75, which is almost twice the pentagon's height, creating a 3D prism.",
+      "constraint": "extrude(face, distance=0.75)"
+    }
+  ]
+}

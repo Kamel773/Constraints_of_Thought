@@ -1,0 +1,1 @@
+import cadquery as cq;base=1.49593;top=0.910569;height=0.382114;width=0.589754;x_shift=0.026423;p1=(x_shift-base/2,-height/2);p2=(x_shift+base/2,-height/2);p3=(x_shift+top/2,height/2);p4=(x_shift-top/2,height/2);result=cq.Workplane('XY').polyline([p1,p2,p3,p4,p1]).close().extrude(width);result.val().exportStl('CoV.stl')

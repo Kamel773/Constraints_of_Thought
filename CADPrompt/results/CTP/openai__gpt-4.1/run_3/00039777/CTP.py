@@ -1,0 +1,1 @@
+import cadquery as cq; length=0.725228; height=0.103604; offset=length/4+0.0155; v0=(0,0); v1=(length,0); v2=(0.932436,offset); v3=(1.05676,length/2); v4=(0.932436,length-offset); v5=(length,length); v6=(0,length); pts=[v0,v1,v2,v3,v4,v5,v6]; result=cq.Workplane('XY').polyline(pts).close().extrude(height); result.val().exportStl('CTP.stl')

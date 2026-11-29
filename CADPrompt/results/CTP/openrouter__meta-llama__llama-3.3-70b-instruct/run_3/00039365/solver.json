@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch parallelogram of base length 0.886095and base width 0.354438, Extrude to height 0.425326, Sketch square of side length 0.306589, Center square within parallelogram, Cut square-shaped hole of depth 0.425326",
+  "final_answer": "import cadquery as cq; result = cq.Workplane(\"XY\").moveTo(0.6147, 0).lineTo(1.500795, 0).lineTo(0.886095, 0.354438).lineTo(0, 0.354438).close().extrude(0.425326).faces(\"<Z\").workplane().moveTo(-0.151795, -0.097699).rect(0.306589, 0.25874).cutThruAll(); result.val().exportStl(\"CTP.stl\")"
+}

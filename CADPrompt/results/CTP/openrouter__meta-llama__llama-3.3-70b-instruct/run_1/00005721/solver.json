@@ -1,0 +1,4 @@
+{
+  "reasoning": "Create sketch of triangle with length 1.5 units and width 0.73113 units, Draw triangle with one angle facing upwards, Extrude triangle to depth 0.00472 units, Center triangle at origin",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().polygon(3, 1.5, forConstruction=True).vertices().fillet(0.1).polygon(3, 0.73113).extrude(0.00472); result.val().exportStl('CTP.stl')"
+}

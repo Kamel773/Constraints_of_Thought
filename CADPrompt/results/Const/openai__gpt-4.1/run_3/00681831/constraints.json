@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a circle to define the base of the cylinder according to the specified diameter.",
+      "constraint": "circle.diameter == 0.955953"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the height of the trapezium to be removed from the circle as the difference between the cylinder's diameter and the offset.",
+      "constraint": "trapezium.height == (0.955953 - 0.698688)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define an isosceles trapezium with base and top lengths equal to 0.163062 units and the calculated height, positioned at the top of the circle.",
+      "constraint": "trapezium.base == 0.163062 \u2227 trapezium.top == 0.163062 \u2227 trapezium.height == 0.257265 \u2227 aligned_top(trapezium, circle)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Subtract the trapezium from the circle to create a 2D profile with a small trapezoidal cut at the top.",
+      "constraint": "profile == difference(circle, trapezium)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the resulting 2D profile to create a cylindrical object with the specified width.",
+      "constraint": "extrude(profile, distance=0.295686)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the entire object by (0, width/2, -0.272116) to center it as specified.",
+      "constraint": "translate(object, x=0, y=0.295686/2, z=-0.272116)"
+    }
+  ]
+}

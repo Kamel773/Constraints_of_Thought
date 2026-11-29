@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The 3D part must have a single solid body.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The 3D part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The right-angled triangle's base is 0.037173 units and height is 0.759401 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The thickness of the extruded shape is 0.015931 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.015931
+    },
+    {
+      "id": 5,
+      "intent": "The height of the triangle is more than twice its base.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 0.759401
+    },
+    {
+      "id": 6,
+      "intent": "The shape is a hollow right-angled triangle (rack-like, not solid).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying the triangular rack is hollow; no helper measures wall thickness or internal cutouts of non-circular, non-rectangular shapes."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "aab1b989bf5dde0e17794916e591f2f62ba8b03db4c66af0deaa9337c671b83e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The 3D part must have a single solid body.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The 3D part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The right-angled triangle's base is 0.037173 units and height is 0.759401 units.",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.037173,
+        0.759401
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The thickness of the extruded shape is 0.015931 units.",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.015931
+    },
+    {
+      "id": 5,
+      "intent": "The height of the triangle is more than twice its base.",
+      "helper": "aspect_ratio",
+      "args": {
+        "num": "y",
+        "den": "x"
+      },
+      "expected": 0.759401
+    },
+    {
+      "id": 6,
+      "intent": "The shape is a hollow right-angled triangle (rack-like, not solid).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper for verifying the triangular rack is hollow; no helper measures wall thickness or internal cutouts of non-circular, non-rectangular shapes."
+    }
+  ],
+  "lint_rejections": []
+}

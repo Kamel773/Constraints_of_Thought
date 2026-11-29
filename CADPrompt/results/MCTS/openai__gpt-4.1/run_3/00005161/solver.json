@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nbig_diameter = 0.38527\nbig_height = 0.256849\nsmall_diameter = 0.256849\nsmall_height = 0.493151\n\n# Create the first (larger) cylinder\ncyl1 = cq.Workplane(\"XY\").circle(big_diameter / 2).extrude(big_height)\n\n# Create the second (smaller, taller) cylinder, positioned so its base is flush with the base of the first cylinder and centered\ncyl2 = (\n    cq.Workplane(\"XY\")\n    .circle(small_diameter / 2)\n    .extrude(small_height)\n)\n\n# Fuse the two cylinders together\nresult = cyl1.union(cyl2)\n\n# Export as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.9 \u2227 width == 1.5 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to create a 3D object.",
+      "constraint": "extruded_shape == rectangle_extruded_along_z"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the circular hole's dimensions and position.",
+      "constraint": "hole_diameter == 0.45 \u2227 hole_offset_x == -0.075"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the hole in the middle of the rectangle, offset towards the left.",
+      "constraint": "hole_center_x == rectangle_center_x + hole_offset_x \u2227 hole_center_y == rectangle_center_y \u2227 hole_center_z == rectangle_center_z"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create the circular hole in the extruded rectangle.",
+      "constraint": "hole == cylinder(radius == hole_diameter/2, center == hole_center) \u2227 subtracted_shape == extruded_shape - hole"
+    }
+  ]
+}

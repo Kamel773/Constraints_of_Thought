@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the outer dimensions of the rectangular pipe.",
+      "constraint": "length == 0.06 \u2227 width == 0.06"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the inner dimensions by subtracting the padding from the outer dimensions.",
+      "constraint": "inner_length == length - 2*0.0045 \u2227 inner_width == width - 2*0.0045"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a rectangular base plate with the outer dimensions.",
+      "constraint": "outer_rect == rect(length, width)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a rectangular hole with the inner dimensions.",
+      "constraint": "inner_rect == rect(inner_length, inner_width)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the outer rectangle to the specified height.",
+      "constraint": "outer_extrude == extrude(outer_rect, 0.75)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude the inner rectangle to the specified height.",
+      "constraint": "inner_extrude == extrude(inner_rect, 0.75)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Subtract the inner extrusion from the outer extrusion to create the pipe.",
+      "constraint": "pipe == outer_extrude - inner_extrude"
+    },
+    {
+      "step_id": 8,
+      "intent": "Center the inner rectangle within the outer rectangle.",
+      "constraint": "aligned(inner_rect, outer_rect)"
+    }
+  ]
+}

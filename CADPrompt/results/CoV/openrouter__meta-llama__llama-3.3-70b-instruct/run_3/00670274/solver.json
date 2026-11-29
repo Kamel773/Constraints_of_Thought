@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a rectangle with length 0.333015 units and width 0.908225 units on the XY plane, Step 2: Extrude the rectangle to a height of 0.006055 units to form the base solid, Step 3: Create four small square cutouts at each corner of the rectangle with dimensions 0.090822 units by 0.090822 units, Step 4: Position the cutouts accurately at each corner and subtract them from the main rectangle's volume",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(0.333015, 0.908225, 0.006055); result = result.faces('>Z').fillet(0.001); cutout = cq.Workplane('XY').box(0.090822, 0.090822, 0.006055); result = result.cut(cutout.translate((0.1260965, 0.4087015, 0))); result = result.cut(cutout.translate((0.1260965, -0.4087015, 0))); result = result.cut(cutout.translate((-0.1260965, 0.4087015, 0))); result = result.cut(cutout.translate((-0.1260965, -0.4087015, 0))); result.val().exportStl('CoV.stl')"
+}

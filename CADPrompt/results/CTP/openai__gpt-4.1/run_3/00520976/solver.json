@@ -1,0 +1,4 @@
+{
+  "reasoning": "1. Sketch rectangle (square) of width=0.75 centered at (0,0) in X-Y plane. 2. Extrude this sketch along +Z by height=0.25. 3. On the top face (Z=0.25), sketch a smaller square of side cutout_size=0.15, positioned so its lower-left corner is at (width/2-cutout_size, width/2-cutout_size) = (0.375-0.15, 0.375-0.15) = (0.225,0.225). 4. Negatively extrude (cut) this smaller square by cutout_depth=0.5 along -Z. 5. The solid is the main extrusion with the cutout subtracted.",
+  "final_answer": "import cadquery as cq; width=0.75; height=0.25; cutout_size=0.15; cutout_depth=0.5; result = cq.Workplane('XY').rect(width, width).extrude(height).faces('>Z').workplane().transformed(offset=(width/2-cutout_size, width/2-cutout_size, 0)).rect(cutout_size, cutout_size).cutBlind(-cutout_depth); result.val().exportStl('CTP.stl')"
+}

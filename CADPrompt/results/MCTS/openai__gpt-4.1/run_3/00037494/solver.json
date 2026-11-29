@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nouter_side = 0.23077\npadding = 0.023077\ninner_side = outer_side - 2 * padding  # 0.18462\nlength = 0.75\n\n# Create the outer square pipe\nresult = (\n    cq.Workplane(\"XZ\")\n    .rect(outer_side, outer_side)\n    .extrude(length, both=False, combine=True)\n)\n\n# Cut the inner hole\nresult = (\n    result.faces(\"<Y\").workplane(centerOption=\"CenterOfMass\")\n    .rect(inner_side, inner_side)\n    .cutBlind(-length)\n)\n\n# Export to STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

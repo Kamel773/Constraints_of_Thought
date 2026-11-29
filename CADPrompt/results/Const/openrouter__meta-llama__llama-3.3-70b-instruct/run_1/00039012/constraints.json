@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a circular base for the inner pipe.",
+      "constraint": "inner_diameter == 0.70248 \u2227 inner_radius == inner_diameter / 2 \u2227 height == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the inner circle to form the hollow pipe.",
+      "constraint": "aligned(inner_pipe, z_axis) \u2227 inner_pipe_height == 0.75"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a circular base for the outer pipe with a thin flange.",
+      "constraint": "outer_diameter ==0.825\u2227 outer_radius == outer_diameter / 2 \u2227 flange_height ==01125"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the outer circle to form the thin flange at the base of the pipe.",
+      "constraint": "aligned(outer_pipe, z_axis) \u2227 outer_pipe_height == flange_height \u2227 coaxial(outer_pipe, inner_pipe)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Perform a subtractive Boolean operation to create the hollow pipe with the thin flange.",
+      "constraint": "result == inner_pipe - outer_pipe \u2227 aligned(result, z_axis)"
+    }
+  ]
+}

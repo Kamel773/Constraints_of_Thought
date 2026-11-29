@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch with specified side length.",
+      "constraint": "side_length == 0.32592"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right-angle triangle with specified edge lengths.",
+      "constraint": "edge_length_1 == 0.32592 \u2227 edge_length_2 == 0.32592"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align the triangle with the square, sharing one edge.",
+      "constraint": "aligned(triangle_edge, square_edge) \u2227 triangle_edge == square_edge"
+    },
+    {
+      "step_id": 4,
+      "intent": "Combine the square and triangle sketches into a single sketch.",
+      "constraint": "sketch == union(square, triangle)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the combined sketch to form the 3D object.",
+      "constraint": "extrusion_height == 0.023387 \u2227 object == extrude(sketch, extrusion_height)"
+    }
+  ]
+}

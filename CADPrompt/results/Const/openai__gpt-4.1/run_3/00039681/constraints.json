@@ -1,0 +1,59 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the total height of the pipe as specified.",
+      "constraint": "total_height == 0.56371"
+    },
+    {
+      "step_id": 2,
+      "intent": "Set the height for the first (lower) half of the pipe.",
+      "constraint": "lower_half_height == 0.242143"
+    },
+    {
+      "step_id": 3,
+      "intent": "Set the height for the second (upper) half of the pipe.",
+      "constraint": "upper_half_height == 0.321568"
+    },
+    {
+      "step_id": 4,
+      "intent": "Choose an outer diameter for the pipe, ensuring it is larger than both inner diameters.",
+      "constraint": "outer_diameter > max(0.332143, 0.728571)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Sketch the cross-section of the first half as a circle with the chosen outer diameter.",
+      "constraint": "section1: circle(diameter == outer_diameter)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Create the inner hole for the first half as a concentric circle with diameter 0.332143 units.",
+      "constraint": "section1_inner: circle(diameter == 0.332143) \u2227 concentric(section1_inner, section1)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Extrude the annular region of the first half to a height of 0.242143 units.",
+      "constraint": "extrude(section1 - section1_inner, height == 0.242143)"
+    },
+    {
+      "step_id": 8,
+      "intent": "At the top face of the first half, sketch the cross-section for the second half, matching the outer diameter.",
+      "constraint": "section2: circle(diameter == outer_diameter) \u2227 coaxial(section2, section1)"
+    },
+    {
+      "step_id": 9,
+      "intent": "Create the inner hole for the second half as a concentric circle with diameter 0.728571 units.",
+      "constraint": "section2_inner: circle(diameter == 0.728571) \u2227 concentric(section2_inner, section2)"
+    },
+    {
+      "step_id": 10,
+      "intent": "Extrude the annular region of the second half to a height of 0.321568 units.",
+      "constraint": "extrude(section2 - section2_inner, height == 0.321568, start == top_of_first_half)"
+    },
+    {
+      "step_id": 11,
+      "intent": "Ensure both holes are aligned along the same axis to form a continuous pipe.",
+      "constraint": "aligned_axis(section1_inner, section2_inner)"
+    }
+  ]
+}

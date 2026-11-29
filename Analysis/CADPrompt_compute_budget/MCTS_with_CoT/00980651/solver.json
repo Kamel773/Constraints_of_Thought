@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n# Step 1: Create a regular hexagon sketch with 6 sides and a side length of 1.47802 units\nnum_sides = 6\nside_length = 1.47802\nhex_radius = side_length / (2 * math.sin(math.pi / num_sides))\nhexagon = cq.Workplane(\"XY\").polygon(num_sides, 2 * hex_radius)\n# Step 2: Extrude the hexagon sketch to a height of 0.5 units\nhex_solid = hexagon.extrude(0.5)\n# Step 3: Create a cylinder with a diameter of 1.2 units and a height of 0.25 units\ncylinder = cq.Workplane(\"XY\").circle(1.2 / 2).extrude(0.25)\n# Position the cylinder on top of the hexagon\ncylinder = cylinder.translate((0, 0, 0.5))\n# Combine the solids\nresult = hex_solid.union(cylinder)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

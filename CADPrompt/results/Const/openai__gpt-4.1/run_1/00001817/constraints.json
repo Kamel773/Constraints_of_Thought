@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular table top with specified dimensions.",
+      "constraint": "length(table_top) == 1.20302 \u2227 width(table_top) == 0.55872 \u2227 height(table_top) == 0.020134"
+    },
+    {
+      "step_id": 2,
+      "intent": "Create a square leg profile for extrusion.",
+      "constraint": "length(leg_profile) == 0.060403 \u2227 width(leg_profile) == 0.060403"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the leg profile to form a leg with the required height.",
+      "constraint": "height(leg) == 0.75"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the first leg at the bottom-left corner of the table top, flush with the bottom surface.",
+      "constraint": "center_x(leg1) == -0.5 * length(table_top) + 0.5 * length(leg) \u2227 center_y(leg1) == -0.5 * width(table_top) + 0.5 * width(leg) \u2227 bottom(leg1) == bottom(table_top)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the second leg at the bottom-right corner of the table top, flush with the bottom surface.",
+      "constraint": "center_x(leg2) == 0.5 * length(table_top) - 0.5 * length(leg) \u2227 center_y(leg2) == -0.5 * width(table_top) + 0.5 * width(leg) \u2227 bottom(leg2) == bottom(table_top)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the third leg at the top-left corner of the table top, flush with the bottom surface.",
+      "constraint": "center_x(leg3) == -0.5 * length(table_top) + 0.5 * length(leg) \u2227 center_y(leg3) == 0.5 * width(table_top) - 0.5 * width(leg) \u2227 bottom(leg3) == bottom(table_top)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the fourth leg at the top-right corner of the table top, flush with the bottom surface.",
+      "constraint": "center_x(leg4) == 0.5 * length(table_top) - 0.5 * length(leg) \u2227 center_y(leg4) == 0.5 * width(table_top) - 0.5 * width(leg) \u2227 bottom(leg4) == bottom(table_top)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Unite the table top and all four legs to form the complete table.",
+      "constraint": "union(table_top, leg1, leg2, leg3, leg4)"
+    }
+  ]
+}

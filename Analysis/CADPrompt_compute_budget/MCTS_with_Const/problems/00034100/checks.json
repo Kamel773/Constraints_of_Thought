@@ -1,0 +1,172 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Rectangular block with dimensions 0.47368 x 0.31579 x 0.75 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder hole with diameter 0.196206 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196206
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder hole is centered on the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.0048
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder hole passes through the whole block",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "Top of the cylinder starts 0.146132 units below the top surface",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.146132
+    },
+    {
+      "id": 6,
+      "intent": "Slit has a width of 0.007895 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.007895,
+      "reason": "No helper to measure a slit or slot width"
+    },
+    {
+      "id": 7,
+      "intent": "Slit extends from top of circular hole to short edge of rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check slit position or extension to edge"
+    },
+    {
+      "id": 8,
+      "intent": "Slit depth is 0.196132 units from the top surface",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.196132,
+      "reason": "No helper to measure a slit or slot depth"
+    },
+    {
+      "id": 9,
+      "intent": "Result is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "Resulting solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "5f662d2b4a492429c81b54cbd8f3aca5dd6adaa5d2ab63249473cb796ea87722",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Rectangular block with dimensions 0.47368 x 0.31579 x 0.75 units",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.47368,
+        0.31579,
+        0.75
+      ]
+    },
+    {
+      "id": 2,
+      "intent": "Cylinder hole with diameter 0.196206 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.196206
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder hole is centered on the rectangle",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": 0.0048
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder hole passes through the whole block",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.196206
+      },
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "Top of the cylinder starts 0.146132 units below the top surface",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.146132
+    },
+    {
+      "id": 6,
+      "intent": "Slit has a width of 0.007895 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.007895,
+      "reason": "No helper to measure a slit or slot width"
+    },
+    {
+      "id": 7,
+      "intent": "Slit extends from top of circular hole to short edge of rectangle",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper to check slit position or extension to edge"
+    },
+    {
+      "id": 8,
+      "intent": "Slit depth is 0.196132 units from the top surface",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.196132,
+      "reason": "No helper to measure a slit or slot depth"
+    },
+    {
+      "id": 9,
+      "intent": "Result is a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 10,
+      "intent": "Resulting solid is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

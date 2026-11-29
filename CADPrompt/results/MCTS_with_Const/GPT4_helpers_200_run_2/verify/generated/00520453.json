@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "intent": "There is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is a valid solid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The top face is a long isosceles triangle with a base of 0.95149 units",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.95149,
+      0.15482
+    ],
+    "measured": [
+      0.15482020000000007,
+      0.9514902000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The shape is extruded by 0.11183 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.11183,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  }
+]

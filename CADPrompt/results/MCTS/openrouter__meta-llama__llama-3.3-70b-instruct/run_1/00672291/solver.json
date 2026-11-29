@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch the L shape in the X-Y plane\nL_sketch = (cq.Sketch()\n              .rect(0.75, 0.3)\n              .translate((0, 0.3))\n              .rect(0.15, 0.015))\n\n# Step 2: Extrude the L-shaped sketch to a thickness of 0.015 units\nL_extrude = (cq.Workplane('XY')\n               .placeSketch(L_sketch)\n               .extrude(0.015))\n\n# Step 3 & 4: Since CadQuery handles the alignment and positioning automatically during sketching and extrusion,\n#            we don't need to explicitly position the top extension or cut out excess material.\nresult = L_extrude.val()\nresult.exportStl(\"MCTS.stl\")"
+}

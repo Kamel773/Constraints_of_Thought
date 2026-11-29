@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").cylinder(0.440903, 0.75).rotateAboutCenter((1,0,0), 90); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid prism",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The trapezium base has a length of 0.495408 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure the dimension of the bottom face of a trapezoid"
+    },
+    {
+      "id": 6,
+      "intent": "The trapezium has a height of 0.233091 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure the height of a trapezoidal base"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "The top face of the trapezoid has a length of 0.148743 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.148743
+        ]
+      },
+      "reason": "Invalid expected value for top_face_dims: [0.148743]"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "The trapezoid prism is extruded to a width of 0.744939 units",
+        "helper": "overall_dims",
+        "args": {},
+        "expected": [
+          0.744939,
+          null,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims: [0.744939, None, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "c373db91f380752decf311a4e0b7b8987c5871020dde1d680ab2f7c4f0c552b1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid prism",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 5,
+      "intent": "The trapezium base has a length of 0.495408 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure the dimension of the bottom face of a trapezoid"
+    },
+    {
+      "id": 6,
+      "intent": "The trapezium has a height of 0.233091 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper to measure the height of a trapezoidal base"
+    }
+  ],
+  "lint_rejections": []
+}

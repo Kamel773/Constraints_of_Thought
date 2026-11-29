@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a hollow right-angled triangle sketch with a base length of 0.037173 units and a height of 0.759401 units.\nresult = (cq.Workplane(\"XY\")\n             .rect(0.037173, 0.759401)\n             .extrude(-0.015931)\n             .faces(\"<Z\")\n             .rect(0.037173 - 0.001, 0.759401 - 0.001)\n             .cutThruAll())\n\n# Position the 3D triangular rack object in a standard orientation to prepare it for further modifications or export.\nresult = result.translate((0, 0, 0.015931))\n\n# Export the 3D triangular rack object in a suitable format for use in the pool game simulation or further processing.\nresult.val().exportStl(\"MCTS.stl\")"
+}

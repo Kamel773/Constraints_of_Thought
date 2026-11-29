@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a 2D L-shaped sketch on the XY plane by drawing two rectangles: the main body rectangle with length 0.75 units and height 0.3 units, and the top extension rectangle with width 0.15 units and height 0.015 units, positioned at the top-right corner of the main body. Step 2: Combine the two rectangles to form the L shape. Step 3: Extrude the L-shaped profile along the Z axis by the width of 0.015 units to form the 3D bracket.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.75, 0.3).rect(0.15, 0.015).translate((0.375-0.075, 0.15-0.0075)).union(cq.Workplane('XY').rect(0.75, 0.3)).add(cq.Workplane('XY').rect(0.15, 0.015).translate((0.75/2-0.15/2, 0.3/2-0.015/2))).combine().extrude(0.015); result.val().exportStl('CoV.stl')"
+}

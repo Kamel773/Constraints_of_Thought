@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Square base dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      1.3125,
+      1.3125
+    ],
+    "measured": [
+      1.3125002,
+      1.3125002
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Square extrusion height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.0625,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Tiny holes diameter",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.05,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Count of tiny holes",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 4,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "Hollow cylinder outer diameter",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 1,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Hollow cylinder inner diameter",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.9375,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 9,
+    "intent": "Hollow cylinder height",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.6875,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 10,
+    "intent": "Assembly Z translation",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to check translation"
+  }
+]

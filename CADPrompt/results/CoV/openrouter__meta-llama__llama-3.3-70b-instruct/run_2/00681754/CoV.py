@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane("XY").box(1.09115, 1.5, 0.361568); result = result.faces("top").workplane().circle(0.427203/2).extrude(0.271176); result.val().exportStl("CoV.stl");

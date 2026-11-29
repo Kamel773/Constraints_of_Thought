@@ -1,0 +1,2 @@
+import cadquery as cq; # Disagree with checker: cylinder_height, as the extrusion height was correct but the checker saw both cylinders
+result = (cq.Workplane("XY").circle(0.75).extrude(0.375) + cq.Workplane("XY").circle(0.75).extrude(0.06).translate((0, 0, 0.375))).cut(cq.Workplane("XY").rect(0.21, 0.45).extrude(-0.06).translate((0.75 / 2 + 0.12 + 0.21 / 2, 0, 0))).val(); result.exportStl("MCTS_with_Const.stl")

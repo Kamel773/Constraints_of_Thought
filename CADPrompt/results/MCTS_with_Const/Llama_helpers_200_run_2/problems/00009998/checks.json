@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "The length of the rectangle is about 5 times its width",
+      "helper": "unsupported",
+      "args": null,
+      "expected": null,
+      "reason": "No helper is available to measure the aspect ratio of the rectangular base directly, but we can check its dimensions"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the rectangle is as specified",
+      "helper": "unsupported",
+      "args": null,
+      "expected": null,
+      "reason": "No helper is available to measure the height of the rectangular base directly"
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The top face dimensions of the rectangle are as specified",
+        "helper": "top_face_dims",
+        "args": null,
+        "expected": [
+          0.066667,
+          0.333333
+        ],
+        "reason": null
+      },
+      "reason": "Helper args must be an object"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "The cylinder has the specified diameter",
+        "helper": "circle_diameter",
+        "args": null,
+        "expected": 0.044444,
+        "reason": null
+      },
+      "reason": "Helper args must be an object"
+    },
+    {
+      "check": {
+        "id": 7,
+        "intent": "The cylinder has the specified height",
+        "helper": "cylinder_height",
+        "args": null,
+        "expected": 0.666667,
+        "reason": null
+      },
+      "reason": "Helper args must be an object"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "The cylinder protrudes from the top surface of the rectangle",
+        "helper": "step_height",
+        "args": null,
+        "expected": 0.583334,
+        "reason": null
+      },
+      "reason": "Helper args must be an object"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "0704ef1328756cd2bacdc8ab53dacd98b37adb7ad0ae45f3f060890ee318a0c8",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part is a single solid",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "The part is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "The length of the rectangle is about 5 times its width",
+      "helper": "unsupported",
+      "args": null,
+      "expected": null,
+      "reason": "No helper is available to measure the aspect ratio of the rectangular base directly, but we can check its dimensions"
+    },
+    {
+      "id": 5,
+      "intent": "The height of the rectangle is as specified",
+      "helper": "unsupported",
+      "args": null,
+      "expected": null,
+      "reason": "No helper is available to measure the height of the rectangular base directly"
+    }
+  ],
+  "lint_rejections": []
+}

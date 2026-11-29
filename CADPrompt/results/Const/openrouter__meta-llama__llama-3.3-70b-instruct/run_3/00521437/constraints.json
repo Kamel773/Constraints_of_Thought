@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate with specified dimensions.",
+      "constraint": "length == 0.03547 \u2227 width == 1.27689 \u2227 height == 0.14188"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangular base plate to form a thin plate.",
+      "constraint": "extruded_shape == extrude(rectangle, height == 0.14188)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch two symmetric rectangles for the holes.",
+      "constraint": "hole_length == 0.03547 \u2227 hole_width == 0.5677508 \u2227 hole_height == 0.094585"
+    },
+    {
+      "step_id": 4,
+      "intent": "Position the holes slightly less than half the size of the original rectangle and spaced apart by a padding.",
+      "constraint": "hole1_x == (width - hole_width) / 2 - 0.047292 / 2 \u2227 hole2_x == (width - hole_width) / 2 + 0.047292 / 2 \u2227 hole_y == 0 \u2227 hole_z == height / 2"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the holes negatively to create rectangular holes in the original extruded shape.",
+      "constraint": "hole1 == extrude_neg(hole1_rectangle, height == 0.094585) \u2227 hole2 == extrude_neg(hole2_rectangle, height == 0.094585)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Combine the extruded shape and the holes using Boolean operations.",
+      "constraint": "final_shape == extruded_shape - hole1 - hole2"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the final part so that it is centered with an offset in the y-direction and centered in the z-direction.",
+      "constraint": "translated_shape == translate(final_shape, y == 0.111555, z == height / 2)"
+    }
+  ]
+}

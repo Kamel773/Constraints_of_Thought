@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D heart-shaped solid by combining a circle and a custom polygon, then extruding the combined 2D profile to a specified height and centering it vertically.",
+  "state_parameters": [
+    "diameter",
+    "height"
+  ],
+  "hard_constraints": [
+    "diameter = 0.374906",
+    "height = 0.1875",
+    "circle_center_x = diameter/2",
+    "circle_center_y = diameter*2 - 0.187124",
+    "circle_radius = diameter/2",
+    "polygon_point_1 = (0, 0)",
+    "polygon_point_2 = (0, diameter)",
+    "polygon_point_3 = (diameter*0.7 + 0.01883 - 0.0001, diameter)",
+    "2D heart profile = union of the defined circle and polygon",
+    "extrude the 2D heart profile by height",
+    "translate the resulting solid along Z by -height/2 to center vertically"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base with specified length and width.",
+      "constraint": "square.length == 0.830095 \u2227 square.width == 0.830095"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base to form a 3D block.",
+      "constraint": "extrude(square, height=0.1703531)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Hollow out the inside by cutting a centered smaller square to a partial depth, keeping the top face intact.",
+      "constraint": "cut(extruded_block, centered_square: length == 0.676879 \u2227 width == 0.676879 \u2227 depth == 0.105467 \u2227 centered(square, extruded_block.base))"
+    },
+    {
+      "step_id": 4,
+      "intent": "Add a small cylinder at the center of the bottom face of the base block.",
+      "constraint": "add(cylinder: diameter == 0.327945 \u2227 height == 0.105467 \u2227 center == base_block.center \u2227 base == base_block.bottom)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create four smaller cylinders, each positioned near a corner on the top face of the square base.",
+      "constraint": "\u2200i\u2208{1,2,3,4}: add(cylinder_i: diameter == 0.25606 \u2227 height == 0.094448 \u2227 center == offset_corner_i(base_block.top, margin) \u2227 axis == +z)"
+    }
+  ]
+}

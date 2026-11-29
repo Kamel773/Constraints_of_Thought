@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width 0.334211 and length 0.668421, Sketch circle of radius 0.13125 at position (0.334211-0.13125, 0.668421-0.13125), Cut circle from rectangle, Extrude to height 0.668421",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.334211, 0.668421).cut(cq.Workplane('XY').moveTo(0.334211-0.13125, 0.668421-0.13125).circle(0.13125)).extrude(0.668421); result.val().exportStl('CTP.stl')"
+}

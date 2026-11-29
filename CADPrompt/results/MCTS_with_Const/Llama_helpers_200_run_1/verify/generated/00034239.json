@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "intent": "The part is a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part is valid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The rectangular prism has dimensions 1.5 units in length, 1.2 units in width, and 0.15 units in height.",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.5,
+      1.2,
+      0.15
+    ],
+    "measured": [
+      1.5000002000000006,
+      1.2000002000000005,
+      0.15010510107472463
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There is a large circular hole with a diameter of 0.675 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.675,
+    "measured": [
+      0.675,
+      0.675
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The large circular hole extends through the height of the part.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The large circular hole is centered in the X and Y dimensions.",
+    "helper": "hole_offset_from_top_center",
+    "status": "PASS",
+    "expected": 0.01,
+    "measured": 1.60881387547677e-15,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "There are two smaller circular holes, each with a diameter of 0.1968 units.",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.1968,
+    "measured": [
+      0.675,
+      0.675
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "The smaller circular holes are spaced 0.033 units from the edges of the rectangle.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper available to directly measure the offset of the smaller holes from the edges of the rectangle."
+  },
+  {
+    "id": 9,
+    "intent": "The smaller circular holes extend through the height of the part.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

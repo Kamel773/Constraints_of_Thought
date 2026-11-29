@@ -1,0 +1,1 @@
+import cadquery as cq; rhombus = cq.Workplane("XY").polygon(4, 0.375, False); result = rhombus.extrude(0.75); result.val().exportStl("MCTS_with_Const.stl")

@@ -1,0 +1,191 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Outer square dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.830095,
+        0.830095
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Height of the outer square",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.1703531,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Depth of the inner square cutout",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.105467,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Diameter of the central circle",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.327945,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "Diameter of the corner circles",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.25606,
+      "reason": ""
+    },
+    {
+      "id": 11,
+      "intent": "Count of corner circles",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.25606
+      },
+      "expected": 4,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "Inner square cutout dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "offset": "inner"
+        },
+        "expected": [
+          0.676879,
+          0.676879
+        ],
+        "reason": "unsupported: No direct helper for inner square dimensions"
+      },
+      "reason": "got an unexpected keyword argument 'offset'"
+    },
+    {
+      "check": {
+        "id": 8,
+        "intent": "Height of the central circle",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "central circle"
+        },
+        "expected": 0.105467,
+        "reason": "unsupported: No direct helper to distinguish between circles"
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 10,
+        "intent": "Height of the corner circles",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "corner circles"
+        },
+        "expected": 0.094448,
+        "reason": "unsupported: No direct helper to distinguish between circles"
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "f625bf5ae32c6e60c872d3c4bafa6632f1807522cad9dc3fadc75f27179c3075",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Outer square dimensions",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.830095,
+        0.830095
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Height of the outer square",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.1703531,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Depth of the inner square cutout",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.105467,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Diameter of the central circle",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.327945,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "Diameter of the corner circles",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.25606,
+      "reason": ""
+    },
+    {
+      "id": 11,
+      "intent": "Count of corner circles",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.25606
+      },
+      "expected": 4,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

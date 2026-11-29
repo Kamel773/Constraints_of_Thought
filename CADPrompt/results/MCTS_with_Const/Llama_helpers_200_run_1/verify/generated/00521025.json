@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the part is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Prism has specified dimensions",
+    "helper": "overall_dims_any_orientation",
+    "status": "PASS",
+    "expected": [
+      1,
+      0.1,
+      1.25
+    ],
+    "measured": [
+      1.0000002000000003,
+      0.10000020000000036,
+      1.2500002000000003
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Hole has specified dimensions",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the hole's dimensions directly"
+  },
+  {
+    "id": 5,
+    "intent": "Hole is centered horizontally",
+    "helper": "hole_offset_from_top_center",
+    "status": "UNVERIFIED",
+    "expected": 0.01,
+    "measured": null,
+    "suspicious": "",
+    "message": "Expected one top circular edge of diameter 0.1; found 0"
+  },
+  {
+    "id": 6,
+    "intent": "Hole is positioned close to the bottom",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the hole's vertical position directly"
+  },
+  {
+    "id": 7,
+    "intent": "Prism is slightly extruded",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits for checking the extrusion of the prism"
+  }
+]

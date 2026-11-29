@@ -1,0 +1,23 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a 3D object with a rectangular base and a square cutout",
+  "state_parameters": [
+    "height",
+    "width",
+    "cutout_size",
+    "depth"
+  ],
+  "hard_constraints": [
+    "height = 0.5",
+    "width = 0.75",
+    "cutout_size = 0.25",
+    "depth = 0.25",
+    "cutout_position_x = width/2 - cutout_size/2",
+    "cutout_position_y = height/2 - cutout_size/2",
+    "rectangle is centered at the origin",
+    "cutout is a square with side length cutout_size",
+    "cutout is subtracted from the rectangle"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

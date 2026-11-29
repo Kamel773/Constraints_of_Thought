@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a base sketch on the XY plane for the rectangular prism with length 1.5 units, width 0.52105 units, Step 2: Extrude the sketch through a height of 0.15789 units to form the prism, Step 3: Determine the diameter of the semi-circle as half the length plus twice 0.067116 units, Step 4: Create a sketch for the semi-circle on the XZ plane with the calculated diameter, Step 5: Position the semi-circle sketch such that it cuts through the center of one of the longer faces of the prism, Step 6: Extrude the semi-circle sketch through the height of the prism, Step 7: Cut out the semi-circle shape from the rectangular prism",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').box(1.5, 0.52105, 0.15789); result = result.faces('>X').workplane().hole(0.850616, 0.15789); result.val().exportStl('CoV.stl')"
+}

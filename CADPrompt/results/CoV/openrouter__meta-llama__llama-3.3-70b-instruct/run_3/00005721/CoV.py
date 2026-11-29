@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').polyline([(0.375, -0.36557), (0.375, 0.36557), (-0.72977, 0)]).close().extrude(0.00472); result.val().exportStl('CoV.stl')

@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nlength = 0.75\nwidth = 0.375\nheight = 0.015611\nhole_dia = 0.09375\nedge_pad = 0.015625\n\n# Step 1: Sketch rectangle and extrude\nrect = (\n    cq.Workplane(\"XY\")\n    .rect(length, width)\n    .extrude(height)\n)\n\n# Step 2: Position for the hole on the top face (top-right corner)\nhole_x = (length / 2) - edge_pad\nhole_y = (width / 2) - edge_pad\n\n# Step 3: Add the hole\nresult = (\n    rect.faces(\">Z\")\n    .workplane()\n    .center(hole_x, hole_y)\n    .hole(hole_dia)\n)\n\n# Export the result as STL\nresult.val().exportStl(\"MCTS.stl\")\n"
+}

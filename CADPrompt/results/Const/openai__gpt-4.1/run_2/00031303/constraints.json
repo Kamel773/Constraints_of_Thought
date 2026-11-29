@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the main rectangle for the tag body to set the base profile.",
+      "constraint": "rectangle.length == 0.75 \u2227 rectangle.width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Add a semi-circular arc to the bottom of the rectangle to form the U-shaped profile.",
+      "constraint": "semicircle.diameter == 0.75 \u2227 semicircle.center aligned_with rectangle.bottom_edge.center"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a closed, filled U-shaped 2D profile by joining the rectangle and semi-circle.",
+      "constraint": "profile == union(rectangle, semicircle) \u2227 profile.is_closed == True"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the closed U-shaped profile to give the tag thickness.",
+      "constraint": "extrusion.height == 0.16071"
+    },
+    {
+      "step_id": 5,
+      "intent": "Add a circular cutout at the center of the semi-circle to complete the tag's hole.",
+      "constraint": "cutout.diameter == 0.1875 \u2227 cutout.center == semicircle.center \u2227 cutout.height == 0.16071"
+    }
+  ]
+}

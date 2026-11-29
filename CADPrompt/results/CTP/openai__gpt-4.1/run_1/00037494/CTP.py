@@ -1,0 +1,1 @@
+import cadquery as cq; outer_size=0.23077; padding=0.023077; inner_size=outer_size-2*padding; pipe_length=0.75; result = cq.Workplane('XZ').rect(outer_size, outer_size).extrude(pipe_length).faces('>Y').workplane().rect(inner_size, inner_size).cutBlind(-pipe_length); result.val().exportStl('CTP.stl')

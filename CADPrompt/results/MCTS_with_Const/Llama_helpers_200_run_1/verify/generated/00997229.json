@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "intent": "The object is a single solid part",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The length of the rectangle is 0.848067 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the length of a specific feature like the rectangle in this context"
+  },
+  {
+    "id": 4,
+    "intent": "The width of the rectangle is 0.197368 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for the width of a specific feature like the rectangle in this context"
+  },
+  {
+    "id": 5,
+    "intent": "One circle has a diameter of 0.157782 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.157782,
+    "measured": [
+      0.0473685,
+      0.0473685
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "The other circle has a diameter of 0.196626 units",
+    "helper": "circle_diameter",
+    "status": "FAIL",
+    "expected": 0.196626,
+    "measured": [
+      0.0473685,
+      0.0473685
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "There is a hole with a diameter of 0.094737 units in the smaller circle",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

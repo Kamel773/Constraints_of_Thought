@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a circle to define the base of the cylinder.",
+      "constraint": "circle.diameter == 0.567213"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the sketched circle to form the main cylindrical body.",
+      "constraint": "cylinder.height == 0.5625 \u2227 cylinder.base == circle"
+    },
+    {
+      "step_id": 3,
+      "intent": "On the top face of the first cylinder, sketch a second circle centered at the same point, with half the diameter of the original.",
+      "constraint": "circle2.center == cylinder.topFace.center \u2227 circle2.diameter == 0.266022"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the second circle upward to create a smaller cylinder on top of the original.",
+      "constraint": "cylinder2.base == circle2 \u2227 cylinder2.height == 0.1875 \u2227 aligned(cylinder2.axis, cylinder.axis)"
+    }
+  ]
+}

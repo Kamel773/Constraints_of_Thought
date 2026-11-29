@@ -1,0 +1,16 @@
+import cadquery as cq
+result = (
+    cq.Workplane("XY")
+   .rect(1.5, 1.02857)
+   .extrude(0.17143)
+   .faces("+Z")
+   .hole(0.095635 / 2)
+   .vertices()
+   .hole(0.095635 / 2)
+   .translate((0.263507, 0.219429, 0))
+   .hole(0.095635 / 2)
+   .translate((1.5 - 0.263507 - 0.263507, 0, 0))
+   .hole(0.095635 / 2)
+   .translate((0, 1.02857 - 0.219429 - 0.219429, 0))
+)
+result.val().exportStl("MCTS_with_CoT.stl")

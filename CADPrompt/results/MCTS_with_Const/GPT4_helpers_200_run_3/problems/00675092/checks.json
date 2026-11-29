@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single right triangular prism part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The triangle has a base of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The triangle has a height of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The prism is extruded to a thickness of 0.03 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.75,
+        0.03,
+        0.75
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The triangle is oriented in the ZX plane",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the orientation of the triangle in the ZX plane."
+    },
+    {
+      "id": 7,
+      "intent": "The prism is translated to center it along the Y-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify translation or centering along the Y-axis."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8f440c558a43e38de68d1e9438f1070bff5871378a71021c9ad87a4b8edbd60c",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single right triangular prism part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part should be a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The triangle has a base of 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The prism is extruded to a thickness of 0.03 units",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.75,
+        0.03,
+        0.75
+      ]
+    },
+    {
+      "id": 6,
+      "intent": "The triangle is oriented in the ZX plane",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify the orientation of the triangle in the ZX plane."
+    },
+    {
+      "id": 7,
+      "intent": "The prism is translated to center it along the Y-axis",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to verify translation or centering along the Y-axis."
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 4,
+        "intent": "The triangle has a height of 0.75 units",
+        "helper": "top_face_dims",
+        "args": {},
+        "expected": [
+          0.75,
+          0.75
+        ]
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

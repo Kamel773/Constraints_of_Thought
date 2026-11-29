@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped sketch dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for sketch dimensions before extrusion"
+    },
+    {
+      "id": 4,
+      "intent": "Extrude U-shaped sketch along Z-axis",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.165929,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Square sketch dimensions on left and right",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for square sketch dimensions before extrusion"
+    },
+    {
+      "id": 6,
+      "intent": "Extrude square sketches along Z-axis",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.165929,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "316d3ff62873b713578ec3157fd08ed14dd4f39243444fac70613d769eb86e9d",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "U-shaped sketch dimensions",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for sketch dimensions before extrusion"
+    },
+    {
+      "id": 4,
+      "intent": "Extrude U-shaped sketch along Z-axis",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.165929,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Square sketch dimensions on left and right",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits for square sketch dimensions before extrusion"
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "Extrude square sketches along Z-axis",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.165929,
+        "reason": ""
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

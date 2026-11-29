@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the sketch to a height of 1.5 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create two small circular holes on the same side as the rounded corners",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Position the holes close to one of the rounded corners",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Round two corners of the same long edge of the rectangle with a fillet radius of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available for fillet radius"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "ca633543bbd52fedc1ed805223f4db4403a4d6e84a5c7500bee214f60e6b820b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "Extrude the sketch to a height of 1.5 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 1.5,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "Create two small circular holes on the same side as the rounded corners",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 2,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "Position the holes close to one of the rounded corners",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.3
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 6,
+      "intent": "Round two corners of the same long edge of the rectangle with a fillet radius of 0.25 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper available for fillet radius"
+    }
+  ],
+  "lint_rejections": []
+}

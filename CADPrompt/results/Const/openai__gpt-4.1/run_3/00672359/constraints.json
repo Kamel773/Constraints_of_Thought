@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square as the base shape to define the main body.",
+      "constraint": "forall s in sides(square): length(s) == 0.32592 \u2227 count(sides(square)) == 4 \u2227 angles(square) == 90\u00b0"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right-angled triangle to be attached on top of the square, using the same side length for its right-angle edges.",
+      "constraint": "triangle.right_angle == 90\u00b0 \u2227 length(triangle.edge1) == 0.32592 \u2227 length(triangle.edge2) == 0.32592"
+    },
+    {
+      "step_id": 3,
+      "intent": "Align and attach the right-angle triangle to the top edge of the square such that one of its right-angle edges coincides with the square's top edge.",
+      "constraint": "aligned(triangle.edge1, square.top_edge) \u2227 coincident(triangle.vertex1, square.top_left) \u2227 coincident(triangle.vertex2, square.top_right)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Merge the triangle and square sketches into a single closed planar profile to define the final 2D outline.",
+      "constraint": "union(sketch(square), sketch(triangle)) == sketch(profile) \u2227 profile is closed"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the closed profile to create the final 3D object with the specified thickness.",
+      "constraint": "extrude(profile, height == 0.023387)"
+    }
+  ]
+}

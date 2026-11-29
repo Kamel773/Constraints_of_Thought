@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Create a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Begin by sketching a main rectangle with dimensions 0.636792 units in length and 0.56638 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for checking the dimensions of a sub-sketch or sub-rectangle"
+    },
+    {
+      "id": 4,
+      "intent": "Add two smaller rectangles, each with dimensions 0.863206 units in length and 0.141509 units in width, positioned symmetrically on either side of the main rectangle, connected at the center of its longer edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check the size and position of sub-rectangles added to the main body"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude this combined shape to a height of 0.099057 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.099057
+    },
+    {
+      "id": 6,
+      "intent": "Cut a circular hole with a diameter of 0.318396 units through the center of the extruded object",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "Cut a circular hole with a diameter of 0.318396 units through the center of the extruded object",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": 0.01,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "d17e14f058ce20118961f3e6feec2c22984ba6f8cd8d4b68faa0e9f30d59d63e",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Create a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Begin by sketching a main rectangle with dimensions 0.636792 units in length and 0.56638 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for checking the dimensions of a sub-sketch or sub-rectangle"
+    },
+    {
+      "id": 4,
+      "intent": "Add two smaller rectangles, each with dimensions 0.863206 units in length and 0.141509 units in width, positioned symmetrically on either side of the main rectangle, connected at the center of its longer edges",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check the size and position of sub-rectangles added to the main body"
+    },
+    {
+      "id": 5,
+      "intent": "Extrude this combined shape to a height of 0.099057 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.099057
+    },
+    {
+      "id": 6,
+      "intent": "Cut a circular hole with a diameter of 0.318396 units through the center of the extruded object",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": true
+    },
+    {
+      "id": 7,
+      "intent": "Cut a circular hole with a diameter of 0.318396 units through the center of the extruded object",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.318396
+      },
+      "expected": 0.01,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

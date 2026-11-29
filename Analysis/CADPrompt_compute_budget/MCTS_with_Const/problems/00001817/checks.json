@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part for the table",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Table top has length 1.20302 units and width 0.55872 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.20302,
+        0.55872
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Table top has height 0.020134 units above the legs",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.020134
+    },
+    {
+      "id": 5,
+      "intent": "Each leg is a square with length and width 0.060403 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.060403,
+        0.060403
+      ],
+      "reason": "No helper exists to directly measure the cross-section of a non-cylindrical leg feature"
+    },
+    {
+      "id": 6,
+      "intent": "Each leg is 0.75 units tall",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "9e3d390dbd2e05df0e7aee0eb3bf7ba9b0553ed8e2b54d49c27fadd16cc76e8b",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single solid part for the table",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Table top has length 1.20302 units and width 0.55872 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.20302,
+        0.55872
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "Table top has height 0.020134 units above the legs",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.020134
+    },
+    {
+      "id": 5,
+      "intent": "Each leg is a square with length and width 0.060403 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": [
+        0.060403,
+        0.060403
+      ],
+      "reason": "No helper exists to directly measure the cross-section of a non-cylindrical leg feature"
+    },
+    {
+      "id": 6,
+      "intent": "Each leg is 0.75 units tall",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.75
+    }
+  ],
+  "lint_rejections": []
+}

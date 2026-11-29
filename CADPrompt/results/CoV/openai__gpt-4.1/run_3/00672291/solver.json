@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Start a 2D sketch on the XY plane to define the L-shaped profile. Step 2: Draw a rectangle for the main vertical body with a length of 0.75 units and a height of 0.3 units, with width being 0.015 units (thickness). Step 3: Draw a horizontal top extension rectangle with a width of 0.15 units and height equal to the main body's width (0.015 units), positioned at the top end of the vertical body, forming an L shape. Step 4: Combine both rectangles into a single closed L-shaped profile. Step 5: Extrude the L-shaped profile by the bracket's thickness (0.015 units) to form the 3D bracket along the Z direction. Step 6: Export the resulting solid to an STL file named 'CoV.stl'.",
+  "answer": "import cadquery as cq; result = (cq.Workplane('XY').moveTo(0,0).lineTo(0,0.3).lineTo(0.15,0.3).lineTo(0.15,0.315).lineTo(0.75,0.315).lineTo(0.75,0).close().extrude(0.015)); result.val().exportStl('CoV.stl')"
+}

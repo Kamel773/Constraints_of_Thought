@@ -1,0 +1,29 @@
+{
+  "task_type": "modify_shape",
+  "intent": "Create a rectangular plate with specific dimensions and circular holes",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "diameter",
+    "hole_distance_from_left",
+    "hole_distance_from_top",
+    "hole_spacing"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 0.017559",
+    "height = 0.546823",
+    "diameter = 0.301003",
+    "radius = diameter/2",
+    "hole_distance_from_left = 0.446488",
+    "hole_distance_from_top = 0.050167",
+    "hole_spacing = diameter + 0.050167",
+    "three holes are cut out symmetrically near the top left corner of the rectangle, aligned along the rectangle's length",
+    "the first hole's center is at (hole_distance_from_left, hole_distance_from_top)",
+    "subsequent holes are spaced apart by hole_spacing along the length of the rectangle",
+    "the final part is rotated 180 degrees around the Z-axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

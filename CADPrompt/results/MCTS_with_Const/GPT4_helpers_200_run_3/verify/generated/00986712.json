@@ -1,0 +1,118 @@
+[
+  {
+    "id": 1,
+    "intent": "The model must be a single solid part.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The model must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Create a rectangle sketch with a length of 0.875 units and a width of 0.15 units.",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.875,
+      0.15
+    ],
+    "measured": [
+      0.1500002,
+      0.3750002000000002
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Extrude the sketch to a height of 1.5 units.",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 1.5,
+    "measured": [
+      0.25015079065189805,
+      0.25015079065189827,
+      0.25015079065189805,
+      0.25015079065189827,
+      0.3000002000000004,
+      0.3000002000000004
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Create two small, evenly-spaced circular holes with a diameter of 0.3 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 6,
+    "intent": "Each hole should have a diameter of 0.3 units.",
+    "helper": "circle_diameter",
+    "status": "PASS",
+    "expected": 0.3,
+    "measured": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.3,
+      0.3,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.3,
+      0.3
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The holes must be through holes.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 8,
+    "intent": "Round two corners of the same long edge of the rectangle with a fillet radius of 0.25 units.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures the fillet radius or which corners are filleted."
+  },
+  {
+    "id": 9,
+    "intent": "The holes are positioned close to the rounded corners and are offset by -0.639071 units from the length and height edges.",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper measures custom placement or padding/offset of hole positions relative to corners."
+  }
+]

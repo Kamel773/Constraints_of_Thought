@@ -1,0 +1,4 @@
+{
+  "reasoning": "Define parameters: length = 0.46077, width = 0.75, height = 0.048077, spine_angle = 210 deg; Compute rotation = (spine_angle - 180)/2 = 15 deg for each rectangle from the horizontal; Sketch first rectangle centered at origin, extrude up by height; Sketch second rectangle, translate along y by width, rotate by 30 deg about x-axis so its lower edge matches the first's upper edge (spine); Fuse both solids into a compound; Export as STL.",
+  "final_answer": "import cadquery as cq; length=0.46077; width=0.75; height=0.048077; spine_angle=210; rot_angle=(spine_angle-180)/2; rect1 = cq.Workplane('XY').box(length, width, height, centered=(True, False, False)); rect2 = cq.Workplane('XY').box(length, width, height, centered=(True, False, False)).translate((0,width,0)).rotate((0,0,0),(1,0,0),2*rot_angle); result = rect1.union(rect2); result.val().exportStl('CTP.stl')"
+}

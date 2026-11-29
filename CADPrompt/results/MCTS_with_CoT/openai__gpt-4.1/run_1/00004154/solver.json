@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nlength = 0.70588\nwidth = 0.40809\nheight = 0.22059\nfillet_radius = 0.08\nbox = cq.Workplane('XY').box(length, width, height)\nvertical_edges = box.edges(lambda e: (abs(e.startPoint().x - e.endPoint().x) < 1e-6 and abs(e.startPoint().y - e.endPoint().y) < 1e-6 and abs(e.startPoint().z - e.endPoint().z) > 1e-6))\nfilleted = vertical_edges.fillet(fillet_radius)\ntranslated = filleted.translate((0, 0, height / 2))\ntranslated.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

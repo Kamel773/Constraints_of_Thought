@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Dimensions\nbase_length = 0.307377\nbase_width = 0.307377\nbase_height = 0.012295\npillar_length = 0.307377\npillar_width = 0.184426\npillar_height = 0.737705\n\n# 1. Sketch base square and extrude\npillar = (\n    cq.Workplane(\"XZ\")\n    .rect(base_length, base_width)\n    .extrude(base_height)\n)\n\n# 2. Sketch pillar rectangle on top face and extrude\npillar = (\n    pillar\n    .faces(\"+Y\")\n    .workplane(centerOption=\"CenterOfBoundBox\")\n    .rect(pillar_length, pillar_width)\n    .extrude(pillar_height)\n)\n\n# Export as STL\npillar.val().exportStl(\"MCTS.stl\")\n"
+}

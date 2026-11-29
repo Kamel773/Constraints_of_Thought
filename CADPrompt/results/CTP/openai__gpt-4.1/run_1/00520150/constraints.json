@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an L-shaped solid with outer length length = 0.75, outer width width = 0.75, and height height = 0.1875, formed by subtracting a rectangle of size cut_length = 0.375 and cut_width = 0.375 from one corner of a rectangle of size length x width, then extruding the 2D L-shape by height.",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "cut_length",
+    "cut_width"
+  ],
+  "hard_constraints": [
+    "length = 0.75",
+    "width = 0.75",
+    "height = 0.1875",
+    "cut_length = 0.375",
+    "cut_width = 0.375",
+    "L-shape profile is formed by subtracting a rectangle of size cut_length x cut_width from one corner of a rectangle of size length x width",
+    "profile is drawn in the XY plane with one corner at the origin",
+    "extrude the L-shape profile by height along the Z axis"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

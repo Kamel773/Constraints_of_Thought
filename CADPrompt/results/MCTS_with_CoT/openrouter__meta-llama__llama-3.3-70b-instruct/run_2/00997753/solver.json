@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Create a sketch of a square with rounded corners\nouter_square = cq.Workplane(\"XY\").rect(1.5, 1.5).fillet(0.157235)\n# Step 2: Extrude the base sketch to a height of 0.655147 units\nextruded_object = outer_square.extrude(0.655147)\n# Step 3: Sketch another square centered at the same point as the original square\ninner_square = cq.Workplane(\"XY\").rect(1.44759, 1.44759).fillet(0.13103)\n# Step 4: Negatively extrude the inner square sketch by 0.655147 units\nresult = extruded_object.faces(\"<Z\").workplane().add(inner_square).cutBlind(-0.655147)\n# Translate the object vertically by half the height of the extrusion\nt = 0.655147 / 2\nresult = result.translate((0, 0, -t))\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Create a square sketch with each side measuring 0.32592 units as the base of the irregular rhombus.\nresult = cq.Workplane(\"XY\").rect(0.32592, 0.32592)\n\n# Sketch a right-angle triangle with shorter edges matching the square's side length and attach it to the top of the square,\n# aligning one of the triangle's edges with the square's edge.\nresult = result.union(cq.Workplane(\"XY\").polygon(3, 0.32592).translate((0, 0.32592)))\n\n# Extrude the combined sketch of the square and triangle by 0.023387 units to form the 3D irregular rhombus object.\nresult = result.extrude(0.023387)\n\n# Save the output with .val().exportStl(\"MCTS.stl\")\nresult.val().exportStl(\"MCTS.stl\")"
+}

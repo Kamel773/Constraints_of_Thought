@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\ncylinder = (cq.Workplane(\"XY\")\n              .circle(0.494096)\n              .extrude(0.75)\n              )\n\ncylinder_with_hole = (cylinder\n                         .faces(\">Z\")\n                         .workplane()\n                         .polygon(8, 0.39718)\n                         .cutThruAll()\n                         )\n\ncylinder_with_hole.val().exportStl(\"MCTS.stl\")"
+}

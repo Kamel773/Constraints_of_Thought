@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the rectangular block base with given dimensions.",
+      "constraint": "length == 0.525 \u2227 width == 0.75 \u2227 height == 0.1125"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch an isosceles trapezium to form the inverted prism profile.",
+      "constraint": "base_long == 0.525 \u2227 base_short == 0.3 \u2227 trapezium_height == 0.1125 \u2227 isosceles(trapezium)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the trapezium so its shorter base is flush with one of the rectangle's longer edges.",
+      "constraint": "align(trapezium.base_short, rectangle.length_edge) \u2227 coincident(trapezium.base_short, rectangle.edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the trapezium profile along the width of the rectangle to give it 3D form.",
+      "constraint": "extrude_direction == rectangle.width_axis \u2227 extrusion_distance == 0.75"
+    },
+    {
+      "step_id": 5,
+      "intent": "Translate and align the extruded trapezoidal prism so it is properly centered and attached to the base block.",
+      "constraint": "center_aligned(trapezoidal_prism, rectangle, along=width_axis) \u2227 base_contact(trapezoidal_prism.base_short, rectangle.length_edge)"
+    }
+  ]
+}

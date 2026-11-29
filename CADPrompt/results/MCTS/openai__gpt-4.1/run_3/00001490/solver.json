@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n\n# Step 1: Create a solid cylinder with a radius of 0.75 units and a height of 0.48649 units\ncylinder = cq.Workplane(\"XY\").circle(0.75).extrude(0.48649)\n\n# Step 2: Cut a central hole with a diameter of 0.243243243243244 units through the entire height\n# The hole is aligned along the Z axis (center of the cylinder)\nhole_radius = 0.243243243243244 / 2.0\ncylinder = cylinder.faces('>Z').workplane(centerOption='CenterOfMass').hole(0.243243243243244, 0.48649)\n\n# Step 4: Position the finished part at the origin (already at origin by default in CadQuery)\n# Step 3: The hole is properly aligned by construction\n\n# Export the result as STL\ncylinder.val().exportStl(\"MCTS.stl\")"
+}

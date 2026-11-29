@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "A single solid part is created",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The circular hole on top has a diameter of 0.1375 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The hole is centered on the horizontal surface",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 5,
+      "intent": "The height of the extruded part is 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 6,
+      "intent": "The upright columns of the U are twice the width of the horizontal section (0.416667 vs 0.083333 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the relative widths of different sketch segments or features in a U-shaped cross-section"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "363ab191e4bad33e15e7598ff9e514e4fb2f572c42036b230b10dd9fd6eac78f",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "A single solid part is created",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The solid is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The circular hole on top has a diameter of 0.1375 units",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 1
+    },
+    {
+      "id": 4,
+      "intent": "The hole is centered on the horizontal surface",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.1375
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 5,
+      "intent": "The height of the extruded part is 0.475 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.475
+    },
+    {
+      "id": 6,
+      "intent": "The upright columns of the U are twice the width of the horizontal section (0.416667 vs 0.083333 units)",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists to directly measure the relative widths of different sketch segments or features in a U-shaped cross-section"
+    }
+  ],
+  "lint_rejections": []
+}

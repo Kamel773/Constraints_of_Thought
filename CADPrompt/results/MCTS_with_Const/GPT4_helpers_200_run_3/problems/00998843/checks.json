@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle is 0.5 units in length and 0.75 units in width",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.5,
+        0.75,
+        0.3
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The upper rectangle on top is 0.5 units in length and 0.35 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The height of the step (upper block) above the lower block is 0.15 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15
+    },
+    {
+      "id": 6,
+      "intent": "There is a circular hole with a diameter of 0.2 units through the center of the upper block",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The circular hole is centered on the upper block",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 8,
+      "intent": "The 0.2 unit diameter hole passes through both the upper and lower blocks",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": true
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4a2b1c17642294ad2884dd3a76ee73edb44c465938645f4e05f8be677e65e1ce",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base rectangle is 0.5 units in length and 0.75 units in width",
+      "helper": "overall_dims_any_orientation",
+      "args": {},
+      "expected": [
+        0.5,
+        0.75,
+        0.3
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The upper rectangle on top is 0.5 units in length and 0.35 units in width",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": 5,
+      "intent": "The height of the step (upper block) above the lower block is 0.15 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15
+    },
+    {
+      "id": 6,
+      "intent": "There is a circular hole with a diameter of 0.2 units through the center of the upper block",
+      "helper": "holes_on_top",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": 1
+    },
+    {
+      "id": 7,
+      "intent": "The circular hole is centered on the upper block",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": 0.01
+    },
+    {
+      "id": 8,
+      "intent": "The 0.2 unit diameter hole passes through both the upper and lower blocks",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": true
+    }
+  ],
+  "lint_rejections": []
+}

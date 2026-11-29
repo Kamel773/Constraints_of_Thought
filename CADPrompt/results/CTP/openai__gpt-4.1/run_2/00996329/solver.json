@@ -1,0 +1,4 @@
+{
+  "reasoning": "Set width = 0.333333, height = 0.083333, length = 0.666667, thickness = 0.083333 (equal to height, satisfying thickness <= min(width, height) and thickness > 0); Sketch two rectangles: (1) vertical leg at (0,0), size thickness x height; (2) horizontal leg at (0,0), size length x thickness; Union the rectangles to form an 'L' profile; Extrude the profile along Z by width to create the bracket solid.",
+  "final_answer": "import cadquery as cq; width=0.333333; height=0.083333; length=0.666667; thickness=0.083333; result = cq.Workplane('XY').polyline([(0,0),(0,height),(thickness,height),(thickness,thickness),(length,thickness),(length,0),(0,0)]).close().extrude(width); result.val().exportStl('CTP.stl')"
+}

@@ -1,0 +1,3 @@
+{
+  "code": "from cadquery import cq\n\n# Step 1: Sketch a right triangle with a base of0.20312 units and a height of 0.20312units in the X-Y plane.\ntriangle = cq.Workplane(\"XY\").lineTo(0.20312, 0).lineTo(0, 0.20312).close()\n\n# Step 2: Extrude the sketched right triangle to a height of0.75units in the Z-direction.\nresult = triangle.extrude(0.75)\n\n# Step 3: Rotate the resulting 3D object by -90 degrees around the Y-axis to achieve the desired orientation.\nresult = result.rotateAboutCenter((0,1, 0), -90)\n\n# Step 4: Position the rotated object at the desired location in the coordinate system to finalize the model.\n# Since no specific location is mentioned, we'll leave it at the origin.\nresult = result.val().exportStl(\"MCTS.stl\")"
+}

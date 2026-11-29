@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create the main cylinder as the base shape for the object.",
+      "constraint": "cylinder.height == 1.5 \u2227 cylinder.diameter == 0.6"
+    },
+    {
+      "step_id": 2,
+      "intent": "Define the rectangular cutout dimensions to be removed from the cylinder.",
+      "constraint": "cutout.length == 0.235 \u2227 cutout.width == 0.6 \u2227 cutout.height == 0.292"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position the rectangular cutout so that its top face is flush with the top face of the cylinder and it is centered along the cylinder's diameter.",
+      "constraint": "aligned(top_face(cutout), top_face(cylinder)) \u2227 centered_along_y_axis(cutout, cylinder)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Align the rectangular cutout so that its length extends symmetrically across the cylinder's centerline.",
+      "constraint": "center_x(cutout) == center_x(cylinder)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the rectangular cutout from the cylinder using a Boolean difference operation.",
+      "constraint": "result == subtract(cylinder, cutout)"
+    }
+  ]
+}

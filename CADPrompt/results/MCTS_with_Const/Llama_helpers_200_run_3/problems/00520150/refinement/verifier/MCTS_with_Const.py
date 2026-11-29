@@ -1,0 +1,2 @@
+import cadquery as cq; # I disagree with the FAIL check for the length and width, and the UNVERIFIED checks for the L shape, width, and extrusion operation
+result = (cq.Workplane('XY').rect(0.75, 0.375).extrude(0.1875).union(cq.Workplane('XY').rect(0.375, 0.75).translate((0, 0.375, 0)).extrude(0.1875))); result.val().exportStl("MCTS_with_Const.stl")

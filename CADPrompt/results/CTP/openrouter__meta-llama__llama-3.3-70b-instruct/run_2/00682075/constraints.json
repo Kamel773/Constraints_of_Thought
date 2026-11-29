@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a three-step pedestal with specific dimensions",
+  "state_parameters": [
+    "base_length",
+    "base_width",
+    "step_reduction",
+    "extrude_height",
+    "translation_x",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "base_length = 0.75",
+    "base_width = 0.5",
+    "step_reduction = 0.25",
+    "second_step_length = base_length - step_reduction",
+    "third_step_length = second_step_length - step_reduction",
+    "extrude_height = 0.25",
+    "translation_x = 0.375",
+    "translation_y = -0.25",
+    "translation_z = -0.020659",
+    "the three rectangles are connected to form a closed shape",
+    "the profile is extruded by extrude_height units"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

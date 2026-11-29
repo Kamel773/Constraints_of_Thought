@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "There is one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The main rectangle on the bottom is 0.75 units by 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The main rectangle is 0.00195 units in height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.00195
+    },
+    {
+      "id": 5,
+      "intent": "The second rectangle is 0.281257 units in length and 0.0625 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of a non-top, non-base feature or side-attached block"
+    },
+    {
+      "id": 6,
+      "intent": "The second rectangle is attached to the right edge of the first rectangle, starting halfway up its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper verifies the position or attachment of a side feature relative to the main block"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "3816feb29331f5843bc63d5136392a5442f8f356b78f9398e1c9fd6faed77418",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "There is one solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part is a valid solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The main rectangle on the bottom is 0.75 units by 0.75 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The main rectangle is 0.00195 units in height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.00195
+    },
+    {
+      "id": 5,
+      "intent": "The second rectangle is 0.281257 units in length and 0.0625 units in width",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper measures the dimensions of a non-top, non-base feature or side-attached block"
+    },
+    {
+      "id": 6,
+      "intent": "The second rectangle is attached to the right edge of the first rectangle, starting halfway up its height",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper verifies the position or attachment of a side feature relative to the main block"
+    }
+  ],
+  "lint_rejections": []
+}

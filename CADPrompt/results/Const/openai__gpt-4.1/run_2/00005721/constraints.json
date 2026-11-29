@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the triangle side lengths so that it is scalene and obtuse, with the longest side being 1.5 units and the other two sides chosen to ensure the triangle is valid and obtuse.",
+      "constraint": "side_a == 1.5 \u2227 side_b == 0.9 \u2227 side_c == 0.73113 \u2227 triangle_is_scalene \u2227 triangle_has_obtuse_angle"
+    },
+    {
+      "step_id": 2,
+      "intent": "Construct a 2D triangle from the defined side lengths, with one vertex at the origin and the longest side horizontal.",
+      "constraint": "vertex1 == (0, 0) \u2227 vertex2 == (1.5, 0) \u2227 distance(vertex1, vertex3) == 0.73113 \u2227 distance(vertex2, vertex3) == 0.9"
+    },
+    {
+      "step_id": 3,
+      "intent": "Orient the triangle so that its obtuse angle faces upwards (i.e., the largest angle points along +Y).",
+      "constraint": "angle_at(vertex3) > 90\u00b0 \u2227 direction(vertex3 - centroid(triangle)) == +Y"
+    },
+    {
+      "step_id": 4,
+      "intent": "Center the triangle in the XY plane so that its centroid is at (0, 0).",
+      "constraint": "centroid(triangle) == (0, 0)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the 2D triangle along the Z axis to create a 3D object with the specified thickness.",
+      "constraint": "extrude(triangle, distance=0.00472, direction=+Z)"
+    }
+  ]
+}

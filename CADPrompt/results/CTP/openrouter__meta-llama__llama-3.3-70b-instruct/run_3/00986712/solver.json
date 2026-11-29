@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 0.875 and width 0.15, Round two corners of the long edge with fillet radius 0.25, Extrude to height 1.5, Cut two centered cylinders of radius 0.15 at positions (0.875/2 - 0.15 - (-0.639071), 1.5/2 - 0.15 - (-0.639071)) and (0.875/2 + 0.15 + (-0.639071), 1.5/2 - 0.15 - (-0.639071))",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(0.875, 0.15).fillet(0.25, [0, 1]).extrude(1.5).faces('<Z').hole(0.3, 0.3/2 + (-0.639071), (0.875 - 0.3)/2 + (-0.639071)).hole(0.3, 0.3/2 + (-0.639071), (0.875 + 0.3)/2 + (-0.639071)); result.val().exportStl('CTP.stl')"
+}

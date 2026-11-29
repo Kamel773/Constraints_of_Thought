@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of width w=0.75 and length l=1.0 centered at (0,0); Extrude rectangle to height h=0.75; Sketch circle of diameter d=0.5 centered at (0,0) on top face; Cut-extrude cylinder of height h=0.75 along Z axis through the prism; Export solid as STL.",
+  "final_answer": "import cadquery as cq; result = cq.Workplane('XY').rect(1.0, 0.75, forConstruction=False).extrude(0.75).faces('>Z').workplane().center(0,0).circle(0.25).extrude(-0.75, combine='cut'); result.val().exportStl('CTP.stl')"
+}

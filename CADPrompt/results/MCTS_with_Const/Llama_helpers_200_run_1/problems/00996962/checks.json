@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The CAD model is a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has a length of 1.5 units and a width of approximately 1.37143 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.37143
+      ],
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "The rectangular plate has a height of 0.078171 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.078171,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "The slotted groove has a length of 0.085714 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the slotted groove"
+    },
+    {
+      "id": 6,
+      "intent": "The slotted groove has a height that spans the entire height of the plate",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.078171,
+      "reason": null
+    },
+    {
+      "id": 7,
+      "intent": "The slotted groove is positioned such that it starts from 0.685714 units from the left edge of the plate",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the offset of the slotted groove"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "f7c08564816497d9f7814ce579b8b81d28818a7ec1654136259c8d0e3f29b5a0",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The CAD model is a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": null
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": null
+    },
+    {
+      "id": 3,
+      "intent": "The rectangular plate has a length of 1.5 units and a width of approximately 1.37143 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        1.37143
+      ],
+      "reason": null
+    },
+    {
+      "id": 4,
+      "intent": "The rectangular plate has a height of 0.078171 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.078171,
+      "reason": null
+    },
+    {
+      "id": 5,
+      "intent": "The slotted groove has a length of 0.085714 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the length of the slotted groove"
+    },
+    {
+      "id": 7,
+      "intent": "The slotted groove is positioned such that it starts from 0.685714 units from the left edge of the plate",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper fits to measure the offset of the slotted groove"
+    }
+  ],
+  "lint_rejections": [
+    {
+      "check": {
+        "id": 6,
+        "intent": "The slotted groove has a height that spans the entire height of the plate",
+        "helper": "cylinder_height",
+        "args": {},
+        "expected": 0.078171,
+        "reason": null
+      },
+      "reason": "duplicate of an earlier check"
+    }
+  ]
+}

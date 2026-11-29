@@ -1,0 +1,28 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid that resembles a box end wrench with a central rectangular handle of length handle_length and width handle_width, capped at each end by a circle (one with diameter end1_outer_diameter, the other with diameter end2_outer_diameter), extruded to thickness wrench_thickness, and with a circular hole of diameter hole_diameter through each circular end.",
+  "state_parameters": [
+    "handle_length",
+    "handle_width",
+    "end1_outer_diameter",
+    "end2_outer_diameter",
+    "wrench_thickness",
+    "hole_diameter"
+  ],
+  "hard_constraints": [
+    "handle_length = 0.848067",
+    "handle_width = 0.197368",
+    "end1_outer_diameter = 0.157782",
+    "end2_outer_diameter = 0.196626",
+    "wrench_thickness > 0 (user-defined or default, must be positive)",
+    "hole_diameter = 0.094737",
+    "The handle is a rectangle of length handle_length and width handle_width",
+    "Each end of the rectangle is replaced with a circle; one end uses end1_outer_diameter, the other uses end2_outer_diameter",
+    "The centers of the circles coincide with the centers of the rectangle's end edges",
+    "The circles fully cap the rectangle, smoothly blending into the rectangle sides (tangent at intersection)",
+    "The 2D profile is extruded perpendicular to its plane by wrench_thickness to create a solid",
+    "A circular hole of diameter hole_diameter passes through the thickness at the center of each circular end"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

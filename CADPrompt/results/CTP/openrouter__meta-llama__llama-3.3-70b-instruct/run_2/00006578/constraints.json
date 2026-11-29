@@ -1,0 +1,26 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular prism with specific dimensions and four small holes on the top face",
+  "state_parameters": [
+    "length",
+    "width",
+    "height",
+    "hole_diameter",
+    "hole_length_inset",
+    "hole_width_inset"
+  ],
+  "hard_constraints": [
+    "length = 1.5",
+    "width = 1.02857",
+    "height = 0.17143",
+    "hole_diameter = 0.095635",
+    "hole_radius = hole_diameter / 2",
+    "hole_length_inset = 0.263507",
+    "hole_width_inset = 0.219429",
+    "rectangular prism has a flat top face",
+    "four holes are centered at (hole_length_inset, hole_width_inset), (length - hole_length_inset, hole_width_inset), (hole_length_inset, width - hole_width_inset), and (length - hole_length_inset, width - hole_width_inset) on the top face",
+    "each hole has a circular profile with radius hole_radius"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

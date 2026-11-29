@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\n# Step 1: Draw inner circle (pipe ID)\npipe_inner = cq.Workplane(\"XY\").circle(0.70248/2)\n# Step 2: Extrude inner circle to form pipe body\npipe_body = pipe_inner.extrude(0.75)\n# Step 3: Draw outer circle (flange OD) at base\nflange = cq.Workplane(\"XY\").circle(0.825/2).extrude(0.01125)\n# Subtract pipe inner from flange to make flange hollow\nflange = flange.cut(cq.Workplane(\"XY\").circle(0.70248/2).extrude(0.01125))\n# Combine flange and pipe body\nresult = flange.union(pipe_body)\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

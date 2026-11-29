@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base plate with specified dimensions.",
+      "constraint": "width == 1.3125 \u2227 height == 1.3125 \u2227 depth == 0.0625"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the square base plate to the specified height.",
+      "constraint": "extruded(shape, 0.0625)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create four tiny circular holes near each corner of the square.",
+      "constraint": "aligned(hole1, corner1) \u2227 aligned(hole2, corner2) \u2227 aligned(hole3, corner3) \u2227 aligned(hole4, corner4) \u2227 diameter(hole1) == 0.05 \u2227 diameter(hole2) == 0.05 \u2227 diameter(hole3) == 0.05 \u2227 diameter(hole4) == 0.05"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create a hollow cylinder with specified outer and inner diameters.",
+      "constraint": "outer_diameter(cylinder) == 1.0 \u2227 inner_diameter(cylinder) == 0.9375"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the hollow cylinder to the specified height.",
+      "constraint": "extruded(cylinder, 0.6875)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the cylinder to intersect the square in the middle and extend through it.",
+      "constraint": "aligned(cylinder, square) \u2227 intersecting(cylinder, square)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Translate the entire assembly slightly in the Z-axis.",
+      "constraint": "translated(assembly, 0, 0, 0.03125)"
+    }
+  ]
+}

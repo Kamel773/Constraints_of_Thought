@@ -1,0 +1,173 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Step height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "Hole diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.2,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "Hole centered on top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 10,
+      "intent": "Through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 3,
+        "intent": "Base rectangle dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "base"
+        },
+        "expected": [
+          0.75,
+          0.5
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 4,
+        "intent": "Base rectangle height",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "base"
+        },
+        "expected": 0.15,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 5,
+        "intent": "Upper rectangle dimensions",
+        "helper": "top_face_dims",
+        "args": {
+          "feature": "upper"
+        },
+        "expected": [
+          0.35,
+          0.5
+        ],
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    },
+    {
+      "check": {
+        "id": 6,
+        "intent": "Upper rectangle height",
+        "helper": "cylinder_height",
+        "args": {
+          "feature": "upper"
+        },
+        "expected": 0.15,
+        "reason": ""
+      },
+      "reason": "got an unexpected keyword argument 'feature'"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "4a2b1c17642294ad2884dd3a76ee73edb44c465938645f4e05f8be677e65e1ce",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "Ensure the part is valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 7,
+      "intent": "Step height",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.15,
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "intent": "Hole diameter",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.2,
+      "reason": ""
+    },
+    {
+      "id": 9,
+      "intent": "Hole centered on top face",
+      "helper": "hole_offset_from_top_center",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": 0.01,
+      "reason": ""
+    },
+    {
+      "id": 10,
+      "intent": "Through hole",
+      "helper": "through_hole",
+      "args": {
+        "diameter": 0.2
+      },
+      "expected": true,
+      "reason": ""
+    }
+  ],
+  "lint_rejections": []
+}

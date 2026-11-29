@@ -1,0 +1,3 @@
+import cadquery as cq
+
+cq.Workplane('XY').circle(1.5/2).extrude(0.010714).faces('>Z').circle((1.5-0.342858)/2).extrude(0.010714).cutThruAll().faces('>Z').circle(0.105429/2).extrude(0.010714).moveTo(1.5/2 - (1.5-(1.5-0.342858))/4,0).cutThruAll().faces('>Z').circle(0.105429/2).extrude(0.010714).moveTo(1.5/2 - (1.5-(1.5-0.342858))/4,0).rotate((0,0,1),(120)).cutThruAll().faces('>Z').circle(0.105429/2).extrude(0.010714).moveTo(1.5/2 - (1.5-(1.5-0.342858))/4,0).rotate((0,0,1),(240)).cutThruAll().rotate((0,0,1),(-90)).val().exportStl('CTP.stl')

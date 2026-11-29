@@ -1,0 +1,2 @@
+import cadquery as cq; import math; # I disagree with the check: overall_dims, the width and height seem to be correct in the original code, but the checker is reporting a different width
+result = cq.Workplane("XY").box(1.5, 0.52105, 0.15789); diameter = 1.5 / 2 + 2 * 0.067116; result = result.faces(">Z").workplane().moveTo(0.75 - diameter/2, 0).circle(diameter/2).extrude(-0.15789); result.val().exportStl("MCTS_with_Const.stl")

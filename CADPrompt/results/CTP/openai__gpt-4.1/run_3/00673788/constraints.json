@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a square prism of width 1.5 units and height 0.09375 units, then cut a right triangle from the bottom-right corner with legs of 1.125 units (along bottom edge) and 1.3125 units (along right edge).",
+  "state_parameters": [
+    "square_width",
+    "square_height",
+    "extrude_height",
+    "triangle_leg_bottom",
+    "triangle_leg_right"
+  ],
+  "hard_constraints": [
+    "square_width = 1.5",
+    "square_height = 1.5",
+    "extrude_height = 0.09375",
+    "triangle_leg_bottom = 1.125",
+    "triangle_leg_right = 1.3125",
+    "square profile lower-left corner at (0, 0)",
+    "triangle right angle at (square_width, 0)",
+    "triangle side of length triangle_leg_bottom along x from (square_width - triangle_leg_bottom, 0) to (square_width, 0)",
+    "triangle side of length triangle_leg_right along y from (square_width, 0) to (square_width, triangle_leg_right)",
+    "triangle cut is subtracted from the prism after extrusion"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

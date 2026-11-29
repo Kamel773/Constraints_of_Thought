@@ -1,0 +1,1 @@
+import cadquery as cq; result = (cq.Workplane("XY").box(0.47368, 0.31579, 0.75) - cq.Workplane("XY").moveTo(0.47368/2, 0.31579/2).circle(0.196206/2).extrude(-0.603868, combine=True) - cq.Workplane("XY").moveTo(0.47368/2, 0).rect(0.007895, 0.196206, centered=False).extrude(-0.196132, combine=True)); result.val().exportStl("MCTS_with_Const.stl")

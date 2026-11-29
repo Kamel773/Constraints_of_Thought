@@ -1,0 +1,29 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular table with a tabletop and four square legs positioned at its corners.",
+  "state_parameters": [
+    "tabletop_length",
+    "tabletop_width",
+    "tabletop_height",
+    "leg_width",
+    "leg_length",
+    "leg_height"
+  ],
+  "hard_constraints": [
+    "tabletop_length = 1.20302",
+    "tabletop_width = 0.55872",
+    "tabletop_height = 0.020134",
+    "leg_width = 0.060403",
+    "leg_length = 0.060403",
+    "leg_height = 0.75",
+    "tabletop is a rectangular solid with dimensions (tabletop_length, tabletop_width, tabletop_height)",
+    "Each leg is a rectangular solid with dimensions (leg_length, leg_width, leg_height)",
+    "Legs are positioned so their top faces are flush with the bottom face of the tabletop",
+    "Each leg is located at a corner of the tabletop, offset inward so that the outer faces of the legs align with the tabletop edges",
+    "Leg center positions in the XY plane are at (+/-((tabletop_length - leg_length)/2), +/-((tabletop_width - leg_width)/2))",
+    "Tabletop bottom face is at Z = 0, tabletop top face is at Z = tabletop_height",
+    "Legs extend downward from Z = 0 to Z = -leg_height"
+  ],
+  "required_output_form": "compound",
+  "optimization_target": "result"
+}

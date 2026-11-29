@@ -1,0 +1,23 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create an L-shaped 3D object with specific dimensions",
+  "state_parameters": [
+    "horizontal_length",
+    "vertical_curve_length",
+    "vertical_straight_length",
+    "extrude_depth",
+    "curve_start_radius",
+    "curve_end_radius"
+  ],
+  "hard_constraints": [
+    "horizontal_length = 0.024896",
+    "vertical_curve_length = 0.752339",
+    "vertical_straight_length = vertical_curve_length * 1.1",
+    "extrude_depth = 0.018672",
+    "L-shape is formed by a horizontal line segment connected to a curved segment connected to a straight line segment",
+    "curved segment is a spline curve with start point at the end of the horizontal line segment and end point at the start of the straight line segment",
+    "entire L-shape sketch is extruded to the specified depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "L_shaped_object"
+}

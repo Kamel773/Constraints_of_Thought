@@ -1,0 +1,3 @@
+{
+  "code": "import cadquery as cq\nimport math\n\n# Parameters\ncyl_dia = 0.988192\ncyl_height = 0.75\noct_dia = 0.79436\nnum_sides = 8\n\n# Step 1: Sketch the base circle\nresult = cq.Workplane('XY').circle(cyl_dia / 2)\n\n# Step 2: Extrude to form the cylinder\nresult = result.extrude(cyl_height)\n\n# Step 3: Create the octagonal hole (regular octagon inscribed in a circle of diameter oct_dia)\n# The 'polygon' method takes the number of sides and the distance from center to vertex (radius)\noct_radius = oct_dia / 2\nresult = result.faces('>Z').workplane().polygon(num_sides, 2 * oct_radius).cutThruAll()\n\nresult.val().exportStl(\"MCTS_with_CoT.stl\")"
+}

@@ -1,0 +1,1 @@
+import cadquery as cq; hex_prism = cq.Workplane('XY').polygon(6, 1.5).extrude(0.016238); result = hex_prism; result.val().exportStl('CoV.stl')

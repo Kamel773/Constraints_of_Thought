@@ -1,0 +1,1 @@
+import cadquery as cq; import math; length = 1.5; width = 0.73113; depth = 0.00472; result = (cq.Workplane('XY').moveTo(-length/2, -width/2).lineTo(length/2, -width/2).lineTo(0, width/2).close()); result = result.extrude(depth); result = result.rotate((0,0,1), (0,0,0), 45).translate((0,0,-depth/2)); result.val().exportStl("MCTS_with_CoT.stl")

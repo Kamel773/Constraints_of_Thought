@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded rectangle must have dimensions approximately 0.03547 x 1.27689 x 0.14188 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There must be two symmetric rectangular holes each with dimensions 0.03547 x 0.5677508 (width) x 0.094585 (height).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying the count and dimensions of non-circular, non-cylindrical rectangular holes."
+    },
+    {
+      "id": 5,
+      "intent": "The holes are spaced apart by a padding of approximately 0.047292 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring the spacing (padding) between rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The part is translated with an offset of 0.111555 units in the y-direction and centered in z.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring the translation/offset of the entire part in y or z."
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "4435b06aa52c9904644d0904a01e73ed44d874674b14f2311efd145abfa91c01",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The part must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The extruded rectangle must have dimensions approximately 0.03547 x 1.27689 x 0.14188 units.",
+      "helper": "overall_dims",
+      "args": {},
+      "expected": [
+        0.03547,
+        1.27689,
+        0.14188
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "There must be two symmetric rectangular holes each with dimensions 0.03547 x 0.5677508 (width) x 0.094585 (height).",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for verifying the count and dimensions of non-circular, non-cylindrical rectangular holes."
+    },
+    {
+      "id": 5,
+      "intent": "The holes are spaced apart by a padding of approximately 0.047292 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring the spacing (padding) between rectangular holes."
+    },
+    {
+      "id": 6,
+      "intent": "The part is translated with an offset of 0.111555 units in the y-direction and centered in z.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": true,
+      "reason": "No helper exists for measuring the translation/offset of the entire part in y or z."
+    }
+  ],
+  "lint_rejections": []
+}

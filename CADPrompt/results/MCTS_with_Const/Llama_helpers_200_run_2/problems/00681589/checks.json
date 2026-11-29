@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The star shape has the correct height after extrusion",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.0634998086654784,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The model has the correct scale factor",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the scale factor of the model. However, we can check the overall dimensions after scaling."
+    },
+    {
+      "id": 6,
+      "intent": "The star shape has the correct dimensions on the top face after scaling",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the dimensions of the star shape on the top face after scaling. However, we can try to calculate the dimensions of the star shape before scaling and then apply the scale factor. But the request does not provide a clear way to calculate the dimensions of the star shape before scaling."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The model has the correct overall dimensions after scaling",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": null,
+        "reason": "The request does not provide the overall dimensions of the model after scaling, so we cannot use the overall_dims or overall_dims_any_orientation helper. To calculate the overall dimensions, we would need to apply the scale factor to the original dimensions of the star shape, but the original dimensions are not provided."
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: None"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "620f4e54a54bee3685948dec85f4cef70c60a21ddfb2f25a600c0b4a7aad3fdd",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model is a single solid part",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The model is a valid CAD object",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The star shape has the correct height after extrusion",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.0634998086654784,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The model has the correct scale factor",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the scale factor of the model. However, we can check the overall dimensions after scaling."
+    },
+    {
+      "id": 6,
+      "intent": "The star shape has the correct dimensions on the top face after scaling",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "There is no helper to directly check the dimensions of the star shape on the top face after scaling. However, we can try to calculate the dimensions of the star shape before scaling and then apply the scale factor. But the request does not provide a clear way to calculate the dimensions of the star shape before scaling."
+    }
+  ],
+  "lint_rejections": []
+}

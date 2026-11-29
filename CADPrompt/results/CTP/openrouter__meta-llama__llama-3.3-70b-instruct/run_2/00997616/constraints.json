@@ -1,0 +1,34 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a 3D plate shaped like a pentagon",
+  "state_parameters": [
+    "width",
+    "height",
+    "triangle_height",
+    "cutout_base",
+    "cutout_height",
+    "extrude_height",
+    "rotation_angle",
+    "translation_x",
+    "translation_y",
+    "translation_z"
+  ],
+  "hard_constraints": [
+    "width = 1.30586",
+    "height = 0.616516",
+    "triangle_height = 1.25576 - height",
+    "cutout_base = 0.019678",
+    "cutout_height = 0.101205",
+    "extrude_height = 0.023051",
+    "rotation_angle = -90",
+    "translation_x = 0.605354",
+    "translation_y = -0.75",
+    "translation_z = 0",
+    "plate is formed by extruding a sketch of a rectangle with an isosceles triangle on top and cutouts at the bottom-left and bottom-right corners",
+    "the sketch is then extruded upwards by extrude_height units",
+    "the resulting 3D object is rotated by rotation_angle degrees around the Z-axis",
+    "the resulting 3D object is translated to position the center at (translation_x, translation_y, translation_z) in the 3D space"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

@@ -1,0 +1,33 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create a solid resembling a thermometer by combining a cylinder and a rectangular prism, with specified dimensions and relative positioning.",
+  "state_parameters": [
+    "circle_diameter",
+    "circle_height",
+    "rect_length",
+    "rect_width",
+    "rect_height",
+    "rect_offset",
+    "rotation_angle"
+  ],
+  "hard_constraints": [
+    "circle_diameter = 0.15",
+    "circle_radius = circle_diameter / 2",
+    "circle_height = 0.0375",
+    "circular profile is centered at the origin (0, 0, 0)",
+    "cylinder is extruded along the positive Z axis",
+    "rect_length = 0.691425",
+    "rect_width = 0.093715",
+    "rect_height = 0.02625",
+    "rect_height < circle_height",
+    "rectangle is extruded along Z axis",
+    "rectangle is positioned so that its width is centered on the Y axis",
+    "rectangle is positioned so that its bottom face is flush with the top face of the cylinder (Z = circle_height)",
+    "rectangle is positioned so that one of its short (width) edges is tangent to the circle at X = circle_radius, extending in positive X direction",
+    "rect_offset = (circle_radius, 0, circle_height)",
+    "the rectangle extends from the top edge of the circle along the positive X axis",
+    "the entire assembly is rotated by rotation_angle about a principal axis to achieve proper thermometer orientation"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

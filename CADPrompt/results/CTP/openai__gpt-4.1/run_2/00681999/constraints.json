@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a rectangular plate with a centered square cutout on the top edge, then extrude to form a solid.",
+  "state_parameters": [
+    "rect_width",
+    "rect_height",
+    "rect_depth",
+    "cutout_size"
+  ],
+  "hard_constraints": [
+    "rect_width = 0.75",
+    "rect_height = 0.5",
+    "rect_depth = 0.25",
+    "cutout_size = 0.25",
+    "rectangle profile centered at (0, 0)",
+    "square cutout centered horizontally at x = 0",
+    "top edge of square cutout coincides with top edge of rectangle at y = rect_height / 2",
+    "bottom edge of square cutout coincides with y = 0",
+    "square cutout size = cutout_size x cutout_size",
+    "subtract cutout from rectangle before extrusion",
+    "extrude resulting profile in z-direction by rect_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

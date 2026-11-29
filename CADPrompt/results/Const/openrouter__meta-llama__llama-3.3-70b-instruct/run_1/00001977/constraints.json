@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a right triangle base with specified dimensions.",
+      "constraint": "base_width == 0.20312 \u2227 base_height == 0.20312 \u2227 triangle_type == right"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the triangle base to a specified height.",
+      "constraint": "extrusion_height == 0.75 \u2227 base_shape == triangle"
+    },
+    {
+      "step_id": 3,
+      "intent": "Rotate the resulting 3D object around the Y-axis by -90 degrees.",
+      "constraint": "rotation_axis == Y \u2227 rotation_angle == -90 \u2227 object_to_rotate == extruded_triangle"
+    }
+  ]
+}

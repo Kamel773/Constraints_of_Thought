@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder has a diameter of 0.375 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.375
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder has a height of 0.691189 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.691189
+    },
+    {
+      "id": 5,
+      "intent": "The angled cut at the top spans 0.208765 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.208765,
+      "reason": "No helper measures the length of a slanted intersection or cut on the top face"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "57af3c2ac5ee75661df49acbf027b5209f437e50fa34247ca863284723d964d7",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "Create a single 3D object",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The object must be a valid CAD solid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "Cylinder has a diameter of 0.375 units",
+      "helper": "circle_diameter",
+      "args": {},
+      "expected": 0.375
+    },
+    {
+      "id": 4,
+      "intent": "Cylinder has a height of 0.691189 units",
+      "helper": "cylinder_height",
+      "args": {},
+      "expected": 0.691189
+    },
+    {
+      "id": 5,
+      "intent": "The angled cut at the top spans 0.208765 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.208765,
+      "reason": "No helper measures the length of a slanted intersection or cut on the top face"
+    }
+  ],
+  "lint_rejections": []
+}

@@ -1,0 +1,16 @@
+from cadquery import cq
+
+table = (cq.Workplane("XY")
+           .rect(0.35, 1.175)
+           .extrude(-0.025)
+           .faces("<Z")
+           .workplane(centerOption="CenterOfMass")
+           .rect(0.05, 0.35)
+           .extrude(-0.725)
+           .faces("<Z")
+           .workplane(centerOption="CenterOfMass")
+           .rect(0.05, 0.35)
+           .extrude(-0.725)
+           .translate((0.575, 0))
+           )
+table.val().exportStl("CoT_RS.stl")

@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The original square has dimensions 0.75 units by 0.75 units",
+      "helper": "top_face_dims",
+      "expected": [
+        0.75,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The original square is extruded to a height of 0.25 units",
+      "helper": "cylinder_height",
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The smaller square has dimensions approximately 0.15 units by 0.15 units",
+      "helper": "top_face_dims",
+      "expected": [
+        0.15,
+        0.15
+      ],
+      "reason": "Note: This check may not be exact due to 'approximately' in the request"
+    },
+    {
+      "id": 6,
+      "intent": "The smaller square is negatively extruded by 0.5 units",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "No helper fits for negative extrusion depth"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "37219d351dac4d28ca6ad2d858e9989fba2bb3b3e0159c6eeff6754bead00df1",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The object is a single part",
+      "helper": "solid_count",
+      "expected": 1,
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "intent": "The object is valid",
+      "helper": "is_valid",
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "intent": "The original square has dimensions 0.75 units by 0.75 units",
+      "helper": "top_face_dims",
+      "expected": [
+        0.75,
+        0.75
+      ],
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "intent": "The original square is extruded to a height of 0.25 units",
+      "helper": "cylinder_height",
+      "expected": 0.25,
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "intent": "The smaller square has dimensions approximately 0.15 units by 0.15 units",
+      "helper": "top_face_dims",
+      "expected": [
+        0.15,
+        0.15
+      ],
+      "reason": "Note: This check may not be exact due to 'approximately' in the request"
+    },
+    {
+      "id": 6,
+      "intent": "The smaller square is negatively extruded by 0.5 units",
+      "helper": "unsupported",
+      "expected": null,
+      "reason": "No helper fits for negative extrusion depth"
+    }
+  ],
+  "lint_rejections": []
+}

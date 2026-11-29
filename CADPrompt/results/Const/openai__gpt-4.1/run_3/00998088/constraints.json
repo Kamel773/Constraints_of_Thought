@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangular base plate as the main body with specified dimensions.",
+      "constraint": "length == 1.5 \u2227 width == 0.413793 \u2227 height == 0.031034"
+    },
+    {
+      "step_id": 2,
+      "intent": "Compute dimensions for the cutout rectangles based on the plate size.",
+      "constraint": "cutout_length == (1.5 - 1.28276)/2 \u2227 cutout_width == (0.413793 - 0.31034)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Draw first cutout rectangle at one end of the plate, aligned along the long edge and flush with the shorter edge.",
+      "constraint": "center_x == (cutout_length/2) \u2227 center_y == (width/2) \u2227 aligned(long_edge, base_plate.long_edge) \u2227 aligned(short_edge, base_plate.short_edge)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Apply a fillet to the two corners of the rectangle along the longer edge to round them.",
+      "constraint": "fillet_radius == 0.025 \u2227 fillet_corners == 2 \u2227 fillet_on_long_edge == True"
+    },
+    {
+      "step_id": 5,
+      "intent": "Duplicate the cutout rectangle to the opposite end of the plate to ensure symmetry.",
+      "constraint": "mirror(cutout_rectangle, plane=midplane_along_length)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Negatively extrude both rounded rectangles through the plate to create the cutouts.",
+      "constraint": "extrude_direction == -height \u2227 extrude_depth == 0.031034 \u2227 operation == 'cut'"
+    },
+    {
+      "step_id": 7,
+      "intent": "Ensure both cutouts are symmetrically placed and edges are aligned with the plate.",
+      "constraint": "distance_from_ends == 0 \u2227 symmetric_about_center(length)"
+    }
+  ]
+}

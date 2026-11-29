@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a rectangle sketch for the base with specified length and width to define the main face.",
+      "constraint": "rectangle.length == 1.125 \u2227 rectangle.width == 1.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to form a 3D plate with the given height.",
+      "constraint": "extrude.height == 0.039474 \u2227 extrude.profile == rectangle"
+    },
+    {
+      "step_id": 3,
+      "intent": "Define the positions for two holes on the left side, inset from edges by specified amounts.",
+      "constraint": "hole1.center.x == 0.108553 \u2227 hole1.center.y == 0.098684 \u2227 hole2.center.x == 0.108553 \u2227 hole2.center.y == (1.5 - 0.098684)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Create two circular holes at the defined positions, each with the specified diameter.",
+      "constraint": "hole1.diameter == 0.059211 \u2227 hole2.diameter == 0.059211 \u2227 hole1.center == (0.108553, 0.098684) \u2227 hole2.center == (0.108553, 1.401316)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Subtract the holes from the extruded plate to create through holes.",
+      "constraint": "subtract(plate, hole1) \u2227 subtract(plate, hole2)"
+    }
+  ]
+}

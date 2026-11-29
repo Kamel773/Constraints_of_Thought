@@ -1,0 +1,34 @@
+{
+  "task_type": "combine_shapes",
+  "intent": "Create an assembly of three cylinders with specific dimensions and a circular cut-out",
+  "state_parameters": [
+    "height_1",
+    "diameter_1",
+    "height_2",
+    "diameter_2",
+    "height_3",
+    "diameter_3",
+    "cut_out_height",
+    "cut_out_diameter"
+  ],
+  "hard_constraints": [
+    "height_1 = 0.248985",
+    "diameter_1 = 0.192096",
+    "radius_1 = diameter_1 / 2",
+    "height_2 = 0.220645",
+    "diameter_2 = 0.13302",
+    "radius_2 = diameter_2 / 2",
+    "height_3 = 0.070261",
+    "diameter_3 = 0.250707",
+    "radius_3 = diameter_3 / 2",
+    "cut_out_height = 0.539891",
+    "cut_out_diameter = 0.098666",
+    "cut_out_radius = cut_out_diameter / 2",
+    "cylinder_1 is centered at the origin",
+    "cylinder_2 is connected to the center of cylinder_1's base",
+    "cylinder_3 is connected to the center of cylinder_2's other base",
+    "cut_out is centered through the entire assembly"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "assembly"
+}

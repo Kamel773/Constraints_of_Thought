@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base length of the profile must be 0.676776 units as specified.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.676776,
+      "reason": "There is no helper for verifying the length of a specific non-rectangular profile edge."
+    },
+    {
+      "id": 4,
+      "intent": "The height of the center (second) triangle's peak must be 0.135891 units above the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.135891,
+      "reason": "No helper exists to measure the distance from a specific profile point to the base edge."
+    },
+    {
+      "id": 6,
+      "intent": "The model must be translated along the x-axis by -0.349931 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": -0.349931,
+      "reason": "No helper exists for checking translation or absolute position in space."
+    }
+  ],
+  "validation_rejections": [
+    {
+      "check": {
+        "id": 5,
+        "intent": "The profile must be extruded by 0.75 units to form the 3D object.",
+        "helper": "overall_dims_any_orientation",
+        "args": {},
+        "expected": [
+          null,
+          0.75,
+          null
+        ]
+      },
+      "reason": "Invalid expected value for overall_dims_any_orientation: [None, 0.75, None]"
+    }
+  ],
+  "schema_version": 2,
+  "request_sha256": "a5819d8648d3b47dfc41ead9cacabb43bf09059058f5d70bc495be7f66163a27",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The model must be a single solid part.",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The model must be a valid solid.",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The base length of the profile must be 0.676776 units as specified.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.676776,
+      "reason": "There is no helper for verifying the length of a specific non-rectangular profile edge."
+    },
+    {
+      "id": 4,
+      "intent": "The height of the center (second) triangle's peak must be 0.135891 units above the base.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": 0.135891,
+      "reason": "No helper exists to measure the distance from a specific profile point to the base edge."
+    },
+    {
+      "id": 6,
+      "intent": "The model must be translated along the x-axis by -0.349931 units.",
+      "helper": "unsupported",
+      "args": {},
+      "expected": -0.349931,
+      "reason": "No helper exists for checking translation or absolute position in space."
+    }
+  ],
+  "lint_rejections": []
+}

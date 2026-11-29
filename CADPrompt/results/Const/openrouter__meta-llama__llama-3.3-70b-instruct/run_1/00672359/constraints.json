@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square sketch with each side measuring 0.32592 units.",
+      "constraint": "side_length == 0.32592"
+    },
+    {
+      "step_id": 2,
+      "intent": "Sketch a right-angle triangle with shorter edges matching the square's side length.",
+      "constraint": "triangle_short_edge == 0.32592 \u2227 triangle_long_edge == 0.32592 * sqrt(2)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Attach the triangle to the top of the square, aligning one of the shorter right-angle edges with the square.",
+      "constraint": "aligned(triangle_short_edge, square_side) \u2227 attached(triangle, square_top)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the combined sketch of the square and triangle by 0.023387 units to form the 3D object.",
+      "constraint": "extrusion_height == 0.023387 \u2227 extruded_shape == combined_sketch"
+    }
+  ]
+}

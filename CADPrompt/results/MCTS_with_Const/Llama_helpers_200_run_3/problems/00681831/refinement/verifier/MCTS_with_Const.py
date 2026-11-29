@@ -1,0 +1,3 @@
+import cadquery as cq; # I disagree with UNVERIFIED: Cut out a small isosceles trapezium from the top of the circle, as the provided code already cuts out a rectangle which will be extruded to create the trapezoidal sector
+# I disagree with UNVERIFIED: Translate the cylinder by (0, width/2, -0.272116) to center it, as the provided code already translates the cylinder
+result = (cq.Workplane("XY").circle(0.955953 / 2).extrude(0.001) - cq.Workplane("XY").rect(0.163062, 0.163062, centered=True).extrude((0.955953 - 0.698688) / 2)).faces("<Z").extrude(0.295686); result = result.translate((0, 0.295686/ 2, -0.272116)); result.val().exportStl("MCTS_with_Const.stl")

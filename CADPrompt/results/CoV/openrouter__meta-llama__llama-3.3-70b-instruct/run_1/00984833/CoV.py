@@ -1,0 +1,1 @@
+import cadquery as cq; result = cq.Workplane('XY').box(0.475652, 0.049547, 0.317101); result2 = cq.Workplane('XY').box(0.475652, 0.198188, 0.317101); centered_result2 = result2.translate((0, (0.049547 - 0.198188) / 2, 0.317101)); final_result = result.union(centered_result2); final_result.val().exportStl('CoV.stl')

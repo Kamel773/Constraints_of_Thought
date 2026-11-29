@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a sketch of the lower rectangular base.",
+      "constraint": "length == 0.5 \u2227 width == 0.75"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the lower rectangular base to a specified height.",
+      "constraint": "height == 0.15"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch the upper rectangular block on top of the lower base.",
+      "constraint": "length == 0.5 \u2227 width == 0.35 \u2227 aligned(x, lower_base_end)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the upper rectangular block upwards.",
+      "constraint": "height == 0.15"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a circular hole through the center of the upper block.",
+      "constraint": "diameter == 0.2 \u2227 centered(upper_block)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Ensure the hole passes through both the upper and lower blocks.",
+      "constraint": "hole_through(lower_block) \u2227 hole_through(upper_block)"
+    },
+    {
+      "step_id": 7,
+      "intent": "Adjust the position of the model to align with the origin.",
+      "constraint": "geometric_center == origin"
+    }
+  ]
+}

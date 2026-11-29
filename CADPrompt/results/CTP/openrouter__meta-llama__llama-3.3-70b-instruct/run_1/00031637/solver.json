@@ -1,0 +1,4 @@
+{
+  "reasoning": "Sketch rectangle of length 1.05964 and width 0.56859, Extrude to height 0.26362, Sketch rectangle of length 0.264896 and width 0.56859, Extrude to height 0.197719, Cut centered rectangle of length 0.264896 and width 0.56859 and height 0.197719 at position (1.05964 - 0.132448, 0, 0.13181) relative to the original prism",
+  "final_answer": "import cadquery as cq; result = cq.Workplane().rect(1.05964, 0.56859).extrude(0.26362).cut(cq.Workplane().rect(0.264896, 0.56859).extrude(0.197719).translate((1.05964 - 0.132448, 0, 0.13181))); result.val().exportStl('CTP.stl')"
+}

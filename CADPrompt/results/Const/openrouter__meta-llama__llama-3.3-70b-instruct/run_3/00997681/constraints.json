@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Define the dimensions of the rectangular base.",
+      "constraint": "length == 0.058594 \u2227 width == 0.75 \u2227 height == 0.216797"
+    },
+    {
+      "step_id": 2,
+      "intent": "Calculate the fillet radius for the rounded corners.",
+      "constraint": "fillet_radius == height - 0.1875"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create a 2D rectangle with the specified dimensions.",
+      "constraint": "rectangle(length, width)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Modify two corners on one of the longer edges by adding rounded corners.",
+      "constraint": "fillet(rectangle, fillet_radius, corners=[top_left, top_right])"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the modified 2D shape to create the 3D object.",
+      "constraint": "extrude(fillet_rectangle, height)"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a square base plate with specified dimensions to serve as the foundation.",
+      "constraint": "square.width == 1.3125 \u2227 square.length == 1.3125 \u2227 square.thickness == 0.0625"
+    },
+    {
+      "step_id": 2,
+      "intent": "Position the square base plate so that its center is at the origin for symmetric placement of features.",
+      "constraint": "center(square) == origin"
+    },
+    {
+      "step_id": 3,
+      "intent": "Create four circular holes near each corner of the square for fasteners or alignment.",
+      "constraint": "\u2200 hole \u2208 holes: hole.diameter == 0.05 \u2227 distance(hole.center, nearest_square_corner) == 0.125 \u2227 hole.axis == square.normal \u2227 holes.count == 4"
+    },
+    {
+      "step_id": 4,
+      "intent": "Cut the four holes through the square base.",
+      "constraint": "\u2200 hole \u2208 holes: hole.through(square)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Create a hollow cylinder with specified outer and inner diameters to act as a boss or sleeve.",
+      "constraint": "cylinder.outer_diameter == 1.0 \u2227 cylinder.inner_diameter == 0.9375 \u2227 cylinder.height == 0.6875"
+    },
+    {
+      "step_id": 6,
+      "intent": "Position the hollow cylinder so it is centered on the square base and extends equally above and below the plate.",
+      "constraint": "center(cylinder.base) == center(square) \u2227 cylinder.axis == square.normal \u2227 cylinder.base.z <= square.top.z"
+    },
+    {
+      "step_id": 7,
+      "intent": "Fuse the hollow cylinder and the square base into a single solid assembly.",
+      "constraint": "assembly == union(square_with_holes, cylinder)"
+    },
+    {
+      "step_id": 8,
+      "intent": "Translate the entire assembly upward along the Z-axis by 0.03125 inches to achieve the specified offset.",
+      "constraint": "translate(assembly, vector(0, 0, 0.03125))"
+    }
+  ]
+}

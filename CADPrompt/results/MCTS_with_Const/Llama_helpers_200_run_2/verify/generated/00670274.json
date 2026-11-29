@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single rectangular object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "Define the rectangle's dimensions",
+    "helper": "top_face_dims",
+    "status": "PASS",
+    "expected": [
+      0.908225,
+      0.333015
+    ],
+    "measured": [
+      0.3330152000000001,
+      0.9082252000000001
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "Specify the height of the rectangle",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.006055,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Create small square cutouts at each corner",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the size and position of the cutouts"
+  },
+  {
+    "id": 6,
+    "intent": "Specify the dimensions of the cutouts",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper fits to measure the size of the cutouts"
+  }
+]

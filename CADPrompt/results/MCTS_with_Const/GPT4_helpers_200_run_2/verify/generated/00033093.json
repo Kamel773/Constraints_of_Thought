@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "intent": "The part must be a single solid.",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The part must be a valid solid.",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The overall dimensions of the rectangular plate must be 1.16102 units (length), 0.0729 units (width), and 1.5 units (height).",
+    "helper": "overall_dims",
+    "status": "PASS",
+    "expected": [
+      1.16102,
+      0.0729,
+      1.5
+    ],
+    "measured": [
+      1.1610202,
+      0.07290020000000007,
+      1.5000002000000001
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "There must be two holes on the top of diameter 0.072899 units.",
+    "helper": "holes_on_top",
+    "status": "FAIL",
+    "expected": 2,
+    "measured": 0,
+    "suspicious": "measured 0.0 (likely measuring a flat face or wrong feature)",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "Both holes must be through holes of diameter 0.072899 units.",
+    "helper": "through_hole",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  }
+]

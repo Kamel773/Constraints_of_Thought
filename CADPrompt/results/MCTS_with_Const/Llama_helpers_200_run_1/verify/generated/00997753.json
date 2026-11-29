@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "intent": "Create a single solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "Ensure the object is valid",
+    "helper": "is_valid",
+    "status": "PASS",
+    "expected": true,
+    "measured": true,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The outer square has a length and width of 1.5 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      1.5,
+      1.5
+    ],
+    "measured": [
+      1.1855301999999999,
+      1.1855301999999999
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The outer square's corners are filleted with a radius of 0.157235 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for fillet radius"
+  },
+  {
+    "id": 5,
+    "intent": "Extrude the outer square to a height of 0.655147 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.655147,
+    "measured": [
+      0.340771912484605,
+      0.15732991248460484,
+      0.15732991248460482,
+      0.340771912484605,
+      0.15732991248460484,
+      0.15732991248460482,
+      0.340771912484605,
+      0.15732991248460484,
+      0.15732991248460484,
+      0.15732991248460482,
+      0.15732991248460482,
+      0.340771912484605
+    ],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 7,
+    "intent": "The inner square's corners are filleted with a radius of 0.13103 units",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for fillet radius"
+  },
+  {
+    "id": 8,
+    "intent": "Negatively extrude the inner square by 0.655147 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.655147,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 9,
+    "intent": "The object is centered properly by translating it vertically by half the height of the extrusion",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "There is no helper for vertical translation"
+  }
+]

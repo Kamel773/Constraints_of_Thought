@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a long rectangle to form the base.",
+      "constraint": "length == 0.647727 \u2227 width == 0.051136"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the rectangle to give it thickness.",
+      "constraint": "extrude_height == 0.025568"
+    },
+    {
+      "step_id": 3,
+      "intent": "Sketch a small square for one end tab.",
+      "constraint": "square_length == 0.040483 \u2227 square_width == 0.051136"
+    },
+    {
+      "step_id": 4,
+      "intent": "Extrude the first square to make a thin tab.",
+      "constraint": "square_extrude_height == 0.008523"
+    },
+    {
+      "step_id": 5,
+      "intent": "Position the first square centered on one short edge of the main rectangle.",
+      "constraint": "center(square, rectangle.short_edge_1) \u2227 align(square.width, rectangle.width)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Sketch and extrude a second square, identical to the first, for symmetry.",
+      "constraint": "square2_length == 0.040483 \u2227 square2_width == 0.051136 \u2227 square2_extrude_height == 0.008523"
+    },
+    {
+      "step_id": 7,
+      "intent": "Position the second square centered on the opposite short edge of the rectangle.",
+      "constraint": "center(square2, rectangle.short_edge_2) \u2227 align(square2.width, rectangle.width)"
+    }
+  ]
+}

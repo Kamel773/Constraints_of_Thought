@@ -1,0 +1,30 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a solid consisting of a U-shaped extrusion and two overlapping square extrusions at the bottom left and right corners.",
+  "state_parameters": [
+    "u_length",
+    "u_width",
+    "u_thickness",
+    "extrude_height",
+    "square_width",
+    "square_height",
+    "overlap_amount"
+  ],
+  "hard_constraints": [
+    "u_length = 0.75",
+    "u_width = 0.199115",
+    "u_thickness = (u_width / 3)",
+    "extrude_height = 0.165929",
+    "U-shaped sketch is rectangular with outer dimensions u_length x u_width, open at the top, and internal cutout so that the arms have thickness u_thickness",
+    "U-shaped sketch is drawn on X-Y plane with bottom edge on Y=0, centered on X=0",
+    "square_width = 0.126106",
+    "square_height = 0.225664",
+    "Each square is positioned at the bottom left and bottom right corners of the U-shaped extrusion so that each square overlaps the U's bottom left and bottom right corners by overlap_amount > 0 (e.g., 0.01 units along both X and Y directions)",
+    "Left square lower left corner at (-(u_length/2) - square_width + overlap_amount, -square_height + overlap_amount, 0)",
+    "Right square lower left corner at ((u_length/2) - overlap_amount, -square_height + overlap_amount, 0)",
+    "Both squares are extruded along Z by extrude_height",
+    "All extrusions are in the positive Z direction"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

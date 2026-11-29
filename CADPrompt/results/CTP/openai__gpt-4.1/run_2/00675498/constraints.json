@@ -1,0 +1,25 @@
+{
+  "task_type": "create_shape",
+  "intent": "Create a tiered solid by sketching a rectangle (width = 0.75, height = 0.664347), then attaching a right trapezoid (height = 0.374227, base1 = 0.280836, base2 = 0.562673) to one end of the rectangle, and extruding the combined profile to a depth of 0.664347",
+  "state_parameters": [
+    "rect_width",
+    "rect_height",
+    "trap_height",
+    "trap_base1",
+    "trap_base2",
+    "extrude_depth"
+  ],
+  "hard_constraints": [
+    "rect_width = 0.75",
+    "rect_height = 0.664347",
+    "trap_height = 0.374227",
+    "trap_base1 = 0.280836",
+    "trap_base2 = 0.562673",
+    "extrude_depth = 0.664347",
+    "rectangle and trapezoid are coplanar and share an edge where trap_base2 (longer base) is attached flush to one of the rectangle's shorter sides",
+    "trapezoid is a right trapezoid: one base perpendicular to height, nonparallel side perpendicular to bases",
+    "entire 2D profile is extruded normal to sketch plane by extrude_depth"
+  ],
+  "required_output_form": "solid",
+  "optimization_target": "result"
+}

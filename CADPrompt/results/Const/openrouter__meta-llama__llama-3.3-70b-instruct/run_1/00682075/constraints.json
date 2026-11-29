@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Create a base level rectangle for the pedestal profile.",
+      "constraint": "length == 0.75 \u2227 width == 0.5"
+    },
+    {
+      "step_id": 2,
+      "intent": "Draw a second rectangle on top of the base for the second step.",
+      "constraint": "length == (0.75 - 0.25) \u2227 width == 0.5 \u2227 aligned(base, second_step, 'top')"
+    },
+    {
+      "step_id": 3,
+      "intent": "Add a third rectangle on top for the third step.",
+      "constraint": "length == (0.75 - 0.25*2) \u2227 width == 0.5 \u2227 aligned(second_step, third_step, 'top')"
+    },
+    {
+      "step_id": 4,
+      "intent": "Connect the rectangles to form a closed shape.",
+      "constraint": "connected(base, second_step, third_step) \u2227 type == 'profile'"
+    },
+    {
+      "step_id": 5,
+      "intent": "Extrude the profile to create the 3D model of the pedestal.",
+      "constraint": "extruded(profile, distance == 0.25) \u2227 type == 'solid'"
+    },
+    {
+      "step_id": 6,
+      "intent": "Translate the pedestal to the specified final position.",
+      "constraint": "translated(pedestal, x == 0.375, y == -0.25, z == -0.020659)"
+    }
+  ]
+}

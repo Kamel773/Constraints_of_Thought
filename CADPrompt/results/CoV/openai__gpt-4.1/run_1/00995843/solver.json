@@ -1,0 +1,4 @@
+{
+  "response": "Step 1: Create a sketch of a circle with diameter 0.567213 units on the XY plane at the origin. Step 2: Extrude this circle upward by 0.5625 units to form the main cylinder. Step 3: On the top face of the main cylinder, sketch a centered circle with diameter 0.266022 units. Step 4: Extrude this smaller circle upward by 0.1875 units to create the tiered top cylinder.",
+  "answer": "import cadquery as cq; result = cq.Workplane('XY').circle(0.567213/2).extrude(0.5625).faces('>Z').workplane().circle(0.266022/2).extrude(0.1875); result.val().exportStl('CoV.stl')"
+}

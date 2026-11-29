@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Sketch a square base on the X-Y plane with each side measuring 0.75 units.",
+      "constraint": "plane == XY \u2227 square.side == 0.75 \u2227 square.center == (0,0)"
+    },
+    {
+      "step_id": 2,
+      "intent": "Extrude the base square along the Z-axis to create a plate of height 0.25 units.",
+      "constraint": "extrude.direction == +Z \u2227 extrude.distance == 0.25"
+    },
+    {
+      "step_id": 3,
+      "intent": "Position a smaller square (0.15 x 0.15 units) so its top-right corner exactly coincides with the top-right corner of the original base square.",
+      "constraint": "small_square.side == 0.15 \u2227 aligned(top_right(small_square), top_right(base_square)) \u2227 plane == XY \u2227 small_square.elevation == 0.25"
+    },
+    {
+      "step_id": 4,
+      "intent": "Negatively extrude the smaller square downward by 0.5 units to remove material and create a cutout.",
+      "constraint": "extrude(small_square).direction == -Z \u2227 extrude(small_square).distance == 0.5 \u2227 boolean == subtract"
+    }
+  ]
+}

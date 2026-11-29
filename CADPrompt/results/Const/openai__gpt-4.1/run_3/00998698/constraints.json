@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step_id": 1,
+      "intent": "Draw a rectangle to define the main surface outline.",
+      "constraint": "rectangle.width == 0.5 \u2227 rectangle.height == 0.433013"
+    },
+    {
+      "step_id": 2,
+      "intent": "At each corner, cut out a right-angle triangle to chamfer and form an octagonal outline.",
+      "constraint": "\u2200 corner \u2208 rectangle.corners, cut(triangle(angle == 90\u00b0, legs == equal), adjacent_to corner)"
+    },
+    {
+      "step_id": 3,
+      "intent": "Extrude the resulting octagonal surface upwards to form the desk top.",
+      "constraint": "extrude(surface == octagon, height == 0.125)"
+    },
+    {
+      "step_id": 4,
+      "intent": "Draw a regular hexagon on one end of the octagonal surface, sized to 0.5 units across flats (diameter).",
+      "constraint": "hexagon_1.diameter == 0.5 \u2227 aligned(hexagon_1.center, octagon.end1_center)"
+    },
+    {
+      "step_id": 5,
+      "intent": "Draw an identical hexagon on the opposite end, ensuring symmetry.",
+      "constraint": "hexagon_2.diameter == hexagon_1.diameter \u2227 aligned(hexagon_2.center, octagon.end2_center) \u2227 symmetric(hexagon_1, hexagon_2, about octagon.center)"
+    },
+    {
+      "step_id": 6,
+      "intent": "Extrude both hexagons outwards to form the hexagonal columns (legs).",
+      "constraint": "\u2200 hexagon \u2208 {hexagon_1, hexagon_2}, extrude(hexagon, height == 0.75, direction == away from octagonal surface)"
+    }
+  ]
+}

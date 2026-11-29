@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The table surface must have a length of 1.5 units and a width of 0.32143 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.32143
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The table surface must have a height (thickness) of 0.064286 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.064286
+    },
+    {
+      "id": 5,
+      "intent": "Each table leg must have a length of 0.064286 units and a width of 0.32143 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for directly measuring block features other than on top; legs are not on top"
+    },
+    {
+      "id": 6,
+      "intent": "Each table leg must have a height of 0.47129 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for directly measuring the vertical extent of features other than the whole part or a step"
+    },
+    {
+      "id": 7,
+      "intent": "The legs should be positioned about 1/3 of the table's length from each end",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check the offset of secondary features from the ends of the part"
+    }
+  ],
+  "validation_rejections": [],
+  "schema_version": 2,
+  "request_sha256": "8d0ad4e61c57edf234bb98d05cb5bbaaad9bbec347cd6e72a3bfda62108d0129",
+  "accepted_checks": [
+    {
+      "id": 1,
+      "intent": "The part must be a single solid",
+      "helper": "solid_count",
+      "args": {},
+      "expected": 1
+    },
+    {
+      "id": 2,
+      "intent": "The CAD model must be valid",
+      "helper": "is_valid",
+      "args": {},
+      "expected": true
+    },
+    {
+      "id": 3,
+      "intent": "The table surface must have a length of 1.5 units and a width of 0.32143 units",
+      "helper": "top_face_dims",
+      "args": {},
+      "expected": [
+        1.5,
+        0.32143
+      ]
+    },
+    {
+      "id": 4,
+      "intent": "The table surface must have a height (thickness) of 0.064286 units",
+      "helper": "step_height",
+      "args": {},
+      "expected": 0.064286
+    },
+    {
+      "id": 5,
+      "intent": "Each table leg must have a length of 0.064286 units and a width of 0.32143 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for directly measuring block features other than on top; legs are not on top"
+    },
+    {
+      "id": 6,
+      "intent": "Each table leg must have a height of 0.47129 units",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists for directly measuring the vertical extent of features other than the whole part or a step"
+    },
+    {
+      "id": 7,
+      "intent": "The legs should be positioned about 1/3 of the table's length from each end",
+      "helper": "unsupported",
+      "args": {},
+      "expected": null,
+      "reason": "No helper exists to check the offset of secondary features from the ends of the part"
+    }
+  ],
+  "lint_rejections": []
+}

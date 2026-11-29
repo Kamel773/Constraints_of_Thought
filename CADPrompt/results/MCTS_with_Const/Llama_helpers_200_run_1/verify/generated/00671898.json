@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "intent": "The CAD model is a single solid object",
+    "helper": "solid_count",
+    "status": "PASS",
+    "expected": 1,
+    "measured": 1,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 2,
+    "intent": "The CAD model is valid",
+    "helper": "is_valid",
+    "status": "FAIL",
+    "expected": true,
+    "measured": false,
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 3,
+    "intent": "The base of the object has a length of 0.676776 units",
+    "helper": "top_face_dims",
+    "status": "FAIL",
+    "expected": [
+      0.676776,
+      0.20312
+    ],
+    "measured": [
+      0.135891,
+      0.676776
+    ],
+    "suspicious": "sub-feature measured equals whole-part extent (check for selection bug)",
+    "message": ""
+  },
+  {
+    "id": 4,
+    "intent": "The object has a height of 0.75 units",
+    "helper": "cylinder_height",
+    "status": "FAIL",
+    "expected": 0.75,
+    "measured": [],
+    "suspicious": "",
+    "message": ""
+  },
+  {
+    "id": 5,
+    "intent": "The first triangle has a peak height of 0.102138 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.102138,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 6,
+    "intent": "The trough between the first and second triangle is at 0.059507 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.059507,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 7,
+    "intent": "The second triangle has a peak height of 0.135891 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.135891,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 8,
+    "intent": "The trough between the second and third triangle is at 0.05773 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.05773,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 9,
+    "intent": "The third triangle has a peak height of 0.089704 units",
+    "helper": "step_height",
+    "status": "UNVERIFIED",
+    "expected": 0.089704,
+    "measured": null,
+    "suspicious": "",
+    "message": "Fewer than two planar +Z levels; step height cannot be measured"
+  },
+  {
+    "id": 10,
+    "intent": "The object is translated by -0.349931 units along the x-axis",
+    "helper": "unsupported",
+    "status": "UNVERIFIED",
+    "expected": null,
+    "measured": null,
+    "suspicious": "",
+    "message": "No helper available to measure translation"
+  }
+]
